@@ -559,6 +559,9 @@ export type BulkPurchaseVariantsQuery = {
             StorefrontAPI.ProductVariant,
             'id' | 'title' | 'sku' | 'availableForSale'
           > & {
+            selectedOptions: Array<
+              Pick<StorefrontAPI.SelectedOption, 'name' | 'value'>
+            >;
             quantityRule: Pick<
               StorefrontAPI.QuantityRule,
               'minimum' | 'maximum' | 'increment'
@@ -2152,7 +2155,7 @@ interface GeneratedQueryTypes {
     return: MarketLocalizationQuery;
     variables: MarketLocalizationQueryVariables;
   };
-  '#graphql\n  query BulkPurchaseVariants($handle: String!, $after: String, $country: CountryCode, $language: LanguageCode)\n    @inContext(country: $country, language: $language) {\n    product(handle: $handle) {\n      id title handle\n      variants(first: 50, after: $after) {\n        nodes {\n          id title sku availableForSale\n          quantityRule { minimum maximum increment }\n          image { url altText width height }\n          price { amount currencyCode }\n        }\n        pageInfo { hasNextPage endCursor }\n      }\n    }\n  }\n': {
+  '#graphql\n  query BulkPurchaseVariants($handle: String!, $after: String, $country: CountryCode, $language: LanguageCode)\n    @inContext(country: $country, language: $language) {\n    product(handle: $handle) {\n      id title handle\n      variants(first: 50, after: $after) {\n        nodes {\n          id title sku availableForSale\n          selectedOptions { name value }\n          quantityRule { minimum maximum increment }\n          image { url altText width height }\n          price { amount currencyCode }\n        }\n        pageInfo { hasNextPage endCursor }\n      }\n    }\n  }\n': {
     return: BulkPurchaseVariantsQuery;
     variables: BulkPurchaseVariantsQueryVariables;
   };

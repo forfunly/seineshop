@@ -1,6 +1,23 @@
 # 项目连接状态与授权记录
 
-## 当前：Bulk Buy 与冷读取候选已本机验收，开发店模拟支付已完成（2026-11-27，北京时间，未发布）
+## 当前：Bulk Buy 已发布，正式加购渲染缺陷已定位，修复尚未发布（2026-11-27，北京时间）
+
+- 提交 `b9cee17c22ec198f9e0cd07801e9dc796a83d257` 已推送并实际发布。官方 CLI 完成构建、上传、可路由验证并退出0；后台资源5884398、Deployment ID6265908，17:42 GMT+8，Production/main/b9cee17/Ready/Current。部署地址 `https://01m8e658gcy2sq1tyyjqgkepsg-d7e83d6aec4307f1a21e.myshopify.dev`。CLI已成功登录，不能继续按下方历史“等待登录”处理；未新增密钥、修改.env或生产变量。
+- 正式全新隔离空车中，真实SULADA商品选Orange2/Red1显示3件/USD37.38，单次提交后页面出现filter渲染异常。未重复提交，直接进入/cart读回两规格、3件、USD37.38，说明服务端已写入，失败在待响应前端渲染。根因是BulkPurchaseVariants未查询selectedOptions，而Hydrogen把selectedVariant直接作为新行merchandise，CartLineItem.filter因此收到undefined。该路径也可能影响已有购物车新增尚不存在的规格，不仅是首次建车。
+- 本地仅补齐真实选项字段，增加实际useOptimisticCart/CartMain渲染回归；旧查询先复现同一TypeError，修复后11/11相关测试、211/211全量测试通过；lint0错误/2既有警告，官方Toolkit Storefront 2026-04 schema校验通过。codegen/build/集合筛选/构建来源审计通过；dev真实空车加购及390px已有车新增颜色均成功，日语详情页入口及Esc回焦点通过。独立MiniOxygen构建版全新空车再次单次POST200、3件/USD37.38，观察到待响应规格行，控制台0错误/警告。修复尚未再次推送或部署，后续须独立批准本次7文件范围；正式旧版不能标记Bulk Buy完全通过。
+- 正式性能探针：iphone-18-pro三次TTFB5664/1718/1965ms，总7138/3072/3289ms；经现有代理，不能判定服务端冷/热命中或据此宣称生产提升百分比。英日德代表集合200、canonical正确；robots/llms/sitemap及en/ja/de集合分片均200且charset=utf-8、XML解析有效，135分片未全爬。原证据位于.cache/bulk-production-release-probes-2026-11-27.json。
+
+## 历史：Bulk Buy 与冷读取优化已推送，Production 部署等待 CLI 重新登录（2026-11-27，当时未部署）
+
+- 用户本轮明确回复“允许”，批准已说明的15文件提交 `b9cee17c22ec198f9e0cd07801e9dc796a83d257` 推送至 `origin/main` 及随后 Oxygen Production 部署。重新 fetch 确认远程无新提交，普通 push 成功，`ls-remote` 读回完整哈希一致；未包含三份并行 QA 与两张历史截图。
+- 推送前新鲜复验：210/210 Node 测试；lint 0错误/2既有警告；codegen、build、集合筛选、构建来源暴露审计与 diff 检查均退出0。保留 envFile/Router future flag 及构建分析器提示，不称全项目类型检查通过。日志在本机 `.cache/bulk-release-*-2026-11-27.log`。
+- 已启动官方 CLI `hydrogen deploy --env production --force --no-json-output`，force仅允许非构建的并行文档/截图差异；未改生产变量、凭据或 CI/CD，未跳过构建/路由验证。CLI 认证过期，当前停在新的设备登录流程，已打开专用 Chrome for Testing 的 Shopify CLI 登录页，要求用户亲自完成登录/安全验证；未代填密码或验证码。首次停在按键打开浏览器的流程已终止，不使用旧设备码。
+- 后续用户反馈设备码再次过期，已核实旧CLI进程以认证失败退出、浏览器仍为过期码页面。实时fetch确认HEAD/origin/main仍b9cee17。旧流程没有继续使用；当前重新启动同范围部署并在原标签53替换新授权链接，CLI仍等待授权、页面为登录表单。一次独立auth login非交互检查因需选择账号退出，不计为认证成功。尚未定位原持久会话不可续用的具体原因，不归因为用户操作，也不改密钥或安全设置。
+- 用户明确要求加快并禁止新增密钥。已按官方CLI交互选择现有账号（Current account返回成功），但实际Production部署仍要求设备授权，故不能把账号选择当作有效认证。新授权在原标签53正常到达“Confirm and log in”确认页，显示码与当前部署终端一致；终端保持等待，最后确认交由用户本人，未新增密钥/变量或CI配置。正式源文件与已推送提交无差异，远程完整哈希再次读回b9cee17，构建来源审计复验通过。
+- 后续用户点击旧确认后，实际页面又要求密码/MFA；旧设备授权已失效，并非CLI已成功。用户完成本次网页安全验证后回到过期码提示，才在原标签53换新链接并保留同一次部署进程；新链接仍要求网页登录，故先前“网页登录后不再登录”的预期未成立，不再据此承诺授权完成。重新复验210测试、lint/codegen/build/集合筛选/来源审计全部exit0、源码无差异、远程仍b9cee17；后台只读确认生产仍584b6d3/Ready/Current。只读后台标签57已关闭，53留给用户完成本次完整登录，其他任务页面不动。
+- **尚未取得部署成功证据，Production 仍按旧版处理。** 后续待用户完成认证，再继续实际部署与正式域名 Bulk Buy、购物车、性能及文本编码验收；本条为本地补充，不自动第二次 push。原候选验收及开发店测试证据见下方与[原导航 QA](qa/2026-11-25-header-navigation.md)。
+
+## 上一阶段：Bulk Buy 与冷读取候选已本机验收，开发店模拟支付已完成（2026-11-27，北京时间，当时未发布）
 
 - 当前 HEAD/origin/main 仍为 `584b6d3c8392a32b0e2b885b80759eef9055bd12`，Production 仍为此前导航/留言版；本轮候选尚未推送/部署，需要本次具体授权。复用主目录，保留三份并行 QA、历史截图及缓存。
 - 共用集合商品卡补 Bulk Buy，按多规格且存在可购规格展示，不伪造来源后台开关或阶梯折扣。真实浏览器发现并修复悬停层 pointer-events 继承及嵌套筛选 form，批量 dialog 现 portal 至 body；补数量规则、Hydrogen 待提交显示数据及延迟挂载焦点监听。

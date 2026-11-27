@@ -3,6 +3,61 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {addPurchaseLines, bulkQuantityLimits, canShowBulkBuy, purchaseLines, validBulkQuantity} from '../app/lib/bulk-buy.js';
 import {productVariantsLoader} from '../app/lib/product-variants.server.js';
+import {fileURLToPath} from 'node:url';
+import {build} from 'esbuild';
+import {createElement, useContext} from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import {CartForm} from '@shopify/hydrogen';
+import {createStaticHandler, createStaticRouter, StaticRouterProvider, UNSAFE_DataRouterStateContext} from 'react-router';
+
+const renderedCartModule = new URL('../.cache/bulk-cart-render-test.mjs', import.meta.url);
+await build({
+  stdin: {contents: "export {CartMain} from './app/components/CartMain.jsx'; export {Aside} from './app/components/Aside.jsx';", resolveDir: fileURLToPath(new URL('..', import.meta.url)), loader: 'jsx'},
+  outfile: fileURLToPath(renderedCartModule), bundle: true, platform: 'node', format: 'esm',
+  packages: 'external', jsx: 'automatic', alias: {'~': fileURLToPath(new URL('../app', import.meta.url))},
+});
+const {CartMain, Aside} = await import(renderedCartModule.href);
+
+test('bulk variant response renders new optimistic lines before an empty or existing cart responds', async () => {
+  const variants = ['Orange', 'Red'].map((color, index) => ({
+    id: `gid://shopify/ProductVariant/${index + 1}`, title: color, sku: `QA-${index}`,
+    availableForSale: true, price: {amount: '12.46', currencyCode: 'USD'},
+    selectedOptions: [{name: 'Color', value: color}],
+  }));
+  const response = await productVariantsLoader({request: new Request('https://example.com/api/product-variants?handle=qa-case'), context: {storefront: {
+    CacheNone: () => ({}), query: async (query) => ({product: {variants: {nodes: variants.map((variant) => {
+      const {selectedOptions, ...fields} = variant;
+      return /selectedOptions\s*\{\s*name\s+value\s*\}/.test(query) ? {...fields, selectedOptions} : fields;
+    })}}}),
+  }}});
+  const {product} = await response.json();
+  const lines = product.variants.nodes.map((variant, index) => ({
+    merchandiseId: variant.id, quantity: index === 0 ? 2 : 1,
+    selectedVariant: {...variant, product: {handle: 'qa-case', title: 'Internal QA Case'}},
+  }));
+  const formData = new FormData();
+  formData.set(CartForm.INPUT_NAME, JSON.stringify({action: CartForm.ACTIONS.LinesAdd, inputs: {lines}}));
+  for (const cart of [null, {lines: {nodes: []}, totalQuantity: 0}, {
+    lines: {nodes: [{id: 'existing-line', quantity: 1, merchandise: {...variants[0], product: {handle: 'qa-case', title: 'Internal QA Case'}}}]}, totalQuantity: 1,
+  }]) {
+    function PendingCart() {
+      const state = useContext(UNSAFE_DataRouterStateContext);
+      return createElement(UNSAFE_DataRouterStateContext.Provider, {value: {...state, fetchers: new Map([['bulk-qa', {state: 'submitting', formData}]])}},
+        createElement(Aside.Provider, null, createElement(CartMain, {layout: 'page', cart})));
+    }
+    const handler = createStaticHandler([{path: '*', element: createElement(PendingCart)}]);
+    const context = await handler.query(new Request('https://www.seineshop.com/cart'));
+    const router = createStaticRouter(handler.dataRoutes, context);
+    const html = renderToStaticMarkup(createElement(StaticRouterProvider, {router, context, hydrate: false}));
+    assert.match(html, /Color: Orange/);
+    assert.match(html, /Color: Red/);
+    assert.match(html, /Color=Orange/);
+    assert.match(html, /Color=Red/);
+    assert.doesNotMatch(html, /Oops|Cannot read properties/);
+    assert.equal((html.match(/class="cart-line"/g) || []).length, 2);
+    assert.match(html, /aria-label="Increase quantity"[^>]*disabled/);
+  }
+});
 
 const line = (id = 1, quantity = 2) => ({merchandiseId: `gid://shopify/ProductVariant/${id}`, quantity});
 
@@ -80,6 +135,7 @@ test('variant paging forwards locale and cursor without app credentials or priva
       assert.deepEqual(options, {variables: {handle: 'charger', after: 'previous', country: 'JP', language: 'JA'}, cache: 'no-store'});
       assert.match(query, /variants\(first: 50, after: \$after\)/);
       assert.match(query, /quantityRule \{ minimum maximum increment \}/);
+      assert.match(query, /selectedOptions \{ name value \}/);
       assert.doesNotMatch(query, /metafield|source_|customer|email|token/i);
       return {product};
     },

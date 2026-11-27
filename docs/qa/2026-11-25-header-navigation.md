@@ -1,5 +1,7 @@
 # 首页导航与落地页本机验收（2026-11-25，北京时间）
 
+最新状态（2026-11-27）：b9cee17已实际发布Production；发布后发现Bulk Buy待响应渲染崩溃，本地修复及构建版复验通过，尚未再次发布。详见文末“生产发布与新规格待响应渲染修复”。以下首轮记录按当时状态保留，不代表当前发布结论。
+
 范围：只读对照参考站头部和公开落地页；改动限本机。未创建或修改 Shopify 商品、集合、优惠券、账号、正式订单或环境配置，未联系客户。浏览器操作包括一项可逆的访客本地收藏，以及只生成不发送的联系邮件草稿。
 
 | 链路 | 本机结果 | 尚未与参考站等同的部分 |
@@ -326,3 +328,31 @@ SEO：新增可索引静态页面入口为 `/help/contact`、`/help/faq`、`/hel
 - docs/project-state.md
 
 - 收尾：本任务标签32/33/34/44/45/46/47/50/51已关闭；保留21/24/27/35等其他任务标签，专用浏览器未退出。仅本机3077/9101预览正常停止，失效3075/3076 CLI已停止；不删除缓存、截图、商品、订单或购物车。后续获准发布时重新检查远程及构建，不复用过期设备码。
+
+
+### 本次推送已完成，生产部署待认证（2026-11-27）
+
+- 用户“允许”明确批准15文件提交 `b9cee17c22ec198f9e0cd07801e9dc796a83d257` 推送 `origin/main` 并部署 Oxygen Production。实时 fetch 后远程仍584b6d3，无并发新增；普通push成功，远程完整哈希读回b9cee17一致。
+- 发布前重新执行全量210/210测试、lint（0错误/2既有警告）、codegen、build、集合筛选、`audit-source-exposure.mjs --built`及diff检查，全部exit0；生成类型未产生新增差异。生产自动发布未配置，push不等于部署。
+- 已调用官方CLI Production部署，未加env-file、不改密钥/变量、不启用客户端source map、不跳过routability。`--force`仅允许已核对的三份并行QA/历史截图差异。CLI登录过期，首次待按键流程已停止，改为输出新设备链接并在专用浏览器打开，用户亲自登录；没有接管日常Chrome。尚无部署成功/Current证据，不声称新功能已上线。
+- 本任务新开登录标签53，初始既有21/24/27/35保留。登录交接页暂留给用户，完成后继续并按规定清理。官方Toolkit部署文档搜索成功，首次本地占位skill缺脚本和旧helper不接受--api的失败均保留，最终使用已存在官方Hydrogen helper；未安装依赖或改配置。
+- 推送后补充仅在本地QA/project-state，不纳入本次已批准提交，不自动再推送。
+
+- 设备码过期跟进：旧部署进程实际exit1（Unable to authenticate），标签53实测过期提示；实时fetch确认main仍b9cee17。新部署进程等待设备授权，原标签替换为新链接后读回Shopify CLI登录表单；未代为登录，不将新链接生成或网页登录当作CLI认证成功。持久会话续用失败的根因尚未查明，不擅自创建部署令牌或改CI；生产仍未部署。
+
+- 用户要求不新增密钥后：交互auth login仅选择已存在账号，exit0/Current account，但部署仍要求设备授权。新链接替换原标签53后已到确认页，码与当前终端一致；最后“Confirm and log in”由用户本人点击，未代为确认登录。进程持续等待，尚未构建/上传生产，不把确认页当成功。源文件无差异，实时远程b9cee17一致、构建来源审计再次通过；新增密钥、生产变量、CI配置均未发生。
+
+- 再次交接：用户点击旧确认后仍被要求密码/MFA，CLI实际已exit1；完成网页验证回到过期设备页后再换新链接，仍要求网页登录，不能声称网页登录会话已能自动复用。当前部署进程等待，标签53不刷新，要求连续完成登录/验证/确认至成功提示。210/210及全部发布检查再次exit0（bulk-release2日志），远程b9cee17及源码无差异。后台只读生产仍584b6d3/Ready/Current；新建只读后台57已关闭，保留登录交接53和其他任务原页。未新增密钥或配置，尚未部署。
+
+### 生产发布与新规格待响应渲染修复（2026-11-27，北京时间）
+
+- **发布事实**：CLI明确Logged in，首次仅因非交互不能确认Production退出；改成交互确认后，构建、上传及可路由验证成功，exit0。资源5884398、Deployment ID6265908，17:42 GMT+8，Production/main/b9cee17/Ready/Current；部署URL为`https://01m8e658gcy2sq1tyyjqgkepsg-d7e83d6aec4307f1a21e.myshopify.dev`。此前设备码过期记录保留为历史，不再要求用户登录，不新增密钥或改.env/CI/生产变量。
+- **生产发现失败**：隔离空购物车，真实SULADA选Orange2/Red1，弹窗3件/USD37.38；单次POST后报`Cannot read properties of undefined (reading 'filter')`，React Router进入500错误页。未重试，直接导航/cart读回Orange2/Red1、合计3件/USD37.38，证明服务端已成功写入而前端待响应渲染失败，不得再次盲点加购。
+- **根因**：BulkPurchaseVariants查询缺少selectedOptions；客户端提交的selectedVariant被Hydrogen真实useOptimisticCart直接放到新行merchandise，CartLineItem对缺失字段调用filter。已有购物车只加已有规格可不触发，但加尚不存在的新规格同样受影响；Clarity随后children异常不是本次购物车filter错误的根因。
+- **修复与回归**：只在原规格查询补`selectedOptions { name value }`，不隐藏错误、不改商品/库存/售价。真实CartMain、CartLineItem及Hydrogen hook的渲染测试覆盖null cart、空lines及已有Orange新增Red。旧查询先失败并复现同一filter异常（bulk-cart-red日志），修复后11/11相关及211/211全量测试通过；Toolkit 2026-04 GraphQL schema校验成功，生成类型已同步。
+- **浏览器复验**：正常npm dev仅监听localhost回环地址。全新隔离会话Cart(0)，小数1.5禁提交，改Orange2/Red1只发1次cart.data POST200，成功关弹窗/开购物车，3件/USD37.38；无filter错误。390px德语在已有车新增Black1，观察到待响应新行及真实颜色，最终4件/USD49.84、单次POST200、无溢出。日语详情页复用入口、390px布局、Shift+Tab留在弹窗及Esc回焦点通过。开发模式既有nonce hydration警告仍存在，不称dev控制台全无错误。
+- **构建版独立复验**：停止dev后，codegen及build退出0；复用官方MiniOxygen本机构建运行时127.0.0.1:3077与assets9101，不开公开隧道。以127.0.0.1独立空Cookie会话再次确认Cart(0)，真实接口返回Orange/Red/Black对应selectedOptions，选Orange2/Red1单次POST200；DOM观察明确记录Adding期间两条颜色行，页面未崩溃，随后3件/USD37.38，自动关弹窗并开购物车、无溢出，构建版控制台0error/0warn。未结账、付款、创建订单或删除测试车。
+- **发布检查**：211/211、lint0错误/2既有脚本警告、codegen（含独立router typegen）、build、集合筛选、构建来源暴露与diff检查通过。保留envFile弃用、Router future flags和bundle analyzer提示，不称全项目类型检查。日志为.cache/bulk-cart-{red,green,tests,lint,codegen,build,filters,exposure,query-validation,built-preview}-2026-11-27相关文件。
+- **正式性能与编码**：iphone-18-pro首次观测TTFB5664ms/总7138ms，随后1718/3072ms及1965/3289ms；均200、80卡、新CSS、正确语言/canonical。探针经过现有代理，不据此宣称服务端冷/热命中或生产提升百分比。正式首页、日德集合200；robots/llms/sitemap及en/ja/de集合分片200/charset=utf-8、135分片索引及代表分片XML解析通过，无私有地址、Duo/Pro各一次。浏览器实际打开robots、llms、sitemap及日德集合分片，无替换字符/解析错误，日语集合文案显示无乱码；未全爬135分片。
+- **待批准范围**：仅7文件：README.md、RELEASE-NOTES.md、app/lib/product-variants.server.js、storefrontapi.generated.d.ts、tests/bulk-buy.test.mjs、docs/project-state.md及本QA。三份并行QA与两张历史截图保留不纳入。新修复尚未push/部署，不能标记Production Bulk Buy已通过；须针对本次origin/main推送和Production部署取得批准。
+- **本轮收尾**：任务标签53/58/59已关闭；21/24/27/35/55/56及其他任务新增60保留，不退出共享专用浏览器。仅本任务dev及构建QA运行时已正常停止，3077/9101监听清理；不删除缓存、Cookie或购物车。最终全量复验仍211/211、lint0错误/2既有警告，fetch确认远程main仍b9cee17。

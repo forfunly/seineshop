@@ -38,6 +38,8 @@ The source-exposure audit is a release gate for application sources and compiled
 
 The unused starter `ProductImage` and `MockShopNotice` components and the notice's exclusive CSS were removed on 2026-11-17. Application routing uses `react-router` directly; `react-router-dom`, `eslint-plugin-jest`, and the direct `graphql-tag` declaration are no longer needed. GraphQL tooling still installs `graphql-tag` transitively. Dormant consent code and development catalog previews remain available.
 
+The bulk-purchase regression test also renders the real Hydrogen optimistic cart against the variant response, covering both a first/empty cart and an existing cart. The variant endpoint must include `selectedOptions { name value }` so pending new lines retain their labels and variant links before Shopify responds.
+
 ## Deploy to Shopify Oxygen
 
 Configure the matching store/environment using Shopify CLI and merchant-owned credentials. The production environment is mapped to the `main` branch. Pushing this repository alone does not configure automatic Oxygen deployment.
