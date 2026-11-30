@@ -1,4 +1,10 @@
-export const contactTopics = ['General Inquiry', 'Product Inquiry', 'Existing Order Issues', 'Feedback', 'Wholesale Inquiry'];
+export const wholesaleInquiryTopic = 'Wholesale Inquiry';
+export const wholesaleContactPath = '/help/contact?topic=wholesale#contact-form';
+export const contactTopics = ['General Inquiry', 'Product Inquiry', 'Existing Order Issues', 'Feedback', wholesaleInquiryTopic];
+
+export function initialContactTopic(searchParams) {
+  return searchParams.get('topic') === 'wholesale' ? wholesaleInquiryTopic : contactTopics[0];
+}
 
 export function validContactEmail(value) {
   return typeof value === 'string' && value.length <= 254 &&

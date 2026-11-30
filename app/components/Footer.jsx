@@ -37,17 +37,23 @@ export function Footer() {
           <Link to={localize('/support#compatibility')}>
             {t('Product compatibility')}
           </Link>
-          <Link to={localize('/support#orders')}>{t('Orders & delivery')}</Link>
-          <a href={localize('mailto:hello@seineshop.com')}>{t('Contact us')}</a>
+          <Link to={localize('/support#orders')}>{t('Shipping & Taxes')}</Link>
+          <Link to={localize('/help/contact')}>{t('Contact us')}</Link>
         </nav>
-        <nav aria-label={t('Footer policies')}>
-          <h2>{t('Store information')}</h2>
-          <Link to={localize('/policies')}>{t('Store policies')}</Link>
-          <Link to={localize('/support#returns')}>
-            {t('Returns & refunds')}
-          </Link>
-          <div className="footer-shopping-preferences"><MarketSelector /></div>
-        </nav>
+        <div className="footer-service-column">
+          <nav aria-label={t('Services')}>
+            <h2>{t('Services')}</h2>
+            <Link to={localize('/wholesale')}>{t('Wholesale')}</Link>
+          </nav>
+          <nav aria-label={t('Footer policies')}>
+            <h2>{t('Store information')}</h2>
+            <Link to={localize('/policies')}>{t('Store policies')}</Link>
+            <Link to={localize('/policies/refund-policy')}>
+              {t('Returns & refunds')}
+            </Link>
+            <div className="footer-shopping-preferences"><MarketSelector /></div>
+          </nav>
+        </div>
       </div>
       <div className="footer-bottom">
         <small>

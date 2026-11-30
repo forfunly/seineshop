@@ -1,6 +1,20 @@
 # 项目连接状态与授权记录
 
-## 当前：Bulk Buy 已发布，正式加购渲染缺陷已定位，修复尚未发布（2026-11-27，北京时间）
+## 本机候选：配送与帮助导航续改；新品暂缓（2026-11-30，北京时间）
+
+- 用户要求继续其他页面；新品页留到后续专门上新打 `new-arrival` 标签后配置。未写入正式商品、标签或集合。已在主目录安全合入远程博客提交 `4cc279e` 和汇总更新 `b057597`，原修改和安全 stash 保留。
+- 本机配送与帮助入口已接通：支持中心直达配送政策、包裹追踪及退款政策，FAQ 退换直达正文，页脚联系打开站内表单，Why Choose Us 批发卡连接独立批发页。英/日/德 18 个代表地址 HTTP 200、UTF-8、自 canonical 正确。
+- 新鲜 239/239 测试、lint（0 错误 / 2 既有 warning）、codegen、build、集合筛选与构建来源审计通过；英语桌面四项业务导航黑盒各 2/2；FAQ返回分类及无结果搜索保留复测各2/2，键盘返回焦点恢复仍1/2；日德手机浏览器未验。预览 `http://localhost:3078/support`，本机 noindex，生产尚未发布；用户于本次会话明确批准本批 push 至 origin/main；部署仍未授权。已按共享文件逐块排除新品逻辑并保留在 `.cache/support-nav-push-2026-11-30/`，待远程连接核验后执行推送。详见[导航 QA](qa/2026-11-25-header-navigation.md#配送与帮助导航续改2026-11-30本机候选)。
+
+## 最近已核验生产：Bulk Buy 渲染修复已推送并发布 Production，正式站空车复验通过（2026-11-29，北京时间）
+
+- 用户本次明确“允许”7文件提交`c51dad954e267fb13b0d0988ddd6d948597fde71`推送origin/main及Production部署。fetch确认远程仍b9cee17后普通push成功，ls-remote读回完整c51dad9；未包含三份并行QA及两张历史截图。复用现有CLI登录，无需用户再次登录，未新增密钥或改.env、生产变量、CI/CD。
+- 官方CLI交互确认Production/production/main，完成构建、上传和可路由验证，exit0；部署地址`https://01m8k6kk8dy4agnwj8j0bmtty1-d7e83d6aec4307f1a21e.myshopify.dev`。独立部署域名需要Oxygen登录，未要求用户为验收登录，直接在正式www.seineshop.com完成真实验证；本轮未读回后台部署编号或Ready/Current标记。
+- 正式全新隔离空Cookie会话Cart(0)，规格接口真实返回selectedOptions；Orange2/Red1单次cart.data POST200。DOM观察确认Adding期间两条规格行正常，成功后自动关弹窗/开购物车、3件/USD37.38，无filter渲染异常、无横向溢出。390px德语已有车再加Black1成功，4件/USD49.84、弹窗关闭且无控制台错误/警告。未结账、付款、建正式订单、删购物车或更改商品数据。
+- 当日复验211/211测试、lint0错误/2既有脚本警告、集合筛选、构建来源审计、diff检查通过，部署构建exit0；沿用此前已通过的codegen/独立router typegen证据，不称今日单独重跑codegen或全项目类型检查。桌面正式站仅保留既有Clarity Bing同步图被CSP拦截，未扩大许可范围；不称全站控制台完全无错误。
+- robots/llms/sitemap及en/ja/de集合分片实际200并声明charset=utf-8；浏览器打开robots、llms、135分片sitemap索引及日语集合分片正常、无乱码/解析错误。日语集合390px语言ja、canonical正确、无溢出，保留4件测试车。未全爬135分片。发布证据续写[原导航QA](qa/2026-11-25-header-navigation.md)；本条仅本地补证，不自动第二次push。
+
+## 历史：Bulk Buy 已发布，正式加购渲染缺陷已定位，修复尚未发布（2026-11-27，当时状态）
 
 - 提交 `b9cee17c22ec198f9e0cd07801e9dc796a83d257` 已推送并实际发布。官方 CLI 完成构建、上传、可路由验证并退出0；后台资源5884398、Deployment ID6265908，17:42 GMT+8，Production/main/b9cee17/Ready/Current。部署地址 `https://01m8e658gcy2sq1tyyjqgkepsg-d7e83d6aec4307f1a21e.myshopify.dev`。CLI已成功登录，不能继续按下方历史“等待登录”处理；未新增密钥、修改.env或生产变量。
 - 正式全新隔离空车中，真实SULADA商品选Orange2/Red1显示3件/USD37.38，单次提交后页面出现filter渲染异常。未重复提交，直接进入/cart读回两规格、3件、USD37.38，说明服务端已写入，失败在待响应前端渲染。根因是BulkPurchaseVariants未查询selectedOptions，而Hydrogen把selectedVariant直接作为新行merchandise，CartLineItem.filter因此收到undefined。该路径也可能影响已有购物车新增尚不存在的规格，不仅是首次建车。

@@ -1,6 +1,6 @@
 # 首页导航与落地页本机验收（2026-11-25，北京时间）
 
-最新状态（2026-11-27）：b9cee17已实际发布Production；发布后发现Bulk Buy待响应渲染崩溃，本地修复及构建版复验通过，尚未再次发布。详见文末“生产发布与新规格待响应渲染修复”。以下首轮记录按当时状态保留，不代表当前发布结论。
+最新状态（2026-11-29）：c51dad9修复已推送并实际发布Production，正式站空车3件/USD37.38及手机已有车新增颜色4件/USD49.84复验通过。详见文末11月29日发布复验。以下首轮记录按当时状态保留，不代表当前发布结论。
 
 范围：只读对照参考站头部和公开落地页；改动限本机。未创建或修改 Shopify 商品、集合、优惠券、账号、正式订单或环境配置，未联系客户。浏览器操作包括一项可逆的访客本地收藏，以及只生成不发送的联系邮件草稿。
 
@@ -356,3 +356,92 @@ SEO：新增可索引静态页面入口为 `/help/contact`、`/help/faq`、`/hel
 - **正式性能与编码**：iphone-18-pro首次观测TTFB5664ms/总7138ms，随后1718/3072ms及1965/3289ms；均200、80卡、新CSS、正确语言/canonical。探针经过现有代理，不据此宣称服务端冷/热命中或生产提升百分比。正式首页、日德集合200；robots/llms/sitemap及en/ja/de集合分片200/charset=utf-8、135分片索引及代表分片XML解析通过，无私有地址、Duo/Pro各一次。浏览器实际打开robots、llms、sitemap及日德集合分片，无替换字符/解析错误，日语集合文案显示无乱码；未全爬135分片。
 - **待批准范围**：仅7文件：README.md、RELEASE-NOTES.md、app/lib/product-variants.server.js、storefrontapi.generated.d.ts、tests/bulk-buy.test.mjs、docs/project-state.md及本QA。三份并行QA与两张历史截图保留不纳入。新修复尚未push/部署，不能标记Production Bulk Buy已通过；须针对本次origin/main推送和Production部署取得批准。
 - **本轮收尾**：任务标签53/58/59已关闭；21/24/27/35/55/56及其他任务新增60保留，不退出共享专用浏览器。仅本任务dev及构建QA运行时已正常停止，3077/9101监听清理；不删除缓存、Cookie或购物车。最终全量复验仍211/211、lint0错误/2既有警告，fetch确认远程main仍b9cee17。
+
+### 修复推送、Production部署及正式站复验（2026-11-29，北京时间）
+
+- 用户明确批准本次7文件修复提交c51dad9推送origin/main及Production部署。重新fetch确认远程b9cee17、无并发更新后，普通push成功；ls-remote读回`c51dad954e267fb13b0d0988ddd6d948597fde71`。三份其他任务QA和两张原截图保留，未纳入提交。
+- 复用现有CLI认证，无需用户重新登录。交互确认Production/handle production/branch main，官方CLI构建、上传、可路由验证成功并exit0，部署URL：`https://01m8k6kk8dy4agnwj8j0bmtty1-d7e83d6aec4307f1a21e.myshopify.dev`。force仅允许已核对的非构建QA/截图差异；未新增密钥或修改.env、生产环境、CI/CD。不独立宣称后台Ready/Current或部署编号已读回。
+- 独立部署域名要求Oxygen登录，不为此再让用户认证，直接正式域名验收。新隔离会话`bulk-production-fix-20261129`初始Cart(0)；从SULADA卡打开Bulk Buy，正式规格接口200且三颜色均有真实selectedOptions。Orange2/Red1显示3件/USD37.38，单次cart.data POST200；DOM观察明确记录Adding阶段Orange/Red两行，未出现原filter异常，随后自动关弹窗/开购物车，服务器数量金额一致、无溢出。
+- 390px触屏德语集合已恢复Warenkorb(3)，打开真实SULADA弹窗再加Black1；成功后4件/USD49.84，三颜色/数量正确，无横向溢出、控制台0error/0warn。日语集合lang ja/canonical正确、显示カート(4)、无乱码或横向溢出。保留测试车，不付款/建订单/发货、不改商品/价格/库存。
+- 桌面英语只有既有Clarity Bing同步图片CSP拦截；没有再次出现购物车filter或React Router渲染异常，不为同步图扩大CSP许可范围，也不称全站控制台完全无错误。实际单次POST及success状态不等于正式付款验证。
+- 当日测试211/211、lint0错误/2既有警告，集合筛选及构建来源暴露审计通过，部署构建exit0、diff空白检查通过。独立codegen/router typegen沿用11月27日已通过证据，不声称11月29日单独重跑。既有envFile/Router future flags提示保留。
+- 正式robots.txt、llms.txt、sitemap.xml、en/ja/de集合首分片均200及charset=utf-8（`.cache/bulk-cart-production-text-2026-11-29.json`）；浏览器实际打开robots/llms/135分片索引/日语10地址集合分片，未出现替换字符或解析错误。未全爬135分片，未新增URL或改lastmod。日德390px实际文字显示正常。
+- 收尾：仅本任务新建标签5关闭，原1/2/3/4及其他任务页面保留；专用浏览器仍有其他任务，故不退出。不删除任何缓存、Cookie、历史或测试车。本轮发布证据仅补本地原QA和项目状态，不自动再次push或部署。
+
+## 全站页面类型与导航对标：独立公开基线（2026-11-29，北京时间）
+
+- 验收侧只操作 Chrome for Testing 的公开页面，不读项目代码。桌面 1199 × 564；移动 390 × 844 Android Chrome 模拟，非真机。评分 0 = 缺失、1 = 入口或流程不完整、2 = 本行定义的公开任务等价；9 条抽样：0 分 1 条、1 分 2 条、2 分 5 条、未验证 1 条，不代表全站完成率。
+
+| 公开任务 | 对标入口 → 行为 | 正式站入口 → 行为 | 分数 |
+| --- | --- | --- | --- |
+| 桌面新品 | 页头 New Arrivals → TVCMALL `/newarrivals`，有商品 | 页头 → `/collections/new-arrivals`，0 Group Items | 1 |
+| 桌面欧洲榜单 | 页头 EU Top Rankings → TVCMALL `/eu-top-rankings`，有商品与筛选 | 页头 → `/collections/eu-top-rankings`，0 Group Items，筛选无选项 | 1 |
+| 桌面搜索快捷词 | 快捷词 → 结果 → 商品详情可见价格与规格 | 快捷词 → `/search?q=iPhone+case` → 商品详情可见价格、SKU；比较同类路径，不是同词或 SKU | 2 |
+| 移动机型分类 | 移动 Category → Apple Accessories → iPhone Accessories → iPhone 18 Pro Max | 首页移动菜单 → Apple Accessories → `/collections/iphone-18-pro-max`，有商品卡与排序 | 2 |
+| 桌面批发页脚直达 | Footer → Services → TVCMALL `/wholesale` | 页脚未见批发直达；抽样商品页有 Wholesale & customization，不等于本站没有批发功能 | 0 |
+| 桌面退换政策可达 | Footer → TVCMALL `/return` 正文 | Footer → `/support#returns` → `/policies` → `/policies/refund-policy` 正文；多两步 | 2 |
+| 移动登录入口 | Category 底栏 Account → Sign In / Register | Header Sign in / Register → `/account/login` → Shopify 托管登录邮箱输入 | 2 |
+| 移动空购物车 | Category 底栏 Cart → 空购物车页，可继续购物 | Header Cart → 空购物车抽屉，可继续浏览 | 2 |
+| 登录后及交易流程 | 未操作 | 未操作 | 未验证 |
+
+- 主任务补证（只读，不计入黑盒分数）：英、日（`/jp`）、德页头分别指向对应 `/collections/new-arrivals`，三者均 200、自 canonical、`noindex, follow`；对应的 `/discover/new-arrivals` 均 200、自 canonical、可索引、列于所抽查的三语 pages 首分片，英语版 HTML 有 24 个不同商品详情链接。未发现两个地址同时出现在所抽查分片；不把首分片检查写成全量 sitemap 核验。旧 discover 列表按创建时间排序，不能把 24 个链接直接当作近期上新；现有集合默认排序与 release 日期筛选均基于发布日，其中近 30 天是筛选口径，默认未强制只显示窗口内商品。
+- 英、日、德 `/policies/refund-policy` 当前直达均为 200。公开欧洲榜单无商品、项目中只查到集合入口和模板，尚没有证据支持可接入的欧洲排名来源；待查实际业务数据，不以全店商品冒充榜单。
+- 待批准：以真实发布日期统一新品入口与索引规则；补批发落地入口并复用既有询价；退换政策直达；欧洲榜单仅在核实数据依据后接入。此处是基线和实施提议，不是功能已修复、浏览器已复测或生产已发布。未登录、提交表单、加购或结账；验收侧已关闭自建标签 5、6、7，保留共享浏览器其他标签。
+
+### 下一轮抽样队列：页面类型与入口盘点（2026-11-29）
+
+主任务从对标站桌面首页渲染后的页头/页脚和移动首页可提取的链接登记候选，再与本站导航和公开路由分组。下表只表示**发现了入口**或已有可复用候选，不等同于实际点击验收，也不改变上面的 9 条黑盒分数。后续验收逐条点进，检查标题、内容、返回、移动与语言差异；未验证不能当缺失。
+
+| 对标页面类型 | 已观察的对标入口路径 | 本站对照与需要下一轮点验的范围 |
+| --- | --- | --- |
+| 商品发现、榜单和品牌 | `/newarrivals`、`/bestselling`、`/eu-top-rankings`、`/trending-products`、`/certificate_products`、`/brands`、`/handpicked-brands` | 七个导航栏目均有候选路由。首轮只点验新品与欧洲榜单；其余核验真实数据、商品卡继续访问、筛选和空状态，不把入口可见记为完成。移动首页另观察到新品、畅销与精选品牌快捷入口。 |
+| 搜索与分类 | 桌面趋势词 `/list/...`；移动首页 Category `/category` | 本站有快捷词、搜索和移动分类抽屉；下一轮点验手输搜索、无结果反馈、图搜、筛选后返回及分类总览。 |
+| 帮助、内容与开发者入口 | `/contactus`、`/faq`、外部 API 文档、`/blog`、`/activitycollection/coupon_deals`、`/why-choose-us`、`/ai-assistant-setup-guide` | 本站已有帮助和文章候选；验证页头与页脚、移动可达性、链接目标和返回。只有实际可用的 API、优惠和指南才算功能实现。 |
+| B2B 服务 | `/wholesale`、`/china-product-sourcing`、`/oem-odm-custom-products`、`/bulk-purchasing`、`/tailored-value-added-service`、`/labeling-and-packaging-service`、`/custom-promotional-corporate-gifts-wholesale` | 分开验证能否从入口了解服务、能否进入相应购买或询价渠道。本站商品页现有批发和定制入口不能证明独立服务页等价。没有真实能力或条款的服务不发布。移动首页也显示 Wholesale、Packaging & Labelling 快捷入口。 |
+| 公司及合作计划 | `/aboutus`、`/httpprogram`、`/reward`、`/affiliate-program`、`/reliability-media-center`、外部评价平台 | 按实际品牌内容和项目运营状态逐一对照；账户 Credits 不等于积分或联盟计划。没有本站同类公开能力的项目保留为业务决策，不复制第三方承诺或评价。 |
+| 售后与政策 | `/paymentsrefunds`、`/return`、`/shippingtaxes`、`/terms`、`/Privacy`、`/intellectual` | 退换直达已进入首批方案；其余逐条对照政策正文、站内可达性、物流入口与本地语言，不照搬对方的买家保护、税务或配送承诺。 |
+
+- 证据边界：桌面和移动入口来自主任务自建 Chrome for Testing 标签 8，已关闭；其他任务标签保留。公开文本直抓对标首页返回 403，未用它判页面缺失。登录后订单、支付、账户、完整结账、登出回跳仍单列待验证，并受测试边界约束。
+
+### 独立黑盒追加：畅销与配送（2026-11-29）
+
+同一独立验收侧仅看公开浏览器页面（桌面 1199 × 564），追加两条，不重跑首轮九条。合计 11 条不同路径：2 分 6 条、1 分 3 条、0 分 1 条、未验证 1 条；仍非全站完成率。
+
+| 公开任务 | 对标路径 | 本站路径及验收结论 | 分数 |
+| --- | --- | --- | --- |
+| 畅销列表到详情 | 页头 Best Sellers → `/bestselling` → 商品详情有价格和规格 | 页头 → `/collections/best-sellers` → Garmin 充电线详情可见价格、SKU、描述。公开浏览任务等价，未验销量或排序依据，不建议重做。 | 2 |
+| 同一入口了解配送与税费并找到追踪方式 | 页脚 Shipping & Taxes → `/shippingtaxes`，同页说明物流、地区时效和关税，提示登录后从 My Orders 追踪 | 页脚 Orders & delivery → `/support#orders` 有结账运费说明及 Track package；页脚也有独立 Order tracking。税费政策正文要另走 Store policies → `/policies/shipping-policy`。建议给配送段直接链接现有政策并保留直达追踪，不复制对标运费或运输承诺。 | 1 |
+
+- 追加未验证：榜单排序依据、实际结账运费与税费、登录后 My Orders、提交追踪号后的 17TRACK 结果。没有登录、提交、加购或业务写操作；验收侧仅关闭自建标签 9、10、11。配送列为后续候选，不扩大首批待批范围。
+
+- 商品栏目数据补查（2026-11-29）：对标 `/eu-top-rankings` 公开说明按欧洲市场近 30 天的近期销量与增长趋势排序；只证明对标的自述口径，未披露公式、国家覆盖明细或榜单 API。本站要用此名，需验证真实区域、统计窗口、销量及增长数据；不能用全店热销替代。另核对本站四个公开目的页：`/collections/trending-products`、`/collections/certified-products`、`/collections/handpicked-brands` 均为 0 项，`/collections/brands` 显示品牌目录为空。不是缺四个模板；暂无内容的入口不算对齐。趋势要有可信信号，认证要能追到对应商品证据，品牌栏目要区分实际销售品牌与授权分销。以上为主任务只读页证，不新增黑盒评分，不扩大首批实施授权。
+
+### 第一批本机候选（2026-11-30）
+
+- 用户已批准前台第一批；新品采用人工精选集合加真实近 30 个 UTC 发布日期。英/日/德 `/collections/new-arrivals` 本地均 200，目前返回 0 个商品链接，英语默认选中 Recent 30 Days；不宣称有货链路等价。未改 Shopify 正式集合成员；旧 `/discover/new-arrivals` 仍返回现有目录，不做空页迁移。新集合 sitemap 资格与列表共用发布日期校验。
+- 英/日/德批发落地页和原退款政策路径本地均 200；批发标题三语显示，咨询 CTA 传入批发主题，未提交；退款政策正文沿用 Shopify 提供的内容，不自行翻译政策。批发地址已接入三语 pages 分片生成源。当前 dev 禁止索引，实测索引 XML 200 UTF-8、目录子分片 404；启用索引情况下的三语资格由自动测试覆盖，尚未验真实发布环境。
+- 全量测试 217/217、lint 0 错误 2 条既有警告、codegen、build、集合筛选及构建来源暴露审计通过。未推送、部署或验证交易。独立浏览器复验另记。
+- 独立黑盒（仅浏览器，不读代码）：英语桌面新品 1 分，默认 30 天及空态正确，无商品可继续；批发 2 分，页脚 → 独立批发页 → 预选 Wholesale Inquiry，浏览集合按钮也实际可达；退换 2 分，页脚一跳到正文。390 × 844 移动仅验证新品入口及空态，未确认筛选当前项。验收代理关闭自开的标签 18；未提交、加购、登录。三语与生产的分数不沿用此英语本机样本。
+
+### 配送与帮助导航续改（2026-11-30，本机候选）
+
+- 用户暂缓新品页，后续专门上新时统一打 `new-arrival` 标签，再配置新品集合。此前新品实现为保留的本地候选，本轮不计入交付、不写商品或集合；长期页面对标继续。
+- 本轮实现：页脚 Shipping & Taxes → `/support#orders` → 原 `/policies/shipping-policy`，同段保留 `/page/order-tracking`；支持中心新增既有帮助页面链接；退换段和 FAQ 退换问题直达 `/policies/refund-policy`；页脚 Contact us → 站内 `/help/contact`，品牌栏仍保留邮箱；Why Choose Us 批发卡 → `/wholesale`。三个旧锚点及 URL 保持，政策正文沿用 Shopify，不新增服务承诺。
+- 远程新增博客提交 `4cc279e`，已先以 stash 保存原修改，再快进并恢复；RELEASE-NOTES 顶部冲突保留两侧内容后解决，其他改动自动合并。安全 stash 保留；无关 QA、图片及新品候选均未清理。未进行 push 或部署。
+- 新鲜验证：227/227 Node 测试、lint 0 错误 / 2 条既有脚本 warning、codegen、build、集合筛选及构建来源审计通过，diff 检查通过。build 保留既有 bundle analyzer 缺 metafile 提示，未将 codegen 称为完整类型检查。日志 `.cache/support-nav-{tests,lint,codegen,build}-2026-11-30.log`。
+- 英/日/德 support、FAQ、Why Choose Us、联系页和两项政策共 18 URL 均 HTTP 200、UTF-8、自 canonical 正确；本机禁止索引，不输出 hreflang，sitemap 索引 200 UTF-8、pages 子分片 404 为预览限制。启用索引的三语页面及政策唯一条目、相互 hreflang 已由 sitemap 测试验证；未修改 URL 或伪造 lastmod，已有 sitemap 生成源覆盖全部地址，无需重复增加条目。生产 sitemap 待发布后复验。
+- 独立浏览器复测进行中，结果另记；工程测试不替代黑盒评分，不代表生产已上线。
+
+- 独立英语桌面黑盒：配送说明 → 政策 → 返回 → 追踪、FAQ 配送分支、FAQ 退换分支、页脚 Contact us 四项各 2/2；键盘焦点与返回 1/2：链接有 3px 实线焦点框，Enter 可打开，但返回未恢复焦点，FAQ 分类也重置。已据此将 FAQ 搜索词和分类保存在 URL（`q` / `topic`），返回及刷新可恢复条件，复测中；没有把工程通过替代此发现。验收侧仅关闭25–27。
+- 随后再次安全合入远程博客汇总提交 `b057597`，保留两侧发布说明，未覆盖本轮或并行修改；全量227/227与codegen/build/lint/审计在该基线上复验通过。FAQ局部修复另跑受影响验证。
+
+- FAQ URL 筛选修复后的新鲜工程复验：239/239 全量测试（其中三语页脚/帮助渲染21/21）、codegen、build、lint及构建来源审计通过；保留2条既有脚本console警告及现有Blog翻译重复键提示。FAQ分类参数已由共用SEO识别为noindex，canonical不保留筛选参数，未新增sitemap地址。
+
+- 独立英语桌面复测最终结果：FAQ配送分类 → 政策 → 浏览器返回到 `?topic=shipping` 后保留分类及两条问题；输入无结果词 `🦄` 后刷新、进入Contact Us再返回，分类、词和空态均保留，两项各2/2。已展开的问题会折叠，返回焦点落body，焦点恢复仍1/2，不标记全项通过。手机日德未完成：验收侧曾直开错误的 `/ja/support`，正式日语前缀为 `/jp`，该404不作为功能缺失证据。三语HTTP/SSR测试通过不替代移动浏览器验证。验收侧关闭本轮28及此前25–27，保留其他任务页；未提交表单或交易。
+- 本轮候选范围：`app/routes/support.jsx`、`app/routes/help.$handle.jsx`、`app/components/Footer.jsx`、`app/locales/messages.json`、`tests/footer-direct-links.test.mjs`、`tests/sitemaps.test.mjs`及原批发相关`app/routes/wholesale.jsx`、`app/lib/contact.js`、`app/routes/policies.$handle.jsx`、`app/styles/navigation-pages.css`、sitemap仅wholesale注册，以及README/RELEASE-NOTES/本方案/本QA/project-state对应记录。新品共享文件仅在后续准备提交时按hunk分离，未把保留候选当成本轮交付；无关QA、图片和新品逻辑不夹带。尚未本地提交、push或生产部署。
+
+### 用户批准推送与独立候选核验（2026-11-30）
+
+- 用户对上轮“推送origin/main，不含新品”的询问明确批注“是”，并要求继续目标。本次批准仅推送已说明的配送、FAQ、联系、批发及退款入口，不包含生产部署。
+- 准备提交前将新品专属源码、生成类型及测试恢复到HEAD基线；共享sitemap仅保留wholesale注册及帮助/政策测试。原始差异完整保存在`.cache/support-nav-push-2026-11-30/`和此前Git stash，未删除资料。并行QA及图片不暂存。
+- 精确候选新鲜239/239测试、lint0错误/2既有警告、codegen、build、集合筛选、构建来源审计通过；日志归同缓存目录。现有Blog翻译重复键警告保留，不改变博客内容。GitHub HTTPS连接超时，正在核验远程，尚不声称push成功。

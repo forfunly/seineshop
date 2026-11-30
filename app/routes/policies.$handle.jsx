@@ -1,5 +1,6 @@
 import {useLocale} from '~/lib/i18n';
-import {Link, useLoaderData} from 'react-router';
+import {localeFromPath, localizePath} from '~/lib/locale';
+import {Link, redirect, useLoaderData} from 'react-router';
 
 /**
  * @type {Route.MetaFunction}
@@ -7,7 +8,7 @@ import {Link, useLoaderData} from 'react-router';
 export const meta = ({data}) => {
   return [
     {
-      title: `Hydrogen | ${data?.policy.title ?? ''}`,
+      title: `Hydrogen | ${data?.policy?.title ?? ''}`,
     },
   ];
 };
@@ -15,7 +16,7 @@ export const meta = ({data}) => {
 /**
  * @param {Route.LoaderArgs}
  */
-export async function loader({params, context}) {
+export async function loader({params, context, request}) {
   if (!params.handle) {
     throw new Response('No handle was passed in', {
       status: 404,
@@ -35,6 +36,15 @@ export async function loader({params, context}) {
     },
   });
   const policy = data.shop?.[policyName];
+  // A missing refund policy is not a published returns promise. Keep the
+  // fallback temporary so this URL works directly once a policy exists.
+  if (params.handle === 'refund-policy' && data.shop?.refundPolicy === null) {
+    const locale = localeFromPath(new URL(request.url).pathname);
+    return redirect(localizePath('/support#returns', locale), {
+      status: 302,
+      headers: {'Cache-Control': 'no-store'},
+    });
+  }
   if (!policy) {
     throw new Response('Could not find the policy', {
       status: 404,

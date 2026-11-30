@@ -21,7 +21,7 @@ const REMOTE_TYPES = {
   collections: 'COLLECTION',
   pages: 'PAGE',
 };
-const STATIC_PAGES = ['/', '/collections', '/support', '/page/order-tracking', '/discover/b20a', ...indexableHelpPaths];
+const STATIC_PAGES = ['/', '/collections', '/support', '/page/order-tracking', '/wholesale', '/discover/b20a', ...indexableHelpPaths];
 export const escapeXml = (value) =>
   String(value)
     .replace(/&/g, '&amp;')
