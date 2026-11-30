@@ -1,0 +1,199 @@
+.wholesale-article {
+  --wholesale-ink: #18332b;
+  --wholesale-line: #d9e7dc;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 32px clamp(16px, 4vw, 44px) 72px;
+  color: var(--wholesale-ink);
+}
+.wholesale-hero {
+  padding: clamp(24px, 6vw, 72px);
+  background: #eaf5e9;
+  border: 1px solid var(--wholesale-line);
+  border-radius: 20px;
+}
+.wholesale-hero nav,
+.wholesale-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 14px;
+}
+.wholesale-hero h1 {
+  max-width: 24ch;
+  margin: 24px 0;
+  font-size: clamp(32px, 5vw, 58px);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.wholesale-hero img {
+  margin-top: 24px;
+  max-height: 420px;
+  object-fit: contain;
+}
+.wholesale-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(24px, 5vw, 64px);
+  padding-top: 40px;
+}
+.wholesale-toc {
+  position: sticky;
+  top: 184px;
+  flex: 0 0 215px;
+  padding: 18px;
+  border: 1px solid var(--wholesale-line);
+  border-radius: 14px;
+  background: #f6faf6;
+}
+.wholesale-toc h2 {
+  font-size: 16px;
+  margin: 0 0 12px;
+}
+.wholesale-toc ol {
+  padding-inline-start: 1.35em;
+  margin: 0;
+}
+.wholesale-toc li {
+  padding: 6px 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.wholesale-article a {
+  text-underline-offset: 0.18em;
+}
+.wholesale-body {
+  flex: 1;
+  min-width: 0;
+  max-width: 76ch;
+  font-size: 17px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+  counter-reset: wholesale-step;
+}
+.wholesale-body p {
+  margin: 0 0 1.1em;
+}
+.wholesale-copy > p:first-child {
+  font-size: 1.12em;
+}
+.wholesale-body h2 {
+  margin: 1.65em 0 0.65em;
+  padding-top: 0.65em;
+  border-top: 1px solid var(--wholesale-line);
+  scroll-margin-top: 230px;
+  font-size: clamp(23px, 3.6vw, 33px);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.wholesale-body .wholesale-step::before {
+  counter-increment: wholesale-step;
+  content: counter(wholesale-step, decimal-leading-zero) / '';
+  display: block;
+  margin-bottom: 8px;
+  color: #42684b;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+}
+.wholesale-body h3 {
+  font-size: 1.1em;
+  line-height: 1.35;
+  margin: 1.25em 0 0.4em;
+}
+.wholesale-body :is(ol, ul) {
+  margin: 1em 0 1.4em;
+  padding: 16px 16px 16px 2.4em;
+  background: #f3f8f1;
+  border-radius: 12px;
+}
+.wholesale-body li + li {
+  margin-top: 0.45em;
+}
+.wholesale-body [role='region'] {
+  border: 1px solid var(--wholesale-line);
+  border-radius: 12px;
+  margin: 1.2em 0;
+}
+.wholesale-body table {
+  width: 100%;
+  min-width: 740px;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.wholesale-body :is(th, td) {
+  padding: 12px;
+  text-align: start;
+  vertical-align: top;
+}
+.wholesale-body th {
+  background: #eaf5e9;
+}
+.wholesale-body td {
+  border-top: 1px solid var(--wholesale-line);
+}
+.wholesale-body tr:nth-child(even) {
+  background: #f6faf6;
+}
+.wholesale-article :is(a, [tabindex]):focus-visible {
+  outline: 2px solid #29663d;
+  outline-offset: 2px;
+}
+@media (max-width: 820px) {
+  .wholesale-layout {
+    display: block;
+  }
+  .wholesale-toc {
+    position: static;
+    margin-bottom: 24px;
+  }
+  .wholesale-body {
+    font-size: 16px;
+  }
+}
+
+.wholesale-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 24px;
+}
+.wholesale-gallery figure {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  margin: 0;
+  border: 1px solid var(--wholesale-line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #f6faf6;
+}
+.wholesale-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: white;
+}
+.wholesale-gallery figcaption {
+  padding: 12px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.wholesale-gallery figcaption span {
+  display: block;
+  margin-top: 4px;
+  color: #456052;
+  font-size: 12px;
+}
+@media (max-width: 520px) {
+  .wholesale-gallery {
+    grid-template-columns: 1fr;
+  }
+  .wholesale-gallery figure {
+    grid-template-columns: 90px minmax(0, 1fr);
+    align-items: center;
+  }
+}
