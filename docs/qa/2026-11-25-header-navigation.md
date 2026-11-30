@@ -460,3 +460,9 @@ SEO：新增可索引静态页面入口为 `/help/contact`、`/help/faq`、`/hel
 - 独立搜索抽样：英语phone case → Apple Accessories → Apply filters → 566结果 → 真实详情SKU101130334A/USD4.42 → 返回保留词/分类/结果数，2/2。无结果zzqv3078nomatch反馈明确，但原空态仅Clear filters且无筛选时无效，1/2。对照公开站的改词建议及RFQ，不复制尚未提供的采购服务。已局部新增同语言Browse collections及Contact Us，保留有实际筛选时的Clear filters，浏览器复测中。无新URL，搜索noindex及sitemap排除不变。
 
 - 焦点+搜索空态最终源码工程复验：249/249测试、lint0错2既有警告、codegen/build、集合筛选、构建来源审计和diff检查通过；三语真实无结果SSR均200、显示同语言分类/联系href，没有空态内无效Clear filters。独立浏览器点击复验另记。新品候选仍完整保存在此前stash及缓存，不导入本轮构建或提交。
+
+### 推送读回与搜索空态最终复测（2026-11-30）
+
+- 前述网络超时是历史尝试。随后普通push成功，远程读回`7fadad2c749a76e8d2c76b9373bed27b00ddd61d`；恢复任务重新fetch确认一致。只消耗上批批准，不包含后续修复或生产部署。
+- 独立黑盒搜索最终三项各2/2：英语无结果Browse collections实际到/collections、Contact Us到/help/contact表单；最低价1清除后仅移除价格条件，保留zzqv3078nomatch搜索词；日语390px实际到/jp/collections及/jp/help/contact，语言正确且无横向溢出。验收不读代码，不把同语言href检查替代实际点击。
+- 新增焦点与搜索修复单独提交`f5343de`（10文件），249/249测试、lint/codegen/build、集合筛选与来源审计已通过；未push、未部署。黑盒自建5–10均已关闭，初始其他任务1–4保留；不凭重连前ID继续清页。完整Tab序、生产与投递仍未验。
