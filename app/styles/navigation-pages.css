@@ -9,7 +9,8 @@
 .navigation-page a:is(.navigation-button, .help-crosslinks a, .help-contact-cards a, .navigation-empty a) {display: inline-block; color: var(--brand-focus); font-weight: 700; text-underline-offset: 3px;}
 .help-contact-cards {display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 16px;}
 .help-contact-cards article {padding: 24px; border: 1px solid var(--brand-border); border-radius: 12px;}
-.help-contact-cards h2 {font-size: 19px;}
+.help-contact-cards :is(h2, h3) {font-size: 19px;}
+.footer-service-column {display: flex; flex-direction: column; gap: 24px;}
 .help-contact-cards p, .help-content p {line-height: 1.65;}
 .help-form {display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap: clamp(12px, 4vw, 55px); padding-block: 36px; scroll-margin-top: 175px;}
 .help-form form, .help-form label, .help-faq-search label, .help-api-test label {display: grid; gap: 7px;}

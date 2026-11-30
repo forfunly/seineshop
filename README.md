@@ -23,6 +23,13 @@ Clone this repository into a local directory of your choice. Paths in the projec
 
 Start with [AGENTS.md](AGENTS.md), then read the task-specific files it lists in [docs/rules/](docs/rules/). Read the latest summary in [docs/project-state.md](docs/project-state.md) when taking over work or handling platform connections; historical records are not current authorization. Linked documents must be explicitly read as directed; a link does not automatically load their contents. Keep credentials in authorized, Git-ignored local configuration.
 
+## Merchandising and service navigation
+
+- New Arrivals is deferred by the merchant as of 2026-11-30; future releases will use a dedicated `new-arrival` tag and collection.
+- `/wholesale` links to the general wholesale inquiry form and to product browsing for SKU-specific quotes. The footer refund link opens the existing store policy, with a temporary help fallback only when the Storefront API explicitly reports no refund policy.
+
+配送与帮助导航复用 `/support`：配送政策、包裹追踪、退款正文及现有帮助页面提供直接链接；页脚联系入口指向站内表单，品牌栏保留邮箱。对应渲染回归见 `tests/footer-direct-links.test.mjs`，sitemap 资格见 `tests/sitemaps.test.mjs`。
+
 ## Checks
 
 ```sh

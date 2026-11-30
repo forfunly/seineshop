@@ -23,7 +23,7 @@ test('catalog indexing gate and staging remain protected',async()=>{
  assert.ok(!(await (await indexLoader(a)).text()).includes('<sitemap>'));
 });
 test('pages fallback lists only real custom routes, collections omit empty ones',async()=>{
- const pages=await (await resourceLoader(args('pages-1'))).text();assert.ok(pages.includes('/support'));assert.ok(pages.includes('/discover/new-arrivals')); for (const handle of ['eu-top-rankings','trending-products','certified-products','brand-distributor','handpicked-brands']) assert.ok(!pages.includes(`/discover/${handle}`));assert.ok(!pages.includes('/account'));assert.ok(!pages.includes('/dropshipping'));assert.ok(!pages.includes('/api/'));
+ const pages=await (await resourceLoader(args('pages-1'))).text();assert.ok(pages.includes('/support'));assert.ok(pages.includes('/wholesale'));assert.ok(pages.includes('/discover/new-arrivals')); for (const handle of ['eu-top-rankings','trending-products','certified-products','brand-distributor','handpicked-brands']) assert.ok(!pages.includes(`/discover/${handle}`));assert.ok(!pages.includes('/account'));assert.ok(!pages.includes('/dropshipping'));assert.ok(!pages.includes('/api/'));
  const collections=await (await resourceLoader(args('collections-1'))).text();assert.ok(collections.includes('/collections/full'));assert.ok(!collections.includes('/collections/empty'));
 });
 test('blog paths match canonical article and global tag routes',()=>{
@@ -106,7 +106,7 @@ test('public support pages are present and personal tooling and empty offers are
   const a = args('pages-1');
   a.params.language = language;
   const xml = await (await resourceLoader(a)).text();
-  for (const path of indexableHelpPaths) assert.equal(xml.split(`<loc>${env.PUBLIC_SITE_URL}${prefix}${path}</loc>`).length - 1, 1);
+  for (const path of ['/support', '/page/order-tracking', '/wholesale', ...indexableHelpPaths]) assert.equal(xml.split(`<loc>${env.PUBLIC_SITE_URL}${prefix}${path}</loc>`).length - 1, 1);
   for (const path of ['/wishlist', '/downloads', '/account/credits', '/image-search', '/help/coupons', '/api/catalog', '/api/contact']) assert.ok(!xml.includes(path));
  }
 });
@@ -148,5 +148,23 @@ test('Shopify articles use canonical blog paths in localized article and collect
    assert.ok(xml.includes(`<loc>${env.PUBLIC_SITE_URL}${prefix}${path}</loc>`));
    assert.ok(!xml.includes('/blog/how-to-buy-wholesale-phone-cases'));
   }
+ }
+});
+
+test('published delivery and return policies appear once with reciprocal localized URLs', async () => {
+ for (const [language, prefix] of [['en', ''], ['ja', '/jp'], ['de', '/de']]) {
+  const a = args('policies-1');
+  a.params.language = language;
+  a.context.storefront = {query: (query, options) => query.includes('SeineSitemapPolicies')
+   ? {shop: {shippingPolicy: {handle: 'shipping-policy'}, refundPolicy: {handle: 'refund-policy'}}}
+   : storefront.query(query, options)};
+  const xml = await (await resourceLoader(a)).text();
+  for (const handle of ['shipping-policy', 'refund-policy']) {
+   assert.equal(xml.split(`<loc>${env.PUBLIC_SITE_URL}${prefix}/policies/${handle}</loc>`).length - 1, 1);
+   for (const [code, languagePrefix] of [['en', ''], ['ja', '/jp'], ['de', '/de']]) {
+    assert.ok(xml.includes(`hreflang="${code}" href="${env.PUBLIC_SITE_URL}${languagePrefix}/policies/${handle}"`));
+   }
+  }
+  assert.ok(!xml.includes('/support#'));
  }
 });

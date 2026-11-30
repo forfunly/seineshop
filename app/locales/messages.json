@@ -4790,5 +4790,53 @@
   "products": {
     "ja": "商品",
     "de": "Produkte"
+  },
+  "Services": {
+    "ja": "サービス",
+    "de": "Dienstleistungen"
+  },
+  "Wholesale Mobile Accessories": {
+    "ja": "モバイルアクセサリーの卸売",
+    "de": "Großhandel für Mobilzubehör"
+  },
+  "Ask Seine Shop about buying mobile accessories in bulk or request a quote for a specific product and variant.": {
+    "ja": "モバイルアクセサリーのまとめ買いについて Seine Shop にご相談いただくか、商品とバリエーションを選んでお見積もりをご依頼ください。",
+    "de": "Fragen Sie Seine Shop nach größeren Mengen an Mobilzubehör oder fordern Sie ein Angebot für ein bestimmtes Produkt und eine Variante an."
+  },
+  "Get Started": {
+    "ja": "ご利用の流れ",
+    "de": "So starten Sie"
+  },
+  "Still choosing products?": {
+    "ja": "商品をお探しですか？",
+    "de": "Sie suchen noch nach passenden Produkten?"
+  },
+  "Tell us what you are looking for, the estimated quantity, and where the order would ship. You do not need a SKU to inquire.": {
+    "ja": "お探しの商品、おおよその数量、お届け先をお知らせください。お問い合わせに SKU は不要です。",
+    "de": "Teilen Sie uns mit, was Sie suchen, welche Menge Sie ungefähr benötigen und wohin geliefert werden soll. Für die Anfrage brauchen Sie keine SKU."
+  },
+  "Send a wholesale inquiry": {
+    "ja": "卸売について問い合わせる",
+    "de": "Großhandelsanfrage senden"
+  },
+  "Know which item you need?": {
+    "ja": "お求めの商品はお決まりですか？",
+    "de": "Sie wissen bereits, welchen Artikel Sie benötigen?"
+  },
+  "Open the product page, select a variant, and use Request a quote in the wholesale and customization section.": {
+    "ja": "商品ページでバリエーションを選び、卸売・カスタマイズ欄からお見積もりをご依頼ください。",
+    "de": "Öffnen Sie die Produktseite, wählen Sie eine Variante aus und klicken Sie im Bereich Großhandel und Individualisierung auf „Angebot anfordern“."
+  },
+  "Shipping & Taxes": {
+    "ja": "配送・税金",
+    "de": "Versand und Steuern"
+  },
+  "Shipping Policy": {
+    "ja": "配送ポリシー",
+    "de": "Versandrichtlinie"
+  },
+  "Refund Policy": {
+    "ja": "返金ポリシー",
+    "de": "Erstattungsrichtlinie"
   }
 }

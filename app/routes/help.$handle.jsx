@@ -1,8 +1,8 @@
 import {useCallback, useEffect, useRef, useState} from 'react';
-import {Link, useLoaderData} from 'react-router';
+import {Link, useLoaderData, useSearchParams} from 'react-router';
 import {helpPage, supportLinks} from '~/data/header-destinations';
 import {useLocale} from '~/lib/i18n';
-import {contactTopics, validateContact} from '~/lib/contact';
+import {contactTopics, initialContactTopic, validateContact} from '~/lib/contact';
 
 const EMAIL = 'hello@seineshop.com';
 export const faqTopics = ['Account & Registration', 'Products & Service', 'Your Orders', 'Shipping & Delivery', 'Returns & Refunds', 'Payment, Pricing & Promotions'];
@@ -12,14 +12,16 @@ const questions = [
   [2, 'Where can I find my orders?', 'Sign in with the email used at checkout and open My Orders.', '/account/orders', 'My Orders'],
   [3, 'How do I track my order?', 'Enter the tracking number provided for your shipment on the tracking page.', '/page/order-tracking', 'Track package'],
   [3, 'Where can I see shipping options?', 'Available delivery methods and charges are shown in checkout for your shipping address.', '/policies/shipping-policy', 'Shipping Policy'],
-  [4, 'What is the returns policy?', 'Review the published store policies. Include your order number when contacting support.', '/policies', 'View store policies'],
+  [4, 'What is the returns policy?', 'Review the published store policies. Include your order number when contacting support.', '/policies/refund-policy', 'Refund Policy'],
   [5, 'How do I apply a coupon?', 'Enter a valid discount code in Shopify checkout. The checkout shows whether the code applies before you pay.', '/help/coupons', 'Get Coupons'],
 ];
 
-export function loader({params}) {
+export function loader({params, request}) {
   const page = helpPage(params.handle);
   if (!page) throw new Response('Page not found', {status: 404});
-  return {page, handle: params.handle};
+  return {page, handle: params.handle, ...(params.handle === 'contact' && {
+    initialTopic: initialContactTopic(new URL(request.url).searchParams),
+  })};
 }
 
 const contactFeedback = {
@@ -33,9 +35,9 @@ const contactFeedback = {
   unconfigured: 'The contact form is temporarily unavailable. Please use the email address shown here.',
 };
 
-function Contact() {
+function Contact({initialTopic} = {}) {
   const {t, localize} = useLocale();
-  const [topic, setTopic] = useState(contactTopics[0]);
+  const [topic, setTopic] = useState(initialTopic ?? contactTopics[0]);
   const [setup, setSetup] = useState(null);
   const [setupError, setSetupError] = useState('');
   const [loading, setLoading] = useState(true);
@@ -126,8 +128,19 @@ function Contact() {
 
 function FAQ() {
   const {t, localize} = useLocale();
-  const [term, setTerm] = useState('');
-  const [topic, setTopic] = useState(null);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const term = searchParams.get('q') || '';
+  const topicKeys = ['account', 'products', 'orders', 'shipping', 'returns', 'payment'];
+  const topicIndex = topicKeys.indexOf(searchParams.get('topic'));
+  const topic = topicIndex < 0 ? null : topicIndex;
+  function updateFilter(key, value) {
+    const next = new URLSearchParams(searchParams);
+    if (value) next.set(key, value);
+    else next.delete(key);
+    setSearchParams(next, {replace: true, preventScrollReset: true});
+  }
+  const setTerm = (value) => updateFilter('q', value);
+  const setTopic = (value) => updateFilter('topic', value === null ? '' : topicKeys[value]);
   const visible = questions.filter(([key, question, answer]) => (topic === null || key === topic) && [t(question), t(answer), t(faqTopics[key])].some((text) => text.toLowerCase().includes(term.trim().toLowerCase())));
   return <>
     <div className="help-faq-search"><h2>{t('Hi, how can we help you?')}</h2><label>{t('Search FAQs')}<input type="search" value={term} onChange={(event) => setTerm(event.target.value)} /></label></div>
@@ -167,7 +180,7 @@ function WhyChoose() {
   return <div className="help-contact-cards">
     {[
       ['Device compatibility', 'Check exact fit and charging specifications before you choose.', '/collections', 'Browse collections'],
-      ['Wholesale & custom orders', 'Use the inquiry option on eligible product pages to discuss your buying needs.', '/help/contact', 'Contact Us'],
+      ['Wholesale & custom orders', 'Ask Seine Shop about buying mobile accessories in bulk or request a quote for a specific product and variant.', '/wholesale', 'Wholesale'],
       ['Order support', 'Get help with account access, shipment tracking and store policies.', '/help/faq', 'Explore FAQs'],
     ].map(([title, copy, url, cta]) => <article key={title}><h2>{t(title)}</h2><p>{t(copy)}</p><Link to={localize(url)}>{t(cta)}</Link></article>)}
   </div>;
@@ -190,12 +203,12 @@ function AISetup() {
 const templates = {contact: Contact, faq: FAQ, api: API, coupons: Coupons, 'why-choose-us': WhyChoose, 'ai-assistant-setup-guide': AISetup};
 export default function HelpPage() {
   const {t, localize} = useLocale();
-  const {page, handle} = useLoaderData();
+  const {page, handle, initialTopic} = useLoaderData();
   const Template = templates[handle];
   return <div className="navigation-page">
     <nav className="navigation-breadcrumb" aria-label={t('Breadcrumb')}><Link to={localize('/')}>{t('Home')}</Link> / <Link to={localize('/support')}>{t('Support Center')}</Link> / {t(page.title)}</nav>
     <header className="navigation-hero"><h1>{t(page.title)}</h1><p>{t(page.description)}</p></header>
-    <Template key={handle} />
+    <Template key={initialTopic ?? handle} initialTopic={initialTopic} />
     <nav className="help-crosslinks" aria-label={t('Support Center')}>{supportLinks.filter(([title]) => title !== page.title).map(([title, url]) => <Link key={url} to={localize(url)}>{t(title)}</Link>)}</nav>
   </div>;
 }
