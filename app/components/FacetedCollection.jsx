@@ -591,7 +591,15 @@ function FacetedCollectionContent({collection, browse, searchMode = false, secti
                 <>
                   <h2>{t('No matching products')}</h2>
                   <p>{t('Try a different search or clear your filters.')}</p>
-                  <Link to={clearUrl}>{t('Clear filters')}</Link>
+                  {(!searchMode || browse.filters.length > 0 || new URLSearchParams(location.search).has('category')) && (
+                    <p><Link to={clearUrl}>{t('Clear filters')}</Link></p>
+                  )}
+                  {searchMode && (
+                    <>
+                      <p><Link to={localize('/collections')}>{t('Browse collections')}</Link></p>
+                      <p><Link to={localize('/help/contact')}>{t('Contact Us')}</Link></p>
+                    </>
+                  )}
                 </>
               )}
             </div>
