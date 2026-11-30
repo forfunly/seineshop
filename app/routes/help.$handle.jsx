@@ -202,7 +202,27 @@ function AISetup() {
   </div>;
 }
 
-const templates = {contact: Contact, faq: FAQ, api: API, coupons: Coupons, 'why-choose-us': WhyChoose, 'ai-assistant-setup-guide': AISetup};
+function PaymentMethods() {
+  const {t, localize} = useLocale();
+  return <div className="help-content">
+    <section>
+      <h2>{t('Paying at checkout')}</h2>
+      <p>{t('Seine Shop uses Shopify-hosted checkout to complete payment. Available payment methods are shown at checkout and may vary by delivery region. Review the options offered for your order before paying.')}</p>
+    </section>
+    <section>
+      <h2>{t('Payment status and questions')}</h2>
+      <p>{t('Opening checkout or submitting an order does not by itself confirm successful payment. Do not treat an incomplete payment as successful. If payment fails or the status is unclear, contact us with the order reference, if available. Do not send card details, passwords or verification codes.')}</p>
+      <Link to={localize('/help/contact')}>{t('Contact Us')}</Link>
+    </section>
+    <section>
+      <h2>{t('Returns & refunds')}</h2>
+      <p>{t('For refund conditions, read the published refund policy. Contact us if you have a question about your order.')}</p>
+      <Link to={localize('/policies/refund-policy')}>{t('Refund Policy')}</Link>
+    </section>
+  </div>;
+}
+
+const templates = {contact: Contact, faq: FAQ, api: API, coupons: Coupons, 'payment-methods': PaymentMethods, 'why-choose-us': WhyChoose, 'ai-assistant-setup-guide': AISetup};
 export default function HelpPage() {
   const {t, localize} = useLocale();
   const {page, handle, initialTopic} = useLoaderData();

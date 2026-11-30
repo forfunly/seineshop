@@ -4838,5 +4838,33 @@
   "Refund Policy": {
     "ja": "返金ポリシー",
     "de": "Erstattungsrichtlinie"
+  },
+  "Payment Methods": {
+    "ja": "お支払い方法",
+    "de": "Zahlungsmethoden"
+  },
+  "Learn how payment works in Seine Shop checkout and where to get help with payment or refunds.": {
+    "ja": "Seine Shop の購入手続きでのお支払いと、お支払い・返金に関するお問い合わせ先をご案内します。",
+    "de": "Erfahren Sie, wie die Zahlung im Checkout von Seine Shop funktioniert und wo Sie Hilfe zu Zahlungen und Erstattungen erhalten."
+  },
+  "Paying at checkout": {
+    "ja": "購入手続きでのお支払い",
+    "de": "Bezahlen im Checkout"
+  },
+  "Seine Shop uses Shopify-hosted checkout to complete payment. Available payment methods are shown at checkout and may vary by delivery region. Review the options offered for your order before paying.": {
+    "ja": "Seine Shop では Shopify がホストする購入手続きでお支払いを行います。利用可能なお支払い方法は購入手続きに表示され、お届け先の地域によって異なる場合があります。お支払い前に、ご注文で利用できる方法をご確認ください。",
+    "de": "Seine Shop verwendet den von Shopify gehosteten Checkout für die Zahlung. Verfügbare Zahlungsmethoden werden dort angezeigt und können je nach Lieferregion variieren. Prüfen Sie vor der Zahlung die für Ihre Bestellung angebotenen Optionen."
+  },
+  "Payment status and questions": {
+    "ja": "お支払い状況とお問い合わせ",
+    "de": "Zahlungsstatus und Fragen"
+  },
+  "Opening checkout or submitting an order does not by itself confirm successful payment. Do not treat an incomplete payment as successful. If payment fails or the status is unclear, contact us with the order reference, if available. Do not send card details, passwords or verification codes.": {
+    "ja": "購入手続きを開いたことや注文を送信したことだけでは、お支払いの完了は確認できません。未完了のお支払いを成功と判断しないでください。お支払いに失敗した場合や状況が不明な場合は、注文番号があれば添えてお問い合わせください。カード情報、パスワード、認証コードは送信しないでください。",
+    "de": "Das Öffnen des Checkouts oder Absenden einer Bestellung bestätigt allein noch keine erfolgreiche Zahlung. Betrachten Sie eine unvollständige Zahlung nicht als erfolgreich. Wenn die Zahlung fehlschlägt oder der Status unklar ist, kontaktieren Sie uns nach Möglichkeit mit der Bestellreferenz. Senden Sie keine Kartendaten, Passwörter oder Bestätigungscodes."
+  },
+  "For refund conditions, read the published refund policy. Contact us if you have a question about your order.": {
+    "ja": "返金条件は公開されている返金ポリシーをご確認ください。ご注文についてご不明な点がある場合はお問い合わせください。",
+    "de": "Die Bedingungen für Erstattungen finden Sie in der veröffentlichten Erstattungsrichtlinie. Kontaktieren Sie uns bei Fragen zu Ihrer Bestellung."
   }
 }

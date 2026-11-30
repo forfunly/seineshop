@@ -1,6 +1,14 @@
 # 项目连接状态与授权记录
 
-## 当前：帮助导航已推送，焦点与搜索空态修复仅本机通过（2026-11-30，北京时间）
+## 当前：帮助、批发、搜索与博客改动已部署 Production（2026-11-30，北京时间）
+
+- 用户明确要求把之前改动生产部署。先fetch并快进合入远程4个博客相关提交至`76e785cf245d6504ffd7990234456c8f0873142c`，原三份并行QA、历史图片及新品缓存保留。未改商品、配置、凭据或CI/CD。此前获准的两提交已推送至`00aa162`，不再按未推送处理。
+- 全量249/249测试、lint零错误/两条既有警告、codegen、build、集合筛选和构建来源暴露审计新鲜通过。官方CLI确认Production / production / main，构建、上传及routable验证成功退出0；部署地址`https://01m8nke5k0zw9nyds6d3ya2jv1-d7e83d6aec4307f1a21e.myshopify.dev`。force仅允许非构建的并行QA差异；发布时app/public与HEAD无差异。后台只读遇本人MFA安全验证，未绕过；独立Deployment ID和Ready/Current未读回。
+- 正式域名英/日/德wholesale、support、FAQ、搜索与实际Shopify博客200且UTF-8/canonical正确；旧文章链接301到规范地址。英语及390px日语support政策返回恢复原链接焦点；日语批发咨询进入同语言表单且预选Wholesale Inquiry，德语390px批发页无溢出。博客三张真实商品图加载成功、4个目录锚点目标存在，正文商品链接实点到详情；单次加购后购物车读回1件/USD1.48，未结账/付款/正式订单，测试车保留。
+- robots/llms/sitemap及英日德pages、policies、articles九分片均200并声明charset=utf-8，wholesale及规范文章已入对应分片、搜索未入；浏览器robots/llms及日语pages XML正常UTF-8、无解析错误。未全爬135分片；默认旧浏览器上下文仍出现React418/423，独立隔离会话代表页未见相同报错，不称全站控制台无错误。继续在原导航QA记细项。
+- 新品仍暂缓。新增三语支付帮助及导航仅本机候选，252/252测试、lint/codegen/build、筛选和来源审计通过；独立黑盒正文/入口/联系退款/日德390px四项各2/2，尚未push或部署。生产FAQ首次单次异常在主线程与独立点击/Enter受控往返复测均未复现，保留历史观察而未盲改hook。品牌目录仍空，抽样4件vendor均SeineShop，不能冒充真实品牌；公司资料不足。隐私/条款正文可达已通过。新push/部署分别确认。
+
+## 历史：帮助导航已推送，焦点与搜索空态修复仅本机通过（当时状态）（2026-11-30，北京时间）
 
 - 用户批注“是”批准的上一批16文件已普通推送；本轮重新fetch确认origin/main为`7fadad2c749a76e8d2c76b9373bed27b00ddd61d`。此前HTTPS超时、只读API限流与SSH主机校验失败属历史尝试，不再代表当前上传状态；未改凭据、known_hosts、代理或远程配置。
 - 已推送范围为英/日/德批发页、配送/退款政策直达、联系表单入口、Why Choose Us批发跳转及FAQ分类/搜索URL保留，包含wholesale sitemap注册。独立浏览器桌面与390px日德代表路径通过；不是全站完成率，也不是生产已发布。

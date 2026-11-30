@@ -47,6 +47,31 @@ async function render(path) {
 
 for (const locale of LOCALES) {
   const {prefix, language} = locale;
+  test(`${language}: payment help is discoverable and renders real checkout guidance`, async () => {
+    const html = await render(`${prefix}/help/payment-methods`);
+    const headings = {EN: 'Payment Methods', JA: 'お支払い方法', DE: 'Zahlungsmethoden'};
+    assert.ok(html.includes(`<h1>${headings[language]}</h1>`));
+    assert.ok(html.includes(`<title>${headings[language]} | SeineShop</title>`));
+    assert.ok(html.includes(`rel="canonical" href="${origin}${prefix}/help/payment-methods"`));
+    assert.match(html, /content="index, follow, max-image-preview:large"/);
+    for (const other of LOCALES) assert.ok(html.includes(`href="${origin}${other.prefix}/help/payment-methods"`));
+    const content = html.match(/<div class="help-content">([\s\S]*?)<\/div>/)?.[1];
+    assert.ok(content);
+    for (const path of ['/help/contact', '/policies/refund-policy']) assert.ok(content.includes(`href="${prefix}${path}"`));
+    assert.match(content, /Shopify/);
+    const incomplete = {
+      EN: 'Do not treat an incomplete payment as successful.',
+      JA: '未完了のお支払いを成功と判断しないでください。',
+      DE: 'Betrachten Sie eine unvollständige Zahlung nicht als erfolgreich.',
+    };
+    assert.ok(content.includes(incomplete[language]));
+    assert.doesNotMatch(content, /PayPal|Visa|Mastercard|PCI|buyer protection/i);
+    const home = await render(`${prefix}/`);
+    assert.ok(home.match(/<footer[\s\S]*?<\/footer>/)?.[0].includes(`href="${prefix}/help/payment-methods"`));
+    const support = await render(`${prefix}/support`);
+    assert.ok(support.match(/<nav class="help-crosslinks"[^>]*>([\s\S]*?)<\/nav>/)?.[1].includes(`href="${prefix}/help/payment-methods"`));
+  });
+
   for (const [topic, activeIndex, destinations] of [
     ['shipping', 4, ['/page/order-tracking', '/policies/shipping-policy']],
     ['returns', 5, ['/policies/refund-policy']],

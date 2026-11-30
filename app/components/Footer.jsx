@@ -38,6 +38,7 @@ export function Footer() {
             {t('Product compatibility')}
           </Link>
           <Link to={localize('/support#orders')}>{t('Shipping & Taxes')}</Link>
+          <Link to={localize('/help/payment-methods')}>{t('Payment Methods')}</Link>
           <Link to={localize('/help/contact')}>{t('Contact us')}</Link>
         </nav>
         <div className="footer-service-column">

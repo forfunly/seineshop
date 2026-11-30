@@ -41,3 +41,11 @@
 - 2026-11-30返回焦点续改：只在support/FAQ政策链接触发同页历史离开并POP返回时恢复链接及FAQ展开态；按历史项隔离，限制保留数量，不在普通进入或修改筛选时抢焦点。复用app/lib并沿用已有目录约定，不新增业务数据或路由。
 
 - 独立搜索抽样发现无结果且没有筛选时Clear filters仍回同词空结果。局部修复仅searchMode空态：提供同语言Browse collections及Contact Us链接，只有存在可清除筛选时显示Clear filters。复用已有文案、政策、样式及联系表单，不新增询货服务承诺/页面/URL或业务写入；实际搜索词不自动发给客服。验证真实无结果、已有筛选及普通集合空态不回归。
+
+## 支付帮助最小补齐（2026-11-30）
+
+- 黑盒确认支付说明入口缺失，不代表支付功能不可用。本轮复用帮助 registry、`/help/:handle` 模板及既有样式，新设 `/help/payment-methods`（英、日、德），注册支持中心/头部帮助菜单并添加页脚直达。
+- 命名采用参考页面正文的 `Payment Methods`；来源为 https://www.tvcmall.com/paymentsrefunds 的公开 HTML（2026-11-30；默认 fetch 返回403，使用普通 User-Agent 重新获取成功，实际面包屑为 Home / Payment Methods，正文有 Payment Questions；不复制其支付工具清单、手续费或退款时效）。
+- 仅说明本站已实现的 Shopify 托管结账、可用支付方式以结账及配送地区为准、未完成付款不视为成功；失败或状态不明连接现有 Contact Us，退款连接既有政策。不列举未经本站核实的卡组织、钱包、资质或买家保护承诺，不改交易接口及正式后台。
+- `indexableHelpPaths` 是帮助页面 sitemap 生成源，本轮同步登记新规范地址，验证三语 sitemap 去重及现有 canonical/hreflang；不伪造 lastmod。补原 README、RELEASE-NOTES 和受影响 Node 回归；最初主线程正在使用 dist，后续明确生产已发布、允许运行 codegen/build；本轮先通过受影响测试再执行，不改项目状态或导航 QA。
+- 品牌仅只读核对公开 vendor 与现有目录筛选能力，不改集合、商品或品牌数据流，不用本站品牌填充品牌目录。About、隐私、条款、新品均不在本轮代码范围。

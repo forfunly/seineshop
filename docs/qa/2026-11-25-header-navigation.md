@@ -1,6 +1,6 @@
 # 首页导航与落地页本机验收（2026-11-25，北京时间）
 
-最新状态（2026-11-29）：c51dad9修复已推送并实际发布Production，正式站空车3件/USD37.38及手机已有车新增颜色4件/USD49.84复验通过。详见文末11月29日发布复验。以下首轮记录按当时状态保留，不代表当前发布结论。
+最新状态（2026-11-30）：此前帮助/批发/焦点/搜索及远程博客改动已随76e785c部署Production，正式代表路径、购物车和编码已复验；新增支付帮助仅本机候选，未再次发布。详见文末11月30日发布与续改记录。以下历史记录按当时状态保留。
 
 范围：只读对照参考站头部和公开落地页；改动限本机。未创建或修改 Shopify 商品、集合、优惠券、账号、正式订单或环境配置，未联系客户。浏览器操作包括一项可逆的访客本地收藏，以及只生成不发送的联系邮件草稿。
 
@@ -466,3 +466,25 @@ SEO：新增可索引静态页面入口为 `/help/contact`、`/help/faq`、`/hel
 - 前述网络超时是历史尝试。随后普通push成功，远程读回`7fadad2c749a76e8d2c76b9373bed27b00ddd61d`；恢复任务重新fetch确认一致。只消耗上批批准，不包含后续修复或生产部署。
 - 独立黑盒搜索最终三项各2/2：英语无结果Browse collections实际到/collections、Contact Us到/help/contact表单；最低价1清除后仅移除价格条件，保留zzqv3078nomatch搜索词；日语390px实际到/jp/collections及/jp/help/contact，语言正确且无横向溢出。验收不读代码，不把同语言href检查替代实际点击。
 - 新增焦点与搜索修复单独提交`f5343de`（10文件），249/249测试、lint/codegen/build、集合筛选与来源审计已通过；未push、未部署。黑盒自建5–10均已关闭，初始其他任务1–4保留；不凭重连前ID继续清页。完整Tab序、生产与投递仍未验。
+
+### 帮助、批发、搜索与博客 Production 发布（2026-11-30）
+
+- 本次用户明确授权生产部署。先保留并行QA，ff同步远程博客至76e785c；发布候选全量249/249测试，lint零错/两既有warning、codegen/build、集合筛选及构建来源审计通过，日志`.cache/navigation-production-{tests,lint,codegen,build}-2026-11-30.log`。
+- 官方CLI Production/production/main确认，完成构建/上传/可路由验证，exit0；部署地址`https://01m8nke5k0zw9nyds6d3ya2jv1-d7e83d6aec4307f1a21e.myshopify.dev`。后台只读MFA未代填，Deployment ID/Ready/Current未读回，任务页30已关闭；没有新增或修改凭据/变量/CI。发布时应用源码与HEAD一致，force仅为三份非构建QA差异。
+- 正式英语support政策实点再浏览器返回恢复链接焦点；390px日语同链路聚焦原配送政策链接，页面宽=390。日语批发咨询实点到/jp/help/contact?topic=wholesale#contact-form且预选Wholesale Inquiry，未投递；德语390px批发正文语言正确且无溢出。
+- 正式英语搜索无结果显示分类及联系，实点Browse collections到/collections。实际批发文章三张图片在滚动后均加载成功，四个TOC目标存在、正文SKU链接实点到详情；单次Add to cart成功，/cart读回该透明壳1件/USD1.48；未结账、付款、建正式订单或删车。默认上下文仍见React418/423，独立隔离会话代表页未见同类报错，不称控制台全净。
+- HTTP证据`.cache/navigation-production-probes-2026-11-30.json`及`.cache/navigation-production-sitemap-probes-2026-11-30.json`：三语wholesale200及自canonical、FAQ参数canonical归正文、搜索noindex、实际文章200、旧文章301。robots/llms/sitemap与三语pages/policies/articles九分片全部200+UTF-8；wholesale与规范文章入图，搜索排除。浏览器robots/llms正常，日语pages XML无parsererror，字符集UTF-8。未全爬135分片。
+
+### 下一批独立公开黑盒抽样（2026-11-30，英语桌面）
+
+独立验收只读两站浏览器，不读源码，本站为localhost:3078；1199×564。公司/关于我们1/2（本站Why Choose Us只有服务概述，没有真实公司历史/团队资料）；支付说明0/2（政策总览未发现支付入口，不代表不能付款）；隐私2/2、条款2/2（经Store policies正文可达）；品牌目录1/2（空品牌目录，不能完成品牌→列表→详情）。参考实测路径/aboutus、/paymentsrefunds、/Privacy、/terms、/brands及Dux Ducis分类→370 Group Items→真实详情。分数不是全站完成率；移动/生产/政策法律充分性未验。
+- 下一步先补现有能力可支持的支付说明与入口；品牌需真实vendor数据核实，公司资料不编造。验收侧已关闭自己页，其他任务浏览器保留。
+
+### 生产独立复验与支付帮助候选（2026-11-30）
+
+- 生产搜索空态：英语分类/联系实点到/collections及/help/contact；日语390px到/jp/collections及/jp/help/contact，三页宽均390，2/2。未单独确认日语生产联系表单正文，未投递。
+- 生产FAQ首次独立观察1/2：分类保留，但展开态/焦点未恢复，未保留具体返回调用。主线程随后两次真实往返均恢复成功；独立侧再用两个新标签分别点击和Tab+Enter，先snapshot确认配送政策正文实际加载，再严格navigate_page type=back返回并等稳定，两次分类、展开及焦点均保留，键盘可见3px框，各2/2。首次异常保留为历史单次观察，未复现且原因未定，不据此改hook或声称锁定根因。
+- 支付帮助候选：新增英/日/德/help/payment-methods，页脚、支持中心及帮助菜单入口共用registry。只说明Shopify托管结账和实际结账选项，不列举未经核实的支付渠道或买家保护；联系/退款政策使用已有同语言地址。indexableHelpPaths同步sitemap源，三语唯一条目、canonical/hreflang由测试验证；本机禁止索引，生产新地址尚未发布。
+- 独立本机黑盒四项各2/2：英语首页页脚及Support Center实点进入支付页；正文联系及退款分别实到表单/政策；日语390px和德语390px正文及两项落点正确，支付页无横向溢出。联系/退款目标未另测溢出，未提交表单或真实交易。
+- 主线程新鲜252/252全量测试、lint零错/两既有warning、codegen/build、集合筛选、构建来源审计与diff检查均通过；英/日/德支付页真实SSR200+UTF-8、同语言链接及本机noindex正确。日志`.cache/payment-help-final-{tests,lint,codegen,build}-2026-11-30.log`。代码范围9文件，加项目状态及本QA共11文件；不夹带其他三份QA、图片或新品。
+- 品牌仅只读抽样：4件公开商品vendor均SeineShop，不能由此生成真实品牌名单或授权分销承诺；公司历史/团队资料同样待真实资料，不虚构。主线程自建28/30/32/36及独立自建页均已关闭，其他任务初始页保留；3078本机预览保留。

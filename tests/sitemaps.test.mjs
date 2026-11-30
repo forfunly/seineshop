@@ -106,6 +106,7 @@ test('public support pages are present and personal tooling and empty offers are
   const a = args('pages-1');
   a.params.language = language;
   const xml = await (await resourceLoader(a)).text();
+  assert.equal(xml.split(`<loc>${env.PUBLIC_SITE_URL}${prefix}/help/payment-methods</loc>`).length - 1, 1);
   for (const path of ['/support', '/page/order-tracking', '/wholesale', ...indexableHelpPaths]) assert.equal(xml.split(`<loc>${env.PUBLIC_SITE_URL}${prefix}${path}</loc>`).length - 1, 1);
   for (const path of ['/wishlist', '/downloads', '/account/credits', '/image-search', '/help/coupons', '/api/catalog', '/api/contact']) assert.ok(!xml.includes(path));
  }

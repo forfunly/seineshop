@@ -25,6 +25,8 @@ Start with [AGENTS.md](AGENTS.md), then read the task-specific files it lists in
 
 ## Merchandising and service navigation
 
+- `/help/payment-methods` (also `/jp/help/payment-methods` and `/de/help/payment-methods`) explains Shopify-hosted checkout, region-dependent payment options, incomplete/unclear payments and the existing contact/refund-policy paths. The help registry supplies support/menu links and the indexable sitemap source; the footer also links directly. It does not assert specific payment providers or refund timelines. Regression: `node --test tests/footer-direct-links.test.mjs tests/header-destinations.test.mjs tests/sitemaps.test.mjs`.
+
 - New Arrivals is deferred by the merchant as of 2026-11-30; future releases will use a dedicated `new-arrival` tag and collection.
 - `/wholesale` links to the general wholesale inquiry form and to product browsing for SKU-specific quotes. The footer refund link opens the existing store policy, with a temporary help fallback only when the Storefront API explicitly reports no refund policy.
 
