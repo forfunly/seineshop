@@ -3,6 +3,21 @@ import {localeFromPath, localizePath} from './locale.js';
 
 export const shopifyArticlePath = (blog, article) => `/blogs/${blog}/${article}`;
 
+export function mergeBlogCards(editorial, published) {
+  const cards = new Map(editorial.map((article) => {
+    const href = `/blog/${article.handle}`;
+    return [href, {...article, href}];
+  }));
+  for (const article of published) {
+    const blog = article.blog.handle;
+    if (blogArticles(blog).some((item) => item.handle === article.handle) ||
+        blogTags(blog).some((tag) => tag.handle === article.handle)) continue;
+    const href = shopifyArticlePath(blog, article.handle);
+    cards.set(href, {...article, href, shopify: true});
+  }
+  return [...cards.values()].sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
+}
+
 const ARTICLE_QUERY = `#graphql
   query ShopifyBlogArticle($blog: String!, $article: String!, $language: LanguageCode)
     @inContext(language: $language) {

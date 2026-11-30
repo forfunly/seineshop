@@ -51,3 +51,15 @@ test('paginates published Shopify paths and omits legacy aliases', async () => {
   assert.deepEqual(cursors, [null, 'next']);
   assert.deepEqual(entries, [{path: `/blogs/news/${handle}`, blogPath: '/blogs/news'}]);
 });
+
+ test('top-level Blog shows Shopify posts with editorial articles, newest first and with canonical links', async () => {
+  const {mergeBlogCards} = await import('../app/lib/shopify-blog.js');
+  const editorial = {handle: 'iphone-18-pro-max-case-review', publishedAt: '2026-11-20T00:00:00Z'};
+  const news = {...article, blog: {handle: 'news', title: 'News'}, publishedAt: '2026-11-30T02:03:11Z', image: null};
+  const collision = {...editorial, blog: {handle: 'journal'}};
+  const cards = mergeBlogCards([editorial], [collision, news, news]);
+  assert.deepEqual(cards.map(({href}) => href), [`/blogs/news/${handle}`, `/blog/${editorial.handle}`]);
+  assert.equal(cards[0].title, article.title);
+  assert.equal(cards[0].image, null);
+  assert.equal(cards[0].shopify, true);
+ });

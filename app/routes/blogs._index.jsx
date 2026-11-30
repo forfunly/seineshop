@@ -1,3 +1,4 @@
+import {mergeBlogCards} from '~/lib/shopify-blog';
 import {useLocale} from '~/lib/i18n';
 import journal from '~/data/journal.json';
 import {JournalIndex} from '~/components/JournalIndex';
@@ -40,16 +41,17 @@ async function loadCriticalData({context, request}) {
   const paginationVariables = getPaginationVariables(request, {
     pageBy: 10,
   });
-  const [{blogs}] = await Promise.all([
+  const [{blogs}, {articles}] = await Promise.all([
     context.storefront.query(BLOGS_QUERY, {
       variables: {
         ...paginationVariables,
       },
     }),
-    // Add other queries here, so that they are loaded in parallel
+    context.storefront.query(BLOG_CARDS_QUERY, {variables: context.storefront.i18n}),
   ]);
   return {
     blogs,
+    cards: mergeBlogCards(journal, articles.nodes),
   };
 }
 
@@ -65,10 +67,10 @@ function loadDeferredData() {
 export default function Blogs() {
   const {t, localize} = useLocale();
   /** @type {LoaderReturnData} */
-  const {blogs} = useLoaderData();
+  const {blogs, cards} = useLoaderData();
   return (
     <div className="blogs">
-      <JournalIndex articles={journal} />
+      <JournalIndex articles={cards} blog={journal[0]?.blog} allArticlesPath="/blogs" />
       <div className="blogs-grid">
         <PaginatedResourceSection connection={blogs}>
           {({node: blog}) => (
@@ -86,6 +88,19 @@ export default function Blogs() {
     </div>
   );
 }
+
+const BLOG_CARDS_QUERY = `#graphql
+  query BlogIndexCards($country: CountryCode, $language: LanguageCode)
+    @inContext(country: $country, language: $language) {
+    articles(first: 24, sortKey: PUBLISHED_AT, reverse: true) {
+      nodes {
+        handle title excerpt publishedAt
+        blog { handle title }
+        image { url altText width height }
+      }
+    }
+  }
+`;
 
 // NOTE: https://shopify.dev/docs/api/storefront/latest/objects/blog
 const BLOGS_QUERY = `#graphql

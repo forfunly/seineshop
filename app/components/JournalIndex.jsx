@@ -7,6 +7,7 @@ export function JournalIndex({
   blog: suppliedBlog,
   tags: suppliedTags,
   activeTag,
+  allArticlesPath,
 }) {
   const {t, localize} = useLocale();
   const blog = suppliedBlog || articles[0]?.blog;
@@ -30,7 +31,7 @@ export function JournalIndex({
       {blog && (
         <nav className="journal-tags" aria-label={t('Blog topics')}>
           <Link
-            to={localize(activeTag ? '/blogs' : `/blogs/${blog.handle}`)}
+            to={localize(allArticlesPath || (activeTag ? '/blogs' : `/blogs/${blog.handle}`))}
             aria-current={!activeTag ? 'page' : undefined}
           >
             {t('All articles')}
@@ -50,17 +51,19 @@ export function JournalIndex({
       )}
       <div className="journal-index-grid">
         {articles.map((a) => (
-          <article key={a.handle}>
-            <Link to={localize(`/blog/${a.handle}`)}>
-              <Image
-                data={a.image}
-                sizes="(min-width: 760px) 400px, 90vw"
-                loading="eager"
-              />
+          <article key={a.href || a.handle}>
+            <Link to={localize(a.href || `/blog/${a.handle}`)}>
+              {a.image && (
+                <Image
+                  data={a.image}
+                  alt={a.image.altText || ''}
+                  sizes="(min-width: 760px) 400px, 90vw"
+                  loading="eager"
+                />
+              )}
               <div>
                 <p className="eyebrow">
-                  {t('CASE COMPARISON \xB7')}
-                  {t(a.readTime)}
+                  {a.shopify ? t(a.blog.title) : <>{t('CASE COMPARISON \xB7')}{t(a.readTime)}</>}
                 </p>
                 <h2>{t(a.title)}</h2>
                 <p>{t(a.excerpt)}</p>

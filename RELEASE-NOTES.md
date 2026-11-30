@@ -1,3 +1,7 @@
+# Blog 汇总页直接显示 Shopify 文章（2026-11-30，本地候选）
+
+- 访问 `/blogs` 及其已有语言版本时，最新的 Shopify 文章与本地 Journal 指南按发布日期合并显示；没有封面的文章仍有可点击的标题和内容卡。既有 News 列表、正文地址、跳转和 sitemap 条目保持不变。
+
 # Shopify News 博客详情与导航（2026-11-30，本地候选，未部署）
 
 - 官网从 Shopify Storefront API 按博客和文章 handle 读取 Shopify 发布的文章；News 旧版 `/blog/<handle>` 链接 301 到 `/blogs/news/<handle>`，保留语言和查询参数，本地 Journal 保持原路线。
