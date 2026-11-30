@@ -1,0 +1,53 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {loadShopifyBlogArticle, redirectLegacyNewsArticle, shopifyBlogArticleEntries} from '../app/lib/shopify-blog.js';
+
+const handle = 'how-to-buy-wholesale-phone-cases';
+const article = {handle, title: 'First-Order Checklist', contentHtml: '<table></table>', tags: ['Wholesale']};
+const args = (path, blogHandle, articleHandle, query) => ({
+  request: new Request(`https://www.seineshop.com${path}`),
+  params: {blogHandle, articleHandle}, context: {storefront: {query}},
+});
+const newsQuery = async (query, {variables}) => {
+  assert.match(query, /articleByHandle/);
+  assert.equal(variables.blog, 'news');
+  return {blog: {handle: 'news', title: 'News', articleByHandle: variables.article === handle ? article : null}};
+};
+
+test('reads a published article by both Shopify handles and retains merchant HTML', async () => {
+  const result = await loadShopifyBlogArticle(args(`/jp/blogs/news/${handle}`, 'news', handle, async (query, options) => {
+    assert.equal(options.variables.language, 'JA');
+    return newsQuery(query, options);
+  }));
+  assert.equal(result.article.contentHtml, article.contentHtml);
+  assert.deepEqual(result.article.blog, {handle: 'news', title: 'News'});
+  assert.deepEqual(result.article.tags, [{title: 'Wholesale'}]);
+  assert.equal(result.shopifyArticle, true);
+});
+
+test('redirects the old News link without losing locale or search; missing content stays 404', async () => {
+  const result = await redirectLegacyNewsArticle(args(`/de/blog/${handle}?utm_source=test`, undefined, handle, newsQuery));
+  assert.equal(result.status, 301);
+  assert.equal(result.headers.get('location'), `/de/blogs/news/${handle}?utm_source=test`);
+  await assert.rejects(loadShopifyBlogArticle(args('/blogs/news/missing', 'news', 'missing', newsQuery)), (error) => error.status === 404);
+});
+
+test('maintains existing Journal redirects without looking up Shopify', async () => {
+  const unavailable = () => assert.fail('static paths must not call Shopify');
+  const response = await loadShopifyBlogArticle(args('/jp/blogs/journal/iphone-18-pro-max-case-review', 'journal', 'iphone-18-pro-max-case-review', unavailable));
+  assert.equal(response.headers.get('location'), '/jp/blog/iphone-18-pro-max-case-review');
+  const tag = await loadShopifyBlogArticle(args('/blogs/journal/iphone-18', 'journal', 'iphone-18', unavailable));
+  assert.equal(tag.headers.get('location'), '/blogs/tag/iphone-18');
+});
+
+test('paginates published Shopify paths and omits legacy aliases', async () => {
+  const cursors = [];
+  const entries = await shopifyBlogArticleEntries({query: async (_query, {variables}) => {
+    cursors.push(variables.after);
+    return {articles: variables.after
+      ? {nodes: [{handle, blog: {handle: 'news'}}], pageInfo: {hasNextPage: false}}
+      : {nodes: [{handle: 'iphone-18', blog: {handle: 'journal'}}], pageInfo: {hasNextPage: true, endCursor: 'next'}}};
+  }}, 'EN');
+  assert.deepEqual(cursors, [null, 'next']);
+  assert.deepEqual(entries, [{path: `/blogs/news/${handle}`, blogPath: '/blogs/news'}]);
+});

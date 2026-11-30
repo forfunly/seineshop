@@ -1,3 +1,4 @@
+import {shopifyArticlePath} from '~/lib/shopify-blog';
 import {reviewSchema} from '~/lib/business-tools';
 import {useLocale} from '~/lib/i18n';
 import {stripLocale, localizePath, LOCALES} from '~/lib/locale';
@@ -126,7 +127,7 @@ export function SiteSeo() {
     [...params.keys()].some((key) => key.startsWith('filter.'));
   const noindex =
     (!settings.indexable &&
-      !(settings.journalIndexable && isJournalPath(pathname))) ||
+      !(settings.journalIndexable && (isJournalPath(pathname) || data.shopifyArticle || Boolean(data.blog?.articles)))) ||
     utility ||
     filtered ||
     data.preview ||
@@ -214,7 +215,7 @@ export function SiteSeo() {
             '@type': 'ListItem',
             position: index + 1,
             name: article.title,
-            url: `${settings.origin}/blog/${article.handle}`,
+            url: settings.origin + localizePath(data.editorial ? `/blog/${article.handle}` : shopifyArticlePath(article.blog.handle, article.handle), locale),
           }),
         ),
       },

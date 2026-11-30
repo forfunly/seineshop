@@ -633,6 +633,56 @@ export type ProductShippingQuoteMutation = {
   }>;
 };
 
+export type ShopifyBlogArticleQueryVariables = StorefrontAPI.Exact<{
+  blog: StorefrontAPI.Scalars['String']['input'];
+  article: StorefrontAPI.Scalars['String']['input'];
+  language?: StorefrontAPI.InputMaybe<StorefrontAPI.LanguageCode>;
+}>;
+
+export type ShopifyBlogArticleQuery = {
+  blog?: StorefrontAPI.Maybe<
+    Pick<StorefrontAPI.Blog, 'title' | 'handle'> & {
+      articleByHandle?: StorefrontAPI.Maybe<
+        Pick<
+          StorefrontAPI.Article,
+          | 'title'
+          | 'handle'
+          | 'contentHtml'
+          | 'excerpt'
+          | 'publishedAt'
+          | 'tags'
+        > & {
+          author?: StorefrontAPI.Maybe<
+            Pick<StorefrontAPI.ArticleAuthor, 'name'>
+          >;
+          image?: StorefrontAPI.Maybe<
+            Pick<StorefrontAPI.Image, 'url' | 'altText' | 'width' | 'height'>
+          >;
+          seo?: StorefrontAPI.Maybe<
+            Pick<StorefrontAPI.Seo, 'title' | 'description'>
+          >;
+        }
+      >;
+    }
+  >;
+};
+
+export type ShopifyBlogArticlePathsQueryVariables = StorefrontAPI.Exact<{
+  after?: StorefrontAPI.InputMaybe<StorefrontAPI.Scalars['String']['input']>;
+  language?: StorefrontAPI.InputMaybe<StorefrontAPI.LanguageCode>;
+}>;
+
+export type ShopifyBlogArticlePathsQuery = {
+  articles: {
+    nodes: Array<
+      Pick<StorefrontAPI.Article, 'handle'> & {
+        blog: Pick<StorefrontAPI.Blog, 'handle'>;
+      }
+    >;
+    pageInfo: Pick<StorefrontAPI.PageInfo, 'hasNextPage' | 'endCursor'>;
+  };
+};
+
 export type SeineSitemapCountsQueryVariables = StorefrontAPI.Exact<{
   [key: string]: never;
 }>;
@@ -2162,6 +2212,14 @@ interface GeneratedQueryTypes {
   '#graphql\n  query ShippingQuoteCountries($country: CountryCode, $language: LanguageCode)\n    @inContext(country: $country, language: $language) {\n    localization { availableCountries { isoCode name } }\n  }\n': {
     return: ShippingQuoteCountriesQuery;
     variables: ShippingQuoteCountriesQueryVariables;
+  };
+  '#graphql\n  query ShopifyBlogArticle($blog: String!, $article: String!, $language: LanguageCode)\n    @inContext(language: $language) {\n    blog(handle: $blog) {\n      title handle\n      articleByHandle(handle: $article) {\n        title handle contentHtml excerpt publishedAt tags\n        author: authorV2 { name }\n        image { url altText width height }\n        seo { title description }\n      }\n    }\n  }\n': {
+    return: ShopifyBlogArticleQuery;
+    variables: ShopifyBlogArticleQueryVariables;
+  };
+  '#graphql\n  query ShopifyBlogArticlePaths($after: String, $language: LanguageCode)\n    @inContext(language: $language) {\n    articles(first: 250, after: $after) {\n      nodes { handle blog { handle } }\n      pageInfo { hasNextPage endCursor }\n    }\n  }\n': {
+    return: ShopifyBlogArticlePathsQuery;
+    variables: ShopifyBlogArticlePathsQueryVariables;
   };
   '#graphql\n  query SeineSitemapCounts {\n    products: sitemap(type: PRODUCT) { pagesCount { count } }\n    collections: sitemap(type: COLLECTION) { pagesCount { count } }\n    pages: sitemap(type: PAGE) { pagesCount { count } }\n  }\n': {
     return: SeineSitemapCountsQuery;

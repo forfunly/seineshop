@@ -1,3 +1,4 @@
+import {shopifyArticlePath} from '~/lib/shopify-blog';
 import {useLocale} from '~/lib/i18n';
 import {blogArticles, blogTags} from '~/lib/journal';
 import {JournalIndex} from '~/components/JournalIndex';
@@ -128,7 +129,7 @@ function ArticleItem({article, loading}) {
   }).format(new Date(article.publishedAt));
   return (
     <div className="blog-article" key={article.id}>
-      <Link to={localize(`/blog/${article.handle}`)}>
+      <Link to={localize(shopifyArticlePath(article.blog.handle, article.handle))}>
         {article.image && (
           <div className="blog-article-image">
             <Image

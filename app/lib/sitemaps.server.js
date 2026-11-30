@@ -1,3 +1,4 @@
+import {shopifyBlogArticleEntries} from './shopify-blog.js';
 import {NEW_ARRIVALS_PATH} from '../data/discovery-navigation.js';
 import {PHONE_COLLECTIONS, PHONE_CATEGORIES, phoneProductKinds} from './iphone-pro-collection.js';
 import {LOCALES, localizePath} from './locale.js';
@@ -221,7 +222,12 @@ export async function resourceLoader({request, context, params}) {
   const counts = await sitemapCounts(context.storefront, settings);
   if (!isAllowed(type, settings) || page > (counts[type] || 0))
     throw new Response('Sitemap not found', {status: 404});
+  const locale = LOCALES.find((item) => item.code === params.language);
   let entries = localEntries(type);
+  if (type === 'articles' || type === 'blog-collections') {
+    const articles = await shopifyBlogArticleEntries(context.storefront, locale.language);
+    entries.push(...articles.map(({path, blogPath}) => ({path: type === 'articles' ? path : blogPath})));
+  }
   if (type === 'collections') {
     entries = (await collectionEntries(context.storefront)).slice((page - 1) * 1000, page * 1000);
   } else if (REMOTE_TYPES[type]) {
@@ -254,7 +260,6 @@ export async function resourceLoader({request, context, params}) {
         .map((p) => ({path: `/policies/${p.handle}`})),
     ];
   }
-  const locale = LOCALES.find((item) => item.code === params.language);
   return xmlResponse(
     urlset(
       entries.map((entry) => ({

@@ -1,3 +1,9 @@
+# Shopify News 博客详情与导航（2026-11-30，本地候选，未部署）
+
+- 官网从 Shopify Storefront API 按博客和文章 handle 读取 Shopify 发布的文章；News 旧版 `/blog/<handle>` 链接 301 到 `/blogs/news/<handle>`，保留语言和查询参数，本地 Journal 保持原路线。
+- 桌面与移动导航增加 Blog 入口；现有 `/blogs` 汇总页继续连接 Journal 和 Shopify 博客。英、日、德 sitemap 纳入 Shopify 可读的文章及博客列表，不加入跳转别名。
+- 生产部署后须从官网导航和 News 列表点击实际文章，并验收正文、旧链接 301 和 sitemap。未重复发布文章。
+
 # 批量加购待响应渲染修复（2026-11-27，本地候选，未发布）
 
 - 正式部署后发现新规格加购的待响应购物车渲染崩溃，后台写入实际成功；补齐规格接口的真实 selectedOptions，不以隐藏报错绕过。

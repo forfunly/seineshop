@@ -1,10 +1,11 @@
 import {useLoaderData} from 'react-router';
 import journal from '~/data/journal.json';
+import {redirectLegacyNewsArticle} from '~/lib/shopify-blog';
 import {JournalArticle} from '~/components/JournalArticle';
 
-export async function loader({params, context}) {
+export async function loader({params, context, request}) {
   const article = journal.find((item) => item.handle === params.articleHandle);
-  if (!article) throw new Response('Not found', {status: 404});
+  if (!article) return redirectLegacyNewsArticle({params, context, request});
   const products = {};
   await Promise.all(
     (article.recommendations || []).map(async (item) => {

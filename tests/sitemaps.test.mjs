@@ -5,6 +5,7 @@ const env = {PUBLIC_SITE_URL: 'https://www.seineshop.com', PUBLIC_INDEXABLE: 'tr
 const storefront = {query: async (query, {variables} = {}) => {
   if (query.includes('SeineSitemapCounts')) return {products:{pagesCount:{count:3}},collections:{pagesCount:{count:1}},pages:{pagesCount:{count:0}}};
   if (query.includes('SeineSitemapCollections')) return {collections:{nodes:[{handle:'full',updatedAt:'2026-10-29T00:00:00Z',products:{nodes:[{id:'1'}]}},{handle:'empty',products:{nodes:[]}}],pageInfo:{hasNextPage:false,endCursor:null}}};
+  if (query.includes('ShopifyBlogArticlePaths')) return {articles:{nodes:[{handle:'how-to-buy-wholesale-phone-cases',blog:{handle:'news'}}],pageInfo:{hasNextPage:false}}};
   if (query.includes('SeineSitemapPolicies')) return {shop:{privacyPolicy:{handle:'privacy-policy'},refundPolicy:null}};
   return {sitemap:{resources:{items:variables.type === 'PAGE' ? [] : [{handle:'test-product',updatedAt:'2026-10-29T00:00:00Z'}]}}};
 }};
@@ -135,4 +136,17 @@ test('registered empty Apple navigation pages stay outside every collection site
     const xml = await (await resourceLoader(a)).text();
     for (const handle of ['apple-pencil-accessories', 'apple-homeview-accessories']) assert.ok(!xml.includes(`/collections/${handle}`));
   }
+});
+
+test('Shopify articles use canonical blog paths in localized article and collection sitemaps', async () => {
+ const post = '/blogs/news/how-to-buy-wholesale-phone-cases';
+ for (const [language, prefix] of [['en', ''], ['ja', '/jp'], ['de', '/de']]) {
+  for (const [resource, path] of [['articles-1', post], ['blog-collections-1', '/blogs/news']]) {
+   const a = args(resource);
+   a.params.language = language;
+   const xml = await (await resourceLoader(a)).text();
+   assert.ok(xml.includes(`<loc>${env.PUBLIC_SITE_URL}${prefix}${path}</loc>`));
+   assert.ok(!xml.includes('/blog/how-to-buy-wholesale-phone-cases'));
+  }
+ }
 });
