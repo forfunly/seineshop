@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {test} from 'node:test';
+import {test, after} from 'node:test';
 import {buildClientSchema, parse, validate} from 'graphql';
 
 const route = await readFile(
@@ -61,4 +61,385 @@ test('quick view rejects invalid handles and does not expose upstream errors', a
     context: context(() => ({product: null})),
   });
   assert.equal(missing.status, 404);
+});
+
+// Shallow-render the actual components with React's hook dispatcher. Child
+// integrations are inert: no DOM, network, cart writes or added dependencies.
+const {build} = await import('esbuild');
+const {fileURLToPath} = await import('node:url');
+const React = await import('react');
+const runtime = {prefix: '', fetchers: [], checkout: {state: 'idle', data: null}, context: null, location: {key: 'initial', pathname: '/collections/all', search: '', hash: ''}, navigationType: 'POP'};
+const previousRuntime = globalThis[Symbol.for('collection-preview-test')];
+const previousDocument = globalThis.document;
+const previousWindow = globalThis.window;
+const previousFetch = globalThis.fetch;
+globalThis.window = {matchMedia: () => ({matches: false})};
+globalThis[Symbol.for('collection-preview-test')] = runtime;
+globalThis.document = {body: {}};
+
+const output = new URL('../.cache/collection-preview-components-test.mjs', import.meta.url);
+await build({
+  entryPoints: [fileURLToPath(new URL('../app/components/BestSellerQuickView.jsx', import.meta.url))],
+  outfile: fileURLToPath(output), bundle: true, platform: 'node', format: 'esm',
+  packages: 'external', jsx: 'automatic',
+  plugins: [{name: 'preview-test-integrations', setup(builder) {
+    builder.onLoad({filter: /BestSellerQuickView\.jsx$/}, async ({path}) => ({
+      contents: `${await readFile(path, 'utf8')}\nexport {CollectionQuickView, PreviewPurchase, PreviewGallery};`, loader: 'jsx',
+    }));
+    builder.onResolve({filter: /^(react-router|react-dom|~\/lib\/|\.\/)/}, ({path, importer, namespace}) => {
+      if (!importer.endsWith('BestSellerQuickView.jsx') && namespace !== 'preview-stub') return;
+      return {path, namespace: 'preview-stub'};
+    });
+    builder.onLoad({filter: /.*/, namespace: 'preview-stub'}, async ({path}) => {
+      if (path === './AddToCartButton') return {
+        contents: await readFile(new URL('../app/components/AddToCartButton.jsx', import.meta.url), 'utf8'), loader: 'jsx',
+        resolveDir: fileURLToPath(new URL('..', import.meta.url)),
+      };
+      const shared = "const runtime = globalThis[Symbol.for('collection-preview-test')];";
+      const modules = {
+        'react-router': `${shared} export const Link = 'a'; export const useFetcher = () => ({...runtime.checkout, Form: 'form'}); export const useFetchers = () => runtime.fetchers; export const useLocation = () => runtime.location; export const useNavigationType = () => runtime.navigationType;`,
+        'react-dom': 'export const createPortal = (children) => children;',
+        '~/lib/i18n': `${shared} export const useLocale = () => ({t: (text) => text, localize: (path) => runtime.prefix + path});`,
+        '~/lib/download-list': 'export const useDownloadList = () => []; export function addDownload() {}',
+        '~/lib/wishlist': 'export const useWishlist = () => []; export function toggleFavorite() {}',
+        '~/lib/bulk-buy': 'export const canShowBulkBuy = () => false;',
+        './Aside': `${shared} export const useAside = () => ({open: () => {runtime.opened = (runtime.opened || 0) + 1;}});`,
+        './CommerceAnalytics': 'export function CartAnalyticsInput() {}',
+      };
+      return {contents: modules[path] || `export function ${path.slice(2)}() {}`, loader: 'js'};
+    });
+  }}],
+});
+const components = await import(output.href);
+const {CollectionCardsProvider, CollectionProductCard, CollectionQuickView, PreviewPurchase, PreviewGallery} = components;
+
+function harness(Component, initialStates = []) {
+  const states = [...initialStates];
+  const refs = [];
+  let effects = [];
+  return {flushEffects() {effects.forEach((effect) => effect()); effects = [];}, render(props) {
+    let cursor = 0;
+    let refCursor = 0;
+    effects = [];
+    const internals = React.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED;
+    const previous = internals.ReactCurrentDispatcher.current;
+    internals.ReactCurrentDispatcher.current = {
+      useState(initial) {
+        const index = cursor++;
+        if (!(index in states)) states[index] = typeof initial === 'function' ? initial() : initial;
+        return [states[index], (value) => {states[index] = typeof value === 'function' ? value(states[index]) : value;}];
+      },
+      useEffect(callback) {effects.push(callback);},
+      useRef(initial) {
+        const index = refCursor++;
+        return refs[index] ||= {current: initial};
+      },
+      useId: () => 'preview-test',
+      useContext: () => runtime.context,
+    };
+    try {return Component(props);} finally {internals.ReactCurrentDispatcher.current = previous;}
+  }};
+}
+function elements(tree) {
+  if (!tree || typeof tree !== 'object') return [];
+  if (Array.isArray(tree)) return tree.flatMap(elements);
+  return [tree, ...elements(tree.props?.children)];
+}
+const find = (tree, predicate) => elements(tree).find(predicate);
+const child = (tree, type) => find(tree, (element) => element.type === type);
+const option = (tree, id) => find(tree, (element) => element.type === 'button' && element.key === id);
+const image = (name) => ({url: `https://cdn.shopify.com/${name}.jpg`, altText: name});
+const variants = ['Black', 'Gray', 'Sold out'].map((color, index) => ({
+  id: `gid://shopify/ProductVariant/${index + 1}`, title: color, sku: `QA-${color}`,
+  availableForSale: index !== 2, image: image(color),
+  price: {amount: String(10 + index), currencyCode: 'USD'},
+  selectedOptions: [{name: 'Color', value: color}, {name: 'Size', value: 'A & B'}],
+  quantityRule: index === 1 ? {minimum: 2, maximum: 8, increment: 2} : {minimum: 1, maximum: 5, increment: 1},
+}));
+const product = {id: 'product-1', handle: 'qa-case', title: 'QA case', featuredImage: variants[0].image,
+  priceRange: {minVariantPrice: variants[0].price}, selectedOrFirstAvailableVariant: variants[0],
+  variants: {nodes: variants, pageInfo: {hasNextPage: false}}, images: {nodes: [variants[0].image]},
+};
+const loaded = () => ({url: `${runtime.prefix}/api/collection-preview/qa-case`, result: product, error: false});
+
+for (const prefix of ['', '/jp', '/de']) {
+  test(`${prefix || 'en'}: card choice reaches one preview owner, image, URL, quantity and cart payload`, () => {
+    runtime.prefix = prefix;
+    runtime.fetchers = [];
+    runtime.checkout = {state: 'idle', data: null};
+    const provider = harness(CollectionCardsProvider);
+    runtime.context = provider.render({}).props.value;
+    const card = harness(CollectionProductCard, [true, loaded()]);
+    let tree = card.render({product});
+    option(tree, variants[1].id).props.onClick();
+    runtime.context = provider.render({}).props.value;
+    tree = card.render({product});
+    find(tree, (element) => element.props?.['aria-haspopup'] === 'dialog').props.onClick();
+    const previewProps = child(provider.render({}), CollectionQuickView).props;
+    assert.equal(previewProps.initialVariant.id, variants[1].id);
+    const preview = harness(CollectionQuickView, [loaded()]);
+    let dialog = preview.render(previewProps);
+    const galleryProps = child(dialog, PreviewGallery).props;
+    assert.deepEqual(galleryProps.images.map(({url}) => url), [variants[1].image.url, variants[0].image.url]);
+    const gallery = harness(PreviewGallery).render(galleryProps);
+    assert.equal(find(gallery, (element) => element.props?.data?.altText === 'Gray' && element.props?.sizes?.includes('400px')).props.data.url, variants[1].image.url);
+    let purchaseElement = child(dialog, PreviewPurchase);
+    assert.equal(purchaseElement.key, null, 'option changes must preserve the purchase component and fetcher');
+    const purchase = harness(PreviewPurchase);
+    let controls = purchase.render(purchaseElement.props);
+    assert.equal(option(controls, variants[1].id).props['aria-pressed'], true);
+    let quantity = find(controls, (element) => element.type === 'input' && element.props.type === 'number');
+    assert.deepEqual([quantity.props.value, quantity.props.min, quantity.props.max, quantity.props.step], [2, 2, 8, 2]);
+    const add = find(controls, (element) => element.props?.lines);
+    assert.equal(add.props.lines[0].merchandiseId, variants[1].id);
+    assert.equal(add.props.lines[0].quantity, 2);
+    assert.equal(add.props.lines[0].selectedVariant.price.amount, '11');
+    const details = new URL(galleryProps.detailsUrl, 'https://www.seineshop.com');
+    assert.equal(details.pathname, `${prefix}/products/qa-case`);
+    assert.equal(details.searchParams.get('Color'), 'Gray');
+    assert.equal(details.searchParams.get('Size'), 'A & B');
+    quantity.props.onChange({currentTarget: {value: '6'}});
+    controls = purchase.render(purchaseElement.props);
+    option(controls, variants[0].id).props.onClick();
+    dialog = preview.render(previewProps);
+    purchaseElement = child(dialog, PreviewPurchase);
+    controls = purchase.render(purchaseElement.props);
+    assert.equal(purchaseElement.key, null);
+    assert.equal(option(controls, variants[0].id).props['aria-pressed'], true);
+    assert.equal(find(controls, (element) => element.props?.lines).props.lines[0].quantity, 1);
+    assert.equal(child(dialog, PreviewGallery).props.images[0].url, variants[0].image.url);
+    assert.equal(new URL(child(dialog, PreviewGallery).props.detailsUrl, 'https://example.com').searchParams.get('Color'), 'Black');
+    previewProps.onClose();
+    runtime.context = provider.render({}).props.value;
+    tree = card.render({product});
+    find(tree, (element) => element.props?.['aria-haspopup'] === 'dialog').props.onClick();
+    const reopened = child(provider.render({}), CollectionQuickView).props;
+    assert.equal(child(harness(CollectionQuickView, [loaded()]).render(reopened), PreviewPurchase).props.variant.id, variants[1].id, 'reopening reads the current card, not the previous dialog choice');
+  });
+}
+
+test('unselected and stale choices use the real default; sold-out selection stays unavailable', () => {
+  runtime.prefix = '';
+  for (const initialVariant of [undefined, {id: 'stale-id'}]) {
+    const dialog = harness(CollectionQuickView, [loaded()]).render({product, initialVariant, onClose() {}});
+    assert.equal(child(dialog, PreviewPurchase).props.variant.id, variants[0].id);
+  }
+  const dialog = harness(CollectionQuickView, [loaded()]).render({product, initialVariant: variants[2], onClose() {}});
+  const controls = harness(PreviewPurchase).render(child(dialog, PreviewPurchase).props);
+  assert.equal(find(controls, (element) => element.props?.lines).props.disabled, true);
+});
+
+test('pending add keeps purchase identity and freezes option/quantity changes until the response', () => {
+  runtime.prefix = '';
+  const preview = harness(CollectionQuickView, [loaded()]);
+  const props = {product, initialVariant: variants[1], onClose() {}};
+  const before = child(preview.render(props), PreviewPurchase);
+  const purchase = harness(PreviewPurchase);
+  runtime.fetchers = [{state: 'submitting', formMethod: 'POST', formAction: '/cart'}];
+  let controls = purchase.render(before.props);
+  assert.equal(child(controls, 'fieldset').props.disabled, true);
+  option(controls, variants[0].id).props.onClick();
+  const during = child(preview.render(props), PreviewPurchase);
+  assert.equal(during.key, before.key);
+  assert.equal(during.props.variant.id, variants[1].id);
+  assert.equal(find(controls, (element) => element.type === 'input' && element.props.type === 'number').props.disabled, true);
+  runtime.fetchers = [{state: 'loading', formMethod: 'POST', formAction: '/cart', data: {cart: {id: 'qa-cart'}}}];
+  controls = purchase.render(during.props);
+  assert.equal(child(controls, 'fieldset').props.disabled, true);
+  runtime.fetchers = [];
+  controls = purchase.render(child(preview.render(props), PreviewPurchase).props);
+  assert.equal(child(controls, 'fieldset').props.disabled, false);
+  assert.equal(find(controls, (element) => element.props?.lines).props.lines[0].merchandiseId, variants[1].id);
+});
+
+test('purchase locking ignores unrelated fetchers and recognizes localized cart/checkout POSTs', () => {
+  for (const prefix of ['', '/jp', '/de']) {
+    runtime.prefix = prefix;
+    runtime.checkout = {state: 'idle', data: null};
+    const props = {product, variant: variants[1], onVariantChange() {}, onClose() {}};
+    const controls = harness(PreviewPurchase);
+    runtime.fetchers = [
+      {state: 'loading', formMethod: 'GET', formAction: `${prefix}/search?predictive&q=case`},
+      {state: 'loading', formMethod: 'GET', formAction: `${prefix}/collections/all`},
+      {state: 'submitting', formMethod: 'POST', formAction: `${prefix}/api/contact`},
+      {state: 'loading'},
+    ];
+    assert.equal(child(controls.render(props), 'fieldset').props.disabled, false);
+    for (const path of ['/cart', '/checkout']) {
+      runtime.fetchers = [{state: 'submitting', formMethod: 'post', formAction: `https://www.seineshop.com${prefix}${path}?index`}];
+      assert.equal(child(controls.render(props), 'fieldset').props.disabled, true);
+    }
+  }
+  runtime.prefix = '';
+  runtime.fetchers = [];
+});
+
+test('stable option buttons and actual add completion preserve one response after selection', () => {
+  runtime.prefix = '';
+  runtime.fetchers = [];
+  runtime.opened = 0;
+  let closed = 0;
+  const owner = harness(CollectionQuickView, [loaded()]);
+  const props = {product, initialVariant: variants[1], onClose() {closed++;}};
+  const purchase = harness(PreviewPurchase);
+  let purchaseElement = child(owner.render(props), PreviewPurchase);
+  let controls = purchase.render(purchaseElement.props);
+  const triggerBefore = option(controls, variants[0].id);
+  triggerBefore.props.onClick();
+  const selectedPurchase = child(owner.render(props), PreviewPurchase);
+  controls = purchase.render(selectedPurchase.props);
+  const triggerAfter = option(controls, variants[0].id);
+  // React reconciles this same unkeyed purchase and keyed button in place;
+  // keyboard DOM focus itself remains a browser acceptance responsibility.
+  assert.equal(selectedPurchase.type, purchaseElement.type);
+  assert.equal(selectedPurchase.key, purchaseElement.key);
+  assert.equal(triggerAfter.type, triggerBefore.type);
+  assert.equal(triggerAfter.key, triggerBefore.key);
+  assert.equal(triggerAfter.props['aria-pressed'], true);
+  const add = find(controls, (element) => element.props?.lines);
+  const cartForm = harness(add.type).render(add.props);
+  const response = {state: 'submitting', data: null};
+  let content = cartForm.props.children(response);
+  const completionElement = find(content, (element) => element.props?.fetcher && element.props?.onSuccess);
+  const completion = harness(completionElement.type);
+  completion.render(completionElement.props);
+  completion.flushEffects();
+  assert.equal(closed, 0);
+  response.state = 'idle';
+  response.data = {cart: {id: 'qa-cart'}, errors: []};
+  content = cartForm.props.children(response);
+  const result = find(content, (element) => element.type === completionElement.type);
+  completion.render(result.props);
+  completion.flushEffects();
+  completion.render(result.props);
+  completion.flushEffects();
+  assert.equal(closed, 1);
+  assert.equal(runtime.opened, 1);
+  response.data = {errors: [{message: 'Unavailable'}]};
+  content = cartForm.props.children(response);
+  completion.render(find(content, (element) => element.type === completionElement.type).props);
+  completion.flushEffects();
+  assert.equal(closed, 1, 'an error must not close the dialog as a success');
+  assert.ok(elements(content).some((element) => element.props?.role === 'alert'));
+});
+
+
+function enterList(key, type = 'POP', pathname = '/collections/all', existing) {
+  runtime.location = {key, pathname, search: '', hash: ''};
+  runtime.navigationType = type;
+  const provider = existing || harness(CollectionCardsProvider);
+  provider.render({});
+  provider.flushEffects();
+  runtime.context = provider.render({}).props.value;
+  return provider;
+}
+function selectCard(provider, id, item = product) {
+  const card = harness(CollectionProductCard, [true, {...loaded(), url: `${runtime.prefix}/api/collection-preview/${item.handle}`, result: item}]);
+  option(card.render({product: item}), id).props.onClick();
+  runtime.context = provider.render({}).props.value;
+}
+
+test('POP restores only the original entry/card ID, not the temporary dialog selection or new visits', () => {
+  runtime.prefix = '';
+  globalThis.window = {matchMedia: () => ({matches: false})};
+  let provider = enterList('list-original');
+  selectCard(provider, variants[1].id);
+  const other = {...product, id: 'product-2', handle: 'qa-other'};
+  selectCard(provider, variants[2].id, other);
+  let card = harness(CollectionProductCard, [true, loaded()]);
+  let tree = card.render({product});
+  find(tree, (element) => element.props?.['aria-haspopup'] === 'dialog').props.onClick();
+  const previewProps = child(provider.render({}), CollectionQuickView).props;
+  const dialog = harness(CollectionQuickView, [loaded()]);
+  const purchaseProps = child(dialog.render(previewProps), PreviewPurchase).props;
+  option(harness(PreviewPurchase).render(purchaseProps), variants[0].id).props.onClick();
+  assert.equal(child(dialog.render(previewProps), PreviewPurchase).props.variant.id, variants[0].id);
+  provider = enterList('detail-entry', 'PUSH', '/products/qa-case');
+  assert.deepEqual(runtime.context.choices, {});
+  provider = enterList('list-original');
+  assert.equal(runtime.context.choices[product.handle], variants[1].id);
+  assert.equal(runtime.context.choices[other.handle], variants[2].id);
+  card = harness(CollectionProductCard, [false, loaded()]);
+  tree = card.render({product});
+  assert.equal(option(tree, variants[1].id).props['aria-pressed'], true);
+  find(tree, (element) => element.props?.['aria-haspopup'] === 'dialog').props.onClick();
+  assert.equal(child(provider.render({}), CollectionQuickView).props.initialVariant.id, variants[1].id);
+  provider = enterList('new-visit', 'PUSH', '/collections/all', provider);
+  assert.deepEqual(runtime.context.choices, {}, 'a retained provider must also reset for a new entry');
+  enterList('list-original', 'POP', '/collections/different');
+  assert.deepEqual(runtime.context.choices, {}, 'the URL must also match');
+  enterList('list-original', 'REPLACE');
+  assert.deepEqual(runtime.context.choices, {}, 'REPLACE is not a return restoration');
+  enterList('list-original');
+  assert.equal(runtime.context.choices[product.handle], variants[1].id);
+  // A new browser window/tab has a different cache even with the same key.
+  globalThis.window = {matchMedia: () => ({matches: false})};
+  enterList('list-original');
+  assert.deepEqual(runtime.context.choices, {});
+});
+
+test('restored IDs trigger fresh loading before hover and cannot buy a different SKU while pending', async () => {
+  runtime.prefix = '';
+  globalThis.window = {matchMedia: () => ({matches: false})};
+  let provider = enterList('lazy-return');
+  selectCard(provider, variants[1].id);
+  provider = enterList('lazy-return');
+  const requested = [];
+  globalThis.fetch = async (url) => {
+    requested.push(url);
+    return {ok: true, json: async () => ({product})};
+  };
+  const card = harness(CollectionProductCard, [false, null]);
+  let tree = card.render({product});
+  assert.equal(find(tree, (element) => element.type === 'button' && element.props.type === 'submit'), undefined);
+  find(tree, (element) => element.props?.['aria-haspopup'] === 'dialog').props.onClick();
+  const props = child(provider.render({}), CollectionQuickView).props;
+  assert.equal(props.initialVariant.id, variants[1].id, 'carry the ID even without fetched variant data');
+  assert.equal(child(harness(CollectionQuickView, [null]).render(props), PreviewPurchase), undefined);
+  card.flushEffects();
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.deepEqual(requested, ['/api/collection-preview/qa-case']);
+  tree = card.render({product});
+  assert.equal(option(tree, variants[1].id).props['aria-pressed'], true);
+  const hover = find(tree, (element) => element.props?.variant?.id === variants[1].id && element.props?.product);
+  const hoverControls = harness(hover.type).render(hover.props);
+  assert.equal(find(hoverControls, (element) => element.type === 'input' && element.props.type === 'number').props.min, 2);
+  // Fresh data no longer contains Gray: both card and dialog use actual Black.
+  const current = {...product, variants: {...product.variants, nodes: [variants[0]]}};
+  tree = harness(CollectionProductCard, [false, {...loaded(), result: current}]).render({product});
+  assert.equal(option(tree, variants[0].id).props['aria-pressed'], true);
+  assert.equal(child(harness(CollectionQuickView, [{...loaded(), result: current}]).render(props), PreviewPurchase).props.variant.id, variants[0].id);
+  globalThis.fetch = previousFetch;
+});
+
+test('history and per-list caches are bounded and only store IDs; server rendering does not share choices', () => {
+  runtime.prefix = '';
+  globalThis.window = {matchMedia: () => ({matches: false})};
+  let provider = enterList('bounded-products');
+  for (let index = 0; index < 102; index++) {
+    runtime.context.chooseVariant(`qa-${index}`, variants[1].id);
+    runtime.context = provider.render({}).props.value;
+  }
+  provider = enterList('bounded-products');
+  assert.equal(Object.keys(runtime.context.choices).length, 100);
+  assert.equal(runtime.context.choices['qa-0'], undefined);
+  assert.ok(Object.values(runtime.context.choices).every((id) => id === variants[1].id));
+  for (let index = 0; index < 51; index++) {
+    provider = enterList(`bounded-entry-${index}`, 'PUSH');
+    runtime.context.chooseVariant(product.handle, variants[1].id);
+  }
+  enterList('bounded-products');
+  assert.deepEqual(runtime.context.choices, {});
+  globalThis.window = undefined;
+  const server = harness(CollectionCardsProvider);
+  runtime.context = server.render({}).props.value;
+  assert.deepEqual(runtime.context.choices, {}, 'SSR never reads a browser cache');
+  runtime.context.chooseVariant(product.handle, variants[1].id);
+  assert.deepEqual(harness(CollectionCardsProvider).render({}).props.value.choices, {}, 'another request starts empty');
+});
+after(() => {
+  globalThis[Symbol.for('collection-preview-test')] = previousRuntime;
+  globalThis.document = previousDocument;
+  globalThis.window = previousWindow;
+  globalThis.fetch = previousFetch;
 });

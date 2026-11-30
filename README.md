@@ -25,6 +25,8 @@ Start with [AGENTS.md](AGENTS.md), then read the task-specific files it lists in
 
 ## Merchandising and service navigation
 
+- Shared collection Quick View keeps the card's selected option, and uses a single option state for the preview image, price, quantity rules, cart line and localized product-detail links. Returning to the same list history entry restores its card choices using a bounded window-scoped ID cache, then loads current product data; new entries/windows stay separate. Changing an option resets quantity to that option's real minimum; it does not create pricing tiers or preparation-time promises. Regression: `node --test tests/collection-preview.test.mjs`.
+
 - `/help/payment-methods` (also `/jp/help/payment-methods` and `/de/help/payment-methods`) explains Shopify-hosted checkout, region-dependent payment options, incomplete/unclear payments and the existing contact/refund-policy paths. The help registry supplies support/menu links and the indexable sitemap source; the footer also links directly. It does not assert specific payment providers or refund timelines. Regression: `node --test tests/footer-direct-links.test.mjs tests/header-destinations.test.mjs tests/sitemaps.test.mjs`.
 
 - New Arrivals is deferred by the merchant as of 2026-11-30; future releases will use a dedicated `new-arrival` tag and collection.

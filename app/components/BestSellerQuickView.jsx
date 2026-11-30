@@ -1,6 +1,6 @@
 import {createContext, useContext, useEffect, useId, useRef, useState} from 'react';
 import {createPortal} from 'react-dom';
-import {Link, useFetcher} from 'react-router';
+import {Link, useFetcher, useFetchers, useLocation, useNavigationType} from 'react-router';
 import {CartForm, Image, Money} from '@shopify/hydrogen';
 import {addDownload, useDownloadList} from '~/lib/download-list';
 import {toggleFavorite, useWishlist} from '~/lib/wishlist';
@@ -64,17 +64,44 @@ export function CatalogIcon({name}) {
 }
 
 const CollectionCardsContext = createContext(null);
+// Browser-window scoped, IDs only: never share customer state between SSR requests.
+const cardHistory = new WeakMap();
+const MAX_CARD_HISTORY = 50;
+const MAX_CARD_CHOICES = 100;
 
 export function CollectionCardsProvider({children}) {
   const favorites = useWishlist();
   const [quickProduct, setQuickProduct] = useState(null);
+  const {key, pathname, search, hash} = useLocation();
+  const navigationType = useNavigationType();
+  const url = pathname + search + hash;
+  const [selection, setSelection] = useState(null);
+  const choices = selection?.key === key && selection.url === url ? selection.choices : {};
+  useEffect(() => {
+    const saved = cardHistory.get(window)?.get(key);
+    setSelection({key, url, choices: navigationType === 'POP' && saved?.url === url ? saved.choices : {}});
+  }, [key, url, navigationType]);
+  function chooseVariant(handle, id) {
+    const next = {...choices};
+    delete next[handle];
+    next[handle] = id;
+    if (Object.keys(next).length > MAX_CARD_CHOICES) delete next[Object.keys(next)[0]];
+    setSelection({key, url, choices: next});
+    if (typeof window === 'undefined') return;
+    let history = cardHistory.get(window);
+    if (!history) {history = new Map(); cardHistory.set(window, history);}
+    history.delete(key);
+    history.set(key, {url, choices: next});
+    if (history.size > MAX_CARD_HISTORY) history.delete(history.keys().next().value);
+  }
   return (
-    <CollectionCardsContext.Provider value={{favorites, toggleFavorite, setQuickProduct}}>
+    <CollectionCardsContext.Provider value={{favorites, toggleFavorite, setQuickProduct, choices, chooseVariant}}>
       {children}
       {quickProduct && (
         <CollectionQuickView
-          key={quickProduct.id}
-          product={quickProduct}
+          key={quickProduct.product.id}
+          product={quickProduct.product}
+          initialVariant={quickProduct.variant}
           onClose={() => setQuickProduct(null)}
         />
       )}
@@ -83,10 +110,9 @@ export function CollectionCardsProvider({children}) {
 }
 
 export function CollectionProductCard({product, loading, badge}) {
-  const {favorites, toggleFavorite, setQuickProduct} = useContext(CollectionCardsContext);
+  const {favorites, toggleFavorite, setQuickProduct, choices, chooseVariant} = useContext(CollectionCardsContext);
   const favorite = favorites?.includes(product.handle) ?? false;
   const onFavorite = () => toggleFavorite(product.handle);
-  const onPreview = () => setQuickProduct(product);
   const {t, localize} = useLocale();
   const title = t(product.title);
   const [requested, setRequested] = useState(false);
@@ -104,11 +130,14 @@ export function CollectionProductCard({product, loading, badge}) {
     observer.observe(cardRef.current);
     return () => observer.disconnect();
   }, [requested]);
-  const {result, error} = usePreviewProduct(requested ? product.handle : null);
-  const [choice, setChoice] = useState(null);
+  const choice = choices[product.handle] || null;
+  const setChoice = (id) => chooseVariant(product.handle, id);
+  // A restored ID must load fresh data even before hover/focus on desktop.
+  const {result, error} = usePreviewProduct(requested || choice ? product.handle : null);
   const variant =
     result?.variants.nodes.find(({id}) => id === choice) ||
     result?.selectedOrFirstAvailableVariant;
+  const onPreview = () => setQuickProduct({product, variant: choice ? variant || {id: choice} : null});
   const image =
     choice && variant?.image ? variant.image : product.featuredImage;
   const itemUrl = localize(`/products/${product.handle}`);
@@ -401,11 +430,19 @@ function usePreviewProduct(handle) {
   return load?.url === url ? load : {result: null, error: false};
 }
 
-function CollectionQuickView({product: card, onClose}) {
+function CollectionQuickView({product: card, initialVariant, onClose}) {
   const {t, localize} = useLocale();
   const dialog = useRef(null);
   const titleId = useId();
   const {result, error} = usePreviewProduct(card.handle);
+  // One option owner drives the gallery, details URL and purchase controls.
+  const [variantId, setVariantId] = useState(initialVariant?.id ?? null);
+  const variant = result
+    ? result.variants.nodes.find(({id}) => id === variantId) || result.selectedOrFirstAvailableVariant
+    : initialVariant;
+  const options = new URLSearchParams(
+    variant?.selectedOptions?.map(({name, value}) => [name, value]),
+  );
   useEffect(() => {
     const element = dialog.current;
     const trigger = document.activeElement;
@@ -420,7 +457,14 @@ function CollectionQuickView({product: card, onClose}) {
     };
   }, []);
   const downloadList = useDownloadList();
-  const detailsUrl = localize(`/products/${card.handle}`);
+  const itemUrl = localize(`/products/${card.handle}`);
+  const detailsUrl = options.size ? `${itemUrl}?${options}` : itemUrl;
+  const images = result?.images.nodes.length
+    ? result.images.nodes
+    : card.featuredImage ? [card.featuredImage] : [];
+  const previewImages = variant?.image
+    ? [variant.image, ...images.filter(({url}) => url !== variant.image.url)]
+    : images;
   return createPortal(
     <dialog
       ref={dialog}
@@ -441,13 +485,8 @@ function CollectionQuickView({product: card, onClose}) {
           ×
         </button>
         <PreviewGallery
-          images={
-            result?.images.nodes.length
-              ? result.images.nodes
-              : card.featuredImage
-                ? [card.featuredImage]
-                : []
-          }
+          key={variant?.id || 'default'}
+          images={previewImages}
           detailsUrl={detailsUrl}
           title={card.title}
         />
@@ -462,6 +501,8 @@ function CollectionQuickView({product: card, onClose}) {
           ) : result ? (
             <PreviewPurchase
               product={result}
+              variant={variant}
+              onVariantChange={setVariantId}
               detailsUrl={detailsUrl}
               onClose={onClose}
             />
@@ -530,17 +571,17 @@ function PreviewGallery({images, title, detailsUrl}) {
   );
 }
 
-function PreviewPurchase({product, detailsUrl, onClose}) {
-  const {t} = useLocale();
+function PreviewPurchase({product, variant, onVariantChange, detailsUrl, onClose}) {
+  const {t, localize} = useLocale();
   const {open} = useAside();
   const checkout = useFetcher();
-  const variants = product.variants.nodes;
-  const [variantId, setVariantId] = useState(
-    product.selectedOrFirstAvailableVariant?.id,
+  const fetchers = useFetchers();
+  const purchaseActions = [localize('/cart'), localize('/checkout')];
+  const busy = checkout.state !== 'idle' || fetchers.some((fetcher) =>
+    fetcher.state !== 'idle' && fetcher.formMethod?.toUpperCase() === 'POST' &&
+    purchaseActions.includes(new URL(fetcher.formAction || '/', 'https://www.seineshop.com').pathname),
   );
-  const variant =
-    variants.find(({id}) => id === variantId) ||
-    product.selectedOrFirstAvailableVariant;
+  const variants = product.variants.nodes;
   const minimum = variant?.quantityRule?.minimum ?? 1;
   const maximum = Math.min(9999, variant?.quantityRule?.maximum ?? 9999);
   const increment = variant?.quantityRule?.increment ?? 1;
@@ -550,7 +591,7 @@ function PreviewPurchase({product, detailsUrl, onClose}) {
     Number(quantity) >= minimum &&
     Number(quantity) <= maximum &&
     (Number(quantity) - minimum) % increment === 0;
-  const disabled = !variant?.availableForSale || !valid;
+  const disabled = !variant?.availableForSale || !valid || busy;
   return (
     <>
       <div className="collection-card-preview-meta">
@@ -571,15 +612,16 @@ function PreviewPurchase({product, detailsUrl, onClose}) {
         </div>
       )}
       {variants.length > 1 && (
-        <fieldset className="collection-card-preview-options">
+        <fieldset className="collection-card-preview-options" disabled={busy}>
           <legend>{t('Options')}</legend>
           {variants.map((choice) => (
             <button
               type="button"
               key={choice.id}
-              aria-pressed={choice.id === variantId}
+              aria-pressed={choice.id === variant?.id}
               onClick={() => {
-                setVariantId(choice.id);
+                if (busy) return;
+                onVariantChange(choice.id);
                 setQuantity(choice.quantityRule?.minimum ?? 1);
               }}
             >
@@ -604,7 +646,7 @@ function PreviewPurchase({product, detailsUrl, onClose}) {
         <button
           type="button"
           aria-label={t('Decrease quantity')}
-          disabled={!valid || Number(quantity) - increment < minimum}
+          disabled={busy || !valid || Number(quantity) - increment < minimum}
           onClick={() => setQuantity(Number(quantity) - increment)}
         >
           −
@@ -617,12 +659,13 @@ function PreviewPurchase({product, detailsUrl, onClose}) {
           max={maximum}
           step={increment}
           value={quantity}
+          disabled={busy}
           onChange={(event) => setQuantity(event.currentTarget.value)}
         />
         <button
           type="button"
           aria-label={t('Increase quantity')}
-          disabled={!valid || Number(quantity) + increment > maximum}
+          disabled={busy || !valid || Number(quantity) + increment > maximum}
           onClick={() => setQuantity(Number(quantity) + increment)}
         >
           +
