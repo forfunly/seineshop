@@ -16,42 +16,60 @@ const checklist = [
 
 // Catalog photos for the exact SKUs in the article’s first-order worksheet.
 const worksheetCases = [
-  ['6601223322A', 'Clear TPU case', 'Transparent phone case', '1793294789'],
+  [
+    '6601223322A',
+    'Clear TPU case',
+    'Transparent phone case',
+    '1793294789',
+    'for-iphone-18-pro-max-17-pro-max-case-anti-fingerprint-crystal-clear-tpu-phone-cover-transparent-6601223322a',
+  ],
   [
     '6601232510A',
     'Magnetic kickstand case',
     'Orange case with a kickstand and sliding camera cover',
     '1793294574',
+    'for-iphone-18-pro-max-17-pro-max-case-magnetic-kickstand-sliding-camera-cover-shockproof-pc-tpu-phone-shell-orange-6601232510a',
   ],
   [
     '6601244825A',
     'KZDOO Iceguard magnetic case',
     'Clear KZDOO Iceguard case with a magnetic ring',
     '1793294568',
+    'kzdoo-iceguard-series-case-for-iphone-18-pro-max-17-pro-max-magnetic-anti-yellowing-ai-button-pc-tpu-back-cover-clear-6601244825a',
   ],
 ];
 
 function WorksheetGallery() {
+  const {localize, t} = useLocale();
   return (
-    <div className="wholesale-gallery">
-      {worksheetCases.map(([sku, label, alt, version]) => (
-        <figure key={sku}>
-          <Image
-            data={{
-              url: `https://cdn.shopify.com/s/files/1/0850/2830/7203/files/400x400_${sku}.webp?v=${version}`,
-              width: 400,
-              height: 400,
-            }}
-            alt={alt}
-            sizes="(max-width: 520px) 90px, (max-width: 820px) 28vw, 240px"
-            loading="lazy"
-          />
-          <figcaption>
-            <strong>{label}</strong>
-            <span>SKU {sku}</span>
-          </figcaption>
-        </figure>
-      ))}
+    <div className="wholesale-product-examples">
+      <div className="wholesale-gallery">
+        {worksheetCases.map(([sku, label, alt, version, handle]) => (
+          <figure key={sku}>
+            <Image
+              data={{
+                url: `https://cdn.shopify.com/s/files/1/0850/2830/7203/files/400x400_${sku}.webp?v=${version}`,
+                width: 400,
+                height: 400,
+              }}
+              alt={alt}
+              sizes="(max-width: 520px) 90px, (max-width: 820px) 28vw, 240px"
+              loading="lazy"
+            />
+            <figcaption>
+              <strong>
+                <Link to={localize(`/products/${handle}`)}>{label}</Link>
+              </strong>
+              <span>SKU {sku}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <p>
+        <Link to={localize('/collections/iphone-18-pro-max')}>
+          {t('Browse the iPhone 18 Pro Max collection')}
+        </Link>
+      </p>
     </div>
   );
 }
@@ -148,6 +166,11 @@ export default function ShopifyBlogArticle() {
               />
             </>
           )}
+          <aside className="wholesale-next-step">
+            <Link to={localize('/wholesale')}>
+              {t('Wholesale Mobile Accessories')}
+            </Link>
+          </aside>
         </div>
       </div>
     </article>

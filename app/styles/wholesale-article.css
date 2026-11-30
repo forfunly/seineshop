@@ -197,3 +197,14 @@
     align-items: center;
   }
 }
+
+.wholesale-body :is(.wholesale-product-examples, .wholesale-next-step) a {
+  text-decoration: underline;
+}
+.wholesale-next-step {
+  margin-top: 24px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: #eaf5e9;
+  font-weight: 700;
+}

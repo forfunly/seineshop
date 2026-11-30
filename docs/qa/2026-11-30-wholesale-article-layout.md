@@ -6,3 +6,4 @@
 - No Git push, Shopify content write or production deployment.
 
 - Added three existing Shopify catalog photos immediately under the order-sheet heading, each labeled with the exact SKU in the table. Verified image loading and no page overflow at 1440px and 390px.
+- Added five in-body links: three exact SKU pages, the iPhone 18 Pro Max collection, and the wholesale landing page. All five returned HTTP 200 in local preview; Japanese-prefixed links rendered correctly. Six focused blog tests and the Hydrogen build passed.
