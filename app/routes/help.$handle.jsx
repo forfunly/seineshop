@@ -3,6 +3,7 @@ import {Link, useLoaderData, useSearchParams} from 'react-router';
 import {helpPage, supportLinks} from '~/data/header-destinations';
 import {useLocale} from '~/lib/i18n';
 import {contactTopics, initialContactTopic, validateContact} from '~/lib/contact';
+import {usePolicyReturnFocus} from '~/lib/use-policy-return-focus';
 
 const EMAIL = 'hello@seineshop.com';
 export const faqTopics = ['Account & Registration', 'Products & Service', 'Your Orders', 'Shipping & Delivery', 'Returns & Refunds', 'Payment, Pricing & Promotions'];
@@ -128,6 +129,7 @@ function Contact({initialTopic} = {}) {
 
 function FAQ() {
   const {t, localize} = useLocale();
+  const {policyFocusRef, rememberPolicyFocus} = usePolicyReturnFocus();
   const [searchParams, setSearchParams] = useSearchParams();
   const term = searchParams.get('q') || '';
   const topicKeys = ['account', 'products', 'orders', 'shipping', 'returns', 'payment'];
@@ -144,10 +146,10 @@ function FAQ() {
   const visible = questions.filter(([key, question, answer]) => (topic === null || key === topic) && [t(question), t(answer), t(faqTopics[key])].some((text) => text.toLowerCase().includes(term.trim().toLowerCase())));
   return <>
     <div className="help-faq-search"><h2>{t('Hi, how can we help you?')}</h2><label>{t('Search FAQs')}<input type="search" value={term} onChange={(event) => setTerm(event.target.value)} /></label></div>
-    <div className="help-faq-grid">
+    <div className="help-faq-grid" ref={policyFocusRef}>
       <section><h2>{t('Frequently Asked Questions')}</h2>
         {!visible.length && <p role="status">{t('No answers found. Try a different search.')}</p>}
-        {visible.map(([, question, answer, path, label]) => <details key={question}><summary>{t(question)}</summary><p>{t(answer)}</p><Link to={localize(path)}>{t(label)} →</Link></details>)}
+        {visible.map(([, question, answer, path, label]) => <details key={question}><summary>{t(question)}</summary><p>{t(answer)}</p><Link to={localize(path)} data-policy-return-focus={path.startsWith('/policies/') ? path : undefined} onClick={rememberPolicyFocus}>{t(label)} →</Link></details>)}
       </section>
       <aside><h2>{t('All FAQ topics')}</h2>
         <button type="button" aria-pressed={topic === null} onClick={() => setTopic(null)}>{t('All topics')}</button>

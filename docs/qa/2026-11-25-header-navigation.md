@@ -445,3 +445,18 @@ SEO：新增可索引静态页面入口为 `/help/contact`、`/help/faq`、`/hel
 - 用户对上轮“推送origin/main，不含新品”的询问明确批注“是”，并要求继续目标。本次批准仅推送已说明的配送、FAQ、联系、批发及退款入口，不包含生产部署。
 - 准备提交前将新品专属源码、生成类型及测试恢复到HEAD基线；共享sitemap仅保留wholesale注册及帮助/政策测试。原始差异完整保存在`.cache/support-nav-push-2026-11-30/`和此前Git stash，未删除资料。并行QA及图片不暂存。
 - 精确候选新鲜239/239测试、lint0错误/2既有警告、codegen、build、集合筛选、构建来源审计通过；日志归同缓存目录。现有Blog翻译重复键警告保留，不改变博客内容。GitHub HTTPS连接超时，正在核验远程，尚不声称push成功。
+
+### 日德手机补验与下一项修复（2026-11-30）
+
+- 独立验收只看浏览器，390px日语`/jp`与德语`/de`：页脚配送 → 说明 → 政策 → 返回、联系 → 站内表单、Why Choose Us → Wholesale均各2/2。十个页面样本scrollWidth均390px，无横向溢出。链接3px实线焦点框和Enter打开各2/2；返回焦点恢复仍1/2（落body）。未验证完整Tab序、投递或生产。仅关闭自建5/6，初始1–4保留。
+- 上批精确16文件已本地提交`7fadad2`，授权推送保持有效。HTTPS fetch先超时，受限重试curl28，无远程核验或push成功证据。暂不执行部署。
+- 下一项局部修复：仅在浏览器POP返回到support/FAQ对应历史项时恢复原政策链接焦点；FAQ按需要恢复已展开问题。普通进入页面不抢焦点，不扩大到全站架构。沿用app/lib hooks及现有路由，测试放tests/，URL与sitemap不变，验证后独立浏览器复测。
+
+- 推送执行记录：用户授权范围内普通`git push origin 7fadad2:refs/heads/main`限定25秒仍超时，无成功确认；远程读回也超时，故状态为“上传未确认”，不冒充成功。API只读403限流，SSH严格主机校验失败，不关闭安全校验、不改known_hosts、不改凭据/系统代理或远程URL。
+
+- 返回焦点续改工程结果：新增共用`app/lib/use-policy-return-focus.js`，仅在POP回到记录的精确历史项恢复，最近50项以内、仅内存保存，无客户资料或持久存储。FAQ先展开详情再聚焦；保留用户已设置焦点，修饰键/新标签/取消点击不记录。新增`tests/policy-return-focus.test.mjs`覆盖历史项隔离、普通进入、取消、展开、用户焦点、Strict Mode清理。249/249全量测试、codegen、build、lint0错2既有警告、构建来源审计通过，实际浏览器复测待回报。该续改未提交或push，不夹入已授权的7fadad2。URL/sitemap不变。
+
+- 独立焦点复测（仅浏览器）最终各2/2：英语support Enter进入政策后返回原链接焦点及3px焦点框；英语FAQ分类、两条列表、展开态和链接焦点全保留；普通直入support/FAQ不抢焦点；日语390px代表返回恢复且普通进入不抢焦点。自建7–9已关闭。未宣称全Tab序或生产通过。
+- 独立搜索抽样：英语phone case → Apple Accessories → Apply filters → 566结果 → 真实详情SKU101130334A/USD4.42 → 返回保留词/分类/结果数，2/2。无结果zzqv3078nomatch反馈明确，但原空态仅Clear filters且无筛选时无效，1/2。对照公开站的改词建议及RFQ，不复制尚未提供的采购服务。已局部新增同语言Browse collections及Contact Us，保留有实际筛选时的Clear filters，浏览器复测中。无新URL，搜索noindex及sitemap排除不变。
+
+- 焦点+搜索空态最终源码工程复验：249/249测试、lint0错2既有警告、codegen/build、集合筛选、构建来源审计和diff检查通过；三语真实无结果SSR均200、显示同语言分类/联系href，没有空态内无效Clear filters。独立浏览器点击复验另记。新品候选仍完整保存在此前stash及缓存，不导入本轮构建或提交。

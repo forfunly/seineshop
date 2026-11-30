@@ -28,7 +28,7 @@ Start with [AGENTS.md](AGENTS.md), then read the task-specific files it lists in
 - New Arrivals is deferred by the merchant as of 2026-11-30; future releases will use a dedicated `new-arrival` tag and collection.
 - `/wholesale` links to the general wholesale inquiry form and to product browsing for SKU-specific quotes. The footer refund link opens the existing store policy, with a temporary help fallback only when the Storefront API explicitly reports no refund policy.
 
-配送与帮助导航复用 `/support`：配送政策、包裹追踪、退款正文及现有帮助页面提供直接链接；页脚联系入口指向站内表单，品牌栏保留邮箱。对应渲染回归见 `tests/footer-direct-links.test.mjs`，sitemap 资格见 `tests/sitemaps.test.mjs`。
+配送与帮助导航复用 `/support`：配送政策、包裹追踪、退款正文及现有帮助页面提供直接链接；页脚联系入口指向站内表单，品牌栏保留邮箱。对应渲染回归见 `tests/footer-direct-links.test.mjs`，sitemap 资格见 `tests/sitemaps.test.mjs`。 Support/FAQ 的政策链接通过 `usePolicyReturnFocus` 在返回原历史项时恢复焦点及问答展开态；普通进入不抢焦点。回归见 `tests/policy-return-focus.test.mjs`。 搜索无结果时提供同语言分类浏览与站内联系入口，空态内仅在存在筛选条件时提供清除筛选。
 
 ## Checks
 
