@@ -618,3 +618,64 @@ SEO：新增可索引静态页面入口为 `/help/contact`、`/help/faq`、`/hel
 - 独立最后13:47–13:51新空会话德语首页→wishlist空态，Tab/Enter回首页再Back，两站原继续浏览按钮均重新获焦且可见主题焦点框，焦点任务2/2。本站390/390且文本完整；竞品设390但实际布局1025，可靠移动对照未验。自建64/66已关。实测竞品德语按钮INSPIRIEREN LASSEN，随后本机翻译由意译INSPIRATION FINDEN精确对齐并同步回归预期，不改落点或焦点逻辑。
 
 - 德语入口最终措辞调整后，再次完整335/335（.cache/cart-product-wishlist-approved-final-tests-2026-12-01.log）、lint零错误/两旧warning、codegen/build、筛选/来源/diff通过；没有把文件名中的approved当用户新授权。仍需本批push与Production单独明确同意，规格级收藏跨模块方案另待确认。
+
+### 搜索辅助与图片工具本轮调查（2026-12-01）
+
+- 恢复后fetch读回origin/main=b91448a、HEAD=2fcc21b，领先1无远程新增；上一候选及规格级收藏方案均无新批准，未push/部署/改存储。三份并行QA及两图保留。
+- 实现侧只读地图：页头250ms联想/term+scope新鲜度；图搜每批60主图、本地颜色边缘比较并手动续扫，文件只内存交接；downloads每页100图、商品handle级列表、逐张CDN blob下载。没有以代码能力边界代替竞品缺口证据。
+- 主线程现有受影响18/18单测通过（header-destinations、search-product-cards、site-seo-render）；visual算法测试实际归header-destinations，无独立visual-search.test.mjs，不假设不存在的命令/覆盖。日志.cache/search-download-baseline-tests-2026-12-01.log。
+- 三语真实HTTP搜索探针均200且标题商品计数非零：wireless charger 230、德语Kabelloses Ladegerät 77、日语ワイヤレス充電器145。探针仅说明这些字词有结果，不代表UI热词实际落点/召回质量或全部翻译已验；不凭正则类名次数冒充商品数。证据.cache/search-language-readonly-probes-2026-12-01.json。黑盒新鲜双站还在进行。
+
+
+- 图片loader新回归16项真实route加载+mock Storefront已复核；主线程全量351/351、lint零错误两旧警告、diff通过，日志.cache/image-tools-review-all-tests-2026-12-01.log及image-tools-review-lint-2026-12-01.log。不覆盖真实识图/CDN下载/浏览器。已安装Hydrogen2026.4.7 development/index.js 1987–1998/2214–2218确认HTTP200的GraphQL errors可resolve成{...data,errors}；两个loader仅catch抛异常，现状测试非推荐行为。null collection无errors不当异常，生产发生未证实，未改源码。
+
+### 图片/搜索新鲜黑盒与局部纠偏（2026-12-01）
+
+- 独立13:54–14:08：首页热门/联想入口双方存在2；竞品phone→Matching Keywords→phone charms地址/search?keywords=phone+charms，正文未验；本站phone联想项点后未等完成就返回，不作为失败。两站zzqv20261201nomatch稳定0结果；竞品空态内采购RFQ，本站Contact Us实点到/help/contact站内表单，行为1，不把通用联系代称采购服务；Browse collections本轮未点。
+- 相机：竞品首页弹层有拖放及Paste image URL；本站只有文件入口，URL输入0、整体入口1；未上传/识图。本站Esc一次未关闭、Close可关闭回焦点，仅一次观察。Images Download List竞品账户菜单→/login?from=/user/download，登录后未验；本站→/downloads设备本地页面，策略不同1而非功能缺失。
+- 详情下载：竞品WEST BIKING Black SKU6341000095A（/details/west-biking-kids-bike-helmet-with-magnetic-goggles-detachable-visor-17-vents-pc-eps-for-mountain-road-cycling-black-sku6341000095a.html）图库旁及More Images有Download Images，实点提示登录。本站/products/b-20a-3-in-1-foldable-wireless-charging-station?Color=Black→#product-photos无下载衔接，1；另到/downloads手填同handle可出两图，点Download image 1一次显示Image download started.，仅启动反馈可用，落盘/文件名/竞品下载未验。未保存删除列表、登录、提交、加购。
+- 德语390px：竞品/de/→m.tvcmall.com/de/搜索输入进入/de/search/input；本站/de/原页展开，打开策略1。两站同无结果词均达搜索，本站引导英文、四热门词英文1；移动分类/联系只见目标未点。最终两站390/390无溢出2，仅最终搜索页。自建67/68/69清理，初始页保留，浏览器交还。
+- 主线程使用实际当前清单，初始1/3/4/6/17及其他任务45/46全部保留，新建隔离47。专用Chrome for Testing固定资料/9226已核对，启动器复用。修改前后本机德语原生相机各一次实点Escape均关闭并回Bildersuche；未复现黑盒单次异常，不盲改全局键盘处理。新增真实GlobalSearch组件回归确认不阻止原生cancel、打开/Close/回焦点及三语推荐词URL。文案回归先3失败，补六个messages键后7/7；未改GlobalSearch源码。
+- 主线程重新加载后德语推荐词/参数均真实译文；390px德语同无结果词引导已德语，页面390/390。保留开发nonce警告，不宣称控制台全绿；详情下载修复及独立后续复验仍进行中。未发布，不更新线上状态。
+
+- 实现侧已补图库旁和More images两处同语言Download Images→/downloads?handle=当前真实商品；URLSearchParams编码，原生链接无点击写入/自动下载，购买规格不变；复用原pdp-service-links，无新增样式或查询。tests/product-image-download.test.mjs先5/5失败后5/5通过，三语/两商品两规格/编码/无副作用覆盖。官方Toolkit固定2026-04仅Analytics.ProductView验证成功，其余非Shopify组件未验证，不称全项目类型通过；结果.cache/product-image-download-toolkit-2026-12-01.json。
+- 主线程最终完整363/363、lint零错误两旧警告、codegen/build、集合筛选/构建来源审计及diff通过；.cache/image-search-download-final-{tests,lint,codegen,build,filters,source}-2026-12-01.log。推荐词真实HTTP8项均200/UTF-8且实际h1非零；日语分别1000/145/1000/138、德语1000/77/1000/102，1000是搜索返回的上限标签不代表目录精确总数。证据.cache/search-localized-terms-review-2026-12-01.json。浏览器独立新鲜复测仍进行，不以自动测试代替交互1:1。
+- 主线程自建47已关闭；其他任务1/3/4/6/17/45/46保留，不退出其使用中的专用浏览器。下一轮黑盒独占重新盘点，不按旧编号清理。当前未push或部署。
+
+- HTTP复核.cache/image-search-download-final-http-2026-12-01.json：三语产品/下载/搜索九地址200、UTF-8、自指规范canonical及开发noindex；下载另private,no-store，详情各两个当前handle下载链接。开发sitemap空索引200；生产当前/sitemap.xml200。首次误猜/sitemaps/<lang>/pages.xml得到404，仅是探针路径错误，不据此判线上故障；随后从实际index解析得到/sitemap.{en,ja,de}.pages-1.xml，三者200/UTF-8、各15地址且无downloads，证据.cache/image-search-download-real-sitemaps-2026-12-01.json。新候选未上线，不宣称正式详情入口已变。sitemap生成源与索引资格未变，未伪造lastmod。
+- 构建exit0仍显示既有React Router v8 future提示及Hydrogen bundle-analyzer对Rolldown的插件告警；未隐藏或绕过，不称全无警告。
+
+
+### 本轮独立最终局部复验（2026-12-01，14:27–14:34）
+
+- 重新从两站首页发现：竞品WEST BIKING Black SKU6341000095A图库/More Images有Download Images，本次点后短暂加载仍详情，未捕获明确反馈，不沿用旧登录提示，完整流程未验。本站首页→B-20A Black SKU6630000794A，两区域均有Download Images，实点/downloads?handle=b-20a-3-in-1-foldable-wireless-charging-station正文自动出现对应标题/两图/保存及逐图下载操作，无需手填；Back稳定后原黑色SKU正确。入口存在及本站子流程2/2，不当作双站完整下载等价；未下载/保存。桌面无横溢。
+- 德语移动：竞品/de/→m站首页→/de/search/input，点a55 tpu→/de/list/a55-tpu.html，正文673条和真实商品；Back回输入页、焦点搜索框且新增近期词，再Back首页。本站/de/首页原地展开，四推荐词已德语；实点iPhone-Hülle→/de/search?q=iPhone-H%C3%BClle，正文1000上限标签/德语引导及真实商品，Back稳定后首页。推荐词导航正文2；打开/返回策略各1，不隐去独立输入页与近期搜索缺口。两站最终页/返回首页390/390，溢出2。未确认本站推荐词返回焦点。
+- 未追加英语相机Esc、不上传/登录/下载/加购/表单。无持续开发资源500；竞品首次移动配置超时后成功再验。自建74/75/76已关，原有及其他任务页保留，浏览器交还。
+
+### 当前待授权发布清单（2026-12-01）
+
+- 原本地提交2fcc21b及本轮详情图片入口/搜索翻译候选均未获新push或Production授权。下面仅列待核对文件范围，不代表已经批准；目标origin/main，推送与Production分别确认。原并行三份QA及两历史图片不在范围。
+- 本轮候选10文件，按下列清单与原20文件合并共23个不同文件。发布前仍按最终候选重新核对远程和实际diff，不将此清单当未来授权。
+- `README.md`
+- `RELEASE-NOTES.md`
+- `app/components/BestSellerQuickView.jsx`
+- `app/components/CartMain.jsx`
+- `app/components/Header.jsx`
+- `app/components/ProductWishlistButton.jsx`
+- `app/lib/use-policy-return-focus.js`
+- `app/locales/messages.json`
+- `app/routes/products.$handle.jsx`
+- `app/routes/wishlist.jsx`
+- `app/styles/brand.css`
+- `docs/plans/2026-11-25-collection-navigation.md`
+- `docs/project-state.md`
+- `docs/qa/2026-11-25-header-navigation.md`
+- `scripts/audit-parent-collection-members.mjs`
+- `tests/cart-navigation.test.mjs`
+- `tests/collection-preview.test.mjs`
+- `tests/global-search-dialog.test.mjs`
+- `tests/image-tools.test.mjs`
+- `tests/parent-collection-members.test.mjs`
+- `tests/policy-return-focus.test.mjs`
+- `tests/product-image-download.test.mjs`
+- `tests/product-wishlist.test.mjs`

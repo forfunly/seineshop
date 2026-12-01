@@ -34,6 +34,9 @@ Start with [AGENTS.md](AGENTS.md), then read the task-specific files it lists in
 
 配送与帮助导航复用 `/support`：配送政策、包裹追踪、退款正文及现有帮助页面提供直接链接；页脚联系入口指向站内表单，品牌栏保留邮箱。对应渲染回归见 `tests/footer-direct-links.test.mjs`，sitemap 资格见 `tests/sitemaps.test.mjs`。 Support/FAQ 的政策链接通过 `usePolicyReturnFocus` 在返回原历史项时恢复焦点及问答展开态；普通进入不抢焦点。回归见 `tests/policy-return-focus.test.mjs`。 搜索无结果时提供同语言分类浏览与站内联系入口，空态内仅在存在筛选条件时提供清除筛选。
 
+- Product gallery and More images expose `Download Images` links to the current product in the same-language `/downloads?handle=...` page. Navigation does not save a list entry or start a file download. Regression: `node --test tests/product-image-download.test.mjs`.
+- Search quick terms and search-page guidance use the existing Japanese/German translations; visible terms match the actual query parameters. `tests/global-search-dialog.test.mjs` covers the real search component's modal wiring, native Escape default and translated destinations; it does not replace browser focus/keyboard checks. `tests/image-tools.test.mjs` covers actual route loaders with mocked Storefront data and the installed schema, not image-recognition quality or completed downloads.
+
 ## Checks
 
 ```sh

@@ -4095,6 +4095,30 @@
     "ja": "商品を検索",
     "de": "Produkte suchen"
   },
+  "iPhone case": {
+    "ja": "iPhoneケース",
+    "de": "iPhone-Hülle"
+  },
+  "wireless charger": {
+    "ja": "ワイヤレス充電器",
+    "de": "Kabelloses Ladegerät"
+  },
+  "screen protector": {
+    "ja": "画面保護フィルム",
+    "de": "Displayschutzfolie"
+  },
+  "USB cable": {
+    "ja": "USBケーブル",
+    "de": "USB-Kabel"
+  },
+  "Find the right accessory. Refine by category, availability and price.": {
+    "ja": "ぴったりのアクセサリーを見つけましょう。カテゴリー、在庫状況、価格で絞り込めます。",
+    "de": "Finden Sie das passende Zubehör. Filtern Sie nach Kategorie, Verfügbarkeit und Preis."
+  },
+  "Download Images": {
+    "ja": "画像をダウンロード",
+    "de": "Bilder herunterladen"
+  },
   "Hot Search:": {
     "ja": "注目の検索：",
     "de": "Beliebte Suchanfragen:"
