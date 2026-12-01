@@ -555,3 +555,66 @@ SEO：新增可索引静态页面入口为 `/help/contact`、`/help/faq`、`/hel
 - 本站390×844德语：标题已德语，卡Black→Enter预览→Light Purple→/de详情→Back恢复Black；搜索/预览/详情均390/390无页面横溢出，Esc回Schnellansicht按钮且可Enter重开。竞品移动搜索→详情→Back同宽通过；竞品完整移动选色/预览、日语及完整Tab顺序本轮未测，不计双站全覆盖。
 - 唯一一次本机加购：原车碳纤纹Black1/USD3.08；新增YIKATU Black SKU6601161776B 1件/USD2.83，抽屉两行各1件/小计USD5.91，差额+1/+USD2.83。未结账付款、未删除测试车。商品名/部分颜色英文两站均有，不据此判本站独有缺口。
 - 黑盒自建页和弹出页已关闭，初始其他任务页保留。该轮未读取源码/项目文件/测试结果；结果仅本机候选，不代替发布后复验。父级真实商品聚合仍未完成，目标继续；新品暂停。
+
+## 父级成员审计与购物车新一轮（2026-12-01，进行中）
+
+- 上轮b91448a已本地提交14文件，用户尚未批准本批push/部署；本次仅继续独立任务，不将目标自动续跑视为发布授权。首次fetch出现HTTPS低速超时，保留已有提交与三份并行QA/历史图，重试只读获取，不盲目合并或覆盖。
+- 正准备公开Storefront2026-04只读成员审计脚本；完整遍历已确认发布系列、按真实Product.id汇总并集/交集与候选证据，不使用search截断结果，不写后台。工具输出仅.cache，不作为已确认正式父类成员。
+- 主线程仅检查.env中变量名称，当前未发现可直接调用的Admin凭据变量；未输出值、改.env、寻找/轮换其他token。该结果不说明全机或后台无管理凭据，也不能代替Admin只读确认父集合是否存在/发布。待工具形成准确范围后再决定必要的本人后台检查。
+
+### 本轮授权、只读成员结果与新鲜黑盒（2026-12-01）
+
+- 用户允许推送并部署既有b91448a；执行结果待读回，不夹带新工具。发布前306/306（含25工具单测）、lint零错误两旧警告、codegen/build、筛选/构建来源审计/diff通过。
+- 主线程读回.cache/parent-collection-members/audit-2026-12-01T04-52-50-894Z.json，complete=true；四系列iphone-duo 932/4页、18 Pro Max 2429/10页、18 Pro 2274/10页、18 79/1页。5714条成员，Product.id并集5686，Max与Pro交集25，Pro与18交集3，其余0。父handle公开不可读，category_group/compatible_models为ACCESS_DENIED，不当作不存在，不代表全部Apple归属审核；未写后台。工具固定端点、禁止mutation/重定向、完整分页与失败标记、忽略输出目录、官方schema测试已复核。
+- 独立黑盒重新对比两站：本站悬浮迷你车Black YIKATU行点入Color=Green且正文Green，P1/1分；完整/cart和德语移动抽屉该行均Black正确。桌面悬浮View cart可到/cart，但点击图标抽屉及390px德语抽屉缺完整车入口，P2/1分。德语车页和抽屉配送税费提示英文，P2/1分。两站390px内容宽同为390。
+- 本机原车两行各1/共USD5.91，未加购；竞品唯一新增Red Pixel钱包壳SKU660143498D 1/USD1.93，完整车读回；不结账付款删车。卡→预览→详情规格正确，但竞品新标签/本站同标签仍未对齐，不把样本任务等价2分当作打开策略1:1。数量/优惠/结账/移动卡完整链及全程键盘未测。
+- 黑盒已交还浏览器并清理自己的页；重连后标签ID重新编号，主线程重新盘点现存1/3/4/6/17，均视为其他任务页，不按旧ID操作或清理。
+
+### 搜索卡与分类候选正式发布（2026-12-01）
+
+- 普通push b91448ac77d67cbc62465f39e077de1fd0b8cc10成功，fetch读回origin/main同完整哈希；网络首次Empty reply/悬停后先核对远程仍旧提交，再仅命令级HTTP1.1/postBuffer重试，不改全局Git。
+- 官方CLI Production/production/main已明确，非交互首次无法prompt未发布；TTY用户既有授权确认后，构建上传、完成及routable验证成功exit0。地址https://01m8qztcgznpkvs9r6fd29ekxt-d7e83d6aec4307f1a21e.myshopify.dev；未改env/凭据/CI/CD/商品/渠道，--force仅允许已核对非构建文档/工具差异，app/public与批准HEAD一致。Ready/Current后台独立编号未读回。
+- 生产HTTP及浏览器复验进行中，后续购物车四项局部修复另行开发，不在本次部署内。
+
+- 生产HTTP读回：英/日/德搜索及Apple/iPhone父类、18 Pro Max代表页全部200且HTML charset=utf-8，canonical同语言；搜索/空父类noindex，真实系列index。robots/llms/sitemap及三语collections分片200、charset=utf-8；空父类排除、真实系列在图。另抽查en blog-collections分片200，不把其当商品集合验证。原始证据.cache/search-category-approved-production-probes-2026-12-01.json；浏览器文本显示及交互仍由独立侧复验。
+
+### 购物车及预览详情本机候选（2026-12-01，未发布）
+
+- 实现侧最小修复Header迷你车使用实际selectedOptions生成详情地址；CartMain抽屉增加同语言View cart并关闭抽屉；配送税费独立句子补日德翻译；Quick View三个详情出口新标签并保留规格/追踪。普通卡/车行主链接不变，未扩大查询，不改交易或后台数据。
+- 实现先运行新回归，旧代码复现9失败；修复后相关56/56。主线程复核代码、实际渲染测试及红绿日志，重新运行完整316/316、lint0错误两旧警告、codegen/build、筛选/构建来源审计及diff全部通过。日志.cache/cart-navigation-final-*-2026-12-01.log。
+- 初次Toolkit默认resolved2026-10不匹配项目，不能据此判断兼容；已要求固定2026-04再次与HEAD基线对照，不绕过检查。独立黑盒继续正式生产及本机分别验证，当前不先声称交互验收完成。
+
+- Toolkit固定2026-04重新6份对照，均resolvedVersion=2026-04；Header当前/HEAD通过；CartMain两版均TS2488 unknown不可迭代，QuickView两版均TS2322 unknown→Key，诊断一致且无新增。不把基线诊断当独立全项目类型检查通过；初次错误版本结果仅保留历史，不用于验收。
+
+### 生产发布后独立黑盒与候选复验（2026-12-01）
+
+- 英语从两站首页搜索phone case：生产Green→Black卡、预览Light Purple，详情SKU6601161776C/USD2.83正确，竞品Red卡/Black预览→660143498E/USD1.93对应，规格链2/2；打开策略生产同标签/竞品新标签1/2。生产Back后恢复原卡Black B、重开也是B，与预览临时C分开。
+- 生产Apple→iPhone路径存在但0商品，竞品有商品1/2。生产日语390px Black预览→详情B→Back保留Black，三页宽390；部分商品/规格英文，1/2。德语结果390px无溢出，完整德语预览返回未验。
+- 生产原车透明壳1/USD1.48，唯一新增YIKATU Light Purple C1/USD2.83，抽屉两件各1总USD4.31；不结账付款删车。浏览器robots/llms可读，日语商品sitemap可见jp产品地址；该ASCII样本不能替代非ASCII显示。主线程已另读回HTTP charset=utf-8，非ASCII文本显示完整性仍不称全验。
+- 本机新候选预览详情真实新标签Green SKU6601161776A，竞品同批Blue也新标签，2/2。日德抽屉→完整车同语言，390/390无溢出；Secure checkout by Shopify仍英文。车图标本站先抽屉而竞品直接完整车，1/2，不因链可达而算等价。迷你车行→精确规格本批未验；原车两黑款各1总USD5.91，未加购。
+- 收藏空态竞品GET INSPIRED→首页，本站Browse collections→目录1/2。竞品详情有Add to Wishlist；本站橙壳样本未见商品级收藏0/2，不能扩称所有详情。Recently viewed/Compare未发现可操作入口，未验证。
+- 黑盒自建44–55已关，初始及归属不明29–32/43保留；已交还。下一轮重新双站商品详情及车链，不读项目文件/实现提示；采用实际当前标签清单，不信旧编号。
+
+- 继续纠偏：页头cart图标不再preventDefault打开抽屉，保留hover迷你车和cart_viewed；加购成功抽屉路径不改。收藏空态改GET INSPIRED到同语言首页，补独立Secure checkout翻译；先红8失败，修复后相关64/64，官方Toolkit固定2026-04的Header/Wishlist均通过。详情收藏仅只读定位，目前未接现有handle级设备存储，等待新鲜位置/交互证据后局部补齐，不承诺跨设备。
+
+- 进一步纠偏后主线程新鲜完整324/324、lint零错误两旧警告、codegen/build、筛选/来源审计和diff通过；日志.cache/cart-wishlist-final-*-2026-12-01.log。独立新鲜双站浏览器复验尚进行中，不先提交/发布。
+
+- 独立2026-12-01 13:21–13:28新鲜详情证据：YIKATU Black SKU6601161776B无商品级收藏0/2，竞品同类有Add to Wishlist（未点保存）；本站搜索卡点击一次Save on this device后Wishlist0→1，/wishlist有该商品，新增保留。非全站收藏缺失，真实缺口仅详情入口；自建页已关。橙壳仅旧定位URL本轮未重验。
+
+- 详情收藏已最小接入ProductWishlistButton：真实handle/现有useWishlist与toggleFavorite、原生button/稳定标签/aria-pressed、独立状态live区域及设备范围说明；接在购买区域，局部主题样式。回归6/6覆盖实际路由接入、三语、状态切换、variant保持、共享订阅、SSR与storage拒绝，相关68/68。既有Blog重复key警告HEAD本已存在，未改新key绕过；官方固定2026-04新组件零诊断。待独立浏览器最终复验。
+
+### 新鲜双站最终局部结果（2026-12-01，13:30–13:40）
+
+- 本机首页迷你车→YIKATU Black SKU6601161776B/USD2.83，竞品→Red660143498D/USD1.93，均同标签且详情正文对应，2/2。独立空会话两站wishlist空态GET INSPIRED→各自首页2/2，不清旧收藏。
+- 390px德语首页图标直接完整车→本机第二行Schwarz6601250934A/USD3.08→Back保留车，竞品Rot D同链，2/2。日德颜色/数量/汇总本地化，但商品title英语对竞品德语不同1/2；本站日德车/代表详情/空态均390/390，竞品德语同宽2/2。
+- 本机当前详情收藏pressed/页头1，刷新保持，入口可用性2/2；Black→Green A仍已收藏、计数1，wishlist同商品点回Green。竞品保存Red后切Blue未收藏，wishlist保留Red D，因此规格粒度1/2。不能为本机handle方便实现而算同构，已单独提出跨模块方案等待用户确认。竞品刷新详情按钮未保留状态但wishlist仍有Red，竞品自身不一致也保留，不复制其bug。
+- 日语竞品jp入口移动404且模拟超时，日语对照未验，不判本站缺失。德语空态键盘Tab焦点可见/Enter回home，但Back焦点BODY1/2，安排局部恢复。未覆盖完整Tab/Esc/全部焦点。未加购改量删车；两站原车5.91/1.93不变；本站未改收藏，竞品唯一新增Red收藏保留。自建59–63关、初始归属不明页保留。
+- 主线程详情收藏接入后全量331/331、lint零错误两旧警告、codegen/build/筛选/来源/diff通过，日志.cache/cart-product-wishlist-release-*-2026-12-01.log。新组件/产品路由当前及HEAD官方2026-04均通过；仍不算此前其它组件基线类型诊断已解决。
+
+- 焦点续修：复用usePolicyReturnFocus，默认政策白名单不变，wishlist仅显式允许首页标记；同历史项POP恢复且不抢用户当前焦点。新增三语先红3项、相关62/62；主线程最终335/335、lint零错误两旧warning、codegen/build、筛选/来源/diff全部通过，日志.cache/cart-product-wishlist-final-*-2026-12-01.log。独立仅空态焦点复验仍进行中。
+- 最终本机英日德wishlist/cart/真实商品详情代表页200、UTF-8、自指规范canonical，统一开发noindex，详情有新收藏按钮、空态有首页标记；开发sitemap空index/子片404保护正常，未改URL、索引资格或lastmod。证据.cache/cart-product-wishlist-final-http-2026-12-01.json。正式三语分片/资源此前本轮读回已验证，未把新候选算线上。
+- 只读标题证据.cache/product-title-language-evidence-2026-12-01.json：公开tokenless Storefront2026-04显式EN/JA/DE，真实Product9811418611971三语均同英语title。CartLineItem已有t(product.title)，前台缺真实翻译数据仍未解决；不能由此推断后台没有翻译，不写后台/批量硬编码。
+
+- 独立最后13:47–13:51新空会话德语首页→wishlist空态，Tab/Enter回首页再Back，两站原继续浏览按钮均重新获焦且可见主题焦点框，焦点任务2/2。本站390/390且文本完整；竞品设390但实际布局1025，可靠移动对照未验。自建64/66已关。实测竞品德语按钮INSPIRIEREN LASSEN，随后本机翻译由意译INSPIRATION FINDEN精确对齐并同步回归预期，不改落点或焦点逻辑。
+
+- 德语入口最终措辞调整后，再次完整335/335（.cache/cart-product-wishlist-approved-final-tests-2026-12-01.log）、lint零错误/两旧warning、codegen/build、筛选/来源/diff通过；没有把文件名中的approved当用户新授权。仍需本批push与Production单独明确同意，规格级收藏跨模块方案另待确认。

@@ -2,25 +2,40 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {randomUUID} from 'node:crypto';
+import {transform} from 'esbuild';
 
 // Exercise the real hook with controlled router transitions, effect lifetimes
 // and animation frames, without adding a DOM or React testing dependency.
 const asModule = (source) => `data:text/javascript;base64,${Buffer.from(source).toString('base64')}`;
 const runtimeUrl = asModule(`
   let state;
-  let effect;
-  let cleanup;
+  let effects = [];
+  let cleanups = [];
   export function configure(next) {
-    cleanup?.();
-    cleanup = undefined;
-    effect = undefined;
+    cleanups.forEach((cleanup) => cleanup?.());
+    cleanups = [];
+    effects = [];
     state = next;
   }
   export function useRef() { return {current: state.root}; }
   export function useLocation() { return state.location; }
   export function useNavigationType() { return state.type; }
-  export function useEffect(callback) { effect = callback; }
-  export function commit() { cleanup = effect?.(); }
+  export function useEffect(callback) { effects.push(callback); }
+  export function commit() { cleanups = effects.map((effect) => effect()); }
+  export function useState(initial) { return [initial, () => {}]; }
+  export function useFetcher() { return {load() {}}; }
+  export function useWishlist() { return []; }
+  export function useLocale() {
+    const prefix = state.location.pathname.match(/^\\/(jp|de)(?:\\/|$)/)?.[0].slice(0, 3) || '';
+    return {t: (text) => text, localize: (path) => prefix + path};
+  }
+  export function Link() {}
+  export function data() {}
+  export function CollectionCardsProvider() {}
+  export function CollectionProductCard() {}
+  export function readHandles() {}
+  export function toggleFavorite() {}
+  export function jsx(type, props, ...children) { return {type, props: {...props, children}}; }
 `);
 const runtime = await import(runtimeUrl);
 const source = (await readFile(new URL('../app/lib/use-policy-return-focus.js', import.meta.url), 'utf8'))
@@ -167,4 +182,56 @@ test('navigation cancels pending focus; a Strict Mode effect replay can still re
   assert.equal(returned.frames.size, 1, 'effect cleanup cancels only the previous frame');
   returned.flush();
   assert.equal(returned.calls.length, 1);
+});
+
+// Execute the real empty-state route and its actual hook together. Only unrelated
+// storage, translations and data loading are stubbed; no DOM dependency is added.
+const wishlistSource = (await readFile(new URL('../app/routes/wishlist.jsx', import.meta.url), 'utf8'))
+  .replace(/from '(react|react-router|~\/components\/BestSellerQuickView|~\/lib\/wishlist|~\/lib\/i18n)'/g, `from '${runtimeUrl}'`)
+  .replace("from '~/lib/use-policy-return-focus'", `from '${asModule(source)}'`);
+const compiledWishlist = await transform(`import {jsx as __jsx} from '${runtimeUrl}';\n${wishlistSource}`, {loader: 'jsx', jsxFactory: '__jsx', format: 'esm'});
+const {default: Wishlist} = await import(asModule(compiledWishlist.code));
+function findInspiration(node) {
+  if (!node || typeof node !== 'object') return;
+  if (node.props?.to?.endsWith('/') && node.props.children?.includes('GET INSPIRED')) return node;
+  return (node.props?.children || []).flat(Infinity).map(findInspiration).find(Boolean);
+}
+for (const prefix of ['', '/jp', '/de']) {
+  test(`${prefix || 'en'} wishlist: keyboard activation then home and POP restores the real inspiration link`, () => {
+    const location = {key: randomUUID(), pathname: `${prefix}/wishlist`, search: '', hash: ''};
+    const before = fixture();
+    runtime.configure({root: before.root, location, type: 'POP'});
+    const tree = Wishlist();
+    runtime.commit();
+    const action = findInspiration(tree);
+    assert.ok(action);
+    assert.equal(action.props.to, `${prefix}/`);
+    assert.equal(tree.props.ref.current, before.root, 'scope restoration to the actual page');
+    assert.equal(before.frames.size, 0, 'ordinary entry does not steal focus');
+    assert.equal(typeof action.props.onClick, 'function');
+    const target = action.props['data-policy-return-focus'];
+    const link = {...before.links[0], getAttribute: () => target};
+    // Enter on a native link produces an unmodified primary click.
+    action.props.onClick({currentTarget: link, button: 0, defaultPrevented: false});
+    runtime.configure({root: fixture().root, location: {...location, key: randomUUID(), pathname: `${prefix}/`}, type: 'PUSH'});
+    const returned = fixture();
+    returned.links[0].getAttribute = () => target;
+    for (const [type, next] of [['PUSH', location], ['REPLACE', location], ['POP', {...location, key: randomUUID()}], ['POP', location]]) {
+      runtime.configure({root: returned.root, location: next, type});
+      Wishlist();
+      runtime.commit();
+      returned.flush();
+      assert.equal(returned.calls.length, type === 'POP' && next === location ? 1 : 0);
+    }
+    assert.equal(returned.document.activeElement, returned.links[0]);
+  });
+}
+
+test('home is opt-in: existing policy callers still reject an unrelated home departure', () => {
+  const location = {key: randomUUID(), pathname: '/support', search: '', hash: ''};
+  const ui = fixture();
+  click(enter(ui, location), {...ui.links[0], getAttribute: () => '/'});
+  enter(ui, location);
+  ui.flush();
+  assert.deepEqual(ui.calls, []);
 });

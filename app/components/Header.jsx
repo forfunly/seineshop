@@ -3,6 +3,7 @@ import {CategoryIcon} from '~/components/CategoryIcon';
 import {HeaderIcon} from '~/components/HeaderIcon';
 import {MarketSelector} from '~/components/MarketSelector';
 import {useLocale} from '~/lib/i18n';
+import {getVariantUrl} from '~/lib/variants';
 import {Suspense, useRef, useEffect, useState} from 'react';
 import {supportLinks} from '~/data/header-destinations';
 import {useWishlist} from '~/lib/wishlist';
@@ -335,16 +336,15 @@ function HeaderMenuMobileToggle() {
  */
 function CartBadge({count, summary = null}) {
   const {t, localize} = useLocale();
-  const {open} = useAside();
+  const {pathname} = useLocation();
   const {publish, shop, cart, prevCart} = useAnalytics();
   return <HeaderActionPopover name="trolley" className="header-cart" href="/cart" label={`${t('Cart')} (${count})`} badge={count}
     onClick={(event) => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault(); open('cart');
       publish('cart_viewed', {cart, prevCart, shop, url: window.location.href});
     }}>
     <div className="header-action-menu-title"><strong>{t('Cart')}</strong><span>{count} {t('Items')}</span></div>
-    {summary?.lines?.nodes?.slice(0, 3).map((line) => <Link key={line.id} to={localize(`/products/${line.merchandise.product.handle}`)}>{line.quantity} × {line.merchandise.product.title}</Link>)}
+    {summary?.lines?.nodes?.slice(0, 3).map((line) => <Link key={line.id} to={getVariantUrl({handle: line.merchandise.product.handle, pathname, searchParams: new URLSearchParams(), selectedOptions: line.merchandise.selectedOptions})}>{line.quantity} × {line.merchandise.product.title}</Link>)}
     {summary?.cost?.subtotalAmount && <div className="header-action-menu-title"><span>{t('Subtotal')}</span><Money data={summary.cost.subtotalAmount} /></div>}
     <Link to={localize('/cart')}>{t('View cart')}</Link>
   </HeaderActionPopover>;

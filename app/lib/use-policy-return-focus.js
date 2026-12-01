@@ -3,9 +3,10 @@ import {useLocation, useNavigationType} from 'react-router';
 
 // Only keep recent in-app departures; no customer data or persistent storage.
 const departures = new Map();
+const policyTargets = ['/policies/shipping-policy', '/policies/refund-policy'];
 
-/** Restore a policy-link trigger only when returning to its exact history entry. */
-export function usePolicyReturnFocus() {
+/** Restore an explicitly allowed link only on return to its exact history entry. */
+export function usePolicyReturnFocus(allowedTargets = policyTargets) {
   const {key, pathname, search, hash} = useLocation();
   const navigationType = useNavigationType();
   const policyFocusRef = useRef(null);
@@ -17,7 +18,7 @@ export function usePolicyReturnFocus() {
     if (event.defaultPrevented || event.button !== 0 ||
       event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
       (link.target && link.target !== '_self') || link.hasAttribute('download') ||
-      !/^\/policies\/(shipping|refund)-policy$/.test(target || '')) return;
+      !allowedTargets.includes(target)) return;
     departures.delete(key);
     departures.set(key, {url, target});
     if (departures.size > 50) departures.delete(departures.keys().next().value);

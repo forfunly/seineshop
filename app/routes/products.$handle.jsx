@@ -24,6 +24,7 @@ import {ProductSpecifications} from '~/components/ProductSpecifications';
 import {ProductPrice} from '~/components/ProductPrice';
 import {ProductGallery} from '~/components/ProductGallery';
 import {ProductForm} from '~/components/ProductForm';
+import {ProductWishlistButton} from '~/components/ProductWishlistButton';
 import {ProductPurchaseModes} from '~/components/ProductPurchaseModes';
 import {redirectIfHandleIsLocalized} from '~/lib/redirect';
 
@@ -183,6 +184,7 @@ export default function Product() {
           </>}
           <div id="product-purchase" tabIndex={-1}>
             <ProductForm product={product} optionImages={Object.fromEntries(product.options.flatMap((option) => option.optionValues.map((value) => [`${option.name}:${value.name}`, value.firstSelectableVariant?.image])))} key={product.id} productOptions={productOptions} selectedVariant={selectedVariant} quantity={quantity} setQuantity={setQuantity} purchaseMode={purchaseMode} onRequest={requestInquiry} />
+            <ProductWishlistButton handle={product.handle} />
           </div>
           {purchaseMode === 'Wholesale' && <><div className="pdp-payment-methods" role="group" aria-label={t('Payment options')}>
             {[['shop-pay', 'Shop Pay'], ['visa', 'Visa'], ['mastercard', 'Mastercard'], ['paypal', 'PayPal']].map(([key, name]) => (

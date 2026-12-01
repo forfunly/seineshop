@@ -162,6 +162,42 @@ const product = {id: 'product-1', handle: 'qa-case', title: 'QA case', featuredI
 };
 const loaded = () => ({url: `${runtime.prefix}/api/collection-preview/qa-case`, result: product, error: false});
 
+test('only Quick View detail exits open a new tab, preserving selected options and search tracking', () => {
+  for (const prefix of ['', '/jp', '/de']) {
+    runtime.prefix = prefix;
+    runtime.fetchers = [];
+    runtime.checkout = {state: 'idle', data: null};
+    runtime.context = null;
+    const card = {...product, trackingParameters: 'position=3&queryId=qa-search'};
+    const preview = harness(CollectionQuickView, [loaded()]);
+    const props = {product: card, initialVariant: variants[1], searchTerm: 'phone case', onClose() {}};
+    const dialog = preview.render(props);
+    const gallery = harness(PreviewGallery).render(child(dialog, PreviewGallery).props);
+    const purchaseProps = {...child(dialog, PreviewPurchase).props, product: {...product, variants: {...product.variants, pageInfo: {hasNextPage: true}}}};
+    const purchase = harness(PreviewPurchase).render(purchaseProps);
+    const exits = [...elements(gallery), ...elements(purchase)].filter((element) => element.type === 'a' && element.props.to?.includes('/products/'));
+    assert.equal(exits.length, 2);
+    for (const link of exits) {
+      assert.equal(link.props.target, '_blank');
+      assert.ok(link.props.rel?.split(' ').includes('noopener'));
+      const url = new URL(link.props.to, 'https://www.seineshop.com');
+      assert.equal(url.pathname, `${prefix}/products/qa-case`);
+      assert.equal(url.searchParams.get('Color'), 'Gray');
+      assert.equal(url.searchParams.get('Size'), 'A & B');
+      assert.equal(url.searchParams.get('q'), 'phone case');
+      assert.equal(url.searchParams.get('queryId'), 'qa-search');
+    }
+    const unavailable = harness(CollectionQuickView, [{url: loaded().url, result: null, error: true}]).render(props);
+    const fallback = find(unavailable, (element) => element.type === 'a' && element.props.to?.includes('/products/'));
+    assert.equal(fallback.props.target, '_blank');
+    assert.ok(fallback.props.rel?.includes('noopener'));
+    runtime.context = harness(CollectionCardsProvider).render({}).props.value;
+    const regular = harness(CollectionProductCard, [true, loaded()]).render({product: card, searchTerm: 'phone case'});
+    const main = find(regular, (element) => element.props?.className === 'product-item');
+    assert.equal(main.props.target, undefined, 'ordinary card links retain same-tab navigation');
+  }
+});
+
 for (const prefix of ['', '/jp', '/de']) {
   test(`${prefix || 'en'}: card choice reaches one preview owner, image, URL, quantity and cart payload`, () => {
     runtime.prefix = prefix;

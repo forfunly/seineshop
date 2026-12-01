@@ -2991,6 +2991,18 @@
     "ja": "購入手続きへ移動中…",
     "de": "Kasse wird geöffnet…"
   },
+  "GET INSPIRED": {
+    "ja": "インスピレーションを見つける",
+    "de": "INSPIRIEREN LASSEN"
+  },
+  "Secure checkout by Shopify": {
+    "ja": "Shopifyの安全な決済",
+    "de": "Sicherer Checkout mit Shopify"
+  },
+  "Shipping and taxes calculated at checkout.": {
+    "ja": "送料・税金は購入手続きで計算されます。",
+    "de": "Versand und Steuern werden an der Kasse berechnet."
+  },
   "Secure checkout by Shopify. Shipping and taxes calculated at checkout.": {
     "ja": "Shopifyの安全な決済。送料・税金は購入手続きで計算されます。",
     "de": "Sicherer Checkout mit Shopify. Versand und Steuern werden an der Kasse berechnet."
@@ -4166,6 +4178,18 @@
   "JPG, PNG or WebP. Up to 8 MB. Your image stays on this device.": {
     "ja": "JPG、PNG、WebP に対応（8 MB 以下）。画像はこの端末内で処理されます。",
     "de": "JPG, PNG oder WebP bis 8 MB. Ihr Bild bleibt auf diesem Gerät."
+  },
+  "Add to Wishlist": {
+    "ja": "お気に入りに追加",
+    "de": "Zur Merkliste hinzufügen"
+  },
+  "In your wishlist": {
+    "ja": "お気に入りに登録済み",
+    "de": "In Ihrer Merkliste"
+  },
+  "Not in your wishlist": {
+    "ja": "お気に入りに未登録",
+    "de": "Nicht in Ihrer Merkliste"
   },
   "Wishlist": {
     "ja": "お気に入り",

@@ -3,6 +3,9 @@ import {Link, data, useFetcher} from 'react-router';
 import {CollectionCardsProvider, CollectionProductCard} from '~/components/BestSellerQuickView';
 import {readHandles, toggleFavorite, useWishlist} from '~/lib/wishlist';
 import {useLocale} from '~/lib/i18n';
+import {usePolicyReturnFocus} from '~/lib/use-policy-return-focus';
+
+const emptyStateReturnTargets = ['/'];
 
 const headersPrivate = {'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, follow'};
 export function headers() {return headersPrivate;}
@@ -28,6 +31,7 @@ export async function loader({request, context}) {
 }
 export default function Wishlist() {
   const {t, localize} = useLocale();
+  const {policyFocusRef, rememberPolicyFocus} = usePolicyReturnFocus(emptyStateReturnTargets);
   const saved = useWishlist();
   const [page, setPage] = useState(0);
   const [retryKey, setRetryKey] = useState(0);
@@ -42,9 +46,9 @@ export default function Wishlist() {
   }, [serialized, endpoint, load, retryKey]);
   const fresh = fetcher.data?.handles === serialized;
   const products = new Map((fetcher.data?.items || []).map((item) => [item.handle, item]));
-  return <div className="navigation-page">
+  return <div className="navigation-page" ref={policyFocusRef}>
     <header className="navigation-hero"><h1>{t('Wishlist')}</h1><p>{t('Saved on this device.')}</p></header>
-    {!keys.length ? <div className="navigation-empty"><h2>{t('Your wishlist is empty')}</h2><Link to={localize('/collections')}>{t('Browse collections')}</Link></div>
+    {!keys.length ? <div className="navigation-empty"><h2>{t('Your wishlist is empty')}</h2><Link to={localize('/')} data-policy-return-focus="/" onClick={rememberPolicyFocus}>{t('GET INSPIRED')}</Link></div>
       : !fresh ? <p role="status">{t('Loading…')}</p>
         : fetcher.data?.error ? <p role="alert">{t('Something went wrong.')} <button type="button" onClick={() => setRetryKey((key) => key + 1)}>{t('Try again')}</button></p>
           : <CollectionCardsProvider><div className="navigation-products">

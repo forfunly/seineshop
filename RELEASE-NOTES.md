@@ -198,8 +198,21 @@ This release replaces the starter storefront with the current SeineShop headless
 
 - Tracking URL updated to `/page/order-tracking` with localized 301 redirects from prior routes; links, canonical metadata and sitemap synchronized and verified in production (2026-11-12).
 
-# 搜索商品卡及分类落点续改（2026-12-01，本地候选，未发布）
+# 搜索商品卡及分类落点续改（2026-12-01，已发布 Production）
 
 - 搜索商品结果复用集合增强卡：选色、Quick View、真实数量规则及加购；详情链接同时保留搜索追踪参数与当前选项。首屏查询不扩大，完整规格按需加载；文章、页面结果及搜索筛选/分页保持。
 - 大类页面补既有子类与已发布系列的分组入口，iPhone 家族可直达现有系列。没有商品且没有筛选时显示真实空态和浏览入口，不再提供原地清除按钮；筛选无结果仍可清除。
 - 不修改后台集合成员、不编造商品，不代表空集合已补货或全站1:1完成。新品暂停，配色沿用本站。
+
+- 经本轮明确授权，b91448a已推送并部署Production；官方CLI构建上传及routable验证成功。正式英日德搜索/分类代表页200、UTF-8/canonical正确，空父类保持noindex且不入集合sitemap。浏览器发布后复验另记原导航QA，不代表全站完成。
+
+## 购物车入口与预览详情续改（2026-12-01，本机候选，未发布）
+
+- 页头迷你购物车商品链接保留实际行规格，不再落到默认颜色。
+- 抽屉增加同语言完整购物车入口；日德语配送税费提示补齐。
+- 仅Quick View详情出口改新标签，保留规格和搜索追踪；普通卡片与购物车主链接不变。
+- 父级成员审计工具仅公开只读，报告不代表正式父类成员审核；不改商品、价格、渠道或配置。
+
+- 页头购物车图标改同语言完整购物车直达，保留hover迷你车及加购抽屉反馈；收藏空态GET INSPIRED回同语言首页，日德安全结账提示补齐。
+
+- 商品详情购买区域增加Add to Wishlist，与现有商品handle级设备收藏、页头计数及收藏页共用状态；规格切换保留，三语按钮及选中状态可访问，不增加后台或跨设备承诺。

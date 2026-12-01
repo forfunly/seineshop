@@ -247,3 +247,17 @@ Primary integration references: [Resend email API](https://resend.com/docs/api-r
 ### Search cards and category landings
 
 Search product results reuse the shared collection cards and on-demand preview data, including option-aware Quick View, quantity controls, and cart actions. Product-detail URLs retain search tracking and merge the currently selected options; articles/pages, filters, sort and pagination remain independent. Navigation category landings reuse the existing published category/series registry, without aggregating or assigning Shopify products. An unfiltered empty collection links to browsing rather than offering a no-op clear action. Regression: `node --test tests/search-product-cards.test.mjs tests/collection-category-navigation.test.mjs tests/collection-preview.test.mjs`.
+
+### Read-only parent collection membership audit
+
+`node scripts/audit-parent-collection-members.mjs` reads the fixed public Seine Shop Storefront `2026-04` endpoint without credentials or `.env`. It fully paginates the live series registered in `collection-navigation`, deduplicates by Product ID, reports overlaps and comparisons with publicly readable Apple/iPhone parent collections, and records whether optional public classification evidence is readable. It never calls Admin APIs or changes products, collection members, publication channels or prices. The API-default publication/market context is recorded and must not be assumed equivalent to Hydrogen's context.
+
+Reports are private, Git-ignored `.cache/parent-collection-members/audit-<UTC timestamp>.json` files, not storefront resources. A nonzero exit or `complete: false` means the observed scope is incomplete; partial counts are not a full inventory. Even complete output means only the registered-series union, **not all Apple/iPhone products**, and is not approval to create/publish collections. Review membership and obtain separate write authorization first. No historical reports are overwritten or automatically deleted. Regression: `node --test tests/parent-collection-members.test.mjs`.
+
+### Cart link and drawer navigation regressions
+
+`node --test tests/cart-navigation.test.mjs tests/collection-preview.test.mjs` verifies real mini-cart line option URLs, localized full-cart drawer links and shipping/tax notes, and Quick View detail exits that open a new tab while preserving selected options and search tracking. Ordinary product-card and cart-line links retain their existing opening behavior.
+
+### Product detail wishlist
+
+Product details share the existing handle-based, device-local wishlist with collection/search cards, the header count and `/wishlist`. The native toggle keeps a stable accessible name, exposes pressed state and a separate localized status, and does not add a backend or cross-device account sync. Variant changes preserve product membership. Regression: `node --test tests/product-wishlist.test.mjs tests/cart-navigation.test.mjs`.

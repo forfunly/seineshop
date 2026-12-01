@@ -33,7 +33,8 @@ function getLineItemChildrenMap(lines) {
  * @param {CartMainProps}
  */
 export function CartMain({layout, cart: originalCart}) {
-  const {t} = useLocale();
+  const {t, localize} = useLocale();
+  const {close} = useAside();
   // The useOptimisticCart hook applies pending actions to the cart
   // so the user immediately sees feedback when they modify the cart.
   const cart = useOptimisticCart(originalCart);
@@ -78,6 +79,7 @@ export function CartMain({layout, cart: originalCart}) {
         </div>
         {cartHasItems && <CartSummary cart={cart} layout={layout} />}
       </div>
+      {layout === 'aside' && <Link className="cart-shop-button" to={localize('/cart')} onClick={close}>{t('View cart')}</Link>}
     </section>
   );
 }
