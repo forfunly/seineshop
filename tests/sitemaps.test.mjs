@@ -128,14 +128,15 @@ test('base and Pro collections contribute only their own nonempty child URLs', a
 
 
 test('registered empty Apple navigation pages stay outside every collection sitemap', async () => {
+  const emptyHandles = ['apple-accessories', 'iphone-accessories', 'ipad-accessories', 'ipod-accessories', 'macbook-accessories', 'airpods-accessories', 'apple-airtag-accessories', 'apple-pencil-accessories', 'apple-homeview-accessories'];
   for (const language of ['en', 'ja', 'de']) {
     const a = args('collections-1');
     a.params.language = language;
     a.context.storefront = {query: async (query, options) => query.includes('SeineSitemapCollections')
-      ? {collections: {nodes: [{handle: 'full', products: {nodes: [{id: '1'}]}}, ...['apple-pencil-accessories', 'apple-homeview-accessories'].map((handle) => ({handle, products: {nodes: []}}))], pageInfo: {hasNextPage: false}}}
+      ? {collections: {nodes: [{handle: 'full', products: {nodes: [{id: '1'}]}}, ...emptyHandles.map((handle) => ({handle, products: {nodes: []}}))], pageInfo: {hasNextPage: false}}}
       : storefront.query(query, options)};
     const xml = await (await resourceLoader(a)).text();
-    for (const handle of ['apple-pencil-accessories', 'apple-homeview-accessories']) assert.ok(!xml.includes(`/collections/${handle}`));
+    for (const handle of emptyHandles) assert.ok(!xml.includes(`/collections/${handle}`));
   }
 });
 

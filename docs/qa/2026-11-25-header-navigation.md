@@ -1,6 +1,6 @@
 # 首页导航与落地页本机验收（2026-11-25，北京时间）
 
-最新状态（2026-11-30）：此前帮助/批发/焦点/搜索及远程博客改动已随76e785c部署Production，正式代表路径、购物车和编码已复验；支付帮助已随2451fae推送但未生产发布。商品卡选色/快速预览/返回状态续改仍本地，最新证据见下方实时双站抽样及续验。以下历史记录按当时状态保留。
+最新状态（2026-12-01）：商品卡选色/快速预览/历史恢复及三语支付帮助已随28a95b5推送和部署Production；正式支付、购物车及文本编码代表复验见文末。新一批搜索增强卡、分类分组入口及空态仅本机候选，独立双站复验与局部状态保护仍在继续，未再次推送/部署。以下历史记录按当时状态保留，不外推全站完成。
 
 ## 实时双站重新抽样：商品卡与导航（2026-11-30续办）
 
@@ -520,3 +520,38 @@ SEO：新增可索引静态页面入口为 `/help/contact`、`/help/faq`、`/hel
 - 独立本机黑盒四项各2/2：英语首页页脚及Support Center实点进入支付页；正文联系及退款分别实到表单/政策；日语390px和德语390px正文及两项落点正确，支付页无横向溢出。联系/退款目标未另测溢出，未提交表单或真实交易。
 - 主线程新鲜252/252全量测试、lint零错/两既有warning、codegen/build、集合筛选、构建来源审计与diff检查均通过；英/日/德支付页真实SSR200+UTF-8、同语言链接及本机noindex正确。日志`.cache/payment-help-final-{tests,lint,codegen,build}-2026-11-30.log`。代码范围9文件，加项目状态及本QA共11文件；不夹带其他三份QA、图片或新品。
 - 品牌仅只读抽样：4件公开商品vendor均SeineShop，不能由此生成真实品牌名单或授权分销承诺；公司历史/团队资料同样待真实资料，不虚构。主线程自建28/30/32/36及独立自建页均已关闭，其他任务初始页保留；3078本机预览保留。
+
+## 商品卡与支付帮助正式发布复验（2026-11-30，北京时间）
+
+- 用户批准本轮push/部署，28a95b5普通push成功；网络超时重试后fetch完整读回HEAD/origin/main一致。正式CLI Production/production/main构建上传和routable验证exit0，部署地址见项目状态；未改凭据/变量/CI/CD。发布前全量262/262、lint0错误/两旧warning、codegen/build、筛选/来源审计通过。
+- 正式英/日/德 payment-methods均200、UTF-8、自指canonical；robots/llms/sitemap及en/ja/de pages分片均200且声明charset=utf-8，三个支付路径在对应分片。HTTP证据.cache/quick-view-release-production-probes-2026-11-30.json；不是全站所有分片均已验。
+- 黑盒独立浏览器：三语页脚支付入口→对应正文→联系表单/退款政策均实点可达，日德390px布局宽度/滚动宽度均390，各项2/2。未读源码或旧QA，未提交表单或加购；Support Center完整链、语言切换、集合往返未验证，不计通过。
+- 主线程新隔离release-final-qa空车，先Black1再Gray1最小实际加购，/cart读回各USD3.08、总2件/USD6.16；未结账、付款、正式订单或删除测试车。第一次同脚本合并选色/开预览发生React批处理，打开Black后按其实际规格提交；不当作网站选色缺陷。随后分开操作，原卡Gray重新打开预览明确SKU6601250934B、Gray、Color=Gray链接，单次提交并读回Gray。
+- 默认旧上下文仍有React418/423，隔离代表页未见相同错误；并行快照坐标点击不稳定，后续按已见DOM元素分步操作验证，不把工具异常计为网站故障。新品、真实排名/品牌数据及全站1:1尚未完成。
+
+## 新一轮实时双站差异（2026-11-30）
+
+- 黑盒重新搜索phone case：竞品首张Pixel壳卡hover Blue→Red同步图/标题/SKU且Quick View为Red，支持数量/ADD TO CART；本站搜索首张YIKATU仅基础图片/标题/价格/详情，无选色或Quick View；本站同轮集合碳纤纹壳有增强卡。搜索动作1/2，未测搜索真实加购及返回。竞品/search?keywords=phone%2520case&type=keywords；本站localhost:3078/search?q=phone+case。
+- 竞品Apple Accessories→/c/apple-c124015/有子类/商品且TORRAS预览可开；本站/collections/apple-accessories无筛选空结果且仅Clear filters，总分类1/2。实施边界见原计划，不擅自写后台成员或虚构商品。
+
+## 搜索卡与总分类本机候选验证（2026-12-01，北京时间，未发布）
+
+- 实现侧复用共享卡与preview，保留搜索追踪参数/当前选项，SSR首屏不扩展完整variant查询；主线程补既有分类和已发布系列分组入口及普通空集合恢复路径。后台8个Apple子类真实HTTP均200/0商品，不伪造集合商品或自动聚合。
+- 29/29受影响组件/实际路由渲染测试通过；全量279/279、lint0错误/两既有console警告、codegen/build、集合筛选和构建来源审计通过；sitemap扩展回归17/17通过。保留envFile、Router future flags和分析器既有提示，不称独立全项目类型检查通过。
+- 本机3078只监听::1。英/日/德Apple及iPhone家族200、UTF-8、自指本机canonical，保持noindex，搜索同样noindex。开发sitemap index200但为空，动态分片404为非索引环境保护，不改环境绕过。正式三语collection分片200/UTF-8，空Apple父/家族未入、已发布iphone-18-pro-max在对应分片；改动没有新URL，无可信lastmod不写时间。证据.cache/search-category-local-probes-2026-12-01.json及.cache/search-category-production-sitemaps-2026-12-01.json。
+- 上批生产文本资源浏览器补验：robots/llms显示正常，characterSet UTF-8；日语pages XML无parsererror，包含/jp/help/payment-methods。新候选仍需独立重新双站浏览器复验，未再次push或部署。
+- 官方Toolkit Hydrogen固定2026-04检索命中legacy选项链接文档；首条仍混入新版cart说明，已按项目版本排除新版API。独立源码validator对FacetedCollection显示VALID但注明无组件类型可验证；BestSellerQuickView及CatalogSection报unknown→Key/SetStateAction，未视作通过，正与HEAD原版对照，不用忽略标记或改用Polaris掩盖。本项目实际渲染回归及构建证据与该独立检查分开记录。
+- Toolkit HEAD基线对照已运行：BestSellerQuickView原版同样unknown→Key，CatalogSection原版同样unknown→Key及SetStateAction；当前与基线诊断一致，保留独立检查局限，不修改无关类型绕过。主线程/实现侧另发现两处局部状态保护需补回归，候选尚未冻结，不先提交或声称完成。
+- 新鲜黑盒（12月1日）：两站首页输入phone case，竞品Pixel壳卡Red→预览Black→详情SKU660143498E/$1.93；本站YIKATU卡Black→预览Light Purple→详情SKU6601161776C/$2.83；返回并重开均保留原卡颜色，两个样本链路2/2。打开方式仍竞品新标签/本站同标签，不称全等价。分类Apple→iPhone→18 Pro Max可达，导航2/2，但本站父级无商品而竞品有，聚合展示仍未对齐。
+- 德语390px本站搜索/预览/同语言详情链接可用、弹层360px无内部横溢出；Enter开/Esc关回原按钮且focus-visible。完整Tab链、竞品移动Quick View及实际加购未测。发现本站动态标题英文残留1/2，已在既有i18n动态pattern修复英/日/德标题，真实search路由回归先确认日德两项失败、修复后10/10通过；最终黑盒重新双站复验中。
+- 只读本机三语首页实际href去重抽查555个导航/落地URL，555个均200；英语计数文字样本中158个空商品集合，不把200当页面内容1:1通过。结果.cache/search-category-nav-routes-2026-12-01.json。该HTTP普查与黑盒评分隔离，未下结论称所有路由已等价。
+- 父级聚合只读证据：公开Storefront2026-04父handle均null；该访问上下文列出6集合（4个iPhone系列、frontpage、best-sellers）。iPhone18Pro按Apple category_group筛选80个ID且无后页，但未筛选前5件均不在其中，样本含Product9835262607619；分类字段非完整归属，不用它直接补“全部”。search1000上限不能替代父级全商品。下一阶段拟审核原生父集合及准确成员，正式创建/成员追加/渠道发布需要新授权，当前未实施。
+
+### 最终冻结候选复验（2026-12-01，本机，未发布）
+
+- 标题修复后完整281/281、lint0错误/两既有console警告、codegen、build、集合筛选、构建来源审计及diff检查均通过，日志.cache/search-category-release-*-2026-12-01.log。官方组件validator再次仅原有unknown→Key，与HEAD诊断一致；不称全项目类型检查通过。
+- 独立黑盒从两站首页重新输入phone case，分别Blue→Red/Green→Black卡选色，预览改Black/Light Purple到真实详情，SKU660143498E/6601161776C对应；返回并重开保留原卡Red/Black，样本2/2。竞品新标签、本站同标签的打开策略差异仍保留，不能把该评分解释为打开策略1:1。
+- 两站建立phone case→wireless charger历史，在第二项打开充电器预览后Back→Forward，标题均对应当前词且弹层关闭，无旧商品残留，样本2/2。
+- 本站390×844德语：标题已德语，卡Black→Enter预览→Light Purple→/de详情→Back恢复Black；搜索/预览/详情均390/390无页面横溢出，Esc回Schnellansicht按钮且可Enter重开。竞品移动搜索→详情→Back同宽通过；竞品完整移动选色/预览、日语及完整Tab顺序本轮未测，不计双站全覆盖。
+- 唯一一次本机加购：原车碳纤纹Black1/USD3.08；新增YIKATU Black SKU6601161776B 1件/USD2.83，抽屉两行各1件/小计USD5.91，差额+1/+USD2.83。未结账付款、未删除测试车。商品名/部分颜色英文两站均有，不据此判本站独有缺口。
+- 黑盒自建页和弹出页已关闭，初始其他任务页保留。该轮未读取源码/项目文件/测试结果；结果仅本机候选，不代替发布后复验。父级真实商品聚合仍未完成，目标继续；新品暂停。

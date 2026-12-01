@@ -437,6 +437,134 @@ test('history and per-list caches are bounded and only store IDs; server renderi
   runtime.context.chooseVariant(product.handle, variants[1].id);
   assert.deepEqual(harness(CollectionCardsProvider).render({}).props.value.choices, {}, 'another request starts empty');
 });
+for (const prefix of ['', '/jp', '/de']) {
+  test(`${prefix || 'en'}: search card and preview merge real options with search tracking`, () => {
+    runtime.prefix = prefix;
+    globalThis.window = {matchMedia: () => ({matches: false})};
+    const provider = enterList(`search-tracking-${prefix}`, 'POP', `${prefix}/search`);
+    const item = {...product, productType: 'Phone Cases', trackingParameters: 'queryId=qa%26id&position=2&Color=old&q=old'};
+    const card = harness(CollectionProductCard, [true, {...loaded(), result: item}]);
+    let tree = card.render({product: item, searchTerm: 'phone case & cover'});
+    option(tree, variants[1].id).props.onClick();
+    runtime.context = provider.render({}).props.value;
+    tree = card.render({product: item, searchTerm: 'phone case & cover'});
+    const checkUrl = (href, color) => {
+      const url = new URL(href, 'https://www.seineshop.com');
+      assert.equal(url.pathname, `${prefix}/products/qa-case`);
+      assert.equal(url.searchParams.get('q'), 'phone case & cover');
+      assert.equal(url.searchParams.get('queryId'), 'qa&id');
+      assert.equal(url.searchParams.get('position'), '2');
+      assert.equal(url.searchParams.get('Color'), color);
+      assert.equal(url.searchParams.getAll('Color').length, 1);
+      assert.equal(url.searchParams.get('Size'), 'A & B');
+    };
+    checkUrl(find(tree, (element) => element.props?.className === 'product-item').props.to, 'Gray');
+    find(tree, (element) => element.props?.['aria-haspopup'] === 'dialog').props.onClick();
+    const props = child(provider.render({}), CollectionQuickView).props;
+    assert.equal(props.searchTerm, 'phone case & cover');
+    const preview = harness(CollectionQuickView, [{...loaded(), result: item}]);
+    let dialog = preview.render(props);
+    checkUrl(child(dialog, PreviewGallery).props.detailsUrl, 'Gray');
+    const purchase = harness(PreviewPurchase);
+    let controls = purchase.render(child(dialog, PreviewPurchase).props);
+    option(controls, variants[0].id).props.onClick();
+    dialog = preview.render(props);
+    checkUrl(child(dialog, PreviewGallery).props.detailsUrl, 'Black');
+    checkUrl(child(dialog, PreviewPurchase).props.detailsUrl, 'Black');
+    controls = purchase.render(child(dialog, PreviewPurchase).props);
+    assert.equal(find(controls, (element) => element.props?.lines).props.lines[0].merchandiseId, variants[0].id);
+    // Ordinary collection links must not acquire search tracking accidentally.
+    tree = card.render({product: item});
+    const ordinary = new URL(find(tree, (element) => element.props?.className === 'product-item').props.to, 'https://example.com');
+    assert.equal(ordinary.searchParams.has('q'), false);
+    assert.equal(ordinary.searchParams.has('queryId'), false);
+    assert.equal(ordinary.searchParams.get('Color'), 'Gray');
+  });
+}
+
+test('search terms and history entries isolate restored card selections', () => {
+  runtime.prefix = '';
+  globalThis.window = {matchMedia: () => ({matches: false})};
+  runtime.location = {key: 'search-phone', pathname: '/search', search: '?q=phone+case', hash: ''};
+  runtime.navigationType = 'POP';
+  const provider = harness(CollectionCardsProvider);
+  provider.render({}); provider.flushEffects();
+  runtime.context = provider.render({}).props.value;
+  selectCard(provider, variants[1].id);
+  const original = {...runtime.location};
+  runtime.location = {...original, key: 'search-cable', search: '?q=cable'};
+  runtime.navigationType = 'PUSH';
+  provider.render({}); provider.flushEffects();
+  runtime.context = provider.render({}).props.value;
+  assert.deepEqual(runtime.context.choices, {});
+  runtime.context.chooseVariant(product.handle, variants[0].id);
+  runtime.location = original;
+  runtime.navigationType = 'POP';
+  provider.render({}); provider.flushEffects();
+  runtime.context = provider.render({}).props.value;
+  assert.equal(runtime.context.choices[product.handle], variants[1].id);
+  runtime.location = {...original, search: '?q=different'};
+  provider.render({}); provider.flushEffects();
+  assert.deepEqual(provider.render({}).props.value.choices, {});
+});
+
+test('preview disappears immediately on history changes and cannot revive on Forward', () => {
+  runtime.prefix = '';
+  globalThis.window = {matchMedia: () => ({matches: false})};
+  const provider = enterList('dialog-original');
+  selectCard(provider, variants[1].id);
+  const card = harness(CollectionProductCard, [true, loaded()]);
+  find(card.render({product}), (element) => element.props?.['aria-haspopup'] === 'dialog').props.onClick();
+  assert.ok(child(provider.render({}), CollectionQuickView));
+  const original = {...runtime.location};
+  runtime.location = {...original, key: 'dialog-other'};
+  assert.equal(child(provider.render({}), CollectionQuickView), undefined, 'hide before effects run');
+  provider.flushEffects();
+  runtime.location = original;
+  assert.equal(child(provider.render({}), CollectionQuickView), undefined, 'Forward must not revive an old modal');
+  provider.flushEffects();
+  runtime.context = provider.render({}).props.value;
+  assert.equal(runtime.context.choices[product.handle], variants[1].id);
+  find(card.render({product}), (element) => element.props?.['aria-haspopup'] === 'dialog').props.onClick();
+  assert.ok(child(provider.render({}), CollectionQuickView));
+  runtime.location = {...original, search: '?q=different'};
+  assert.equal(child(provider.render({}), CollectionQuickView), undefined, 'same key with a changed URL is also isolated');
+});
+
+test('restored choice pending link stays focusable and blocks default-SKU navigation, then resolves or falls back', () => {
+  runtime.prefix = '';
+  globalThis.window = {matchMedia: () => ({matches: false})};
+  let provider = enterList('pending-link');
+  selectCard(provider, variants[1].id);
+  provider = enterList('pending-link');
+  const tree = harness(CollectionProductCard, [false, null]).render({product, searchTerm: 'phone case'});
+  const link = find(tree, (element) => element.props?.className === 'product-item');
+  assert.equal(link.props.to, '#');
+  assert.notEqual(link.props.tabIndex, -1);
+  assert.equal(link.props['aria-busy'], true);
+  let prevented = false;
+  link.props.onClick({preventDefault() {prevented = true;}});
+  assert.equal(prevented, true);
+  runtime.location = {...runtime.location, hash: '#results'};
+  const anchored = harness(CollectionProductCard, [false, null]).render({product});
+  assert.equal(find(anchored, (element) => element.props?.className === 'product-item').props.to, '#results');
+  runtime.location = {...runtime.location, hash: ''};
+  assert.ok(elements(tree).some((element) => element.props?.role === 'status' && element.props.children === 'Loading...'));
+  const ready = harness(CollectionProductCard, [false, loaded()]).render({product, searchTerm: 'phone case'});
+  const readyLink = find(ready, (element) => element.props?.className === 'product-item');
+  assert.equal(new URL(readyLink.props.to, 'https://example.com').searchParams.get('Color'), 'Gray');
+  assert.notEqual(readyLink.props['aria-busy'], true);
+  const failed = harness(CollectionProductCard, [false, {url: '/api/collection-preview/qa-case', result: null, error: true}]).render({product, searchTerm: 'phone case'});
+  const failedLink = find(failed, (element) => element.props?.className === 'product-item');
+  const failedUrl = new URL(failedLink.props.to, 'https://example.com');
+  assert.equal(failedUrl.pathname, '/products/qa-case');
+  assert.equal(failedUrl.searchParams.get('q'), 'phone case');
+  assert.notEqual(failedLink.props['aria-busy'], true);
+  let failedPrevented = false;
+  failedLink.props.onClick?.({preventDefault() {failedPrevented = true;}});
+  assert.equal(failedPrevented, false);
+});
+
 after(() => {
   globalThis[Symbol.for('collection-preview-test')] = previousRuntime;
   globalThis.document = previousDocument;

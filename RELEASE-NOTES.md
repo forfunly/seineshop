@@ -1,15 +1,15 @@
-# 商品卡选项与快速预览续改（2026-11-30，本机代表路径通过，未发布）
+# 商品卡选项与快速预览续改（2026-11-30，已部署 Production）
 
 - 修复卡片选择非默认颜色后打开 Quick View 回到默认规格的问题；快速预览中的选项、图片、价格、数量限制、加购规格与详情链接使用同一选项状态。
 - 从详情返回原列表历史项时恢复该卡选色；只暂存当前窗口内有界规格ID，不缓存售价或库存，不串到新历史项或其他商品。
 - 每轮独立验收重新对照两站当前页面，不读源码或旧验收推演缺口；新品仍暂缓，颜色保留本站主题。没有真实品牌、备货时间或阶梯价依据的部分不虚构补齐；不代表全站已1:1完成。
 
-# 支付帮助入口（2026-11-30，已推送，未生产发布）
+# 支付帮助入口（2026-11-30，已部署 Production）
 
 - 新增英、日、德 Payment Methods 帮助页，支持中心、帮助菜单和页脚可直达；说明 Shopify 托管结账、结账中实际提供的支付方式、付款未完成或状态不明时的联系路径，并链接既有退款政策。
 - 新规范地址 `/help/payment-methods` 通过帮助 registry 纳入三语 sitemap；不改支付接口、正式后台、政策正文或品牌数据。
 
-本页下列11月30日的帮助导航、批发、焦点、搜索和博客候选已随 `76e785c` 部署 Production；原条目保留当时措辞，实际发布及复验见项目状态和原导航 QA。上方支付帮助已随 `2451fae` 推送，尚未生产部署；商品卡续改仍为本地候选。
+本页下列11月30日的帮助导航、批发、焦点、搜索和博客候选已随 `76e785c` 部署 Production；原条目保留当时措辞，实际发布及复验见项目状态和原导航 QA。上方支付帮助和商品卡续改已随 `28a95b5` 部署 Production；正式域名验证及未测范围见项目状态和原导航QA。
 
 # 政策返回焦点与搜索空态（2026-11-30，本地候选）
 
@@ -197,3 +197,9 @@ This release replaces the starter storefront with the current SeineShop headless
 - Verified 48 tests, lint, code generation, production build and source exposure audit. Local browser checks cover desktop/mobile, Japanese and provider Not Found response using its public sample number. Published to Production as `17a5b3d` after explicit approval; live tracking, localized metadata, sitemap and cart display verified. No Git push.
 
 - Tracking URL updated to `/page/order-tracking` with localized 301 redirects from prior routes; links, canonical metadata and sitemap synchronized and verified in production (2026-11-12).
+
+# 搜索商品卡及分类落点续改（2026-12-01，本地候选，未发布）
+
+- 搜索商品结果复用集合增强卡：选色、Quick View、真实数量规则及加购；详情链接同时保留搜索追踪参数与当前选项。首屏查询不扩大，完整规格按需加载；文章、页面结果及搜索筛选/分页保持。
+- 大类页面补既有子类与已发布系列的分组入口，iPhone 家族可直达现有系列。没有商品且没有筛选时显示真实空态和浏览入口，不再提供原地清除按钮；筛选无结果仍可清除。
+- 不修改后台集合成员、不编造商品，不代表空集合已补货或全站1:1完成。新品暂停，配色沿用本站。

@@ -9,6 +9,10 @@ export function translate(value, code) {
   /** @type {Array<{pattern: RegExp, render: (match: RegExpMatchArray) => string}>} */
   const patterns = [
     {
+      pattern: /^Search results for “([\s\S]+)”$/,
+      render: (m) => ja ? `「${m[1]}」の検索結果` : `Suchergebnisse für „${m[1]}“`,
+    },
+    {
       pattern: /^Welcome, (.+)$/,
       render: (m) => (ja ? `${m[1]}さん、ようこそ` : `Willkommen, ${m[1]}`),
     },

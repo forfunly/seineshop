@@ -2,6 +2,8 @@ import {useState} from 'react';
 import {Link, useLocation} from 'react-router';
 import {useLocale} from '~/lib/i18n';
 import {catalogPresentation, usesCatalogResults, brandDirectory} from '~/data/catalog-sections';
+import {categories} from '~/data/navigation';
+import {navigationColumns, publishedNavigationSeries} from '~/data/collection-navigation';
 import {FacetedCollection} from './FacetedCollection';
 
 function Directory({collection, presentation, values}) {
@@ -35,7 +37,20 @@ export function CatalogSection(props) {
   const {t, localize} = useLocale();
   const location = useLocation();
   const presentation = catalogPresentation[collection.handle];
-  if (!presentation) return <FacetedCollection {...props} />;
+  if (!presentation) {
+    const category = categories.find(({handle}) => handle === collection.handle);
+    const groups = category
+      ? navigationColumns(category, false).flat()
+      : [{title: collection.title, series: publishedNavigationSeries().filter(({family}) => family === collection.handle)}];
+    return <FacetedCollection {...props} sectionNavigation={groups.some((group) => group.handle || group.series.length) ? (
+      <nav className="collection-category-navigation" aria-label={t('Product categories')}>
+        {groups.map((group) => <div key={group.handle || collection.handle}>
+          {group.handle && <Link to={localize(`/collections/${group.handle}`)}>{t(group.title)}</Link>}
+          {group.series.length > 0 && <ul>{group.series.map(({handle, label}) => <li key={handle}><Link to={localize(`/collections/${handle}`)}>{t(label)}</Link></li>)}</ul>}
+        </div>)}
+      </nav>
+    ) : undefined} />;
+  }
   const filters = collection.products.filters || [];
   const brandItems = filters.find((facet) => facet.id === 'filter.p.vendor')?.values || [];
   if (presentation.kind === 'directory' && !browse.selected.length) return <Directory collection={collection} presentation={presentation} values={brandDirectory(collection.products.nodes)} />;

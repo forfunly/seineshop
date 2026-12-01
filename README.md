@@ -243,3 +243,7 @@ Without the key the endpoint returns private/no-store 503 and the page explains 
 Run `node --test tests/contact.test.mjs` plus the normal frontend checks. Real acceptance requires an Internal QA submission through the browser, provider acceptance and actual fixed-inbox receipt. Mock tests alone do not establish delivery. Current configuration and live verification are recorded in [navigation QA](docs/qa/2026-11-25-header-navigation.md).
 
 Primary integration references: [Resend email API](https://resend.com/docs/api-reference/emails/send-email), [idempotency](https://resend.com/docs/dashboard/emails/idempotency-keys), [API key permissions](https://resend.com/docs/dashboard/api-keys/introduction).
+
+### Search cards and category landings
+
+Search product results reuse the shared collection cards and on-demand preview data, including option-aware Quick View, quantity controls, and cart actions. Product-detail URLs retain search tracking and merge the currently selected options; articles/pages, filters, sort and pagination remain independent. Navigation category landings reuse the existing published category/series registry, without aggregating or assigning Shopify products. An unfiltered empty collection links to browsing rather than offering a no-op clear action. Regression: `node --test tests/search-product-cards.test.mjs tests/collection-category-navigation.test.mjs tests/collection-preview.test.mjs`.

@@ -77,3 +77,11 @@
 .help-contact-result:focus {outline: 2px solid var(--brand-focus); outline-offset: 3px;}
 .help-field-error {font-size: 14px; color: var(--brand-ink); font-weight: 600;}
 .help-form [aria-invalid='true'] {border-width: 2px; border-color: var(--brand-ink);}
+
+.collection-category-navigation {display: flex; flex-wrap: wrap; gap: 12px 24px; padding: 16px; border: 1px solid var(--brand-border); border-radius: 8px; margin-block: 12px;}
+.collection-category-navigation > div > a {font-weight: 600;}
+.collection-category-navigation a {color: var(--brand-ink);}
+.collection-category-navigation a:hover {text-decoration: underline;}
+.collection-category-navigation ul {margin: 8px 0 0; padding-inline-start: 18px;}
+.collection-category-navigation li {margin-block: 6px;}
+@media (max-width: 760px) {.collection-category-navigation > div {flex: 1 1 145px; min-width: 0;} .collection-category-navigation a {display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere;}}

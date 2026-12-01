@@ -8,7 +8,6 @@ import {
   useSubmit,
 } from 'react-router';
 import {useLocale} from '~/lib/i18n';
-import {ProductItem} from './ProductItem';
 import {
   CatalogIcon,
   CollectionCardsProvider,
@@ -58,9 +57,7 @@ function orderedCategories(values) {
 }
 
 export function FacetedCollection(props) {
-  return props.searchMode ? (
-    <FacetedCollectionContent {...props} />
-  ) : (
+  return (
     <CollectionCardsProvider key={props.collection.handle}>
       <FacetedCollectionContent {...props} />
     </CollectionCardsProvider>
@@ -164,6 +161,8 @@ function FacetedCollectionContent({collection, browse, searchMode = false, secti
   const clearUrl = searchMode
     ? `${localize('/search')}?q=${encodeURIComponent(browse.q)}`
     : localize(`/collections/${collection.handle}`);
+  const hasFilters = browse.filters.length > 0 ||
+    (searchMode && new URLSearchParams(location.search).has('category'));
   const selected = new Set(browse.selected);
   const href = (changes, remove = null) => {
     const p = new URLSearchParams(location.search);
@@ -425,9 +424,9 @@ function FacetedCollectionContent({collection, browse, searchMode = false, secti
             <button className="browse-apply" type="submit" disabled={pending}>
               {t(pending ? 'Loading...' : 'Apply filters')}
             </button>
-            <Link className="browse-clear" to={clearUrl}>
+            {(hasFilters || (!searchMode && browse.q)) && <Link className="browse-clear" to={clearUrl}>
               {t('Clear filters')}
-            </Link>
+            </Link>}
           </div>
         </details>
         <section className="browse-results" aria-label={t('Products')}>
@@ -558,31 +557,19 @@ function FacetedCollectionContent({collection, browse, searchMode = false, secti
               )}
             </div>
           )}
-          <div className={`browse-grid browse-grid--${browse.view}${searchMode ? '' : ' collection-card-grid'}`}>
-            {connection.nodes.map((p, i) =>
-              !searchMode ? (
-                <CollectionProductCard
-                  key={p.id}
-                  product={p}
-                  loading={i < 3 ? 'eager' : 'lazy'}
-                />
-              ) : (
-                <article key={p.id}>
-                  <ProductItem
-                    product={p}
-                    searchTerm={searchMode ? browse.q : undefined}
-                    loading={i < 4 ? 'eager' : 'lazy'}
-                  />
-                  <p className="browse-card-category">
-                    {t(p.productType || p.vendor)}
-                  </p>
-                </article>
-              ),
-            )}
+          <div className={`browse-grid browse-grid--${browse.view} collection-card-grid`}>
+            {connection.nodes.map((p, i) => (
+              <CollectionProductCard
+                key={p.id}
+                product={p}
+                searchTerm={searchMode ? browse.q : undefined}
+                loading={i < (searchMode ? 4 : 3) ? 'eager' : 'lazy'}
+              />
+            ))}
           </div>
           {!connection.nodes.length && (
             <div className="browse-empty">
-              {collection.catalogSection && !browse.q && !browse.filters.length ? (
+              {!searchMode && !browse.q && !hasFilters ? (
                 <>
                   <h2>{t('No products in this section yet')}</h2>
                   <Link to={localize('/collections')}>{t('Browse collections')}</Link>
@@ -591,7 +578,7 @@ function FacetedCollectionContent({collection, browse, searchMode = false, secti
                 <>
                   <h2>{t('No matching products')}</h2>
                   <p>{t('Try a different search or clear your filters.')}</p>
-                  {(!searchMode || browse.filters.length > 0 || new URLSearchParams(location.search).has('category')) && (
+                  {(hasFilters || (!searchMode && browse.q)) && (
                     <p><Link to={clearUrl}>{t('Clear filters')}</Link></p>
                   )}
                   {searchMode && (

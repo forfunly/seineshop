@@ -63,6 +63,13 @@ export function CatalogIcon({name}) {
   );
 }
 
+function cardDetailsUrl(path, variant, searchTerm, trackingParameters) {
+  const params = new URLSearchParams(searchTerm !== undefined ? trackingParameters : '');
+  if (searchTerm !== undefined) params.set('q', searchTerm);
+  for (const {name, value} of variant?.selectedOptions || []) params.set(name, value);
+  return params.size ? `${path}?${params}` : path;
+}
+
 const CollectionCardsContext = createContext(null);
 // Browser-window scoped, IDs only: never share customer state between SSR requests.
 const cardHistory = new WeakMap();
@@ -77,6 +84,11 @@ export function CollectionCardsProvider({children}) {
   const url = pathname + search + hash;
   const [selection, setSelection] = useState(null);
   const choices = selection?.key === key && selection.url === url ? selection.choices : {};
+  const previewHere = quickProduct?.key === key && quickProduct.url === url;
+  useEffect(() => {
+    setQuickProduct((current) => current?.key === key && current.url === url ? current : null);
+  }, [key, url]);
+  const openPreview = (product) => setQuickProduct({...product, key, url});
   useEffect(() => {
     const saved = cardHistory.get(window)?.get(key);
     setSelection({key, url, choices: navigationType === 'POP' && saved?.url === url ? saved.choices : {}});
@@ -95,13 +107,14 @@ export function CollectionCardsProvider({children}) {
     if (history.size > MAX_CARD_HISTORY) history.delete(history.keys().next().value);
   }
   return (
-    <CollectionCardsContext.Provider value={{favorites, toggleFavorite, setQuickProduct, choices, chooseVariant}}>
+    <CollectionCardsContext.Provider value={{favorites, toggleFavorite, setQuickProduct: openPreview, choices, chooseVariant}}>
       {children}
-      {quickProduct && (
+      {previewHere && (
         <CollectionQuickView
           key={quickProduct.product.id}
           product={quickProduct.product}
           initialVariant={quickProduct.variant}
+          searchTerm={quickProduct.searchTerm}
           onClose={() => setQuickProduct(null)}
         />
       )}
@@ -109,7 +122,7 @@ export function CollectionCardsProvider({children}) {
   );
 }
 
-export function CollectionProductCard({product, loading, badge}) {
+export function CollectionProductCard({product, loading, badge, searchTerm}) {
   const {favorites, toggleFavorite, setQuickProduct, choices, chooseVariant} = useContext(CollectionCardsContext);
   const favorite = favorites?.includes(product.handle) ?? false;
   const onFavorite = () => toggleFavorite(product.handle);
@@ -137,14 +150,13 @@ export function CollectionProductCard({product, loading, badge}) {
   const variant =
     result?.variants.nodes.find(({id}) => id === choice) ||
     result?.selectedOrFirstAvailableVariant;
-  const onPreview = () => setQuickProduct({product, variant: choice ? variant || {id: choice} : null});
+  const onPreview = () => setQuickProduct({product, variant: choice ? variant || {id: choice} : null, searchTerm});
   const image =
     choice && variant?.image ? variant.image : product.featuredImage;
   const itemUrl = localize(`/products/${product.handle}`);
-  const options = new URLSearchParams(
-    variant?.selectedOptions.map(({name, value}) => [name, value]),
-  );
-  const detailUrl = choice && options.size ? `${itemUrl}?${options}` : itemUrl;
+  const detailUrl = cardDetailsUrl(itemUrl, choice ? variant : null, searchTerm, product.trackingParameters);
+  const pendingChoice = Boolean(choice && !result && !error);
+  const {hash} = useLocation();
   return (
     <article
       ref={cardRef}
@@ -155,7 +167,10 @@ export function CollectionProductCard({product, loading, badge}) {
       onFocus={() => setRequested(true)}
       onPointerDown={() => setRequested(true)}
     >
-      <Link className="product-item" to={detailUrl} aria-label={title}>
+      <Link className="product-item" to={pendingChoice ? hash || '#' : detailUrl} aria-label={title}
+        aria-busy={pendingChoice || undefined}
+        onClick={(event) => {if (pendingChoice) event.preventDefault();}}
+      >
         {image && (
           <Image
             aspectRatio="1/1"
@@ -170,6 +185,7 @@ export function CollectionProductCard({product, loading, badge}) {
           <h3 title={title}>{title}</h3>
         </div>
       </Link>
+      {pendingChoice && <small role="status">{t('Loading...')}</small>}
       <div className="collection-product-card-price">
         <Money
           data={
@@ -179,6 +195,7 @@ export function CollectionProductCard({product, loading, badge}) {
           }
         />
       </div>
+      {searchTerm !== undefined && <p className="browse-card-category">{t(product.productType || product.vendor)}</p>}
       <div className="collection-product-card-tools">
         <button
           type="button"
@@ -430,7 +447,7 @@ function usePreviewProduct(handle) {
   return load?.url === url ? load : {result: null, error: false};
 }
 
-function CollectionQuickView({product: card, initialVariant, onClose}) {
+function CollectionQuickView({product: card, initialVariant, searchTerm, onClose}) {
   const {t, localize} = useLocale();
   const dialog = useRef(null);
   const titleId = useId();
@@ -440,9 +457,6 @@ function CollectionQuickView({product: card, initialVariant, onClose}) {
   const variant = result
     ? result.variants.nodes.find(({id}) => id === variantId) || result.selectedOrFirstAvailableVariant
     : initialVariant;
-  const options = new URLSearchParams(
-    variant?.selectedOptions?.map(({name, value}) => [name, value]),
-  );
   useEffect(() => {
     const element = dialog.current;
     const trigger = document.activeElement;
@@ -458,7 +472,7 @@ function CollectionQuickView({product: card, initialVariant, onClose}) {
   }, []);
   const downloadList = useDownloadList();
   const itemUrl = localize(`/products/${card.handle}`);
-  const detailsUrl = options.size ? `${itemUrl}?${options}` : itemUrl;
+  const detailsUrl = cardDetailsUrl(itemUrl, variant, searchTerm, card.trackingParameters);
   const images = result?.images.nodes.length
     ? result.images.nodes
     : card.featuredImage ? [card.featuredImage] : [];
