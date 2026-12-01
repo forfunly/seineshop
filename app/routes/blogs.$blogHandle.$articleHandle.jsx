@@ -1,7 +1,7 @@
 import {Image} from '@shopify/hydrogen';
 import {Link, useLoaderData} from 'react-router';
 import {useLocale} from '~/lib/i18n';
-import {loadShopifyBlogArticle} from '~/lib/shopify-blog';
+import {journalBlogPath, loadShopifyBlogArticle, wholesaleArticleHandle} from '~/lib/shopify-blog';
 import wholesaleStyles from '~/styles/wholesale-article.css?url';
 
 export const loader = loadShopifyBlogArticle;
@@ -78,8 +78,8 @@ export default function ShopifyBlogArticle() {
   const {article} = useLoaderData();
   const {locale, localize, t} = useLocale();
   const isWholesale =
-    article.blog.handle === 'news' &&
-    article.handle === 'how-to-buy-wholesale-phone-cases';
+    article.blog.handle === 'journal' &&
+    article.handle === wholesaleArticleHandle;
   const date = new Intl.DateTimeFormat(locale.code, {
     dateStyle: 'long',
     timeZone: 'UTC',
@@ -124,9 +124,7 @@ export default function ShopifyBlogArticle() {
     <article className="wholesale-article">
       <header className="wholesale-hero">
         <nav aria-label={t('Breadcrumb')}>
-          <Link to={localize('/blogs')}>{t('Blog')}</Link>
-          <span aria-hidden="true"> / </span>
-          {blogLink}
+          <Link to={localize(journalBlogPath)}>{t('Blog & News')}</Link>
         </nav>
         <h1>{article.title}</h1>
         <div className="wholesale-meta">

@@ -141,9 +141,9 @@ test('registered empty Apple navigation pages stay outside every collection site
 });
 
 test('Shopify articles use canonical blog paths in localized article and collection sitemaps', async () => {
- const post = '/blogs/news/how-to-buy-wholesale-phone-cases';
+ const post = '/blogs/journal/how-to-buy-wholesale-phone-cases';
  for (const [language, prefix] of [['en', ''], ['ja', '/jp'], ['de', '/de']]) {
-  for (const [resource, path] of [['articles-1', post], ['blog-collections-1', '/blogs/news']]) {
+  for (const [resource, path] of [['articles-1', post], ['blog-collections-1', '/blogs/journal']]) {
    const a = args(resource);
    a.params.language = language;
    const xml = await (await resourceLoader(a)).text();

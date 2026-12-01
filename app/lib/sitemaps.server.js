@@ -74,7 +74,6 @@ export function localEntries(type, now = Date.now()) {
     }));
   if (type === 'blog-collections')
     return [
-      {path: '/blogs'},
       ...published.map((a) => ({path: `/blogs/${a.blog.handle}`})),
     ];
   if (type === 'blog-tags')

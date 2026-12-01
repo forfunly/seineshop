@@ -1,3 +1,4 @@
+import {shopifyArticlePath} from '~/lib/shopify-blog';
 /* eslint-disable jsx-a11y/no-noninteractive-element-interactions -- Delegated arrow and Escape handling for the search input and suggestion links. */
 import {useEffect, useRef, useState} from 'react';
 import {Form, Link, useFetcher, useLocation, useNavigate} from 'react-router';
@@ -255,7 +256,7 @@ export function GlobalSearch() {
                           <Link
                             key={item.id}
                             to={link(
-                              `/blogs/${item.blog.handle}/${item.handle}`,
+                              shopifyArticlePath(item.blog.handle, item.handle),
                               item,
                             )}
                           >

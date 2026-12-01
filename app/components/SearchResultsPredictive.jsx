@@ -1,3 +1,4 @@
+import {shopifyArticlePath} from '~/lib/shopify-blog';
 import {useLocale} from '~/lib/i18n';
 import {Link, useFetcher} from 'react-router';
 import {Image, Money} from '@shopify/hydrogen';
@@ -62,7 +63,7 @@ function SearchResultsPredictiveArticles({term, articles, closeSearch}) {
       <ul>
         {articles.map((article) => {
           const articleUrl = urlWithTrackingParams({
-            baseUrl: `/blogs/${article.blog.handle}/${article.handle}`,
+            baseUrl: shopifyArticlePath(article.blog.handle, article.handle),
             trackingParams: article.trackingParameters,
             term: term.current ?? '',
           });

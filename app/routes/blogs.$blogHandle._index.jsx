@@ -1,4 +1,4 @@
-import {shopifyArticlePath} from '~/lib/shopify-blog';
+import {journalBlogPath, loadShopifyBlogArticle, mergeBlogCards, redirectBlogPath, shopifyArticlePath, wholesaleArticleHandle} from '~/lib/shopify-blog';
 import {useLocale} from '~/lib/i18n';
 import {blogArticles, blogTags} from '~/lib/journal';
 import {JournalIndex} from '~/components/JournalIndex';
@@ -27,6 +27,7 @@ export async function loader(args) {
 
   // Await the critical data required to render initial state of the page
   const criticalData = await loadCriticalData(args);
+  if (criticalData instanceof Response) return criticalData;
   return {
     ...deferredData,
     ...criticalData,
@@ -40,13 +41,25 @@ export async function loader(args) {
  */
 async function loadCriticalData({context, request, params}) {
   const articles = blogArticles(params.blogHandle);
-  if (articles.length)
+  if (articles.length) {
+    let cards = articles;
+    if (params.blogHandle === 'journal') {
+      try {
+        const result = await loadShopifyBlogArticle({context, request, params: {
+          blogHandle: 'journal', articleHandle: wholesaleArticleHandle,
+        }});
+        if (!(result instanceof Response)) cards = mergeBlogCards(articles, [result.article]);
+      } catch (error) {
+        if (!(error instanceof Response && error.status === 404)) throw error;
+      }
+    }
     return {
       blog: articles[0].blog,
-      articles,
+      articles: cards,
       tags: blogTags(params.blogHandle),
       editorial: true,
     };
+  }
   const paginationVariables = getPaginationVariables(request, {
     pageBy: 4,
   });
@@ -73,9 +86,13 @@ async function loadCriticalData({context, request, params}) {
     handle: params.blogHandle,
     data: blog,
   });
-  return {
-    blog,
-  };
+  if (params.blogHandle === 'news') {
+    const {nodes, pageInfo} = blog.articles;
+    if (nodes.length === 1 && nodes[0].handle === wholesaleArticleHandle && !pageInfo.hasNextPage && !pageInfo.hasPreviousPage) {
+      return redirectBlogPath(request, journalBlogPath);
+    }
+  }
+  return {blog};
 }
 
 /**

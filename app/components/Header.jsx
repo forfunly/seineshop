@@ -14,8 +14,7 @@ import {Money, useAnalytics, useOptimisticCart} from '@shopify/hydrogen';
 import {useAside} from '~/components/Aside';
 
 const collectionLinks = (sections) => sections.map(([title, handle]) => [title, `/collections/${handle}`]);
-const blogLink = ['Blog', '/blogs'];
-const primaryLinks = [...collectionLinks(catalogSections), blogLink];
+const primaryLinks = collectionLinks(catalogSections);
 
 
 /**
@@ -181,7 +180,6 @@ export function Header({cart, isLoggedIn}) {
           {navLinks(collectionLinks(catalogNavGroups.featured))}
           {disclosure('more', 'More navigation', navLinks(collectionLinks(catalogNavGroups.overflow)))}
           {navLinks(collectionLinks(catalogNavGroups.brands))}
-          {navLinks([blogLink])}
         </nav>
         {disclosure('support', 'Support Center', navLinks(supportLinks))}
       </div>
