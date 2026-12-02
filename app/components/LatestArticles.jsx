@@ -11,7 +11,7 @@ export function LatestArticles({articles}) {
           <p className="eyebrow">{t('FROM THE SEINESHOP JOURNAL')}</p>
           <h2 id="latest-articles">{t('Latest stories & guides')}</h2>
         </div>
-        <Link to={localize('/blogs')}>{t('View all articles \u2192')}</Link>
+        <Link to={localize('/blogs/journal')}>{t('View all articles \u2192')}</Link>
       </div>
       <div
         className={`home-journal-grid${articles.length === 1 ? ' home-journal-single' : ''}`}

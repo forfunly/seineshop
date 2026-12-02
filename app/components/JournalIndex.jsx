@@ -31,7 +31,7 @@ export function JournalIndex({
       {blog && (
         <nav className="journal-tags" aria-label={t('Blog topics')}>
           <Link
-            to={localize(allArticlesPath || (activeTag ? '/blogs' : `/blogs/${blog.handle}`))}
+            to={localize(allArticlesPath || (activeTag ? '/blogs/journal' : `/blogs/${blog.handle}`))}
             aria-current={!activeTag ? 'page' : undefined}
           >
             {t('All articles')}

@@ -1,7 +1,18 @@
 import {blogArticles, blogTags} from './journal.js';
 import {localeFromPath, localizePath} from './locale.js';
 
-export const shopifyArticlePath = (blog, article) => `/blogs/${blog}/${article}`;
+export const journalBlogPath = '/blogs/journal';
+export const wholesaleArticleHandle = 'how-to-buy-wholesale-phone-cases';
+const isWholesaleNews = (blog, article) => blog === 'news' && article === wholesaleArticleHandle;
+export const shopifyArticlePath = (blog, article) => '/blogs/' + (isWholesaleNews(blog, article) ? 'journal' : blog) + '/' + article;
+
+export function redirectBlogPath(request, path) {
+  const url = new URL(request.url);
+  return new Response(null, {
+    status: 301,
+    headers: {Location: localizePath(path, localeFromPath(url.pathname)) + url.search},
+  });
+}
 
 export function mergeBlogCards(editorial, published) {
   const cards = new Map(editorial.map((article) => {
@@ -57,15 +68,20 @@ export async function loadShopifyBlogArticle({params, request, context}) {
   if (blogTags(blogHandle).some((tag) => tag.handle === articleHandle)) {
     return localRedirect(`/blogs/tag/${articleHandle}`);
   }
+  if (isWholesaleNews(blogHandle, articleHandle)) {
+    return localRedirect(shopifyArticlePath(blogHandle, articleHandle));
+  }
+  const isJournalWholesale = blogHandle === 'journal' && articleHandle === wholesaleArticleHandle;
+  const sourceBlog = isJournalWholesale ? 'news' : blogHandle;
   const {blog} = await context.storefront.query(ARTICLE_QUERY, {
-    variables: {blog: blogHandle, article: articleHandle, language: locale.language},
+    variables: {blog: sourceBlog, article: articleHandle, language: locale.language},
   });
   if (!blog?.articleByHandle) throw new Response('Not found', {status: 404});
   const {articleByHandle: article, ...parent} = blog;
-  if (parent.handle !== blogHandle || article.handle !== articleHandle) {
+  if (parent.handle !== sourceBlog || article.handle !== articleHandle) {
     return localRedirect(shopifyArticlePath(parent.handle, article.handle));
   }
-  return {article: {...article, tags: (article.tags || []).map((title) => ({title})), blog: parent}, shopifyArticle: true};
+  return {article: {...article, tags: (article.tags || []).map((title) => ({title})), blog: isJournalWholesale ? blogArticles('journal')[0].blog : parent}, shopifyArticle: true};
 }
 
 // The previous News listing linked to the unscoped Journal route.
@@ -90,7 +106,7 @@ export async function shopifyBlogArticleEntries(storefront, language) {
       const blog = article.blog.handle;
       if (blogArticles(blog).some((item) => item.handle === article.handle) ||
           blogTags(blog).some((tag) => tag.handle === article.handle)) continue;
-      entries.push({path: shopifyArticlePath(blog, article.handle), blogPath: `/blogs/${blog}`});
+      entries.push({path: shopifyArticlePath(blog, article.handle), blogPath: isWholesaleNews(blog, article.handle) ? journalBlogPath : `/blogs/${blog}`});
     }
     const pageInfo = articles?.pageInfo;
     after = pageInfo?.hasNextPage && pageInfo.endCursor !== after ? pageInfo.endCursor : null;

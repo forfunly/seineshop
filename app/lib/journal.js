@@ -22,7 +22,6 @@ export function blogTags(handle = '') {
 export function journalPaths() {
   const blogs = [...new Set(journal.map((article) => article.blog.handle))];
   return [
-    '/blogs',
     ...blogTags().map((tag) => `/blogs/tag/${tag.handle}`),
     ...blogs.flatMap((handle) => [
       `/blogs/${handle}`,
