@@ -3,7 +3,6 @@ import {Link} from 'react-router';
 import {blogTags} from '~/lib/journal';
 import {BlogNavigation, BlogBreadcrumbs} from './BlogNavigation';
 import {Image} from '@shopify/hydrogen';
-import '~/styles/journal.css';
 export function JournalIndex({
   articles,
   blog: suppliedBlog,

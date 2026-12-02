@@ -1,3 +1,4 @@
+import journalStyles from '~/styles/journal.css?url';
 import {BlogBreadcrumbs} from '~/components/BlogNavigation';
 import {Image} from '@shopify/hydrogen';
 import {Link, useLoaderData} from 'react-router';
@@ -6,7 +7,7 @@ import {loadShopifyBlogArticle, wholesaleArticleHandle} from '~/lib/shopify-blog
 import wholesaleStyles from '~/styles/wholesale-article.css?url';
 
 export const loader = loadShopifyBlogArticle;
-export const links = () => [{rel: 'stylesheet', href: wholesaleStyles}];
+export const links = () => [{rel: 'stylesheet', href: journalStyles}, {rel: 'stylesheet', href: wholesaleStyles}];
 
 const checklist = [
   ['models', 'Pick Your Models First, Then Your Styles'],

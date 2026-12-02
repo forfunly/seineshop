@@ -15,13 +15,16 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const output = new URL('../.cache/blog-categories-test.mjs', import.meta.url);
 await build({stdin: {contents: `
   export {BlogNavigation} from './app/components/BlogNavigation.jsx';
-  export {default as Category, loader as categoryLoader} from './app/routes/blogs.category.$categoryHandle.($subcategoryHandle).jsx';
-  export {default as Blog, loader as blogLoader} from './app/routes/blogs.$blogHandle._index.jsx';
-  export {default as Tag, loader as tagLoader} from './app/routes/blogs.tag.$tagHandle.jsx';
-  export {default as Article, loader as articleLoader} from './app/routes/blog.$articleHandle.jsx';
-  export {default as ShopifyArticle, loader as shopifyLoader} from './app/routes/blogs.$blogHandle.$articleHandle.jsx';
+  export {default as Category, loader as categoryLoader, links as categoryLinks} from './app/routes/blogs.category.$categoryHandle.($subcategoryHandle).jsx';
+  export {default as Blog, loader as blogLoader, links as blogLinks} from './app/routes/blogs.$blogHandle._index.jsx';
+  export {default as Tag, loader as tagLoader, links as tagLinks} from './app/routes/blogs.tag.$tagHandle.jsx';
+  export {default as Article, loader as articleLoader, links as articleLinks} from './app/routes/blog.$articleHandle.jsx';
+  export {default as ShopifyArticle, loader as shopifyLoader, links as shopifyLinks} from './app/routes/blogs.$blogHandle.$articleHandle.jsx';
   export {SiteSeo} from './app/components/SiteSeo.jsx';
-`, resolveDir: root}, outfile: fileURLToPath(output), bundle: true, platform: 'node', format: 'esm', packages: 'external', jsx: 'automatic', alias: {'~': `${root}/app`}, loader: {'.css': 'empty'}});
+`, resolveDir: root}, outfile: fileURLToPath(output), bundle: true, platform: 'node', format: 'esm', packages: 'external', jsx: 'automatic', alias: {'~': `${root}/app`}, loader: {'.css': 'empty'}, plugins: [{name: 'stylesheet-url-boundary', setup(builder) {
+  builder.onResolve({filter: /\.css\?url$/}, ({path}) => ({path, namespace: 'stylesheet-url'}));
+  builder.onLoad({filter: /.*/, namespace: 'stylesheet-url'}, ({path}) => ({contents: `export default ${JSON.stringify('/app/styles/' + path.split('/').at(-1).replace('?url', ''))};`, loader: 'js'}));
+}}]});
 const ui = await import(output.href);
 const origin = 'https://www.seineshop.com';
 const titleHandle = 'how-to-buy-wholesale-phone-cases';
@@ -50,6 +53,13 @@ async function render(path, storefront = store(), indexable = true) {
   return {html, context, data: context.loaderData.category || context.loaderData.blog};
 }
 const scripts = (html) => [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/g)].flatMap((match) => JSON.parse(match[1]));
+
+test('every Journal route declares the shared stylesheet for server-rendered heads, including Shopify detail', () => {
+  for (const links of [ui.categoryLinks, ui.blogLinks, ui.tagLinks, ui.articleLinks, ui.shopifyLinks]) {
+    assert.ok(links().some((link) => link.rel === 'stylesheet' && link.href === '/app/styles/journal.css'));
+  }
+  assert.ok(ui.shopifyLinks().some((link) => link.href === '/app/styles/wholesale-article.css'));
+});
 
 test('mobile category menu uses one named button with stable controls and reversible expanded state', () => {
   const dispatcher = React.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED.ReactCurrentDispatcher;

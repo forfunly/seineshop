@@ -1,3 +1,5 @@
+import journalStyles from '~/styles/journal.css?url';
+export const links = () => [{rel: 'stylesheet', href: journalStyles}];
 import {loadBlogCategory} from '~/lib/blog-categories';
 import {journalBlogPath, redirectBlogPath, shopifyArticlePath, wholesaleArticleHandle} from '~/lib/shopify-blog';
 import {useLocale} from '~/lib/i18n';

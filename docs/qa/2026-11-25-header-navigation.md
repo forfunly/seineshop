@@ -1,6 +1,6 @@
 # 首页导航与落地页本机验收（2026-11-25，北京时间）
 
-最新状态（2026-12-02）：既有加购链路收口，不再无关重复人工测试。优先博客缺失层级：本地已实现7主类/22子类、真实文章归属/分页、详情返回及SEO，419/419自动测试及构建通过，独立受影响博客复验进行中，尚未发布。远程177b7e8已安全合并为本地3120665；此前两提交和购物车数量/图片健壮性候选保留待本次明确push/Production授权。生产、本机和历史证据分别记录，不外推全站完成。
+最新状态（2026-12-02）：既有加购链路收口，不再无关重复人工测试。本地已实现7主类/22子类、真实文章归属/分页、详情返回、分类父级导航及手机博客覆盖菜单，最终452/452自动测试及构建通过，独立受影响路径限定通过，尚未发布；手机外观、父类成员与空栏目真实内容仍有缺口。远程177b7e8已安全合并为本地3120665；此前两提交和购物车数量/图片健壮性候选保留待本次明确push/Production授权。生产、本机和历史证据分别记录，不外推全站完成。
 
 ## 全站统一验收索引（2026-12-01维护）
 
@@ -760,10 +760,10 @@ SEO：新增可索引静态页面入口为 `/help/contact`、`/help/faq`、`/hel
 - 真实公开ProMax/Duo均无product_type facet，实际为custom.category_group；首版仅模拟product_type相关445通过未覆盖此契约，已补真实metafield输入回归。公开值ProMax只有Apple Accessories(81)、Cell Phone Cases(1)，Duo只有Apple Accessories(13)，不能当完整Cases/Screen Protectors覆盖，更不能推断2429件完整分类。父类商品聚合及分类数据覆盖继续未解决，未写后台。
 - 最终候选主线程451/451、lint零错误/两旧warning、codegen/build、集合筛选、构建来源审计、diff通过，日志`.cache/navigation-release-{tests,lint,codegen,build,filters,source}-2026-12-02.log`。此前419/445保留为对应版本历史，不代替最终候选。集合HTTP输出`.cache/collection-hierarchy-final-http-2026-12-02.json`；未新增可索引URL、不伪造lastmod，sitemap生成源及已有测试保持一致。发布后实测仍待授权和实际部署。
 
-### 本轮52文件候选发布清单（2026-12-02，尚未获本次推送/生产授权）
+### 本轮54文件候选发布清单（2026-12-02，尚未获本次推送/生产授权）
 
-- 相对实时origin/main的完整候选差异为52文件，包含既有入口/收藏/图片候选、购物车数量及健壮性冻结成果、本轮博客/分类层级与规范记录。只读父集合工具不执行后台写入；不包含三份并行QA、两张历史图片、凭据或CI/CD。目标为origin/main，Production另行明确批准；不沿用旧授权。
-- 最终候选完整451/451及lint/codegen/build/筛选/构建来源通过；新手机菜单仅修最后未通过的展示位置/关闭策略，16项实际组件/路由测试通过，最终完整451仍新鲜通过。独立受影响分类与菜单最终报告待补，不标全站完成。
+- 相对origin/main的完整候选为54文件：此前52文件范围追加两条既有博客路由的SSR样式归属，完整包含既有入口/收藏/图片/购物车冻结候选、本轮博客和分类层级及规范记录。排除三份并行QA、两张历史图、凭据、CI/CD；只读父集合工具不写后台。目标origin/main，推送与Production分别具体批准，不沿用旧授权。
+- 最终452/452及lint/codegen/build/筛选/构建来源/diff通过，独立受影响路径限定结果和真实数据/外观缺口见下节；不称全站完成。
 
 - `README.md`
 - `RELEASE-NOTES.md`
@@ -787,9 +787,11 @@ SEO：新增可索引静态页面入口为 `/help/contact`、`/help/faq`、`/hel
 - `app/lib/sitemaps.server.js`
 - `app/lib/use-policy-return-focus.js`
 - `app/locales/messages.json`
+- `app/routes/blog.$articleHandle.jsx`
 - `app/routes/blogs.$blogHandle.$articleHandle.jsx`
 - `app/routes/blogs.$blogHandle._index.jsx`
 - `app/routes/blogs.category.$categoryHandle.($subcategoryHandle).jsx`
+- `app/routes/blogs.tag.$tagHandle.jsx`
 - `app/routes/cart.jsx`
 - `app/routes/downloads.jsx`
 - `app/routes/image-search.jsx`
@@ -817,3 +819,11 @@ SEO：新增可索引静态页面入口为 `/help/contact`、`/help/faq`、`/hel
 - `tests/product-image-download.test.mjs`
 - `tests/product-wishlist.test.mjs`
 - `tests/sitemaps.test.mjs`
+
+### 本轮最终受影响验收（2026-12-02）
+
+- 分类独立实点Apple→iPhone→ProMax及面包屑逐级返回首页，Smartwatch→Bands及返回Smartwatch均2/2；父类仍0商品、ProMax2429的真实数据缺口保留，不操作商品卡。自建122/123已关。
+- 同轮手机博客曾再次观察样式未加载、普通重载持续，记录保留为未通过版本。主线程全新隔离及默认上下文只读发现当前代码已无旧Close按钮、journal样式在浏览器可注入，但旧nonce/hydration整文档替换仍有日志；初始HTML无Journal stylesheet，仅客户端sideeffect注入。将五个博客页面路由显式SSR links引入同一CSS，移除组件sideeffect，补实际路由links回归。此调整只处理样式归属，不宣称解决nonce根因。
+- SSR五个真实页面HTTP200且初始HTML均含Journal CSS链接，带浏览器Accept:text/css的CSS请求返回200/text/css，构建生成独立journal CSS。开发直接fetch无CSS Accept时Vite返回JS模块属内容协商，未拿该请求冒充CSS响应验证。初始链接证据`.cache/blog-ssr-styles-http-2026-12-02.json`及CSS响应头单独保留。
+- 最终452/452、lint零错误两旧warning、codegen/build/集合筛选/构建来源/diff通过，日志`.cache/navigation-ssr-final-{tests,lint,codegen,build,filters,source}-2026-12-02.log`。独立最新全新上下文390×844菜单开关下方横铺、灰遮罩、同一开关关闭均2/2，样式异常未复现；未重测Esc/焦点、分类/文章/交易。仍有开关位置较低、分类边框、本站遮罩覆盖页头而参考页头明亮等外观差异，不称像素级等价。自建126/127已关；主线程自建10/11也已关，其他任务标签保留，专用浏览器仍有其他任务页面不退出。
+- 全站目标仍active：父集合成员/分类数据、空博客内容、手机细节及其他入口待继续；新品暂停。不因样本通过宣称全站完成，push/Production等待本次明确批准。

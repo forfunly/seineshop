@@ -4,7 +4,6 @@ import {Link} from 'react-router';
 import {Image, Money} from '@shopify/hydrogen';
 import {BlogBreadcrumbs} from './BlogNavigation';
 import {useLocale} from '~/lib/i18n';
-import '~/styles/journal.css';
 
 export function JournalArticle({article, products = {}}) {
   const {locale, t, localize} = useLocale();
