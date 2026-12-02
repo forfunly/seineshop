@@ -839,3 +839,88 @@ SEO：新增可索引静态页面入口为 `/help/contact`、`/help/faq`、`/hel
 - 仍有真实差异：本站输入页保留完整页头/页脚、Search标题及ALL分类，参考为顶部紧凑搜索栏，本站输入宽度较窄，布局1/2。此项未修复，不把主链通过算像素级1:1；后续优先补该未完成展示，不重验已通过加购。
 - 页面返回明确安全适配：参考新空白标签直达输入页后箭头退about:blank、有404历史则退404；本站只使用可信同标签同语言站内来源，无凭据回同语言首页，不照搬外站/空白退转。
 - 主线程最终471/471测试；lint零错误两旧警告、codegen/build、集合筛选及构建来源审计均exit0。证据 `.cache/mobile-search-final-{tests,lint,codegen,build,filters,source}-2026-12-02.log`；三语实际HTTP200、UTF-8、noindex、自指canonical及输入表单已读回 `.cache/mobile-search-final-http-2026-12-02.json`。本机sitemap为既有保护空索引，三语实际loader XML测试排除输入utility且保留公开内容；未改env，未部署，不称正式sitemap已更新或收录。
+
+### 手机输入页布局本轮重新发现（2026-12-02）
+
+- 独立黑盒从当前首页进入，390×844：参考德语输入栏约y10、实际文本宽约227px；本站英语控件约x48/y293/296×46、文本宽约145px，完整页头/导航和约y649开始的页脚占空间，布局1/2。两站最近/热门类内容存在2/2，非词量或完整行为等价。
+- 输入phone后，参考纵向关键词替换最近/热门；本站最近词保留且展开关键词与商品图文，展示1/2。本站ALL可展开，参考当前输入栏无分类控件，组成1/2。参考×实点清空后恢复最近热门，本站原生×未可靠命中，不判故障；动效时长、软键盘、历史删除及同语言双站未验。
+- 未进入结果、未操作商品；自建136/137已关闭。实施侧将限定手机输入路由优化外壳和关键词呈现，不重开已通过搜索往返/加购。当前尚未修后验收，不能套用旧2/2。
+
+### 页脚服务入口新鲜抽样（2026-12-02，1440×1000）
+
+- 独立仅浏览当前两站：参考Services→Sourcing同标签至 `/china-product-sourcing`，页内客户类型/品类/六步流程，Deep Supplier Network可展开；Services→Packaging & Labelling新标签至 `/labeling-and-packaging-service`，五类包装、Retail-Ready Packaging展开六种包装、Labelling Made Easy切换流程均URL不变。本机页脚Services只有Wholesale，两个对应入口未见，均0/2（仅入口，不推断隐藏路由或实际能力）。
+- 未点击采购/包装需求提交或后台操作，本站资质/供应链规模/包装履约能力尚无本轮业务证据，不复制来源承诺。本站现有商品级OEM仅支持讨论包装与标签，不能当作来源完整采购/履约服务已实现。后续须核实本站可提供的实际服务、范围与内容，不能用空泛通用页顶替。自建138/139/140已关闭，原9页保留。
+
+### 手机紧凑输入页最终限定验收（2026-12-02）
+
+- 实现手机路由handle限定外壳，不变普通页面DOM；首行箭头/共享输入/单清空/相机，保留真实scope隐藏值与说明、原桌面功能。非空时仅当前真实关键词列表与结果入口，不借商品数伪造关键词；清空不导航、不记历史，恢复最近/热门并回输入焦点。
+- 首轮修后独立发现文字左缘裁切、双清空及相机遗漏，未当通过；根因静态面板继承popover圆角/overflow滚动裁切，限定手机取消圆角裁切，不用padding掩盖。只该页关闭原生WebKit清空，保留显式Clear；恢复已有相机弹窗入口，不新造图搜服务。
+- 最终独立当前双站390×844：Recent/Hot及Suggested matches文字完整2/2、phone输入后单一×2/2、实点清空恢复/本站焦点2/2、相机可见可聚焦2/2、两站scrollWidth390等于视口2/2。本站相机打开真实上传弹窗，Esc关闭回焦点；参考未开文件选择器，完整打开流程等价未验，不上传。未重测结果往返、商品卡或加购；自建143/144已关，初始9页保留。日德手机/761px/软键盘/动效未扩测，限定通过不等于像素级全站1:1。
+- 主线程最终483/483全量测试、lint零错误两旧警告、codegen/build、集合筛选及构建来源审计均exit0，diff通过。日志 `.cache/mobile-search-compact-final-{tests,lint,codegen,build,filters,source}-2026-12-02.log`；三语初始SSR/HTTP200、UTF-8、noindex、自指canonical及CSS实际200已读回 `.cache/mobile-search-compact-final-http-2026-12-02.json`。普通首页无紧凑marker；本机sitemap既有保护空索引，内部三语XML排除utility测试通过，不宣称正式sitemap已更新。未改env/密钥/CI或后台。
+
+### 当前累计候选文件清单（2026-12-02，手机布局收口）
+
+- 相对当前 `origin/main` 累计62文件；包含此前博客/导航/购物车/图片等已验本地候选及手机输入两轮，排除三份并行QA、两张历史图、凭据与生成缓存。当前仍未推送或Production，后续授权针对本清单及实际提交。
+
+- `README.md`
+- `RELEASE-NOTES.md`
+- `app/components/BestSellerQuickView.jsx`
+- `app/components/BlogNavigation.jsx`
+- `app/components/CartLineItem.jsx`
+- `app/components/CartMain.jsx`
+- `app/components/CollectionBreadcrumbs.jsx`
+- `app/components/FacetedCollection.jsx`
+- `app/components/GlobalSearch.jsx`
+- `app/components/Header.jsx`
+- `app/components/IphoneProCollection.jsx`
+- `app/components/JournalArticle.jsx`
+- `app/components/JournalIndex.jsx`
+- `app/components/PageLayout.jsx`
+- `app/components/ProductWishlistButton.jsx`
+- `app/components/SiteSeo.jsx`
+- `app/data/blog-navigation.js`
+- `app/lib/blog-categories.js`
+- `app/lib/collection-hierarchy.js`
+- `app/lib/fragments.js`
+- `app/lib/mobile-search.js`
+- `app/lib/seo.js`
+- `app/lib/sitemaps.server.js`
+- `app/lib/use-policy-return-focus.js`
+- `app/locales/messages.json`
+- `app/routes/blog.$articleHandle.jsx`
+- `app/routes/blogs.$blogHandle.$articleHandle.jsx`
+- `app/routes/blogs.$blogHandle._index.jsx`
+- `app/routes/blogs.category.$categoryHandle.($subcategoryHandle).jsx`
+- `app/routes/blogs.tag.$tagHandle.jsx`
+- `app/routes/cart.jsx`
+- `app/routes/downloads.jsx`
+- `app/routes/image-search.jsx`
+- `app/routes/products.$handle.jsx`
+- `app/routes/search_.input.jsx`
+- `app/routes/wishlist.jsx`
+- `app/styles/brand.css`
+- `app/styles/cart.css`
+- `app/styles/journal.css`
+- `app/styles/search.css`
+- `docs/plans/2026-11-25-collection-navigation.md`
+- `docs/project-state.md`
+- `docs/qa/2026-11-25-header-navigation.md`
+- `docs/rules/engineering.md`
+- `scripts/audit-parent-collection-members.mjs`
+- `storefrontapi.generated.d.ts`
+- `tests/blog-categories.test.mjs`
+- `tests/cart-navigation.test.mjs`
+- `tests/cart-quantity.test.mjs`
+- `tests/collection-category-navigation.test.mjs`
+- `tests/collection-preview.test.mjs`
+- `tests/global-search-dialog.test.mjs`
+- `tests/image-search-state.test.mjs`
+- `tests/image-tools.test.mjs`
+- `tests/mobile-search-layout.test.mjs`
+- `tests/mobile-search-state.test.mjs`
+- `tests/mobile-search.test.mjs`
+- `tests/parent-collection-members.test.mjs`
+- `tests/policy-return-focus.test.mjs`
+- `tests/product-image-download.test.mjs`
+- `tests/product-wishlist.test.mjs`
+- `tests/sitemaps.test.mjs`

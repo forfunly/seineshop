@@ -40,7 +40,7 @@ function harness(component, props, initial) {
       const secret = React.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED.ReactCurrentDispatcher;
       const previous = secret.current; secret.current = dispatcher;
       try {tree = component(props);} finally {secret.current = previous;}
-      for (const node of walk(tree)) if (node.props?.ref) node.props.ref.current = {focus() {}, showModal() {}, close() {}, contains() {return false;}};
+      for (const node of walk(tree)) if (node.ref) node.ref.current = {focus() {}, showModal() {}, close() {}, contains() {return false;}};
       effects.forEach((effect) => effect());
       if (!dirty) return tree;
     }
@@ -54,7 +54,7 @@ function environment() {
   globalThis.window = {localStorage: {getItem: (key) => values.get(key), setItem: (key, value) => values.set(key, value)}};
   const listeners = new Map();
   globalThis.document = {addEventListener: (name, callback) => listeners.set(name, callback), removeEventListener: (name) => listeners.delete(name)};
-  return {listeners, restore() {for (const [key, value] of Object.entries(previous)) {if (value === undefined) delete globalThis[key]; else globalThis[key] = value;}}};
+  return {listeners, storageEntries: () => [...values], restore() {for (const [key, value] of Object.entries(previous)) {if (value === undefined) delete globalThis[key]; else globalThis[key] = value;}}};
 }
 for (const prefix of ['', '/jp', '/de']) {
   test(`${prefix || 'en'} actual events: scope replace keeps draft, scoped suggestion retains tracking, Back clears draft and reads only submitted history`, async () => {
@@ -126,12 +126,101 @@ for (const prefix of ['', '/jp', '/de']) {
       const destination = {pathname: `${prefix}/search/input`, search: '?category=apple-accessories', hash: '', key: 'input', state: link.props.state};
       back = harness(ui.SearchInput, {}, {location: destination});
       const tree = back.render();
-      const returnLink = walk(tree).find(({props}) => props?.className === 'search-input-back');
+      const returnLink = walk(tree).find(({props}) => props?.className?.split(' ').includes('search-input-back'));
       assert.equal(returnLink.props.to, source.pathname + source.search + source.hash);
       assert.equal(returnLink.props.replace, true);
       globalThis.window = {};
       const direct = harness(ui.SearchInput, {}, {location: destination});
-      try {assert.equal(walk(direct.render()).find(({props}) => props?.className === 'search-input-back').props.to, `${prefix}/`);} finally {direct.dispose();}
+      try {assert.equal(walk(direct.render()).find(({props}) => props?.className?.split(' ').includes('search-input-back')).props.to, `${prefix}/`);} finally {direct.dispose();}
     } finally {entry.dispose(); back?.dispose(); env.restore();}
+  });
+}
+
+for (const prefix of ['', '/jp', '/de']) {
+  test(`${prefix || 'en'} input page explicit clear resets real query and focus without navigation or storage writes`, () => {
+    const env = environment();
+    const location = {pathname: `${prefix}/search/input`, search: '?category=apple-accessories', key: 'clear-entry', state: {}};
+    const runner = harness(ui.GlobalSearch, {inputPage: true}, {location});
+    try {
+      let tree = runner.render();
+      walk(tree).find(({props}) => props?.name === 'q').props.onChange({target: {value: 'phone'}});
+      tree = runner.render();
+      assert.equal(tree.props['data-has-term'], true);
+      const clear = walk(tree).find(({props}) => props?.className === 'search-input-clear');
+      assert.ok(clear);
+      assert.equal(clear.props.type, 'button');
+      assert.ok(clear.props['aria-label']);
+      let focus = 0;
+      walk(tree).find(({props}) => props?.name === 'q').ref.current.focus = () => focus++;
+      const navigations = ui.calls.navigations.length;
+      const storageBefore = JSON.stringify(env.storageEntries());
+      clear.props.onClick();
+      assert.equal(focus, 1);
+      tree = runner.render();
+      assert.equal(tree.props['data-has-term'], false);
+      assert.equal(walk(tree).find(({props}) => props?.name === 'q').props.value, '');
+      assert.equal(ui.calls.navigations.length, navigations);
+      assert.equal(JSON.stringify(env.storageEntries()), storageBefore);
+      assert.ok(walk(tree).some(({props}) => props?.className === 'global-search-explore'));
+      assert.ok(walk(tree).some(({props}) => props?.className === 'search-recent'));
+      assert.equal(walk(tree).find(({props}) => props?.className === 'search-input-scope-note').props.children, prefix === '/jp' ? 'Apple用アクセサリー' : prefix === '/de' ? 'Apple-Zubehör' : 'Apple Accessories');
+      assert.equal(walk(tree).find(({props}) => props?.name === 'scope').props.value, 'collection');
+    } finally {runner.dispose(); env.restore();}
+  });
+}
+
+test('input keyword-only status uses current real response, supports short queries and never invents suggestions from products', () => {
+  const env = environment();
+  const location = {pathname: '/search/input', search: '', key: 'keyword-status', state: {}};
+  const runner = harness(ui.GlobalSearch, {inputPage: true}, {location});
+  const text = (tree) => Array.isArray(tree) ? tree.map(text).join('') : tree && typeof tree === 'object' ? text(tree.props?.children) : String(tree ?? '');
+  try {
+    let tree = runner.render();
+    const type = (value) => {walk(tree).find(({props}) => props?.name === 'q').props.onChange({target: {value}}); tree = runner.render();};
+    type('p');
+    assert.ok(walk(tree).some(({props}) => props?.className === 'search-short-query'));
+    const shortLink = walk(tree).find(({props}) => props?.className === 'global-search-all');
+    assert.equal(new URL(shortLink.props.to, 'https://www.seineshop.com').searchParams.get('q'), 'p');
+    type('phone');
+    tree = runner.render({location, fetcher: {state: 'loading', data: {term: 'old', result: {total: 1, items: {queries: [{text: 'stale'}]}}}}});
+    assert.equal(text(walk(tree).find(({props}) => props?.className === 'search-status-keywords')), 'Searching…');
+    assert.ok(!text(tree).includes('stale'));
+    tree = runner.render({location, fetcher: {state: 'idle', data: {term: 'phone', scope: '', error: 'unavailable'}}});
+    assert.equal(text(walk(tree).find(({props}) => props?.className === 'search-status-keywords')), 'Suggestions are unavailable. Press Search to try again.');
+    tree = runner.render({location, fetcher: {state: 'idle', data: {term: 'phone', scope: '', result: {total: 1, items: {products: [{id: 'real', handle: 'phone-case', title: 'Real product'}]}}}}});
+    assert.equal(text(walk(tree).find(({props}) => props?.className === 'search-status-keywords')), 'No suggestions yet. Try another word or search all products.');
+    assert.equal(walk(tree).filter(({props}) => props?.className === 'search-keyword-suggestions').length, 0);
+    assert.ok(walk(tree).some(({props}) => props?.className === 'global-search-all'));
+    assert.equal(walk(tree).filter(({props}) => props?.className === 'search-input-scope-note').length, 0);
+  } finally {runner.dispose(); env.restore();}
+});
+
+
+for (const prefix of ['', '/jp', '/de']) {
+  test(`${prefix || 'en'} input clear is followed by existing accessible camera, opens upload dialog and restores trigger focus`, () => {
+    const env = environment();
+    const runner = harness(ui.GlobalSearch, {inputPage: true}, {location: {pathname: `${prefix}/search/input`, search: '?category=apple-accessories', key: 'camera-entry', state: {}}});
+    try {
+      let tree = runner.render();
+      walk(tree).find(({props}) => props?.name === 'q').props.onChange({target: {value: 'phone'}});
+      tree = runner.render();
+      const form = walk(tree).find(({type}) => type === 'form');
+      const children = React.Children.toArray(form.props.children);
+      const clearIndex = children.findIndex(({props}) => props.className === 'search-input-clear');
+      const camera = children[clearIndex + 1];
+      assert.equal(camera.props.className, 'search-image-trigger');
+      assert.equal(camera.props.type, 'button');
+      assert.equal(camera.props['aria-haspopup'], 'dialog');
+      assert.ok(camera.props['aria-label']);
+      let opened = 0; let focused = 0;
+      const dialog = walk(tree).find(({type}) => type === 'dialog');
+      dialog.ref.current.showModal = () => opened++;
+      camera.ref.current.focus = () => focused++;
+      camera.props.onClick();
+      assert.equal(opened, 1);
+      dialog.props.onClose();
+      assert.equal(focused, 1);
+      assert.equal(walk(tree).find(({props}) => props?.name === 'scope').props.value, 'collection');
+    } finally {runner.dispose(); env.restore();}
   });
 }

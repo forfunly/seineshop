@@ -24,7 +24,7 @@ export function MobileSearchEntry() {
   </Link>;
 }
 
-export function GlobalSearch({inputPage = false} = {}) {
+export function GlobalSearch({inputPage = false, mobileBack = null} = {}) {
   const {t, localize, locale} = useLocale();
   const fetcher = useFetcher();
   const location = useLocation();
@@ -120,6 +120,7 @@ export function GlobalSearch({inputPage = false} = {}) {
   return (
     <div
       className="global-search"
+      data-has-term={inputPage ? term.length > 0 : undefined}
       role="group"
       aria-label={t('Site search')}
       ref={box}
@@ -131,6 +132,8 @@ export function GlobalSearch({inputPage = false} = {}) {
         }
       }}
     >
+      <div className={inputPage ? 'search-input-bar' : undefined} style={inputPage ? undefined : {display: 'contents'}}>
+      {inputPage && mobileBack}
       <Form
         className="market-search"
         method="get"
@@ -179,6 +182,9 @@ export function GlobalSearch({inputPage = false} = {}) {
           placeholder={t('Search for Products')}
           required
         />
+        {inputPage && term.length > 0 && <button className="search-input-clear" type="button" aria-label={t('Clear')} onClick={() => {
+          setTerm(''); setOpen(true); setScopeOpen(false); input.current?.focus();
+        }}>×</button>}
         <button className="search-image-trigger" type="button" aria-haspopup="dialog" aria-label={t('Search by Image')} ref={imageButton} onClick={() => {
           setOpen(false);
           setScopeOpen(false);
@@ -188,6 +194,8 @@ export function GlobalSearch({inputPage = false} = {}) {
           <HeaderIcon name="search" />
         </button>
       </Form>
+      </div>
+      {inputPage && category && <p className="search-input-scope-note">{t(category.title)}</p>}
       <dialog className="search-image-dialog" ref={imageDialog} aria-labelledby={imageTitleId} onClose={() => imageButton.current?.focus()}>
         <div className="search-image-heading"><h2 id={imageTitleId}>{t('Search by Image')}</h2><button type="button" aria-label={t('Close')} onClick={() => imageDialog.current.close()}>×</button></div>
         <ImageSearchUpload onFile={(file) => {
@@ -231,14 +239,20 @@ export function GlobalSearch({inputPage = false} = {}) {
             <strong>{t(query.length < 2 ? 'Hot Search:' : 'Search suggestions')}</strong>
           </div>
           {query.length < 2 ? (
+            <>
             <div className="global-search-explore">
               {suggestedTerms.map((value) => (
                 <Link key={value} to={resultsUrl(t(value))} onClick={() => record(t(value))}>{t(value)}</Link>
               ))}
             </div>
+            {inputPage && term.length > 0 && <div className="search-short-query">
+              <p role="status">{t('No suggestions yet. Try another word or search all products.')}</p>
+              <Link className="global-search-all" to={resultsUrl(query)} onClick={() => record(query)}>{t(category ? 'Search this collection' : 'View all results')} →</Link>
+            </div>}
+            </>
           ) : (
             <>
-              <div className="global-search-status" role="status">
+              <div className="global-search-status search-status-detailed" role="status">
                 {loading
                   ? t('Searching…')
                   : fetcher.data?.error
@@ -251,11 +265,14 @@ export function GlobalSearch({inputPage = false} = {}) {
                         )
                       : t('Suggested matches')}
               </div>
+              {inputPage && <div className="search-status-keywords" role="status">{loading ? t('Searching…') : fresh && fetcher.data?.error
+                ? t('Suggestions are unavailable. Press Search to try again.')
+                : !items?.queries?.length ? t('No suggestions yet. Try another word or search all products.') : t('Suggested matches')}</div>}
               {!loading && items && (
                 <div className="global-search-columns">
                   <div className="global-search-terms">
                     {!!items.queries?.length && (
-                      <section>
+                      <section className="search-keyword-suggestions">
                         <h3>{t('Suggestions')}</h3>
                         {items.queries.map((item) => (
                           <Link
@@ -269,7 +286,7 @@ export function GlobalSearch({inputPage = false} = {}) {
                       </section>
                     )}
                     {!!items.collections?.length && (
-                      <section>
+                      <section className="search-content-suggestions">
                         <h3>{t('Collections')}</h3>
                         {items.collections.map((item) => (
                           <Link
@@ -282,7 +299,7 @@ export function GlobalSearch({inputPage = false} = {}) {
                       </section>
                     )}
                     {!!items.articles?.length && (
-                      <section>
+                      <section className="search-content-suggestions">
                         <h3>{t('Articles')}</h3>
                         {items.articles.map((item) => (
                           <Link
