@@ -1,4 +1,5 @@
 import '~/styles/journal.css';
+import {useEffect, useId, useRef, useState} from 'react';
 import {Link} from 'react-router';
 import {blogTags} from '~/lib/journal';
 import {useLocale} from '~/lib/i18n';
@@ -7,7 +8,47 @@ import {categoryPath, categoryBreadcrumbs} from '~/lib/blog-categories';
 
 export function BlogNavigation({category = 'latest', subcategory}) {
   const {t, localize} = useLocale();
-  return <nav className="blog-category-navigation" aria-label={t('Blog categories')}>
+  const [open, setOpen] = useState(false);
+  const menuId = useId();
+  const triggerRef = useRef(null);
+  const panelRef = useRef(null);
+  const navigationRef = useRef(null);
+  const close = () => {setOpen(false); triggerRef.current?.focus();};
+  useEffect(() => {setOpen(false);}, [category, subcategory]);
+  useEffect(() => {
+    if (!open) return;
+    const mobile = window.matchMedia('(max-width: 760px)');
+    if (!mobile.matches) {setOpen(false); return;}
+    const panel = navigationRef.current;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const focusable = () => [...panel.querySelectorAll('button, a[href], summary')].filter((element) => element.tabIndex >= 0 && element.getClientRects().length > 0);
+    focusable()[0]?.focus();
+    const keydown = (event) => {
+      if (event.key === 'Escape') {event.preventDefault(); setOpen(false); triggerRef.current?.focus();}
+      if (event.key !== 'Tab') return;
+      const items = focusable();
+      const first = items[0], last = items.at(-1);
+      if (!panel.contains(document.activeElement)) {event.preventDefault(); (event.shiftKey ? last : first)?.focus();}
+      else if (event.shiftKey && document.activeElement === first) {event.preventDefault(); last?.focus();}
+      else if (!event.shiftKey && document.activeElement === last) {event.preventDefault(); first?.focus();}
+    };
+    const resized = () => {if (!mobile.matches) setOpen(false);};
+    document.addEventListener('keydown', keydown);
+    mobile.addEventListener('change', resized);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener('keydown', keydown);
+      mobile.removeEventListener('change', resized);
+    };
+  }, [open]);
+  return <div ref={navigationRef} className="blog-category-navigation" role={open ? 'dialog' : 'navigation'} aria-modal={open ? true : undefined} aria-label={t('Blog categories')} data-open={open}>
+    <button ref={triggerRef} className="blog-category-toggle" type="button" aria-expanded={open} aria-controls={menuId} onClick={() => setOpen((value) => !value)}>
+      <span className="blog-category-menu-icon" aria-hidden="true"><span /><span /><span /></span>
+      {t('Blog categories')}
+    </button>
+    {open && <button className="blog-category-backdrop" type="button" tabIndex={-1} aria-label={t('Close')} onClick={close} />}
+    <div ref={panelRef} id={menuId} className="blog-category-panel">
     <ul>{blogNavigation.map((item) => <li key={item.handle}>
       {item.children ? <details key={`${item.handle}-${category}-${subcategory || ''}`} open={category === item.handle}>
         <summary>{t(item.title)}</summary>
@@ -16,8 +57,8 @@ export function BlogNavigation({category = 'latest', subcategory}) {
           <Link to={localize(categoryPath(item.handle, child.handle))} aria-current={subcategory === child.handle && category === item.handle ? 'page' : undefined}>{t(child.title)}</Link>
         </li>)}</ul>
       </details> : <Link to={localize(categoryPath(item.handle))} aria-current={category === item.handle ? 'page' : undefined}>{t(item.title)}</Link>}
-    </li>)}</ul>
-  </nav>;
+    </li>)}</ul></div>
+  </div>;
 }
 
 export function BlogBreadcrumbs({article, category}) {

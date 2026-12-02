@@ -1,4 +1,5 @@
 import {categoryBreadcrumbs, categoryPath} from '~/lib/blog-categories';
+import {collectionBreadcrumbs} from '~/lib/collection-hierarchy';
 import {shopifyArticlePath} from '~/lib/shopify-blog';
 import {reviewSchema} from '~/lib/business-tools';
 import {useLocale} from '~/lib/i18n';
@@ -152,21 +153,12 @@ export function SiteSeo() {
     structured.push({
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
-      itemListElement: [
-        {'@type': 'ListItem', position: 1, name: 'Home', item: settings.origin},
-        {
-          '@type': 'ListItem',
-          position: 2,
-          name: 'Collections',
-          item: `${settings.origin}/collections`,
-        },
-        {
-          '@type': 'ListItem',
-          position: 3,
-          name: data.collection.title,
-          item: canonical,
-        },
-      ],
+      itemListElement: collectionBreadcrumbs(data.collection).map(({title: label, path}, index, crumbs) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: t(label),
+        item: index === crumbs.length - 1 ? canonical : `${settings.origin}${localize(path)}`,
+      })),
     });
     structured.push(collectionSchema(data.collection, canonical, settings.origin, localize));
   }

@@ -274,3 +274,5 @@ Product details share the existing handle-based, device-local wishlist with coll
 - 博客分类树归属 `app/data/blog-navigation.js`；文章只按已审核的真实文章身份归类，不写 Shopify 后台标签或虚构文章。7个主分类与22个子分类通过现有 `/blogs/category/:categoryHandle/:subcategoryHandle?` 可直达，Latest为 `/blogs/journal`；仅本地候选，不代表已上线。
 - `app/lib/blog-categories.js` 统一真实文章分页读取、分类过滤及父子路径；分类接口失败与合法空分类分开处理。空分类不进入 sitemap。
 - 已通过且未受本次修改影响的购物链路不重复人工测试；本轮仅验证博客分类、正文返回、多语言、SEO 与相关自动测试。
+
+- 集合父子导航由 `app/lib/collection-hierarchy.js` 从现有分类树、已发布系列 family 和机型子类推导；`CollectionBreadcrumbs` 与集合 JSON-LD 复用该父链。它只描述导航归属，不代表父集合商品成员已补齐。Pro Max/Duo 的子类入口只取当前 Shopify 返回的真实 facet，不凭名称造集合。

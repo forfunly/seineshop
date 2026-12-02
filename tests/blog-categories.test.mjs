@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {build} from 'esbuild';
 import React from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
-import {createStaticHandler, createStaticRouter, StaticRouterProvider, Outlet, useRouteError} from 'react-router';
+import {createStaticHandler, createStaticRouter, StaticRouterProvider, Outlet, useRouteError, UNSAFE_LocationContext} from 'react-router';
 import {parse, validate, buildClientSchema} from 'graphql';
 import {loadCategoryArticles, loadBlogCategory, categoryBreadcrumbs, CATEGORY_ARTICLES_QUERY} from '../app/lib/blog-categories.js';
 import {blogNavigation} from '../app/data/blog-navigation.js';
@@ -14,6 +14,7 @@ import {resourceLoader} from '../app/lib/sitemaps.server.js';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const output = new URL('../.cache/blog-categories-test.mjs', import.meta.url);
 await build({stdin: {contents: `
+  export {BlogNavigation} from './app/components/BlogNavigation.jsx';
   export {default as Category, loader as categoryLoader} from './app/routes/blogs.category.$categoryHandle.($subcategoryHandle).jsx';
   export {default as Blog, loader as blogLoader} from './app/routes/blogs.$blogHandle._index.jsx';
   export {default as Tag, loader as tagLoader} from './app/routes/blogs.tag.$tagHandle.jsx';
@@ -49,6 +50,37 @@ async function render(path, storefront = store(), indexable = true) {
   return {html, context, data: context.loaderData.category || context.loaderData.blog};
 }
 const scripts = (html) => [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/g)].flatMap((match) => JSON.parse(match[1]));
+
+test('mobile category menu uses one named button with stable controls and reversible expanded state', () => {
+  const dispatcher = React.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED.ReactCurrentDispatcher;
+  const previous = dispatcher.current;
+  let open = false;
+  dispatcher.current = {
+    useContext: (context) => context === UNSAFE_LocationContext ? {location: {pathname: '/de/blogs/journal'}} : null,
+    useId: () => 'blog-menu-test',
+    useRef: () => ({current: null}),
+    useEffect() {},
+    useState: () => [open, (value) => {open = typeof value === 'function' ? value(open) : value;}],
+  };
+  try {
+    for (const expected of [false, true, false]) {
+      const tree = ui.BlogNavigation({});
+      const [button, backdrop, panel] = tree.props.children;
+      assert.equal(button.type, 'button');
+      assert.equal(button.props.type, 'button');
+      assert.equal(button.props['aria-expanded'], expected);
+      assert.equal(tree.props['data-open'], expected);
+      assert.equal(button.props['aria-controls'], panel.props.id);
+      assert.equal(tree.props.role, expected ? 'dialog' : 'navigation');
+      assert.equal(tree.props['aria-modal'], expected ? true : undefined);
+      assert.equal(Boolean(backdrop), expected);
+      assert.equal(button.props.children[1], 'Blog-Kategorien');
+      button.props.onClick();
+    }
+  } finally {
+    dispatcher.current = previous;
+  }
+});
 
 test('complete published reads paginate, retain unknown posts in Latest and reject resolved errors and damaged pages', async () => {
   const cursors = [];

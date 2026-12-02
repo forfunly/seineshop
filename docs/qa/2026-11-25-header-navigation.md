@@ -752,3 +752,68 @@ SEO：新增可索引静态页面入口为 `/help/contact`、`/help/faq`、`/hel
 - 三语15个代表HTTP检查：有文分类、空类200/UTF-8，Latest别名301保查询，错父子组合404且无canonical/hreflang/JSON-LD；空类noindex头读回，开发环境所有页仍受noindex保护，输出`.cache/blog-category-final-http-2026-12-02.json`。首轮局部boundary导致404仍有canonical，已移除局部boundary并由root正确处理，本轮最终HTTP及自动渲染均通过，保留初探历史不作为当前错误。
 - 真实公开文章只读当前1篇Shopify批发、tags空、hasNextPage=false，非Admin全量；加本地1篇指南，各归经营实操和Apple兼容主题。内部直接调用实际sitemap loader结合公开真数据生成英/日/德9分片，包含有文主/子类、规范两文与原iPhone18专题，排除空类/Latest别名/旧News；字符类型明确UTF-8，输出`.cache/blog-categories-real-sitemap-checks-2026-12-02.json`。这是内部生成验证，不是生产发布证据；本机真实sitemap仍为空保护索引。真实文章不足12条，分页用实际loader/SSR加模拟数据验证，无生产造文。
 - 下一未完成入口的独立生产样本：All Categories与All collections可用；Apple/iPhone父类有子导航但0件，iPhone18 Pro Max有2429件/当前40件但缺下一层导航及Apple/iPhone面包屑；Smartwatch与Bands均空，Bands缺Smartwatch父级。仅代表样本1/2，不把空页说成404/路由缺失，也不推断后台原因。自建112/113已关。父集合成员补齐与前端层级分别处理，不以搜索1000上限造聚合。
+- 博客候选独立最小复验：桌面1440×900两站真实入口、Business Thrive到How To Series、真实文章正文到面包屑回子类均2/2；Market Reports本机无公开文章、空态明确且父类返回可用，路由/空态2，内容覆盖1。390×844双站宽390无溢出，本机Tab定位分类、Enter展开/收起、Tab主类链接再Enter可用；参考站汉堡打开而本机内联展开，打开策略1。完整双站键盘/Back焦点/分页/手机详情和三语浏览器未验；参考站手机德语与本机英语不外推语言等价。首次本机打开超时，同址重试恢复，不判持续故障。自建114/116已关，无业务写入。
+- 只对上述未通过手机菜单补总开关，不重跑已通过正文/分类链或加购。新增实际组件按钮展开/收起、稳定aria-controls/可访问名称回归，相关16/16通过；完整候选复验稍后统一执行，不沿用419为新增菜单的新鲜全量。桌面导航保持原实现；内容不足仍不造文章。手机最小独立复验进行中。
+
+- 手机分类第二次最小观察确认参考站菜单覆盖正文/灰色遮罩，本机仅总开关仍内联，功能2、策略1；只补此未通过项为覆盖面板、遮罩、关闭/Esc回焦点及Tab边界，未重测正文链。自建118/119已关，手机子类双站等价仍未验；最新菜单浏览器复验进行中。
+- 集合层级候选：新增纯registry父链及共用面包屑组件，普通集合/phone/集合JSON-LD一致；真实HTTP三页Apple下iPhone、ProMax及Smartwatch下Bands均200/UTF-8，父链与JSON-LD相同且唯一当前页标记。实际快捷入口使用原生facet input，不造新子集合URL；过滤页仍按noindex、canonical及sitemap排除策略处理。
+- 真实公开ProMax/Duo均无product_type facet，实际为custom.category_group；首版仅模拟product_type相关445通过未覆盖此契约，已补真实metafield输入回归。公开值ProMax只有Apple Accessories(81)、Cell Phone Cases(1)，Duo只有Apple Accessories(13)，不能当完整Cases/Screen Protectors覆盖，更不能推断2429件完整分类。父类商品聚合及分类数据覆盖继续未解决，未写后台。
+- 最终候选主线程451/451、lint零错误/两旧warning、codegen/build、集合筛选、构建来源审计、diff通过，日志`.cache/navigation-release-{tests,lint,codegen,build,filters,source}-2026-12-02.log`。此前419/445保留为对应版本历史，不代替最终候选。集合HTTP输出`.cache/collection-hierarchy-final-http-2026-12-02.json`；未新增可索引URL、不伪造lastmod，sitemap生成源及已有测试保持一致。发布后实测仍待授权和实际部署。
+
+### 本轮52文件候选发布清单（2026-12-02，尚未获本次推送/生产授权）
+
+- 相对实时origin/main的完整候选差异为52文件，包含既有入口/收藏/图片候选、购物车数量及健壮性冻结成果、本轮博客/分类层级与规范记录。只读父集合工具不执行后台写入；不包含三份并行QA、两张历史图片、凭据或CI/CD。目标为origin/main，Production另行明确批准；不沿用旧授权。
+- 最终候选完整451/451及lint/codegen/build/筛选/构建来源通过；新手机菜单仅修最后未通过的展示位置/关闭策略，16项实际组件/路由测试通过，最终完整451仍新鲜通过。独立受影响分类与菜单最终报告待补，不标全站完成。
+
+- `README.md`
+- `RELEASE-NOTES.md`
+- `app/components/BestSellerQuickView.jsx`
+- `app/components/BlogNavigation.jsx`
+- `app/components/CartLineItem.jsx`
+- `app/components/CartMain.jsx`
+- `app/components/CollectionBreadcrumbs.jsx`
+- `app/components/FacetedCollection.jsx`
+- `app/components/Header.jsx`
+- `app/components/IphoneProCollection.jsx`
+- `app/components/JournalArticle.jsx`
+- `app/components/JournalIndex.jsx`
+- `app/components/ProductWishlistButton.jsx`
+- `app/components/SiteSeo.jsx`
+- `app/data/blog-navigation.js`
+- `app/lib/blog-categories.js`
+- `app/lib/collection-hierarchy.js`
+- `app/lib/fragments.js`
+- `app/lib/seo.js`
+- `app/lib/sitemaps.server.js`
+- `app/lib/use-policy-return-focus.js`
+- `app/locales/messages.json`
+- `app/routes/blogs.$blogHandle.$articleHandle.jsx`
+- `app/routes/blogs.$blogHandle._index.jsx`
+- `app/routes/blogs.category.$categoryHandle.($subcategoryHandle).jsx`
+- `app/routes/cart.jsx`
+- `app/routes/downloads.jsx`
+- `app/routes/image-search.jsx`
+- `app/routes/products.$handle.jsx`
+- `app/routes/wishlist.jsx`
+- `app/styles/brand.css`
+- `app/styles/cart.css`
+- `app/styles/journal.css`
+- `docs/plans/2026-11-25-collection-navigation.md`
+- `docs/project-state.md`
+- `docs/qa/2026-11-25-header-navigation.md`
+- `docs/rules/engineering.md`
+- `scripts/audit-parent-collection-members.mjs`
+- `storefrontapi.generated.d.ts`
+- `tests/blog-categories.test.mjs`
+- `tests/cart-navigation.test.mjs`
+- `tests/cart-quantity.test.mjs`
+- `tests/collection-category-navigation.test.mjs`
+- `tests/collection-preview.test.mjs`
+- `tests/global-search-dialog.test.mjs`
+- `tests/image-search-state.test.mjs`
+- `tests/image-tools.test.mjs`
+- `tests/parent-collection-members.test.mjs`
+- `tests/policy-return-focus.test.mjs`
+- `tests/product-image-download.test.mjs`
+- `tests/product-wishlist.test.mjs`
+- `tests/sitemaps.test.mjs`
