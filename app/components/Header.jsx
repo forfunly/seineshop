@@ -1,4 +1,4 @@
-import {GlobalSearch} from '~/components/GlobalSearch';
+import {GlobalSearch, MobileSearchEntry} from '~/components/GlobalSearch';
 import {CategoryIcon} from '~/components/CategoryIcon';
 import {HeaderIcon} from '~/components/HeaderIcon';
 import {MarketSelector} from '~/components/MarketSelector';
@@ -125,7 +125,8 @@ export function Header({cart, isLoggedIn}) {
             <span>{t('shop')}</span>
           </strong>
         </NavLink>
-        <GlobalSearch />
+        <div className="header-desktop-search"><GlobalSearch /></div>
+        <MobileSearchEntry />
         <HeaderCtas cart={cart} isLoggedIn={isLoggedIn} />
       </div>
       <div className="market-nav" ref={navRef}>

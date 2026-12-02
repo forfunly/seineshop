@@ -4989,5 +4989,17 @@
   "For refund conditions, read the published refund policy. Contact us if you have a question about your order.": {
     "ja": "返金条件は公開されている返金ポリシーをご確認ください。ご注文についてご不明な点がある場合はお問い合わせください。",
     "de": "Die Bedingungen für Erstattungen finden Sie in der veröffentlichten Erstattungsrichtlinie. Kontaktieren Sie uns bei Fragen zu Ihrer Bestellung."
+  },
+  "Recent searches": {
+    "ja": "最近の検索",
+    "de": "Letzte Suchanfragen"
+  },
+  "No recent searches on this device.": {
+    "ja": "この端末には最近の検索履歴がありません。",
+    "de": "Auf diesem Gerät gibt es noch keine letzten Suchanfragen."
+  },
+  "Back": {
+    "ja": "戻る",
+    "de": "Zurück"
   }
 }

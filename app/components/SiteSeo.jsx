@@ -48,6 +48,7 @@ export function SiteSeo() {
     '/collections': 'Shop Collections',
     '/collections/all': 'Shop All Accessories',
     '/search': 'Search',
+    '/search/input': 'Search',
     '/cart': 'Your Shopping Bag',
     '/wishlist': 'Wishlist',
     '/image-search': 'Search by Image',
@@ -60,6 +61,7 @@ export function SiteSeo() {
     '/discover/b20a': 'B-20A 3-in-1 Wireless Charging Station',
   };
   const descriptions = {
+    '/search/input': 'Find the right accessory. Refine by category, availability and price.',
     '/dropshipping': 'Manage your store connection and product imports with Seine Shop.',
     '/page/order-tracking': 'Track your Seineshop delivery with your shipment tracking number. View carrier updates with 17TRACK and get help with your package.',
     '/': 'Shop phone cases, screen protectors, chargers and mobile accessories at SeineShop. Order online or request wholesale pricing and OEM/ODM customization.',

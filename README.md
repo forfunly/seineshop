@@ -25,6 +25,8 @@ Start with [AGENTS.md](AGENTS.md), then read the task-specific files it lists in
 
 ## Merchandising and service navigation
 
+- Mobile search opens the localized `/search/input` utility route, reusing the existing predictive search and results. Real submitted terms are kept on this device per language (10 terms, 120 characters each); storage failure does not prevent searching. Results return to the input entry, while its page return uses a validated same-tab source or the same-language home for direct visits. Input pages are noindex and excluded from sitemaps. Regressions: `node --test tests/mobile-search.test.mjs tests/mobile-search-state.test.mjs`.
+
 - Shared collection Quick View keeps the card's selected option, and uses a single option state for the preview image, price, quantity rules, cart line and localized product-detail links. Returning to the same list history entry restores its card choices using a bounded window-scoped ID cache, then loads current product data; new entries/windows stay separate. Changing an option resets quantity to that option's real minimum; it does not create pricing tiers or preparation-time promises. Regression: `node --test tests/collection-preview.test.mjs`.
 
 - `/help/payment-methods` (also `/jp/help/payment-methods` and `/de/help/payment-methods`) explains Shopify-hosted checkout, region-dependent payment options, incomplete/unclear payments and the existing contact/refund-policy paths. The help registry supplies support/menu links and the indexable sitemap source; the footer also links directly. It does not assert specific payment providers or refund timelines. Regression: `node --test tests/footer-direct-links.test.mjs tests/header-destinations.test.mjs tests/sitemaps.test.mjs`.

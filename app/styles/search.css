@@ -244,3 +244,22 @@
 .image-upload p {margin: 0;}
 .search-quick-terms {overflow-x: auto; scrollbar-width: none;}
 @media (max-width: 760px) {.market-header .global-search {--search-image-width: 35px;}}
+
+/* The mobile input is a real utility route; desktop retains the existing search. */
+.header-desktop-search {flex: 1; min-width: 0;}
+.mobile-search-entry {display: none;}
+.search-input-page {max-width: 800px; margin: 0 auto; padding: 20px 16px 40px;}
+.search-input-back {display: inline-flex; gap: 8px; margin-bottom: 16px;}
+.search-input-page h1 {font-size: 24px;}
+.search-input-page .market-search {display: flex; align-items: stretch; border: 1px solid var(--brand-border); border-radius: 999px; overflow: hidden; height: 46px;}
+.search-input-page .market-search > input {flex: 1; min-width: 0; width: 0; font-size: 16px; border: 0;}
+.search-input-page .market-search button {padding: 0 12px; border: 0;}
+.search-input-page .search-scope-trigger {max-width: 110px;}
+.search-input-page .global-search-panel {position: static; margin-top: 24px; box-shadow: none; max-height: none; border: 0; padding: 0;}
+.search-input-page .search-recent {margin-top: 24px;}
+.search-input-page .search-recent h2 {font-size: 16px;}
+.search-input-page .global-search-explore a {display: inline-flex; padding: 8px 12px; border-radius: 6px; background: #f2f5f2;}
+@media (max-width: 760px) {
+  .market-header .header-desktop-search {display: none;}
+  .market-header .mobile-search-entry {display: flex; align-items: center; gap: 10px; flex: 1 0 100%; order: 3; min-height: 44px; box-sizing: border-box; border: 1px solid var(--brand-border); border-radius: 999px; padding: 0 16px; color: var(--brand-muted); background: #f6f8f6;}
+}
