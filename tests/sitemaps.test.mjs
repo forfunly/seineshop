@@ -5,6 +5,7 @@ const env = {PUBLIC_SITE_URL: 'https://www.seineshop.com', PUBLIC_INDEXABLE: 'tr
 const storefront = {query: async (query, {variables} = {}) => {
   if (query.includes('SeineSitemapCounts')) return {products:{pagesCount:{count:3}},collections:{pagesCount:{count:1}},pages:{pagesCount:{count:0}}};
   if (query.includes('SeineSitemapCollections')) return {collections:{nodes:[{handle:'full',updatedAt:'2026-10-29T00:00:00Z',products:{nodes:[{id:'1'}]}},{handle:'empty',products:{nodes:[]}}],pageInfo:{hasNextPage:false,endCursor:null}}};
+  if (query.includes('JournalCategoryArticles')) return {articles:{nodes:[{id:'published-1',handle:'how-to-buy-wholesale-phone-cases',title:'Wholesale guide',publishedAt:'2026-11-30T02:03:11Z',blog:{handle:'news',title:'News'}}],pageInfo:{hasNextPage:false}}};
   if (query.includes('ShopifyBlogArticlePaths')) return {articles:{nodes:[{handle:'how-to-buy-wholesale-phone-cases',blog:{handle:'news'}}],pageInfo:{hasNextPage:false}}};
   if (query.includes('SeineSitemapPolicies')) return {shop:{privacyPolicy:{handle:'privacy-policy'},refundPolicy:null}};
   return {sitemap:{resources:{items:variables.type === 'PAGE' ? [] : [{handle:'test-product',updatedAt:'2026-10-29T00:00:00Z'}]}}};

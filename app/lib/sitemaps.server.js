@@ -1,3 +1,4 @@
+import {loadCategoryArticles, populatedCategoryPaths} from './blog-categories.js';
 import {shopifyBlogArticleEntries} from './shopify-blog.js';
 import {NEW_ARRIVALS_PATH} from '../data/discovery-navigation.js';
 import {PHONE_COLLECTIONS, PHONE_CATEGORIES, phoneProductKinds} from './iphone-pro-collection.js';
@@ -223,7 +224,12 @@ export async function resourceLoader({request, context, params}) {
     throw new Response('Sitemap not found', {status: 404});
   const locale = LOCALES.find((item) => item.code === params.language);
   let entries = localEntries(type);
-  if (type === 'articles' || type === 'blog-collections') {
+  if (type === 'blog-collections') {
+    const cards = await loadCategoryArticles(context.storefront, locale.language);
+    entries.push(...populatedCategoryPaths(cards).map((path) => ({path})),
+      ...cards.filter((article) => article.shopify).map((article) => ({path: article.href.slice(0, article.href.lastIndexOf('/'))})));
+  }
+  if (type === 'articles') {
     const articles = await shopifyBlogArticleEntries(context.storefront, locale.language);
     entries.push(...articles.map(({path, blogPath}) => ({path: type === 'articles' ? path : blogPath})));
   }

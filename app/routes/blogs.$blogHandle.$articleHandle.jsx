@@ -1,7 +1,8 @@
+import {BlogBreadcrumbs} from '~/components/BlogNavigation';
 import {Image} from '@shopify/hydrogen';
 import {Link, useLoaderData} from 'react-router';
 import {useLocale} from '~/lib/i18n';
-import {journalBlogPath, loadShopifyBlogArticle, wholesaleArticleHandle} from '~/lib/shopify-blog';
+import {loadShopifyBlogArticle, wholesaleArticleHandle} from '~/lib/shopify-blog';
 import wholesaleStyles from '~/styles/wholesale-article.css?url';
 
 export const loader = loadShopifyBlogArticle;
@@ -106,6 +107,7 @@ export default function ShopifyBlogArticle() {
   if (!isWholesale) {
     return (
       <article className="article">
+        <BlogBreadcrumbs article={article} />
         {blogLink}
         <h1>{article.title}</h1>
         {article.author?.name && <p>{article.author.name}</p>}
@@ -123,9 +125,7 @@ export default function ShopifyBlogArticle() {
   return (
     <article className="wholesale-article">
       <header className="wholesale-hero">
-        <nav aria-label={t('Breadcrumb')}>
-          <Link to={localize(journalBlogPath)}>{t('Blog & News')}</Link>
-        </nav>
+        <BlogBreadcrumbs article={article} />
         <h1>{article.title}</h1>
         <div className="wholesale-meta">
           {article.author?.name && <strong>{article.author.name}</strong>}

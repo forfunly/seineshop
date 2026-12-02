@@ -37,6 +37,10 @@ Start with [AGENTS.md](AGENTS.md), then read the task-specific files it lists in
 - Product gallery and More images expose `Download Images` links to the current product in the same-language `/downloads?handle=...` page. Navigation does not save a list entry or start a file download. Regression: `node --test tests/product-image-download.test.mjs`.
 - Search quick terms and search-page guidance use the existing Japanese/German translations; visible terms match the actual query parameters. `tests/global-search-dialog.test.mjs` covers the real search component's modal wiring, native Escape default and translated destinations; it does not replace browser focus/keyboard checks. `tests/image-tools.test.mjs` covers actual route loaders with mocked Storefront data and the installed schema, not image-recognition quality or completed downloads.
 
+- Image lookup loaders distinguish resolved GraphQL errors from legitimate empty or unavailable catalog data; incomplete responses are not presented as successful image lists. Image-search pagination keeps prior matches on a failed later batch and retries the failed cursor only on request. `tests/image-search-state.test.mjs` controls transport/decoding while exercising actual route state and handlers; real recognition quality and completed file downloads remain separate browser checks.
+
+- The complete cart accepts direct whole-quantity edits and the existing step controls, using the actual variant quantity rule and the store's 9999-unit cap. Enter/blur do not submit the same edit twice; pending or uncertain updates require checking the cart rather than automatically retrying. The cart action validates current cart membership/rules and accepts only line IDs and quantities. Desktop complete-cart titles open a safe new tab; mobile titles and drawer lines keep same-tab navigation. Regression: `node --test tests/cart-quantity.test.mjs`.
+
 ## Checks
 
 ```sh
@@ -264,3 +268,9 @@ Reports are private, Git-ignored `.cache/parent-collection-members/audit-<UTC ti
 ### Product detail wishlist
 
 Product details share the existing handle-based, device-local wishlist with collection/search cards, the header count and `/wishlist`. The native toggle keeps a stable accessible name, exposes pressed state and a separate localized status, and does not add a backend or cross-device account sync. Variant changes preserve product membership. Regression: `node --test tests/product-wishlist.test.mjs tests/cart-navigation.test.mjs`.
+
+## Blog category navigation (local candidate, 2026-12-02)
+
+- 博客分类树归属 `app/data/blog-navigation.js`；文章只按已审核的真实文章身份归类，不写 Shopify 后台标签或虚构文章。7个主分类与22个子分类通过现有 `/blogs/category/:categoryHandle/:subcategoryHandle?` 可直达，Latest为 `/blogs/journal`；仅本地候选，不代表已上线。
+- `app/lib/blog-categories.js` 统一真实文章分页读取、分类过滤及父子路径；分类接口失败与合法空分类分开处理。空分类不进入 sitemap。
+- 已通过且未受本次修改影响的购物链路不重复人工测试；本轮仅验证博客分类、正文返回、多语言、SEO 与相关自动测试。

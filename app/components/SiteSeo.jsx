@@ -1,3 +1,4 @@
+import {categoryBreadcrumbs, categoryPath} from '~/lib/blog-categories';
 import {shopifyArticlePath} from '~/lib/shopify-blog';
 import {reviewSchema} from '~/lib/business-tools';
 import {useLocale} from '~/lib/i18n';
@@ -92,7 +93,7 @@ export function SiteSeo() {
     );
   }
   const description = searchSnippet(
-    t(
+    data.blogCategory ? `${t(data.blogCategory.child?.title || data.blogCategory.parent.title)} — ${t(content?.seo?.description)}` : t(
       commerce?.description || content?.seo?.description ||
         content?.description ||
         content?.excerpt ||
@@ -131,6 +132,7 @@ export function SiteSeo() {
     utility ||
     filtered ||
     data.preview ||
+    data.blogCategory?.total === 0 ||
     data.collection?.products?.nodes?.length === 0 ||
     Boolean(error);
   const image =
@@ -215,7 +217,7 @@ export function SiteSeo() {
             '@type': 'ListItem',
             position: index + 1,
             name: article.title,
-            url: settings.origin + localizePath(data.editorial ? `/blog/${article.handle}` : shopifyArticlePath(article.blog.handle, article.handle), locale),
+            url: settings.origin + localizePath(article.href || (data.editorial && !article.shopify ? `/blog/${article.handle}` : shopifyArticlePath(article.blog.handle, article.handle)), locale),
           }),
         ),
       },
@@ -228,11 +230,13 @@ export function SiteSeo() {
         {
           '@type': 'ListItem',
           position: 2,
-          name: data.blog.title,
-          item: data.tag
-            ? `${settings.origin}/blogs`
-            : `${settings.origin}/blogs/${data.blog.handle}`,
+          name: t('Blog & News'),
+          item: settings.origin + localizePath('/blogs/journal', locale),
         },
+        ...(data.blogCategory && data.blogCategory.parent.handle !== 'latest' ? [
+          {title: data.blogCategory.parent.title, path: categoryPath(data.blogCategory.parent.handle)},
+          ...(data.blogCategory.child ? [{title: data.blogCategory.child.title, path: categoryPath(data.blogCategory.parent.handle, data.blogCategory.child.handle)}] : []),
+        ].map((item, index) => ({'@type': 'ListItem', position: index + 3, name: t(item.title), item: settings.origin + localizePath(item.path, locale)})) : []),
         ...(data.tag
           ? [
               {
@@ -248,6 +252,12 @@ export function SiteSeo() {
   }
   if (!error && data.article) {
     const a = data.article;
+    const trail = [{title: 'Home', path: '/'}, {title: 'Blog & News', path: '/blogs/journal'}, ...categoryBreadcrumbs(a)];
+    structured.push({
+      '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+      itemListElement: [...trail.map((item, index) => ({'@type': 'ListItem', position: index + 1, name: t(item.title), item: settings.origin + localizePath(item.path, locale)})),
+        {'@type': 'ListItem', position: trail.length + 1, name: a.title, item: canonical}],
+    });
     structured.push({
       '@context': 'https://schema.org',
       '@type': 'BlogPosting',
@@ -287,20 +297,7 @@ export function SiteSeo() {
         url: settings.origin,
       },
     });
-    structured.push({
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        {'@type': 'ListItem', position: 1, name: 'Home', item: settings.origin},
-        {
-          '@type': 'ListItem',
-          position: 2,
-          name: a.blog?.title || 'Journal',
-          item: `${settings.origin}/blogs/${a.blog?.handle || 'journal'}`,
-        },
-        {'@type': 'ListItem', position: 3, name: a.title, item: canonical},
-      ],
-    });
+
   }
   return (
     <>

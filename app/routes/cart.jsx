@@ -38,9 +38,48 @@ export async function action({request, context}) {
       result = await addCartLinesWithAnalytics(inputs.lines, cart, formData.get('ga4') === '1');
       result = dispatchCartAnalytics(result, formData, context, fetch, request);
       break;
-    case CartForm.ACTIONS.LinesUpdate:
-      result = await cart.updateLines(inputs.lines);
+    case CartForm.ACTIONS.LinesUpdate: {
+      const reject = (uncertain = false) => data({
+        errors: [{message: 'We could not confirm your cart update. Check your cart before trying again.'}],
+        uncertain,
+      }, {status: uncertain ? 503 : 400, headers: {'Cache-Control': 'private, no-store'}});
+      const lines = inputs.lines;
+      if (!Array.isArray(lines) || !lines.length || lines.length > 250 ||
+        lines.some((line) => !line || typeof line.id !== 'string' ||
+          line.id.length > 2048 || !/^gid:\/\/shopify\/CartLine\/[^\s?#]+(?:\?[^\s#]+)?$/.test(line.id) ||
+          !Number.isSafeInteger(line.quantity) || line.quantity < 1 || line.quantity > 9999) ||
+        new Set(lines.map((line) => line.id)).size !== lines.length) return reject();
+      try {
+        // cart.get() returns the cart directly; only server-read members/rules are authoritative.
+        const current = await cart.get({numCartLines: 250});
+        if (!current || current.errors?.length) return reject(true);
+        const members = new Map();
+        function collect(items) {
+          for (const item of items || []) {
+            members.set(item.id, item);
+            collect(item.lineComponents);
+          }
+        }
+        collect(current.lines?.nodes);
+        for (const line of lines) {
+          const member = members.get(line.id);
+          if (!member) return reject(!!current.lines?.pageInfo?.hasNextPage);
+          const rule = member.merchandise?.quantityRule;
+          const increment = rule?.increment ?? 1;
+          if (line.quantity < Math.max(1, rule?.minimum ?? 1) ||
+            line.quantity > Math.min(9999, rule?.maximum ?? 9999) ||
+            line.quantity % increment !== 0) return reject();
+        }
+        const changes = lines.filter((line) => members.get(line.id).quantity !== line.quantity)
+          .map(({id, quantity}) => ({id, quantity}));
+        result = changes.length ? await cart.updateLines(changes) : {cart: current};
+        if (!result || (!result.cart && !result.errors?.length)) return reject(true);
+      } catch {
+        // A transport failure cannot establish whether a mutation reached Shopify.
+        return reject(true);
+      }
       break;
+    }
     case CartForm.ACTIONS.LinesRemove:
       result = await cart.removeLines(inputs.lineIds);
       break;

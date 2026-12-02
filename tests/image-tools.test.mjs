@@ -49,7 +49,7 @@ for (const [prefix, language] of [['', 'EN'], ['/jp', 'JA'], ['/de', 'DE']]) {
       const params = new URLSearchParams({handle: product.handle, ...(after && {after})});
       const result = await invoke(downloads, `${prefix}/downloads?${params}`, mock);
       assert.equal(result.status, 200);
-      assert.deepEqual(result.body, {downloadProduct: product, handle: product.handle});
+      assert.deepEqual(result.body, {downloadProduct: product, handle: product.handle, batchCursor: after || ''});
       privateDownload(result.headers);
       assert.equal(mock.calls.length, 1, 'pagination is explicit, not an automatic full scan');
       assert.deepEqual(mock.calls[0].variables, {language, country: 'US', handle: product.handle, after});
@@ -79,7 +79,7 @@ test('downloads empty input makes no query; invalid handles fail before Storefro
   for (const path of ['/downloads', '/downloads?handle=']) {
     const mock = harness(new Error('must not query'));
     const result = await invoke(downloads, path, mock);
-    assert.deepEqual(result.body, {downloadProduct: null, handle: ''});
+    assert.deepEqual(result.body, {downloadProduct: null, handle: '', batchCursor: ''});
     privateDownload(result.headers);
     assert.equal(mock.calls.length, 0);
   }
@@ -87,7 +87,7 @@ test('downloads empty input makes no query; invalid handles fail before Storefro
     const mock = harness(new Error('must not query'));
     const result = await invoke(downloads, `/downloads?${new URLSearchParams({handle})}`, mock);
     assert.equal(result.status, 400);
-    assert.deepEqual(result.body, {downloadProduct: null, handle, unavailable: true});
+    assert.deepEqual(result.body, {downloadProduct: null, handle, batchCursor: '', unavailable: true});
     privateDownload(result.headers);
     assert.equal(mock.calls.length, 0);
   }
@@ -197,17 +197,73 @@ test('a failed next-page read is not retried or returned as successful prior-pag
   }
 });
 
-test('current loaders rely on query throwing: a resolved GraphQL errors envelope is not flagged', async () => {
-  // Characterization, not an endorsement: future explicit error handling should
-  // change this expectation. Neither route exposes diagnostic text to the client.
-  const diagnostic = 'upstream private diagnostic';
-  for (const [loader, path, response] of [
-    [downloads, '/downloads?handle=qa-case', {product: null}],
-    [imageSearch, `/image-search?category=${categories[0].handle}`, {collection: null}],
-  ]) {
-    const result = await invoke(loader, path, harness({...response, errors: [{message: diagnostic}]}));
-    assert.equal(result.body.error, undefined);
+for (const kind of ['partial', 'errors-only']) {
+  test(`${kind} resolved errors fail closed, preserve request identity and never expose partial data`, async () => {
+    const diagnostic = 'upstream private diagnostic';
+    const incomplete = {handle: 'qa-case', title: 'INCOMPLETE', images: {nodes: []}};
+    for (const [loader, path, partial] of [
+      [downloads, '/downloads?handle=qa-case&after=page-3', {product: incomplete}],
+      [imageSearch, '/image-search?after=page-3&requestId=upload-2-request-3', {products: {nodes: [{id: 'INCOMPLETE', thumbnail: {url: 'https://cdn.shopify.com/partial.jpg'}}]}}],
+      [imageSearch, `/image-search?category=${categories[0].handle}&after=page-3&requestId=upload-2-request-3`, {collection: {products: {nodes: [{id: 'INCOMPLETE', thumbnail: {url: 'https://cdn.shopify.com/partial.jpg'}}]}}}],
+    ]) {
+      const response = {...(kind === 'partial' ? partial : {}), errors: [{message: diagnostic}]};
+      const result = await invoke(loader, path, harness(response));
+      assert.equal(loader === downloads ? result.body.unavailable : result.body.error, true);
+      assert.equal(result.body.batchCursor, 'page-3');
+      if (loader === downloads) {
+        assert.equal(result.body.handle, 'qa-case');
+        assert.equal(result.body.downloadProduct, null);
+        privateDownload(result.headers);
+      } else {
+        assert.deepEqual(result.body.items, []);
+        assert.equal(result.body.pageInfo, undefined);
+        assert.equal(result.body.categoryHandle, new URL(path, 'https://www.seineshop.com').searchParams.get('category') || '');
+        assert.equal(result.body.requestId, 'upload-2-request-3');
+        noindex(result.headers);
+      }
+      assert.ok(!JSON.stringify(result.body).includes(diagnostic));
+      assert.ok(!JSON.stringify(result.body).includes('INCOMPLETE'));
+    }
+  });
+}
+
+test('empty errors arrays preserve valid data and legal null product/collection semantics', async () => {
+  const product = {handle: 'qa-case', images: {nodes: []}};
+  for (const value of [product, null]) {
+    const result = await invoke(downloads, '/downloads?handle=qa-case', harness({product: value, errors: []}));
+    assert.deepEqual(result.body.downloadProduct, value);
     assert.equal(result.body.unavailable, undefined);
-    assert.ok(!JSON.stringify(result.body).includes(diagnostic));
+  }
+  for (const collection of [null, {products: {nodes: [], pageInfo: pageInfo(false, null)}}]) {
+    const result = await invoke(imageSearch, `/image-search?category=${categories[0].handle}`, harness({collection, errors: []}));
+    assert.deepEqual(result.body.items, []);
+    assert.equal(result.body.error, undefined);
+  }
+});
+
+test('thrown next-page failures echo the same cursor and scope/request identity for explicit retry', async () => {
+  const result = await invoke(imageSearch, `/image-search?category=${categories[0].handle}&after=third&requestId=request-3`, harness(new Error('private')));
+  assert.equal(result.body.batchCursor, 'third');
+  assert.equal(result.body.categoryHandle, categories[0].handle);
+  assert.equal(result.body.requestId, 'request-3');
+  const download = await invoke(downloads, '/downloads?handle=qa-case&after=third', harness(new Error('private')));
+  assert.equal(download.body.handle, 'qa-case');
+  assert.equal(download.body.batchCursor, 'third');
+});
+
+
+test('empty errors preserve usable image data and echo identity on both catalog and category queries', async () => {
+  const candidate = {id: 'valid', thumbnail: {url: 'https://cdn.shopify.com/valid.jpg'}};
+  const connection = {nodes: [candidate], pageInfo: pageInfo(false, null)};
+  for (const [suffix, response, scope] of [
+    ['', {products: connection, errors: []}, ''],
+    [`&category=${categories[0].handle}`, {collection: {products: connection}, errors: []}, categories[0].handle],
+  ]) {
+    const result = await invoke(imageSearch, `/image-search?after=third&requestId=valid-request${suffix}`, harness(response));
+    assert.deepEqual(result.body.items, [candidate]);
+    assert.equal(result.body.error, undefined);
+    assert.equal(result.body.batchCursor, 'third');
+    assert.equal(result.body.requestId, 'valid-request');
+    assert.equal(result.body.categoryHandle, scope);
   }
 });

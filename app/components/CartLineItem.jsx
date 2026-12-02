@@ -1,7 +1,8 @@
 import {useLocale} from '~/lib/i18n';
 import {CartForm, Image} from '@shopify/hydrogen';
 import {useVariantUrl} from '~/lib/variants';
-import {Link} from 'react-router';
+import {Link, useFetcher} from 'react-router';
+import {useEffect, useId, useRef, useState} from 'react';
 import {ProductPrice} from './ProductPrice';
 import {useAside} from './Aside';
 
@@ -39,19 +40,20 @@ export function CartLineItem({layout, line, childrenMap}) {
         )}
 
         <div className="cart-line-content">
-          <Link
-            prefetch="intent"
-            to={localize(lineItemUrl)}
-            onClick={() => {
-              if (layout === 'aside') {
-                close();
-              }
-            }}
-          >
-            <p>
-              <strong>{t(product.title)}</strong>
-            </p>
-          </Link>
+          {layout === 'page' ? (
+            <>
+              <Link className="cart-line-title--desktop" prefetch="intent" to={localize(lineItemUrl)} target="_blank" rel="noopener noreferrer">
+                <p><strong>{t(product.title)}</strong></p>
+              </Link>
+              <Link className="cart-line-title--mobile" prefetch="intent" to={localize(lineItemUrl)}>
+                <p><strong>{t(product.title)}</strong></p>
+              </Link>
+            </>
+          ) : (
+            <Link prefetch="intent" to={localize(lineItemUrl)} onClick={close}>
+              <p><strong>{t(product.title)}</strong></p>
+            </Link>
+          )}
           <ProductPrice price={line?.cost?.totalAmount} />
           <ul>
             {selectedOptions.filter((option) => option.value !== 'Default Title').map((option) => (
@@ -62,7 +64,7 @@ export function CartLineItem({layout, line, childrenMap}) {
               </li>
             ))}
           </ul>
-          <CartLineQuantity line={line} />
+          <CartLineQuantity line={line} layout={layout} />
         </div>
       </div>
 
@@ -97,14 +99,155 @@ export function CartLineItem({layout, line, childrenMap}) {
  * Provides the controls to update the quantity of a line item in the cart.
  * These controls are disabled when the line item is new, and the server
  * hasn't yet responded that it was successfully added to the cart.
- * @param {{line: CartLine}}
+ * @param {{line: CartLine, layout: CartLayout}}
  */
-function CartLineQuantity({line}) {
-  const {t} = useLocale();
+function CartLineQuantity({line, layout}) {
+  const {t, localize} = useLocale();
+  const fetcher = useFetcher({key: getUpdateKey([line?.id])});
+  const inputId = useId();
+  const [draft, setDraft] = useState(String(line?.quantity ?? ''));
+  const [feedback, setFeedback] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [confirmedQuantity, setConfirmedQuantity] = useState(line?.quantity);
+  const pending = useRef(null);
+  const confirmed = useRef(line?.quantity);
+  const needsCheck = useRef(false);
+  const rule = line?.merchandise?.quantityRule;
+  const increment = rule?.increment || 1;
+  const minimum = Math.ceil(Math.max(1, rule?.minimum ?? 1) / increment) * increment;
+  const maximum = Math.min(9999, rule?.maximum ?? 9999);
+
+  useEffect(() => {
+    if (!pending.current && !needsCheck.current) {
+      confirmed.current = line?.quantity;
+      setConfirmedQuantity(line?.quantity);
+      setDraft(String(line?.quantity ?? ''));
+    }
+  }, [line?.id, line?.quantity]);
+
+  useEffect(() => {
+    if (layout !== 'page' && fetcher.state === 'idle' &&
+      (fetcher.data?.errors?.length || fetcher.data?.warnings?.length || fetcher.data?.uncertain)) {
+      needsCheck.current = true;
+      setFeedback('check');
+    }
+  }, [layout, fetcher.state, fetcher.data]);
+
+  useEffect(() => {
+    const request = pending.current;
+    if (!request) return;
+    if (fetcher.state !== 'idle') {
+      request.observedBusy = true;
+      return;
+    }
+    // Retained fetcher data is not the response to a newly submitted mutation.
+    if (!request.observedBusy && fetcher.data === request.previousData) return;
+    const response = fetcher.data;
+    const remaining = [...(response?.cart?.lines?.nodes || [])];
+    let updated;
+    while (remaining.length) {
+      const item = remaining.shift();
+      if (item.id === line?.id) {
+        updated = item;
+        break;
+      }
+      remaining.push(...(item.lineComponents || []));
+    }
+    const success = !response?.errors?.length && !response?.warnings?.length &&
+      !response?.uncertain && updated?.quantity === request.quantity;
+    pending.current = null;
+    setSubmitting(false);
+    if (success) {
+      confirmed.current = request.quantity;
+      setConfirmedQuantity(request.quantity);
+      setDraft(String(request.quantity));
+      setFeedback('');
+    } else {
+      needsCheck.current = true;
+      setFeedback('check');
+    }
+  }, [fetcher.state, fetcher.data, line?.id]);
+
+  const busy = submitting || !!pending.current || fetcher.state !== 'idle';
+  const disabled = !!line?.isOptimistic || busy || needsCheck.current;
+  function update(value) {
+    if (disabled || pending.current || needsCheck.current) return;
+    const quantity = Number(value);
+    if (!/^\d+$/.test(value) || !Number.isSafeInteger(quantity) ||
+      quantity < minimum || quantity > maximum || quantity % increment !== 0) {
+      setFeedback('invalid');
+      return;
+    }
+    if (quantity === confirmed.current) {
+      setFeedback('');
+      return;
+    }
+    const request = {quantity, previousData: fetcher.data, observedBusy: false};
+    pending.current = request;
+    const checkCart = () => {
+      if (pending.current !== request) return;
+      pending.current = null;
+      setSubmitting(false);
+      needsCheck.current = true;
+      setFeedback('check');
+    };
+    setSubmitting(true);
+    setFeedback('');
+    setDraft(String(quantity));
+    const form = new FormData();
+    form.set(CartForm.INPUT_NAME, JSON.stringify({
+      action: CartForm.ACTIONS.LinesUpdate,
+      inputs: {lines: [{id: line.id, quantity}]},
+    }));
+    try {
+      Promise.resolve(fetcher.submit(form, {method: 'post', action: localize('/cart')}))
+        .catch(checkCart);
+    } catch {
+      checkCart();
+    }
+  }
+  const feedbackContent = feedback && (
+    <div id={`${inputId}-feedback`} className="cart-quantity-feedback" role="alert">
+      {feedback === 'check' ? <>
+        {t('We could not confirm your cart update. Check your cart before trying again.')}{' '}
+        <a href={localize('/cart')}>{t('Check your cart')}</a>
+      </> : t('Choose a whole quantity from 1 to 9999 that meets this option’s minimum, step and maximum.')}
+    </div>
+  );
+  if (layout === 'page' && line && typeof line.quantity !== 'undefined') {
+    const quantity = confirmedQuantity;
+    return (
+      <div className="cart-line-quantity">
+        <div className="cart-quantity-stepper">
+          <button type="button" aria-label={t('Decrease quantity')} name="decrease-quantity"
+            disabled={disabled || quantity - increment < minimum}
+            onClick={() => update(String(quantity - increment))}>−</button>
+          <input id={inputId} className="cart-quantity-input" type="number" inputMode="numeric"
+            aria-label={t('Quantity')} min={minimum} max={maximum} step={increment}
+            value={draft} disabled={disabled} aria-invalid={feedback === 'invalid' || undefined}
+            aria-describedby={feedback ? `${inputId}-feedback` : undefined}
+            onChange={(event) => setDraft(event.currentTarget.value)}
+            onBlur={(event) => update(event.currentTarget.value)}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter') {
+                event.preventDefault();
+                update(event.currentTarget.value);
+              }
+            }} />
+          <button type="button" aria-label={t('Increase quantity')} name="increase-quantity"
+            disabled={disabled || quantity + increment > maximum}
+            onClick={() => update(String(quantity + increment))}>+</button>
+        </div>
+        <CartLineRemoveButton lineIds={[line.id]} disabled={disabled} />
+        {busy && <span role="status">{t('Updating…')}</span>}
+        {feedbackContent}
+      </div>
+    );
+  }
   if (!line || typeof line?.quantity === 'undefined') return null;
-  const {id: lineId, quantity, isOptimistic} = line;
-  const prevQuantity = Number(Math.max(0, quantity - 1).toFixed(0));
-  const nextQuantity = Number((quantity + 1).toFixed(0));
+  const {id: lineId, quantity} = line;
+  const prevQuantity = Math.max(minimum, quantity - increment);
+  const nextQuantity = quantity + increment;
   return (
     <div className="cart-line-quantity">
       <div className="cart-quantity-stepper">
@@ -118,7 +261,7 @@ function CartLineQuantity({line}) {
       >
         <button
           aria-label={t('Decrease quantity')}
-          disabled={quantity <= 1 || !!isOptimistic}
+          disabled={quantity - increment < minimum || disabled}
           name="decrease-quantity"
           value={prevQuantity}
         >
@@ -138,13 +281,14 @@ function CartLineQuantity({line}) {
           aria-label={t('Increase quantity')}
           name="increase-quantity"
           value={nextQuantity}
-          disabled={!!isOptimistic}
+          disabled={quantity + increment > maximum || disabled}
         >
           <span>&#43;</span>
         </button>
       </CartLineUpdateButton>
       </div>
-      <CartLineRemoveButton lineIds={[lineId]} disabled={!!isOptimistic} />
+      <CartLineRemoveButton lineIds={[lineId]} disabled={disabled} />
+      {feedbackContent}
     </div>
   );
 }
@@ -200,9 +344,9 @@ function CartLineUpdateButton({children, lines}) {
 }
 
 /**
- * Returns a unique key for the update action. This is used to make sure actions modifying the same line
- * items are not run concurrently, but cancel each other. For example, if the user clicks "Increase quantity"
- * and "Decrease quantity" in rapid succession, the actions will cancel each other and only the last one will run.
+ * Shares mutation state for controls affecting the same line. Complete-cart updates
+ * additionally lock duplicate events while a request is pending; cancellation
+ * is never treated as proof that Shopify rolled back a mutation.
  * @returns
  * @param {string[]} lineIds - line ids affected by the update
  */

@@ -26,6 +26,11 @@ export const CART_QUERY_FRAGMENT = `#graphql
       ... on ProductVariant {
         id
         availableForSale
+        quantityRule {
+          minimum
+          maximum
+          increment
+        }
         compareAtPrice {
           ...Money
         }
@@ -82,6 +87,11 @@ export const CART_QUERY_FRAGMENT = `#graphql
       ... on ProductVariant {
         id
         availableForSale
+        quantityRule {
+          minimum
+          maximum
+          increment
+        }
         compareAtPrice {
           ...Money
         }

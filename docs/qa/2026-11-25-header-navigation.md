@@ -1,6 +1,32 @@
 # 首页导航与落地页本机验收（2026-11-25，北京时间）
 
-最新状态（2026-12-01）：商品卡选色/快速预览/历史恢复及三语支付帮助已随28a95b5推送和部署Production；正式支付、购物车及文本编码代表复验见文末。新一批搜索增强卡、分类分组入口及空态仅本机候选，独立双站复验与局部状态保护仍在继续，未再次推送/部署。以下历史记录按当时状态保留，不外推全站完成。
+最新状态（2026-12-02）：既有加购链路收口，不再无关重复人工测试。优先博客缺失层级：本地已实现7主类/22子类、真实文章归属/分页、详情返回及SEO，419/419自动测试及构建通过，独立受影响博客复验进行中，尚未发布。远程177b7e8已安全合并为本地3120665；此前两提交和购物车数量/图片健壮性候选保留待本次明确push/Production授权。生产、本机和历史证据分别记录，不外推全站完成。
+
+## 全站统一验收索引（2026-12-01维护）
+
+这是范围与证据归属，不是本轮新鲜评分或全站完成率；沿用0缺失、1部分/行为不同、2仅已测任务对齐、未验证。每轮黑盒针对未完成或受影响范围重新直接浏览两站，不向其提供下面的实现状态、历史结论或项目文件，不重跑已通过且未受影响的链路。新增发现并入对应编号，独立页面类型再增加编号；不得因当前模板没有对应能力而从范围删掉。
+
+| 编号 | 页面/行为范围 | 最近证据及仍须验证的边界 |
+| --- | --- | --- |
+| G01 | 首页、桌面/移动导航、分类层级/更多菜单 | 分类入口已发布；父级列表缺完整成员，172链接可达等历史检查不等于逐个当前双站验收。 |
+| G02 | 桌面搜索、联想、热门/近期词、无结果 | 12-01热门/联想存在；空态内采购RFQ与本站联系页不同；完整联想点击、近期词仍须实测。 |
+| G03 | 移动搜索输入、结果、Back/焦点 | 14:27–14:34德语推荐词真实结果及390px通过；独立输入页/近期词/Back链不同，未全对齐。 |
+| G04 | 图片搜索弹层、文件/URL输入、匹配与后页 | URL输入本轮所见缺失；现有本地近似分批比较不等于全库服务；完整真实文件/识图质量另验。错误契约回归不作竞品评分。 |
+| G05 | 分类/集合、筛选/排序、分页、网格/列表、返回 | 已有代表集合路径；完整层级与每种状态、父类真实聚合仍未验完，不以搜索1000上限补父集合。 |
+| G06 | 畅销、趋势、EU榜、认证、品牌目录/品牌落地/精选品牌 | 11-29公开样本/后续品牌空目录；可信数据和真实授权关系缺口单列，不虚构榜单/品牌。 |
+| G07 | 商品详情、图库/规格/参数、数量/询价、锚点/固定栏 | 代表规格跳转/图片区可达；完整图库、全部规格、移动/键盘/动效仍非全覆盖。 |
+| G08 | 各入口商品卡、悬停/动效、Quick View、Bulk Buy/加购反馈 | 集合与搜索代表链有证据；首页/专题/品牌卡等分支不能外推，备货/阶梯价必须真实。 |
+| G09 | 收藏入口/空态/列表、具体规格、刷新/跨tab/返回 | 12-01空态及详情入口/焦点通过；handle粒度与竞品规格粒度不同，跨模块方案待确认，不宣称账号同步。 |
+| G10 | 图片下载详情入口、清单、保存、逐图/批量、返回 | 14:27–14:34本站详情→当前商品两图→Back原SKU通过；竞品本轮最终反馈与完整下载未验，登录策略不同单列。 |
+| G11 | 迷你车、加购抽屉、完整车、数量/错误、商品跳转/Back | 12-01代表精确SKU/车图标/完整车通过但仅本地候选；本轮新鲜数量及失败行为另记，未付款/删车。 |
+| G12 | 账户/订单/余额、登录/登出回跳、收藏权限 | 11-26等历史登录证据不代替当前双站，安全验证由用户完成；原生余额不冒充积分。 |
+| G13 | 批发、代发、采购/定制、会员/联盟/公司信任等业务页面 | 批发联系链已有代表证据；真实采购服务/联盟或资质资料不足不造能力，生产应用与交易另授权。 |
+| G14 | 支持/FAQ/联系、配送税费/支付/退款/隐私/条款/知识产权 | 已有多语代表链接与政策返回；内容按本站政策，不把可达当同服务，未全量逐条当前双站。 |
+| G15 | 博客汇总/主子分类/列表/标签/正文、商品内链/返回 | 12-02直接发现生产分类/返回缺口，参考树已实点；本地7主类22子类及SEO自动通过，独立浏览器复验进行中；空分类不冒充有文章，仍未生产。 |
+| G16 | 配送国家/语言/币种、移动/平板/键盘/辅助技术 | 历史偏好切换及三语代表样本；商品title真实翻译缺口存在，不能以UI翻译代表商品数据。 |
+| G17 | 路由别名/错误页、canonical/hreflang、robots/llms/sitemap编码 | 真实响应、生成源及浏览器显示分别验；200/构建/哈希不等于完整索引或收录，错误路径不能加图。 |
+| G18 | 新品上新页 | 用户明确暂停；后续实际新品标签聚合再做，不因暂停宣称已1:1完成。 |
+| G19 | 公开API/AI指南、优惠活动及其他工具入口 | 已有页面与公开能力不等于参考站私有交易API或真实优惠；新增页面类型继续登记，不猜功能。 |
 
 ## 实时双站重新抽样：商品卡与导航（2026-11-30续办）
 
@@ -679,3 +705,50 @@ SEO：新增可索引静态页面入口为 `/help/contact`、`/help/faq`、`/hel
 - `tests/policy-return-focus.test.mjs`
 - `tests/product-image-download.test.mjs`
 - `tests/product-wishlist.test.mjs`
+
+
+### 购物车数量新鲜黑盒与图片错误状态（2026-12-01续办）
+
+- 独立14:38–14:52重新从首页进入车：两站hover迷你车→View cart→正文2；竞品完整车有可手输框，本站只读span+加减1。本站YIKATU Black6601161776B一次Increase1→2，行2.83→5.66、小计5.91→8.74；竞品Red660143498D仍1/1.93，未双站同改量。竞品框末尾A后Tab仍1无提示，本站无框，非法值完整校验未验。
+- 桌面竞品/order/orderinfo/V26120100068行标题新标签红色SKU正确；本站/cart同标签→YIKATU Black详情6601161776B→Back数量2/8.74保留，打开策略1。本站详情数量1单次加购使同款3/8.49、全车4件/11.57，Esc关抽屉，车图标完整车读回一致；未证明抽屉重开或双站反馈等价。另一黑壳仍1；原5.91→终11.57，竞品1.93不变，不删/减回/结账。
+- 德语390px竞品m站车→同标签红SKU→Back1/1.93；本站/de/cart→BlackSKU→Back3+1/11.57，移动导航状态2，两站车/详情390/390无溢出2。商品title仍英语不算完成翻译。自建77/78及明确popup79关闭，原/其他页保留，浏览器交还。
+- 实现侧图片错误修复已释放四文件：两个loader拒绝非空errors的部分数据/错误诊断，合法null与空errors保持；图搜按idle+requestId+cursor+category判新鲜，历史/上传隔离，完成cursor防重复计数，失败保留先前结果并同cursor手动重试。主线程相关28/28与限定四文件ESLint通过。红色测试实际复现第三页失败重复首批计数、remount loading消费旧data；不是竞品差异评分。Toolkit固定2026-04两JSXsuccess/零诊断但No components found，不称完整类型通过。
+- 主线程浏览器只读错误验证：初始实际页1/3/4/6/17/46保留；首次new_page超时后重新list无新增，第二次创建55。/image-search?after=internal-qa-invalid-cursor真实显示Product images are temporarily unavailable.；/de/image-search同参数显示德语错误；配置390px但最终实测393/393，无页面横溢，不称精确390px对照，保留开发nonce警告。downloads带无效after首次loader错误随后组件主动读首批，正文恢复图片，不能据此声称后页错误流程浏览器通过。
+- 本机合成非私人32px PNG测试文件留在忽略.cache/image-search-internal-qa-2026-12-01.png；upload_file因MCP workspace根限制拒绝，未绕过限制或改配置，未上传/识图。故真实文件比较/三页失败重试浏览器仍未验证，只以实际状态回归支持。自建55已关，其余页保留。
+
+- 图片相关63/63受影响回归通过（.cache/image-errors-scope-tests-2026-12-01.log）。一次全量389项中375通过、14失败来自并行cart-quantity新增红阶段，尚未改完，不将其误归图片回归或声称全量通过；待车实现释放后统一重跑。
+
+- 全站范围已归并G01–G19统一索引（仅范围/证据入口，不生成进度流程图或整体分数）；修正本文顶部过期“搜索卡未部署”摘要，当前生产b91448a、本机两提交待批分别列明。新品暂停不从总范围抹去。
+- 官方Toolkit本轮search_docs固定2026-04返回现代data-fetching页面，内容含2026-10接口；仅错误语义作辅助，未按它迁移API。实际2026.4.7源码与新增离线schema回归作为当前客户端契约依据，不混用新exports。
+
+### 公司/信任/服务页面类型新鲜盘点（2026-12-01，15:14–15:21）
+
+- 独立仅浏览器，英语1440px，每站实点3个目标页。竞品页脚About & Partnerships→About Us /aboutus正文有公司定位/使命/历史/团队，下级Explore→/teamlist仅见未点；本站首页/页脚/展开Support未见About，Why Choose Us→/help/why-choose-us为兼容/批发/支持内容不是公司介绍。入口0仅限样本，不推断无任何路由。
+- 竞品Intellectual Property→/intellectual正文Intellectual Property Policy、侵权类别/投诉资料/处理章节；本站Store policies→/policies列隐私/配送/条款/退款，没有同类独立入口0。未继续查Terms正文，不推断完全无知识产权条款；不复制对方处理承诺或法律邮箱。
+- 两站页脚Services→Wholesale正文可达：竞品/wholesale同页采购RFQ，本站/wholesale下一跳/help/contact?topic=wholesale#contact-form与/collections，两个链接本轮未点，流程组织1而非完整等价。Loyalty Program /reward、Affiliate Program /affiliate-program仅见竞品链接未点，不给正文/业务完整缺失分数。未写业务/登录/提交，82/83自建关闭，其余页保留，浏览器交还。
+- 主线程只读补证：公开tokenless Storefront2026-04 pages完整一页仅contact与data-sharing-opt-out、hasNextPage=false（.cache/public-page-inventory-2026-12-01.json）。此上下文不是全部Admin页面/市场发布证明，不能断言后台不存在About。公司主体/真实品牌故事/可公开资料与投诉流程仍需商家提供或确认，不能造历史/资质；会员/联盟需真实运营方案，不作空功能1:1交付。
+
+
+### 购物车直接数量与图片接口候选验证（2026-12-01）
+
+- 实现CartLineItem完整车手输整数qty，blur/Enter复用CartForm协议，pending锁与确认响应隔离，真实quantityRule最小/步长/最大、1..9999校验；无效/未变不写，不把0当移除；不确定/错误提供同语言Check your cart原生重新读取入口、不自动重试。抽屉仍原加减界面，步长/边界与失败核对兼容，未盲改迷你车策略。
+- LinesUpdate服务端先读当前车250行与真实规则、验证ID/整数/重复及成员，剔除客户端无关字段、未变不写；还有后页未读到成员时不判定不存在，返回核对状态。Component子行同规则。两种Cart fragment增加原生quantityRule，相应已跟踪生成类型仅新增六处对应Pick，主线程codegen读回；不改schema/价格库存/正式配置。
+- 完整车桌面标题安全新标签，<=760px同标签；CSS每视口仅一个可见/可聚焦原生链接，抽屉同标签。新回归旧基线14失败；实现最终相关62/62，主线程全量403/403、lint零错误两旧警告、codegen/build、集合筛选/构建来源/diff通过，日志.cache/cart-quantity-image-final-{tests,lint,codegen,build,filters,source}-2026-12-01.log。保留既有构建/Router提示，不隐藏；codegen不是全项目typecheck。
+- Toolkit固定2026-04组件仅CartForm实际验证通过，cart route无可验证组件；图片两route同样无可验证组件，不把success外推全项目类型。此前图片范围63/63、真实错误URL英德提示证据保留；真实文件上传被工具根限制拒绝，完整识图与三批网络失败浏览器仍未验。
+- 两个新增消息键Check your cart及整数量规则提示补日德，现有Updating及不确定提示复用。独立黑盒购物车最终重新双站复测进行中，本机403测试不替代实际交互；未push/Production。
+
+### 博客分类层级新鲜黑盒（2026-12-02，北京时间）
+
+- 按用户最新要求，已通过交易链路收口，本轮未新增任何加购、数量修改、表单或后台写入；只查看博客缺失层级。独立验收未读代码、旧QA或实现侧差异。
+- 桌面1440×900：参考站首页页脚Blog & News进入`/blog`；本站Journal & guides进入`/blogs/journal`，实际两篇正文卡。入口可达2/2，不代表内部分类完整。参考站实点`/blog/model-compatibility-comparison/`到`/blog/model-compatibility-comparison/apple-models/`，再进入Apple Watch兼容指南详情，面包屑回Apple Models，分页`?page=2`实际显示另一组文章。
+- 本站实点`/blogs/tag/iphone-18`到`/blog/iphone-18-pro-max-case-review`正文及比较表可读，但只显示All articles/iPhone18，详情面包屑仅Home/Journal/Case buying guide，不能回原专题。分类层级与返回各1/2，详情仅可读样本2/2；本站仅两篇，未见分页不能据此判分页能力缺失。
+- 390×844：参考站自动进入m站德语分类，博客菜单可展开主/子类，但点Apple Models下一跳超时，未验；本站英语专题到详情可达，但缺对应层级菜单。两站所测宽度390/390，不据语言不同宣称三语等价。浏览器Back即时快照处于过渡态，稳定结果未验，不记缺陷。
+- 本机旧3078服务连接拒绝，未给本机候选评分。随后已恢复本机服务；不能用生产观察代替本轮实现验收。黑盒自建99/100标签已关，其余任务标签未动。其余参考主分类仅见链接，正补实点证据，不能当成全部已验。
+- 新实现与SEO/分页/多语言/真实sitemap验证仍进行中；不把框架、测试或本地合并当生产完成。
+
+- 同日独立补验：参考站6个此前未验主入口及21子类均实点列表。Business Thrive含Marketing、How To Series、Thriving Services、Business Ideas & Tips；Product Trend含Market Reports、Industry Insights、Must Know Series、Quarterly Top Model Rankings、Top Picks & Recommendations；兼容性补验Samsung、Huawei/Honor、Xiaomi、Other；Brand Partnership含Brand Distribution、Customer Success Stories；Inside含品牌员工/更新及其专有HTTP公益；末尾The CEO Blog含CEO Insights、Life Inspirations、Leadership Lessons。Latest实点`/blog/latest`为跨类聚合，无独立子类。均是实际列表观察，不含文章复验或本站新评分；竞品品牌/客户/公益/CEO事实不能迁入本站。自建106标签已关，其他任务标签保留。
+
+- 博客本地候选实现后主线程验证：全量419/419（`.cache/blog-categories-final-tests-2026-12-02.log`），lint零错误两旧warning，codegen/build/集合筛选/构建来源审计均exit0，diff检查通过；固定2026-04 Toolkit查询schema成功，JSX未验证组件不外推类型检查。保留构建分析器metafile/Router既有提示。分类7主22子标题及描述日德翻译全覆盖。
+- 三语15个代表HTTP检查：有文分类、空类200/UTF-8，Latest别名301保查询，错父子组合404且无canonical/hreflang/JSON-LD；空类noindex头读回，开发环境所有页仍受noindex保护，输出`.cache/blog-category-final-http-2026-12-02.json`。首轮局部boundary导致404仍有canonical，已移除局部boundary并由root正确处理，本轮最终HTTP及自动渲染均通过，保留初探历史不作为当前错误。
+- 真实公开文章只读当前1篇Shopify批发、tags空、hasNextPage=false，非Admin全量；加本地1篇指南，各归经营实操和Apple兼容主题。内部直接调用实际sitemap loader结合公开真数据生成英/日/德9分片，包含有文主/子类、规范两文与原iPhone18专题，排除空类/Latest别名/旧News；字符类型明确UTF-8，输出`.cache/blog-categories-real-sitemap-checks-2026-12-02.json`。这是内部生成验证，不是生产发布证据；本机真实sitemap仍为空保护索引。真实文章不足12条，分页用实际loader/SSR加模拟数据验证，无生产造文。
+- 下一未完成入口的独立生产样本：All Categories与All collections可用；Apple/iPhone父类有子导航但0件，iPhone18 Pro Max有2429件/当前40件但缺下一层导航及Apple/iPhone面包屑；Smartwatch与Bands均空，Bands缺Smartwatch父级。仅代表样本1/2，不把空页说成404/路由缺失，也不推断后台原因。自建112/113已关。父集合成员补齐与前端层级分别处理，不以搜索1000上限造聚合。
