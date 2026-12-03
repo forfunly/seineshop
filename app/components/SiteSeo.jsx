@@ -112,8 +112,9 @@ export function SiteSeo() {
     location.search,
   );
   const params = new URLSearchParams(location.search);
-  const utility = /^\/(account|cart|search|preview|dropshipping|wishlist|downloads|image-search|help\/coupons)(\/|$)/.test(pathname);
+  const utility = /^\/(account|cart|search|preview|dropshipping|wishlist|downloads|image-search|help\/(coupons|sourcing|feedback))(\/|$)/.test(pathname);
   const filtered =
+    (pathname === '/help/faq' && params.has('question')) ||
     [
       'q',
       'type',

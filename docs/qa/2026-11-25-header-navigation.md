@@ -924,3 +924,137 @@ SEO：新增可索引静态页面入口为 `/help/contact`、`/help/faq`、`/hel
 - `tests/product-image-download.test.mjs`
 - `tests/product-wishlist.test.mjs`
 - `tests/sitemaps.test.mjs`
+
+### 2026-12-02 FAQ／帮助中心新鲜发现与实施依据
+
+- 独立黑盒未读项目文件／代码／旧验收，重新从两站首页实点。桌面1440×1000、手机390×844；参考首页页脚FAQs→`https://www.tvcmall.com/faq?id=0`，本机Support Center→FAQs→`http://localhost:3078/help/faq`，基础入口／搜索／分类／问题／联系结构2/2（不是搜索功能验收）。
+- 参考Taxes & Customs→`/faq?id=6`→税费问题`&cid=42`；Security & Privacy→`/faq?id=8`→个人信息问题`&cid=50`。本站六主题缺两类，入口0/2。退换参考六题，本站一题导政策，深度1/2。政策正文与Back分类／展开／焦点本站已读回2/2，不能算打开策略等价：参考桌面政策新标签、手机问题全屏答案带返回，本站同标签政策／页内答案，1/2。
+- 黑盒未验证FAQ搜索、全部分类、本站隐私正文及完整手机同语言对照，未提交联系表单、未登录或加购。保留其起始145–153，自建154／155及政策156已关，157归属未知保留。后续浏览器重连ID已变化，不能按旧ID清理。
+- 主线程仅通过本机实际SSR只读复核三份当前政策：shipping-policy税费／清关章节；refund-policy申请／运费／检查与退款章节；privacy-policy信息收集／用途／披露及Shopify关系章节。原始HTML存忽略.cache，不导入业务或提交。隐私额外浏览器脚本误选首个main（车抽屉），未取得正文，不能把该次脚本算视觉验收；自建42已关闭，起始31–41全部保留。
+- 适用基线FAQ／registry／政策焦点／sitemap62/62。主线程问题query noindex回归先红（此前question被索引），添加仅FAQ路径条件后SEO及sitemap24/24；query规范化到同语言FAQ且仅规范路径入三语sitemap。该阶段尚非完整FAQ升级验收，页面实现由原实现智能体继续。
+- 当前仍本地，无本轮push或Production授权；三份并行QA及历史两图保留且不纳入本批。
+
+- FAQ实现已冻结：原6主题键保留，新增taxes/privacy，8主题14题、退换6题；稳定question深链；手机原生dialog／Escape及安全Back（无可信本次列表来源时替换到同语言列表）、桌面政策noopener新标签；无JS仍SSR展开对应details。仅FAQ路径question强制noindex，非FAQ同名参数不扩散影响。
+- 主线程新鲜全量501/501；lint exit0仅两旧脚本console警告；codegen/build exit0（保留Router future、envFile与分析器metafile既有提示，不称完整类型检查）；筛选及构建来源审计、diff通过。日志为`.cache/faq-final-{tests,lint,codegen,build,filters,source}-2026-12-02.log`。
+- `.cache/faq-final-http-2026-12-02.json`记录三语12个代表query：实际200、text/html charset=utf-8、自语言规范FAQ canonical、noindex；退换6题、未知问题无dialog。实际sitemap.xml 200／application/xml charset=utf-8仍为空保护索引；新鲜sitemap实际生成器24项联合SEO回归保持规范FAQ唯一入三语分片、topic/question不入，未更改生产配置，不称正式sitemap已更新。
+- 独立下一联系页桌面1440实点：双方联系入口及主要栏目、Explore FAQs→FAQ→Back均2/2；参考Give Feedback是带评分／邮箱／意见的独立弹窗，本站页内预选Feedback，1/2。手机联系、追加当前FAQ及其手机/键盘未验：独立客户端截图／设备切换／list持续不返回，自建161/162关闭未获返回，当前主线程可见contactus及本机contact#contact-form映射为43/44。两页归属已定位但尚未关闭（等待其客户端重试），其他初始31–41保留。该工具问题不是功能失败或通过的证据。
+- 提交前远程复核本次网络helper挂起，终止仅其PID后重试HTTP1.1／20秒低速门限exit128；不改持久配置，不push／Production，origin/main最后成功核实仍177b7e8，后续上传前重新检查。
+
+- 后续同客户端恢复：本轮双站FAQ追加复验已完成，不再沿用上条临时工具阻塞当当前结论。桌面英语1440、手机390（参考自动德语移动站、本站英语，不判同语言文案等价）。税费参考4题、本站1题，隐私参考2题、本站1题，入口／展开2、内容覆盖1；退换双方6题，结构／首题操作2。桌面双方政策新标签且真实正文可读2；手机问题关闭／返回保留分类2、Tab→政策／Enter及列表问题回焦点样本2，无横向溢出。手机政策同标签→Back均恢复答案层，但本站焦点落Back to FAQs、参考落原政策链接，1；仅局部修此项。未截图像素级、全键盘或全部答案遍历，不称全站完成。
+- 同一黑盒报告已关闭自建161／162及163／164／165，最终只剩其初始标签；主线程额外自建48仅测390px隐私问题直达：原生:modal真、尺寸390×844、scrollWidth390；Escape安全回privacy列表且原问题链接聚焦，已关闭48。该直达检查不是政策Back焦点通过证据。专用浏览器仍有其他任务页保留，不执行close-if-idle。
+- 用户最新确认两项包装／贴标真实能力及新增入口基础排版要求，已先写入business-tools／engineering原归属和原计划；黑盒下一轮独立看当前帮助／服务代表页的分区与响应式，不读代码／旧QA。采购寻源未由本次标注确认，无新发布授权。
+- 手机政策Back焦点局部修后：hook只读暴露匹配POP历史key／URL的政策目标，FAQ原生showModal打开前一次性临时autofocus；不放宽通用防抢焦点守卫。新增回归红阶段4失败、修后主线程全量505/505及lint/codegen/build／来源审计、diff通过，日志`.cache/faq-focus-final-*-2026-12-02.log`。主线程自建52，390×844实际隐私问题→Privacy Policy真实正文→Back，modal恢复且activeElement的data-policy-return-focus=/policies/privacy-policy，width=scrollWidth=390，随后关闭52；其他任务49–51未动。额外CSP遥测拒绝提示未修改或宣称解决。该样本收口，不重开无关FAQ／加购。
+
+
+### 2026-12-02 帮助布局／包装服务与真实lastmod续办（本地）
+
+- 支付桌面目录／三分区／70ch／CTA与手机纵排：独立当前双站基础布局2；WhyChoose首屏CTA、三理由、相关服务／联系分区桌面2，手机正常样本无溢出，但短暂裸样式稳定性仍1。没有把内容覆盖称作完全等价，不重测已通过政策Back或加购。
+- 包装服务当前候选 `/labeling-and-packaging-service`：真实参考已直接打开，含主视觉、包装分类／卡、标签区、双流程、页内和弹窗表单／FAQ。本站使用已确认品牌包装打样生产与标签打印粘贴，基础图形明确示意而非案例；三包装需求展开并不等于参考五类19款，不虚构填数。完整材料分类、附件上传／公司电话字段、案例视频等仍不等价或缺资料；黑盒新轮尚待报告。
+- 主线程1440结构截图与390新隔离检查：服务hero双栏／手机单列，四步4列／手机2列，页面无横溢；手机modal352px、无重复ID、关闭按钮初始焦点、Esc回触发通过，无实际留言发送。普通上下文样式0的hydration回退已观察；新隔离9样式正常，未据此证明根因或生产无故障。此前nonce告警仍保留。
+- 三语HTTP新页200／text/html;charset=utf-8、正确lang／标题／自指canonical及本机noindex、显式SSR stylesheet均读回。站内页脚／批发关联已实现。真实内部生成pages／articles六分片及153项索引用公开Storefront只读数据和正式索引设置执行，XML UTF-8；新包装日期2026-12-02，真实Shopify文章修改时间2026-11-30T02:03:12Z，未把发布日期当修改时间。原生ARTICLE资源无blog身份，重复handle跳过日期匹配。其他日期未知页不造值。
+- 日志：`.cache/packaging-http-check-2026-12-02.json`、`.cache/packaging-real-sitemap-2026-12-02.json`及六XML。首次原生日期查询title误放interface被拒，改为schema支持的fragment后真实200；业务最终查询只需handle／updatedAt且固定schema验证通过，不把200且含GraphQL errors算成功。
+- 新版仍未push／Production；原三份并行QA／历史两图不纳入，凭据、CI、后台与正式商品未修改。源审计与最终全量结果待当前运行完成再补，不套旧证据。
+
+- 最终新鲜主线程检查：529/529，lint退出0（两条既有脚本console warning），codegen／build／集合筛选／构建来源暴露／diff均退出0，日志`.cache/packaging-final2-*`。六份真实生成XML由XML解析器核对urlset命名空间、绝对规范地址、唯一URL和4项语言替代通过；不是153分片全爬或正式生产验收。包装手机最后阅读／页脚新标签／桌面展开局部修后仅相关5/5先通过，独立最新结果仍待回传。
+
+#### 当前完整上传候选清单（2026-12-02，待逐次批准）
+
+相对最新origin/main=177b7e8的既有8笔本地提交与本轮FAQ／帮助布局／包装／sitemap共78个文件；不是仅本轮新页。未包含三份并行QA、两张历史截图、.env或CI。逐次push仍需用户明确批准，Production另批。
+
+```text
+README.md
+RELEASE-NOTES.md
+app/components/BestSellerQuickView.jsx
+app/components/BlogNavigation.jsx
+app/components/CartLineItem.jsx
+app/components/CartMain.jsx
+app/components/CollectionBreadcrumbs.jsx
+app/components/FacetedCollection.jsx
+app/components/Footer.jsx
+app/components/GlobalSearch.jsx
+app/components/Header.jsx
+app/components/IphoneProCollection.jsx
+app/components/JournalArticle.jsx
+app/components/JournalIndex.jsx
+app/components/PageLayout.jsx
+app/components/ProductWishlistButton.jsx
+app/components/SiteSeo.jsx
+app/data/blog-navigation.js
+app/data/faq.js
+app/lib/blog-categories.js
+app/lib/collection-hierarchy.js
+app/lib/fragments.js
+app/lib/mobile-search.js
+app/lib/seo.js
+app/lib/sitemaps.server.js
+app/lib/use-policy-return-focus.js
+app/locales/messages.json
+app/routes/blog.$articleHandle.jsx
+app/routes/blogs.$blogHandle.$articleHandle.jsx
+app/routes/blogs.$blogHandle._index.jsx
+app/routes/blogs.category.$categoryHandle.($subcategoryHandle).jsx
+app/routes/blogs.tag.$tagHandle.jsx
+app/routes/cart.jsx
+app/routes/downloads.jsx
+app/routes/help.$handle.jsx
+app/routes/image-search.jsx
+app/routes/labeling-and-packaging-service.jsx
+app/routes/products.$handle.jsx
+app/routes/search_.input.jsx
+app/routes/wholesale.jsx
+app/routes/wishlist.jsx
+app/styles/brand.css
+app/styles/cart.css
+app/styles/journal.css
+app/styles/navigation-pages.css
+app/styles/packaging-service.css
+app/styles/search.css
+docs/plans/2026-11-25-collection-navigation.md
+docs/project-state.md
+docs/qa/2026-11-25-header-navigation.md
+docs/rules/business-tools.md
+docs/rules/engineering.md
+docs/rules/seo.md
+scripts/audit-parent-collection-members.mjs
+storefrontapi.generated.d.ts
+tests/blog-categories.test.mjs
+tests/cart-navigation.test.mjs
+tests/cart-quantity.test.mjs
+tests/collection-category-navigation.test.mjs
+tests/collection-preview.test.mjs
+tests/faq-navigation.test.mjs
+tests/faq-state.test.mjs
+tests/footer-direct-links.test.mjs
+tests/global-search-dialog.test.mjs
+tests/help-page-layout.test.mjs
+tests/image-search-state.test.mjs
+tests/image-tools.test.mjs
+tests/mobile-search-layout.test.mjs
+tests/mobile-search-state.test.mjs
+tests/mobile-search.test.mjs
+tests/packaging-service.test.mjs
+tests/parent-collection-members.test.mjs
+tests/policy-return-focus.test.mjs
+tests/product-image-download.test.mjs
+tests/product-wishlist.test.mjs
+tests/shopify-blog.test.mjs
+tests/site-seo-render.test.mjs
+tests/sitemaps.test.mjs
+```
+
+
+### 2026-12-03 页面入口优先（本地候选，未发布）
+
+- 新鲜参考首页页脚实见About Us `/aboutus`、Sourcing `/china-product-sourcing`、Intellectual Property `/intellectual`及Feedback动作入口。About实页含公司事实、团队等深层内容；本站无相应证据，不复制历史／团队／合作方。当前只承诺入口与真实落点，不称内容深度等价。
+- 本站新增 `/help/about-us`、`/help/intellectual-property`、`/help/sourcing`、`/help/feedback`，三语依原locale规则；支持页及交叉导航同步。页脚补这四页和原FAQ、WhyChoose、收藏、图搜、下载直达入口，保留原包装新标签及市场选择。信息页分区／卡片／明确主操作；反馈用既有保护表单且Feedback预选，采购只咨询及逐单确认，不宣称评分系统／全品类采购履约完成。
+- SEO：公司与知识产权为信息页，正式设置下index及互惠hreflang；咨询／反馈为utility noindex、不输出hreflang且不入sitemap。两信息页lastmod为本次真实内容2026-12-03，旧日期未刷新。真实公开API结合正式设置内部生成索引与六pages／articles XML成功，三语pages每份18条；XML解析核对两新增唯一地址、日期及四语言替代、两utility排除。文章原真实时间保留。日志`.cache/entry-real-sitemap-2026-12-03.*`；非生产部署、非全分片爬取。
+- 自动：536/536全量，lint退出0／两旧console warning，codegen／build／筛选／构建来源审计／diff退出0。新入口与SEO相关回归57/57；最初新测试错误要求noindex utility输出hreflang，已按既有正确策略改断言，未放宽业务实现。日志`.cache/entry-{final-tests,lint,codegen,build,filters,source,regression-fixed}-2026-12-03.log`。保留既有CLI／分析器提示，不称全项目typecheck。
+- 浏览器主线程自建78／79查看参考后已清；黑盒自建80／81自行收尾，其他既有tabs不动。当前独立入口报告待收，已通知完成当前观察即收口，不扩测交易。
+- 本轮完整上传候选替代上一节78文件计数：同一清单再加 `app/data/header-destinations.js`，共79文件；原8笔提交加本轮所有候选，未含并行三QA／两图／凭据／CI。未获本次push与生产具体批准，未执行。
+
+- 实际本机12个三语新落点HTTP200／UTF-8／单h1／自指本机配置canonical／noindex验证通过，本机sitemap仍空保护索引且XML／UTF-8正确，证据`.cache/entry-http-check-2026-12-03.json`。首试urllib继承代理得到502，禁用仅该次本机请求代理后连通；随后断言误将正式域名当本机canonical，读回明确为http://localhost:3078并修验收预期，没有改.env／生产。正式域名canonical已由正式设置SSR回归覆盖，生产仍待验。
+
+- 最终黑盒报告：英语桌面1440×1000从当前双站页脚实点About／IP／Sourcing／Feedback，4类入口均可达，按入口项2/2；参考反馈弹窗、本站独立Feedback页仍不等价，公司与采购页结构精简，未提交／交易。其报告自建197／198已清（工具连接标识曾改变，不把早期编号用于关闭其他页）。主线程自建82隔离上下文用emulate实测390×844，德语About与Feedback两代表width=scrollWidth=390、8样式，About三分区与卡片单列、反馈预选Feedback正常并截图检查；resize单独请求被Chrome限制到500，未把该样本冒充390。82已清，其他任务页保留，既有nonce hydration告警仍在，未称根因修复或生产稳定性通过。
+- 提交准备fetch挂起超过一分钟，确认仅本次52795 git-remote-https后SIGTERM，父命令明确网络中断并完成指定stage；未改持久Git配置，未push。最后可证origin/main仍177b7e8，推送前需重新fetch核实。当前暂存30文件（原29+header-destinations），完整候选79文件；并行文件未暂存，未擅自commit夹带或发布。
+
+- 2026-12-03用户明确批准上述累计79文件候选普通push至origin/main；仅推送，不含生产部署。并行三QA／两历史图继续排除。用户同时清除持续目标，本轮不另建或恢复目标。上传结果待远程实际哈希读回，不把授权当上传成功。

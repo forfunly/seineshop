@@ -69,3 +69,20 @@ test('old wholesale article URL redirects without a Shopify read', async () => {
   assert.equal(response.status, 301);
   assert.equal(response.headers.get('location'), '/jp/blogs/journal/' + handle + '?ref=old');
 });
+
+test('installed Storefront schema validates actual article paths without inventing updatedAt', async () => {
+  const {readFile} = await import('node:fs/promises');
+  const {buildClientSchema, parse, validate} = await import('graphql');
+  const schema = buildClientSchema(JSON.parse(await readFile(new URL('../node_modules/@shopify/hydrogen/dist/storefront.schema.json', import.meta.url), 'utf8')));
+  const fields = schema.getType('Article').getFields();
+  assert.ok(fields.publishedAt);
+  assert.equal(fields.updatedAt, undefined);
+  assert.ok(schema.getType('SitemapResource').getFields().updatedAt);
+  // The separate native sitemap resource has a date; Article paths do not.
+  // Do not conflate a publication date with an actual content modification.
+  await shopifyBlogArticleEntries({query: async (query) => {
+    assert.deepEqual(validate(schema, parse(query)), []);
+    return {articles: {nodes: [], pageInfo: {hasNextPage: false}}};
+  }}, 'EN');
+  assert.ok(validate(schema, parse('{ articles(first: 1) { nodes { updatedAt } } }')).length > 0);
+});

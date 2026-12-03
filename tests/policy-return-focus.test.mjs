@@ -235,3 +235,26 @@ test('home is opt-in: existing policy callers still reject an unrelated home dep
   ui.flush();
   assert.deepEqual(ui.calls, []);
 });
+
+test('read-only return target is available before frames only for the recorded exact POP and allowed policy', () => {
+  const location = {key: randomUUID(), pathname: '/help/faq', search: '?topic=shipping&question=shipping-options', hash: ''};
+  const before = fixture();
+  assert.equal(enter(before, location).returnPolicyTarget, null);
+  click(enter(before, location), before.links[0]);
+  for (const [type, next] of [
+    ['PUSH', location], ['REPLACE', location], ['POP', {...location, key: randomUUID()}],
+    ['POP', {...location, search: '?topic=shipping&question=track-order'}],
+    ['POP', {...location, pathname: '/jp/help/faq'}], ['POP', {...location, hash: '#changed'}],
+  ]) assert.equal(enter(fixture(), next, type).returnPolicyTarget, null);
+  const returned = fixture();
+  const first = enter(returned, location);
+  assert.equal(first.returnPolicyTarget, '/policies/shipping-policy');
+  assert.equal(enter(returned, location).returnPolicyTarget, '/policies/shipping-policy', 'reading does not consume the record');
+  runtime.configure({root: returned.root, location, type: 'POP'});
+  assert.equal(usePolicyReturnFocus(['/policies/refund-policy']).returnPolicyTarget, null, 'target remains scoped to the current caller');
+  enter(returned, location);
+  returned.document.activeElement = {id: 'user-selected-input'};
+  returned.flush();
+  assert.deepEqual(returned.calls, [], 'the original activeElement guard is unchanged');
+  assert.equal(enter(returned, location).returnPolicyTarget, null, 'a consumed attempt cannot affect another opening');
+});

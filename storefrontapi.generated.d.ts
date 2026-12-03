@@ -763,6 +763,22 @@ export type SeineSitemapResourcesQuery = {
   };
 };
 
+export type SeineArticleModificationDatesQueryVariables = StorefrontAPI.Exact<{
+  page: StorefrontAPI.Scalars['Int']['input'];
+}>;
+
+export type SeineArticleModificationDatesQuery = {
+  sitemap: {
+    pagesCount?: StorefrontAPI.Maybe<Pick<StorefrontAPI.Count, 'count'>>;
+    resources?: StorefrontAPI.Maybe<{
+      items: Array<
+        | Pick<StorefrontAPI.SitemapResource, 'handle' | 'updatedAt'>
+        | Pick<StorefrontAPI.SitemapResourceMetaobject, 'handle' | 'updatedAt'>
+      >;
+    }>;
+  };
+};
+
 export type SeineSitemapPoliciesQueryVariables = StorefrontAPI.Exact<{
   [key: string]: never;
 }>;
@@ -2249,6 +2265,10 @@ interface GeneratedQueryTypes {
   '#graphql\n  query SeineSitemapResources($type: SitemapType!, $page: Int!) {\n    sitemap(type: $type) { resources(page: $page) { items { handle updatedAt ... on SitemapResource { image { filepath } } } } }\n  }\n': {
     return: SeineSitemapResourcesQuery;
     variables: SeineSitemapResourcesQueryVariables;
+  };
+  '#graphql\n  query SeineArticleModificationDates($page: Int!) {\n    sitemap(type: ARTICLE) {\n      pagesCount { count }\n      resources(page: $page) { items { handle updatedAt } }\n    }\n  }\n': {
+    return: SeineArticleModificationDatesQuery;
+    variables: SeineArticleModificationDatesQueryVariables;
   };
   '#graphql\n  query SeineSitemapPolicies {\n    shop {\n      privacyPolicy { handle }\n      shippingPolicy { handle }\n      termsOfService { handle }\n      refundPolicy { handle }\n      subscriptionPolicy { handle }\n    }\n  }\n': {
     return: SeineSitemapPoliciesQuery;

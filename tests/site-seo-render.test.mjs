@@ -79,3 +79,19 @@ test('personal image tools stay noindex without product structured data', async 
   assert.match(html, /noindex, follow/);
   assert.doesNotMatch(html, /"@type":"Product"/);
 });
+
+test('FAQ question deep links are noindex with one localized FAQ canonical', async () => {
+  for (const prefix of ['', '/jp', '/de']) {
+    for (const query of ['?question=import-taxes', '?topic=taxes&question=import-taxes', '?question=unknown']) {
+      const {html, status} = await renderHead(`${prefix}/help/faq${query}`);
+      assert.equal(status, 200);
+      assert.match(html, /noindex, follow/);
+      assert.ok(html.includes(`rel="canonical" href="https://www.seineshop.com${prefix}/help/faq"`));
+      assert.doesNotMatch(html, /href="[^\"]*(?:question=|topic=)/);
+    }
+    const {html} = await renderHead(`${prefix}/help/faq`);
+    assert.match(html, /content="index, follow, max-image-preview:large"/);
+  }
+  const {html} = await renderHead('/collections/all?question=example');
+  assert.match(html, /content="index, follow, max-image-preview:large"/);
+});

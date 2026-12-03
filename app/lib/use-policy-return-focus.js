@@ -11,6 +11,11 @@ export function usePolicyReturnFocus(allowedTargets = policyTargets) {
   const navigationType = useNavigationType();
   const policyFocusRef = useRef(null);
   const url = pathname + search + hash;
+  const recorded = departures.get(key);
+  // Read-only render snapshot for a native dialog's initial focus. Reading does
+  // not consume the departure or weaken the deferred focus guard below.
+  const returnPolicyTarget = navigationType === 'POP' && recorded?.url === url &&
+    allowedTargets.includes(recorded.target) ? recorded.target : null;
 
   function rememberPolicyFocus(event) {
     const link = event.currentTarget;
@@ -47,5 +52,5 @@ export function usePolicyReturnFocus(allowedTargets = policyTargets) {
     return () => view.cancelAnimationFrame(frame);
   }, [key, navigationType, url]);
 
-  return {policyFocusRef, rememberPolicyFocus};
+  return {policyFocusRef, rememberPolicyFocus, returnPolicyTarget};
 }

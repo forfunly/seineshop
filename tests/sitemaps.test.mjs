@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {indexLoader, resourceLoader, urlset, localEntries} from '../app/lib/sitemaps.server.js';
 const env = {PUBLIC_SITE_URL: 'https://www.seineshop.com', PUBLIC_INDEXABLE: 'true', PUBLIC_JOURNAL_INDEXABLE: 'true'};
 const storefront = {query: async (query, {variables} = {}) => {
+  if (query.includes('SeineArticleModificationDates')) return {sitemap:{pagesCount:{count:0},resources:{items:[]}}};
   if (query.includes('SeineSitemapCounts')) return {products:{pagesCount:{count:3}},collections:{pagesCount:{count:1}},pages:{pagesCount:{count:0}}};
   if (query.includes('SeineSitemapCollections')) return {collections:{nodes:[{handle:'full',updatedAt:'2026-10-29T00:00:00Z',products:{nodes:[{id:'1'}]}},{handle:'empty',products:{nodes:[]}}],pageInfo:{hasNextPage:false,endCursor:null}}};
   if (query.includes('JournalCategoryArticles')) return {articles:{nodes:[{id:'published-1',handle:'how-to-buy-wholesale-phone-cases',title:'Wholesale guide',publishedAt:'2026-11-30T02:03:11Z',blog:{handle:'news',title:'News'}}],pageInfo:{hasNextPage:false}}};
@@ -169,5 +170,134 @@ test('published delivery and return policies appear once with reciprocal localiz
    }
   }
   assert.ok(!xml.includes('/support#'));
+ }
+});
+
+test('FAQ topic and question states never create additional sitemap URLs', async () => {
+ for (const [language, prefix] of [['en', ''], ['ja', '/jp'], ['de', '/de']]) {
+  const a = args('pages-1'); a.params.language = language;
+  const response = await resourceLoader(a);
+  assert.match(response.headers.get('content-type'), /charset=utf-8/i);
+  const xml = await response.text();
+  assert.equal(xml.split(`<loc>${env.PUBLIC_SITE_URL}${prefix}/help/faq</loc>`).length - 1, 1);
+  assert.doesNotMatch(xml, /(?:question|topic)=/);
+ }
+});
+
+test('lastmod accepts only real W3C calendar dates and zoned times without inventing precision', () => {
+ const valid = ['2026-12-02', '2024-02-29', '2026-12-02T10:30Z', '2026-12-02T10:30:12.125+08:00'];
+ for (const updatedAt of valid) assert.ok(urlset([{path:'/dated',updatedAt}],env.PUBLIC_SITE_URL).includes(`<lastmod>${updatedAt}</lastmod>`), updatedAt);
+ const invalid = [undefined, null, '', '123', 'December 2, 2026', '2026-2-2', '2026-02-29', '2026-02-30', '2026-04-31', '0000-01-01', '2026-13-01', '2026-00-01', '2026-01-00', '2026-12-02T24:00:00Z', '2026-12-02T10:60:00Z', '2026-12-02T10:30:60Z', '2026-12-02T10:30:00', '2026-12-02T10:30:00+25:00', '2026-12-02T10:30:00+08:60', 1796169600000];
+ for (const updatedAt of invalid) assert.doesNotMatch(urlset([{path:'/undated',updatedAt}],env.PUBLIC_SITE_URL), /<lastmod>/, String(updatedAt));
+});
+
+test('real remote resource and local editorial modification dates survive all language mappings', async () => {
+ for (const [language,prefix] of [['en',''],['ja','/jp'],['de','/de']]) {
+  for (const [resource,path,date] of [['products-1','/products/test-product','2026-10-29T00:00:00Z'],['collections-1','/collections/full','2026-10-29T00:00:00Z'],['pages-1','/pages/about','2026-11-15T12:30:00+02:00'],['articles-1','/blog/iphone-18-pro-max-case-review','2026-11-01T08:00:00Z']]) {
+   const a=args(resource);a.params.language=language;
+   a.context.storefront={query:(query,options)=>query.includes('SeineSitemapResources')&&options.variables.type==='PAGE'
+    ? {sitemap:{resources:{items:[{handle:'about',updatedAt:date}]}}}:storefront.query(query,options)};
+   const xml=await (await resourceLoader(a)).text();
+   const entry=[...xml.matchAll(/<url>[\s\S]*?<\/url>/g)].map(m=>m[0]).find(block=>block.includes(`<loc>${env.PUBLIC_SITE_URL}${prefix}${path}</loc>`));
+   assert.ok(entry,path);assert.ok(entry.includes(`<lastmod>${date}</lastmod>`),entry);
+   assert.equal((entry.match(/<xhtml:link/g)||[]).length,4);
+  }
+ }
+});
+
+test('Shopify publication dates do not masquerade as article modification dates', async () => {
+ const a=args('articles-1');
+ a.context.storefront={query:(query,options)=>query.includes('ShopifyBlogArticlePaths')
+  ? {articles:{nodes:[{handle:'only-published',publishedAt:'2026-12-01T00:00:00Z',blog:{handle:'journal'}}],pageInfo:{hasNextPage:false}}}:storefront.query(query,options)};
+ const xml=await (await resourceLoader(a)).text();
+ const entry=[...xml.matchAll(/<url>[\s\S]*?<\/url>/g)].map(m=>m[0]).find(block=>block.includes('/blogs/journal/only-published</loc>'));
+ assert.ok(entry);assert.doesNotMatch(entry,/<lastmod>/);
+});
+
+test('packaging service appears once per language in pages only with its confirmed content date, never query variants', async () => {
+ for (const [language,prefix] of [['en',''],['ja','/jp'],['de','/de']]) {
+  for (const resource of ['pages-1','products-1','collections-1','articles-1','blog-collections-1','blog-tags-1','policies-1']) {
+   const a=args(resource);a.params.language=language;
+   a.request=new Request('https://www.seineshop.com/sitemap.xml?handle=example&utm_source=test');
+   const xml=await (await resourceLoader(a)).text();
+   const loc=`<loc>${env.PUBLIC_SITE_URL}${prefix}/labeling-and-packaging-service</loc>`;
+   assert.equal(xml.split(loc).length-1,resource==='pages-1'?1:0,resource);
+   assert.doesNotMatch(xml, /<loc>[^<]*\?/);
+   if(resource==='pages-1') {
+    const entries=[...xml.matchAll(/<url>[\s\S]*?<\/url>/g)].map(m=>m[0]);
+    assert.ok(entries.find(block=>block.includes(loc)).includes('<lastmod>2026-12-02</lastmod>'));
+    for(const path of ['/support','/help/api']) assert.doesNotMatch(entries.find(block=>block.includes(`<loc>${env.PUBLIC_SITE_URL}${prefix}${path}</loc>`)),/<lastmod>/);
+   }
+  }
+ }
+});
+
+test('local editorial articles without updatedAt omit lastmod rather than falling back to publication', async () => {
+ const {build} = await import('esbuild');
+ const result = await build({
+  entryPoints: [new URL('../app/lib/sitemaps.server.js', import.meta.url).pathname],
+  bundle: true, write: false, platform: 'node', format: 'esm',
+  plugins: [{name: 'editorial-date-fixture', setup(builder) {
+   builder.onLoad({filter: /\/data\/journal\.json$/}, () => ({loader: 'json', contents: JSON.stringify([
+    {handle:'publication-only',publishedAt:'2026-01-01T00:00:00Z'},
+    {handle:'modified',publishedAt:'2026-01-01T00:00:00Z',updatedAt:'2026-02-01T00:00:00Z'},
+   ])}));
+  }}],
+ });
+ const fixture = await import(`data:text/javascript;base64,${Buffer.from(result.outputFiles[0].text).toString('base64')}`);
+ const entries = fixture.localEntries('articles', Date.parse('2026-12-02'));
+ assert.equal(entries.length,2);
+ assert.doesNotMatch(fixture.urlset([entries[0]],env.PUBLIC_SITE_URL), /<lastmod>/);
+ assert.match(fixture.urlset([entries[1]],env.PUBLIC_SITE_URL), /<lastmod>2026-02-01T00:00:00Z<\/lastmod>/);
+});
+
+test('only verified substantive static edits receive fixed lastmod, never the request clock', async () => {
+ for (const [language,prefix] of [['en',''],['ja','/jp'],['de','/de']]) {
+  const a=args('pages-1');a.params.language=language;
+  const xml=await (await resourceLoader(a)).text();
+  const entries=[...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(m=>m[1]);
+  for(const path of ['/help/faq','/help/payment-methods','/help/why-choose-us','/wholesale','/labeling-and-packaging-service']) {
+   const entry=entries.find(e=>e.includes(`<loc>${env.PUBLIC_SITE_URL}${prefix}${path}</loc>`));
+   assert.ok(entry?.includes('<lastmod>2026-12-02</lastmod>'),path);
+  }
+  const unchanged=entries.find(e=>e.includes(`<loc>${env.PUBLIC_SITE_URL}${prefix}/support</loc>`));
+  assert.ok(unchanged && !unchanged.includes('<lastmod>'));
+ }
+});
+
+test('native ARTICLE sitemap modification times attach only to unambiguous canonical article paths', async () => {
+ const a=args('articles-1');a.params.language='ja';const calls=[];
+ a.context.storefront={query:(query,options)=>{
+  if(query.includes('SeineArticleModificationDates')) {calls.push(options.variables.page);return {sitemap:{pagesCount:{count:2},resources:{items:options.variables.page===1?[{handle:'dated',updatedAt:'2026-12-01T10:00:00Z'},{handle:'shared',updatedAt:'2026-12-01T11:00:00Z'}]:[{handle:'dup-native',updatedAt:'2026-12-01T12:00:00Z'},{handle:'dup-native',updatedAt:'2026-12-01T13:00:00Z'}]}}};}
+  if(query.includes('ShopifyBlogArticlePaths')) return {articles:{nodes:[['dated','news'],['shared','alpha'],['shared','beta'],['dup-native','news'],['not-matched','news']].map(([handle,blog])=>({handle,blog:{handle:blog}})),pageInfo:{hasNextPage:false}}};
+  return storefront.query(query,options);
+ }};
+ const xml=await (await resourceLoader(a)).text();
+ const entries=[...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(m=>m[1]);
+ assert.deepEqual(calls,[1,2]);
+ assert.match(entries.find(e=>e.includes('/jp/blogs/news/dated</loc>')),/<lastmod>2026-12-01T10:00:00Z<\/lastmod>/);
+ for(const path of ['/alpha/shared','/beta/shared','/news/dup-native','/news/not-matched'])assert.doesNotMatch(entries.find(e=>e.includes(path+'</loc>')),/<lastmod>/);
+});
+
+test('unavailable native article date feed does not quietly output a partial successful sitemap',async()=>{
+ const a=args('articles-1');
+ a.context.storefront={query:(query,options)=>query.includes('SeineArticleModificationDates')?{errors:[{message:'not available'}]}:storefront.query(query,options)};
+ await assert.rejects(resourceLoader(a));
+});
+
+test('new information entries have unique canonical dated URLs, inquiry utilities stay excluded in every language', async () => {
+ for (const [language,prefix] of [['en',''],['ja','/jp'],['de','/de']]) {
+  const a=args('pages-1');a.params.language=language;
+  const response=await resourceLoader(a);
+  assert.match(response.headers.get('content-type'), /application\/xml; charset=utf-8/);
+  const xml=await response.text();
+  const entries=[...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(m=>m[1]);
+  for (const handle of ['about-us','intellectual-property']) {
+   const matching=entries.filter(e=>e.includes(`<loc>${env.PUBLIC_SITE_URL}${prefix}/help/${handle}</loc>`));
+   assert.equal(matching.length,1);
+   assert.ok(matching[0].includes('<lastmod>2026-12-03</lastmod>'));
+   assert.equal((matching[0].match(/<xhtml:link/g)||[]).length,4);
+  }
+  for(const handle of ['sourcing','feedback']) assert.ok(!xml.includes(`/help/${handle}`));
  }
 });

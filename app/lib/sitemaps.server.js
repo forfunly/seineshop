@@ -22,7 +22,17 @@ const REMOTE_TYPES = {
   collections: 'COLLECTION',
   pages: 'PAGE',
 };
-const STATIC_PAGES = ['/', '/collections', '/support', '/page/order-tracking', '/wholesale', '/discover/b20a', ...indexableHelpPaths];
+const STATIC_PAGES = ['/', '/collections', '/support', '/page/order-tracking', '/wholesale', '/labeling-and-packaging-service', '/discover/b20a', ...indexableHelpPaths];
+// Substantive source-content edits verified in this task; never a build/request clock.
+const STATIC_PAGE_MODIFIED = {
+  '/help/about-us': '2026-12-03',
+  '/help/intellectual-property': '2026-12-03',
+  '/help/faq': '2026-12-02',
+  '/help/payment-methods': '2026-12-02',
+  '/help/why-choose-us': '2026-12-02',
+  '/wholesale': '2026-12-02',
+  '/labeling-and-packaging-service': '2026-12-02',
+};
 export const escapeXml = (value) =>
   String(value)
     .replace(/&/g, '&amp;')
@@ -48,6 +58,20 @@ export function sitemapImageUrl(filepath, shopDomain) {
   if (!shopDomain || !/^(files|products)\//.test(filepath)) return undefined;
   return `https://${shopDomain.replace(/^https?:\/\//, '').replace(/\/$/, '')}/cdn/shop/${filepath}`;
 }
+// Accept W3C dates only; Date.parse alone normalizes impossible calendar dates.
+function modificationDate(value) {
+  if (typeof value !== 'string') return null;
+  const match = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?(Z|[+-]\d{2}:\d{2}))?$/.exec(value);
+  if (!match) return null;
+  const [, yearText, monthText, dayText, hour, minute, second, zone] = match;
+  const year = Number(yearText), month = Number(monthText), day = Number(dayText);
+  const leap = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+  const days = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  if (!year || month < 1 || month > 12 || day < 1 || day > days[month - 1]) return null;
+  if (hour !== undefined && (Number(hour) > 23 || Number(minute) > 59 || Number(second || 0) > 59)) return null;
+  if (zone && zone !== 'Z' && (Number(zone.slice(1, 3)) > 23 || Number(zone.slice(4)) > 59)) return null;
+  return value;
+}
 export function urlset(entries, origin) {
   const seen = new Set();
   const unique = entries.filter((entry) => {
@@ -56,8 +80,8 @@ export function urlset(entries, origin) {
     return true;
   });
   return `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${unique.map(({path, updatedAt, image, alternates = []}) => {
-    const modified = updatedAt && Number.isFinite(Date.parse(updatedAt))
-      ? `\n    <lastmod>${escapeXml(new Date(updatedAt).toISOString())}</lastmod>` : '';
+    const date = modificationDate(updatedAt);
+    const modified = date ? `\n    <lastmod>${escapeXml(date)}</lastmod>` : '';
     const imageTag = image && /^https?:\/\//.test(image)
       ? `\n    <image:image><image:loc>${escapeXml(image)}</image:loc></image:image>` : '';
     const links = alternates.map(({language, path: alternatePath}) =>
@@ -71,7 +95,7 @@ export function localEntries(type, now = Date.now()) {
   if (type === 'articles')
     return published.map((a) => ({
       path: `/blog/${a.handle}`,
-      updatedAt: a.updatedAt || a.publishedAt,
+      updatedAt: a.updatedAt,
     }));
   if (type === 'blog-collections')
     return [
@@ -101,6 +125,47 @@ export const RESOURCES_QUERY = `#graphql
     sitemap(type: $type) { resources(page: $page) { items { handle updatedAt ... on SitemapResource { image { filepath } } } } }
   }
 `;
+const ARTICLE_MODIFICATION_QUERY = `#graphql
+  query SeineArticleModificationDates($page: Int!) {
+    sitemap(type: ARTICLE) {
+      pagesCount { count }
+      resources(page: $page) { items { handle updatedAt } }
+    }
+  }
+`;
+async function articleModificationEntries(storefront, articles) {
+  const resources = [];
+  let count = 1;
+  for (let page = 1; page <= count; page++) {
+    const result = await storefront.query(ARTICLE_MODIFICATION_QUERY, {variables: {page}});
+    const sitemap = result.sitemap;
+    if (result.errors?.length || !Number.isSafeInteger(sitemap?.pagesCount?.count) ||
+        sitemap.pagesCount.count < 0 || !Array.isArray(sitemap.resources?.items)) {
+      throw new Error('Article modification dates unavailable');
+    }
+    if (page === 1) count = sitemap.pagesCount.count;
+    else if (count !== sitemap.pagesCount.count) throw new Error('Article sitemap changed during pagination');
+    resources.push(...sitemap.resources.items);
+  }
+  const paths = new Map();
+  const dates = new Map();
+  const duplicateDates = new Set();
+  for (const article of articles) {
+    const handle = article.path.slice(article.path.lastIndexOf('/') + 1);
+    paths.set(handle, (paths.get(handle) || 0) + 1);
+  }
+  for (const item of resources) {
+    if (dates.has(item.handle)) duplicateDates.add(item.handle);
+    dates.set(item.handle, item.updatedAt);
+  }
+  return articles.map(({path}) => {
+    const handle = path.slice(path.lastIndexOf('/') + 1);
+    // Native article sitemap items omit the blog identity. Never guess across
+    // duplicate handles, even when one candidate happens to have a newer date.
+    const updatedAt = paths.get(handle) === 1 && !duplicateDates.has(handle) ? dates.get(handle) : undefined;
+    return {path, ...(updatedAt ? {updatedAt} : {})};
+  });
+}
 export const POLICIES_QUERY = `#graphql
   query SeineSitemapPolicies {
     shop {
@@ -231,7 +296,7 @@ export async function resourceLoader({request, context, params}) {
   }
   if (type === 'articles') {
     const articles = await shopifyBlogArticleEntries(context.storefront, locale.language);
-    entries.push(...articles.map(({path, blogPath}) => ({path: type === 'articles' ? path : blogPath})));
+    entries.push(...await articleModificationEntries(context.storefront, articles));
   }
   if (type === 'collections') {
     entries = (await collectionEntries(context.storefront)).slice((page - 1) * 1000, page * 1000);
@@ -246,7 +311,11 @@ export async function resourceLoader({request, context, params}) {
     }));
     if (type === 'pages' && page === 1) {
       const paths = counts.products ? [...STATIC_PAGES, NEW_ARRIVALS_PATH] : STATIC_PAGES;
-      entries.unshift(...paths.map((path) => ({path})));
+      entries.unshift(...paths.map((path) => ({
+        path,
+        // Confirmed substantive service content date, not request/build time.
+        ...(STATIC_PAGE_MODIFIED[path] ? {updatedAt: STATIC_PAGE_MODIFIED[path]} : {}),
+      })));
     }
   }
   if (type === 'policies') {

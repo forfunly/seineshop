@@ -35,6 +35,7 @@ export default function Wholesale() {
           </article>
         </div>
       </section>
+      <section className="help-content" aria-labelledby="wholesale-packaging"><h2 id="wholesale-packaging">{t('Packaging & Labelling')}</h2><p>{t('Discuss branded packaging samples, production or customer-specified label printing and application.')}</p><Link className="navigation-button" to={localize('/labeling-and-packaging-service')}>{t('Explore packaging and labelling')}</Link></section>
     </div>
   );
 }

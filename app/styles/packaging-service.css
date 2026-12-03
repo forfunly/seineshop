@@ -1,0 +1,66 @@
+#main-content:has(> .packaging-service) {margin-inline: 0;}
+.packaging-service {max-width: 1200px; margin: 0 auto; padding: 20px 28px 64px; color: var(--brand-ink); line-height: 1.65; overflow-wrap: anywhere;}
+.packaging-service * {box-sizing: border-box;}
+.packaging-service h1 {font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.14; margin: 12px 0 22px;}
+.packaging-service h2 {font-size: clamp(1.5rem, 2.6vw, 2.1rem); line-height: 1.25; margin: 0 0 20px;}
+.packaging-service h3 {font-size: 1.15rem; line-height: 1.4; margin: 0;}
+.packaging-service p {margin: 12px 0 20px; max-width: 70ch;}
+.packaging-service > section {margin-top: 64px; scroll-margin-top: 100px;}
+.packaging-service a {text-underline-offset: 4px;}
+.packaging-service button {font: inherit; cursor: pointer;}
+.packaging-hero {display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 40px; padding: 48px; margin-top: 22px; border-radius: 24px; background: var(--brand-soft); border: 1px solid var(--brand-border);}
+.packaging-hero ul {padding-left: 20px; margin: 24px 0;}
+.packaging-hero li {margin: 8px 0;}
+.packaging-service figure {margin: 0; text-align: center;}
+.packaging-service figcaption {font-size: .8rem; padding: 10px; line-height: 1.5;}
+.packaging-sketch {width: 100%; max-width: 400px; height: auto; fill: white; stroke: var(--brand-focus); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;}
+.packaging-action {display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 24px; background: var(--brand-green); border: 1px solid var(--brand-focus); border-radius: 999px; color: var(--brand-ink); font-weight: 700 !important; white-space: normal;}
+.packaging-action:hover {background: var(--brand-green-hover);}
+.packaging-service :is(a,button,summary):focus-visible {outline: 2px solid var(--brand-focus); outline-offset: 4px;}
+.packaging-intro {margin-bottom: 28px !important;}
+.packaging-disclosure {border: 1px solid var(--brand-border); border-radius: 16px; margin: 12px 0; padding: 22px 26px; background: white;}
+.packaging-disclosure[open] {background: var(--brand-soft);}
+.packaging-disclosure summary {cursor: pointer; min-height: 44px; align-content: center;}
+.packaging-disclosure summary h3 {display: inline; margin-left: 10px;}
+.packaging-disclosure > p {padding-left: 24px;}
+.packaging-detail {display: flex; gap: 24px; align-items: center; padding: 20px 0 4px;}
+.packaging-number {display: inline-grid; place-items: center; width: 52px; height: 52px; flex: 0 0 52px; border: 1px solid var(--brand-focus); border-radius: 14px; background: var(--brand-green); font-size: 1.1rem; font-weight: 700;}
+.packaging-callout {display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 32px; margin-top: 28px; border: 1px solid var(--brand-border); border-radius: 18px; background: var(--brand-soft);}
+.packaging-callout .packaging-action {flex-shrink: 0;}
+.packaging-labels {display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px; align-items: center; padding: 36px; border-radius: 24px; background: var(--brand-soft);}
+.packaging-labels dl > div {border-left: 3px solid var(--brand-focus); padding-left: 18px; margin-top: 22px;}
+.packaging-labels dt {font-weight: 700;}
+.packaging-labels dd {margin: 8px 0 0;}
+.packaging-mode {display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px;}
+.packaging-mode button {min-height: 44px; padding: 10px 20px; border: 1px solid var(--brand-border); border-radius: 999px; background: white; color: var(--brand-ink);}
+.packaging-mode button[aria-pressed=true] {background: var(--brand-green); border-color: var(--brand-focus);}
+.packaging-steps {display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 18px; list-style: none; padding: 0; margin: 0;}
+.packaging-steps li {border: 1px solid var(--brand-border); border-radius: 16px; padding: 24px 18px;}
+.packaging-steps h3 {margin-top: 20px; overflow-wrap: normal; hyphens: auto;}
+.packaging-inquiry {display: grid; grid-template-columns: .8fr 1.2fr; gap: 36px; padding: 32px; border-radius: 24px; background: var(--brand-soft);}
+.packaging-service .help-form {display: block; margin: 0; padding: 0; min-width: 0;}
+.packaging-service .help-form > div:first-child {display: none;}
+.packaging-dialog {width: min(680px,calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 28px; border: 1px solid var(--brand-border); border-radius: 20px; color: var(--brand-ink); overflow-y: auto; line-height: 1.6;}
+.packaging-dialog::backdrop {background: rgb(0 0 0 / .45);}
+.packaging-dialog > header {display: flex; align-items: start; justify-content: space-between; gap: 12px;}
+.packaging-dialog > header button {width: 44px; min-width: 44px; height: 44px; border: 1px solid var(--brand-border); border-radius: 50%; background: white; color: var(--brand-ink);}
+.packaging-action,.packaging-mode button {transition: background-color 160ms ease;}
+@media (max-width: 1000px) {.packaging-steps {grid-template-columns: repeat(2,minmax(0,1fr));}.packaging-hero {padding: 32px; gap: 20px;}.packaging-callout {flex-wrap: wrap;}}
+@media (max-width: 760px) {
+ .packaging-service {padding: 16px 16px 40px;}
+ .packaging-hero,.packaging-labels,.packaging-inquiry {grid-template-columns: minmax(0,1fr); padding: 24px; gap: 24px;}
+ .packaging-hero {margin-top: 16px;}
+ .packaging-service > section {margin-top: 40px;}
+ .packaging-hero figure {max-width: 280px; justify-self: center;}
+ .packaging-labels figure {max-width: 240px; justify-self: center;}
+ .packaging-callout {padding: 24px;}
+ .packaging-disclosure {padding: 18px;}
+ .packaging-detail {align-items: start; gap: 14px;}
+ .packaging-mode {flex-wrap: nowrap;}
+ .packaging-mode button {flex: 1; min-width: 0; padding: 10px 12px; font-size: 14px; line-height: 1.4;}
+ .packaging-steps {gap: 12px;}
+ .packaging-steps li {padding: 18px 12px;}
+ .packaging-dialog {padding: 22px;}
+}
+@media (max-width: 360px) {.packaging-steps {grid-template-columns: minmax(0,1fr);}}
+@media (prefers-reduced-motion: reduce) {.packaging-action,.packaging-mode button {transition: none;}}
