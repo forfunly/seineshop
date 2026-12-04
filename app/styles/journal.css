@@ -551,3 +551,29 @@
     padding: 24px;
   }
 }
+
+/* Shared Journal hierarchy; native details works on desktop and touch/keyboard. */
+.blog-category-navigation {margin:24px 0;color:var(--brand-ink)}
+.blog-category-toggle,.blog-category-backdrop {display:none}
+.blog-category-menu-icon {display:inline-flex;flex-direction:column;gap:4px;width:20px}
+.blog-category-menu-icon>span {height:2px;background:currentColor;width:100%}
+.blog-category-panel>ul {display:flex;flex-wrap:wrap;gap:12px;list-style:none;padding:0}
+.blog-category-navigation a,.blog-category-navigation summary {display:block;padding:10px 14px;border-radius:8px;cursor:pointer}
+.blog-category-navigation a[aria-current="page"] {background:var(--brand-mint);font-weight:650}
+.blog-category-navigation details {border:1px solid var(--brand-border);border-radius:8px}
+.blog-category-navigation details ul {list-style:none;padding:0 12px 12px;margin:0}
+.blog-category-navigation a:focus-visible,.blog-category-navigation summary:focus-visible,.blog-pagination a:focus-visible {outline:2px solid var(--brand-focus);outline-offset:2px}
+.blog-pagination {display:flex;gap:20px;align-items:center;justify-content:center;margin:32px 0}
+@media(max-width:760px) {
+  .blog-category-navigation {position:relative}
+  .blog-category-navigation[data-open="true"] {z-index:70}
+  .blog-category-toggle {display:flex;align-items:center;gap:12px;min-height:44px;padding:10px 14px;border:1px solid var(--brand-border);border-radius:8px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+  .blog-category-toggle:focus-visible {outline:2px solid var(--brand-focus);outline-offset:2px}
+  .blog-category-navigation[data-open="false"]>.blog-category-panel {display:none}
+  .blog-category-backdrop {display:block;position:fixed;inset:0;background:rgb(0 0 0 / 35%);border:0;border-radius:0;z-index:1}
+  .blog-category-toggle {position:relative;z-index:2;background:#fff}
+  .blog-category-panel {position:absolute;top:100%;left:calc(50% - 50vw);width:100vw;box-sizing:border-box;z-index:2;background:#fff;border-block:1px solid var(--brand-border);padding:12px;max-height:60dvh;overflow:auto;overscroll-behavior:contain}
+  .blog-category-panel>ul {display:block;margin:0}
+  .blog-category-panel>ul>li {margin:6px 0}
+  .journal-breadcrumb {overflow-wrap:anywhere}
+}

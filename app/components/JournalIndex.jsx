@@ -1,6 +1,7 @@
 import {useLocale} from '~/lib/i18n';
 import {Link} from 'react-router';
 import {blogTags} from '~/lib/journal';
+import {BlogNavigation, BlogBreadcrumbs} from './BlogNavigation';
 import {Image} from '@shopify/hydrogen';
 export function JournalIndex({
   articles,
@@ -8,12 +9,15 @@ export function JournalIndex({
   tags: suppliedTags,
   activeTag,
   allArticlesPath,
+  blogCategory,
 }) {
   const {t, localize} = useLocale();
   const blog = suppliedBlog || articles[0]?.blog;
   const tags = suppliedTags || blogTags(blog?.handle);
   return (
     <section className="journal-index">
+      <BlogBreadcrumbs category={blogCategory} />
+      <BlogNavigation category={blogCategory?.parent.handle || (activeTag ? '' : 'latest')} subcategory={blogCategory?.child?.handle} />
       <p className="eyebrow">{t('THE SEINESHOP JOURNAL')}</p>
       <h1>
         {t(
@@ -23,8 +27,10 @@ export function JournalIndex({
         )}
       </h1>
       <p className="journal-deck">
+        {blogCategory && <>{t(blogCategory.child?.title || blogCategory.parent.title)} — </>}
         {t(
           activeTag?.description ||
+            (blogCategory && blog?.seo?.description) ||
             'Accessory comparisons and practical guides, with the details that matter before you choose.',
         )}
       </p>
@@ -32,7 +38,7 @@ export function JournalIndex({
         <nav className="journal-tags" aria-label={t('Blog topics')}>
           <Link
             to={localize(allArticlesPath || (activeTag ? '/blogs/journal' : `/blogs/${blog.handle}`))}
-            aria-current={!activeTag ? 'page' : undefined}
+            aria-current={!activeTag && (!blogCategory || blogCategory.parent.handle === 'latest') ? 'page' : undefined}
           >
             {t('All articles')}
           </Link>
@@ -49,6 +55,7 @@ export function JournalIndex({
           ))}
         </nav>
       )}
+      {blogCategory?.total === 0 && <p role="status">{t('No published articles in this category yet.')}</p>}
       <div className="journal-index-grid">
         {articles.map((a) => (
           <article key={a.href || a.handle}>
@@ -73,6 +80,11 @@ export function JournalIndex({
           </article>
         ))}
       </div>
+      {blogCategory?.pageCount > 1 && <nav className="blog-pagination" aria-label={t('Pagination')}>
+        {blogCategory.page > 1 && <Link rel="prev" to={localize(`${blogCategory.path}${blogCategory.page > 2 ? `?page=${blogCategory.page - 1}` : ''}`)}>{t('Previous')}</Link>}
+        <span>{blogCategory.page} / {blogCategory.pageCount}</span>
+        {blogCategory.page < blogCategory.pageCount && <Link rel="next" to={localize(`${blogCategory.path}?page=${blogCategory.page + 1}`)}>{t('Next')}</Link>}
+      </nav>}
     </section>
   );
 }

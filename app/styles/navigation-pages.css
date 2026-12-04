@@ -85,3 +85,72 @@
 .collection-category-navigation ul {margin: 8px 0 0; padding-inline-start: 18px;}
 .collection-category-navigation li {margin-block: 6px;}
 @media (max-width: 760px) {.collection-category-navigation > div {flex: 1 1 145px; min-width: 0;} .collection-category-navigation a {display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere;}}
+
+/* FAQ deep links keep SSR details readable; only the mobile answer is modal. */
+.faq-question-link {color: inherit; text-decoration: none; overflow-wrap: anywhere;}
+.faq-question-link:focus-visible,.faq-answer-back:focus-visible {outline: 2px solid var(--brand-focus); outline-offset: 2px;}
+.faq-policy--mobile {display: none;}
+.faq-answer-dialog:not([open]) {display: none;}
+.faq-answer-dialog {box-sizing: border-box; overflow-wrap: anywhere; color: var(--brand-ink); background: white;}
+@media (max-width: 760px) {
+  .help-faq-grid > * {min-width: 0;}
+  .help-faq-grid summary {overflow-wrap: anywhere;}
+  .faq-policy--desktop {display: none;}
+  .faq-policy--mobile {display: inline;}
+  .faq-answer-dialog {position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; height: 100dvh; margin: 0; border: 0; padding: 16px 20px max(24px, env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain;}
+  .faq-answer-dialog::backdrop {background: white;}
+  .faq-answer-dialog h2 {font-size: 22px; margin-block: 24px 16px;}
+  .faq-answer-dialog p {line-height: 1.7; margin-bottom: 20px;}
+  .faq-answer-back {display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--brand-focus);}
+}
+
+/* These two help layouts opt in explicitly; contact, FAQ and wholesale retain their layout. */
+.help-page--payment .navigation-hero p,.help-page--why .navigation-hero p {max-width: 70ch;}
+.help-page--payment .help-payment-layout {display: grid; grid-template-columns: minmax(160px, 220px) minmax(0, 70ch); gap: clamp(20px, 3vw, 48px); align-items: start;}
+.help-page--payment .help-payment-nav {display: flex; flex-direction: column; gap: 8px; padding: 12px; border: 1px solid var(--brand-border); border-radius: 12px; background: var(--brand-soft);}
+.help-page--payment .help-payment-nav a {display: block; padding: 10px; color: var(--brand-strong); line-height: 1.5; overflow-wrap: anywhere;}
+.help-page--payment .help-payment-content {min-width: 0; max-width: 70ch; display: grid; gap: 20px;}
+.help-page--payment .help-payment-section {min-width: 0; padding: clamp(20px, 3vw, 32px); border: 1px solid var(--brand-border); border-radius: 12px; scroll-margin-top: 180px; overflow-wrap: anywhere;}
+.help-page--payment .help-payment-section h2 {font-size: 22px; margin: 0 0 14px;}
+.help-page--payment .help-payment-section p {margin: 0 0 20px; line-height: 1.75;}
+.help-page--payment .help-payment-section p:last-child {margin-bottom: 0;}
+.help-page--payment .help-page-action,.help-page--why .help-page-action {display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; max-width: 100%; min-height: 44px; padding: 12px 20px; border: 1px solid var(--brand-focus); border-radius: 999px; background: var(--brand-green); color: var(--brand-ink); font-weight: 700; line-height: 1.5; text-align: center; white-space: normal; overflow-wrap: anywhere;}
+.help-page--payment .help-page-action:hover,.help-page--why .help-page-action:hover {background: var(--brand-green-hover);}
+.help-page--payment a:focus-visible,.help-page--why a:focus-visible {outline: 2px solid var(--brand-focus); outline-offset: 3px;}
+.help-page--why .navigation-hero > .help-page-action {margin-top: 24px;}
+.help-page--why .help-why-content {display: grid; gap: 32px;}
+.help-page--why .help-why-section {padding: 0; min-width: 0;}
+.help-page--why .help-why-section > h2 {font-size: 26px; margin: 0 0 20px;}
+.help-page--why .help-why-reasons {grid-template-columns: repeat(3, minmax(0, 1fr));}
+.help-page--why .help-why-reasons article {display: flex; flex-direction: column; gap: 16px; min-width: 0;}
+.help-page--why .help-why-reasons h3 {margin: 0; line-height: 1.4; overflow-wrap: anywhere;}
+.help-page--why .help-why-reasons p {margin: 0; line-height: 1.75;}
+.help-page--why .help-why-reasons article > a {align-self: flex-start; margin-top: auto; padding-block: 8px;}
+.help-page--why .help-why-services {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px;}
+.help-page--why .help-why-services article {display: grid; align-content: start; gap: 14px; min-width: 0; border-top: 2px solid var(--brand-border); padding: 24px 0 0;}
+.help-page--why .help-why-services h3,.help-page--why .help-why-services p {margin: 0; line-height: 1.65;}
+.help-page--why .help-why-services a,.help-page--why .help-why-actions > a:not(.help-page-action) {color: var(--brand-focus); font-weight: 700; padding-block: 8px;}
+.help-page--why .help-why-contact {display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px; padding: clamp(20px, 3vw, 36px); background: var(--brand-soft); border-radius: 12px;}
+.help-page--why .help-why-contact h2 {margin: 0 0 12px;}
+.help-page--why .help-why-contact p {max-width: 65ch; line-height: 1.75; margin: 0;}
+.help-page--why .help-why-actions {display: flex; flex-direction: column; align-items: flex-start; gap: 12px; min-width: 0;}
+@media (max-width: 760px) {
+  .help-page--payment .help-payment-layout {grid-template-columns: minmax(0, 1fr); gap: 20px;}
+  .help-page--payment .help-payment-nav {flex-direction: row; flex-wrap: wrap; gap: 4px;}
+  .help-page--payment .help-payment-nav a {flex: 1 1 140px;}
+  .help-page--payment .help-payment-content {max-width: 100%;}
+  .help-page--why .help-why-reasons,.help-page--why .help-why-services,.help-page--why .help-why-contact {grid-template-columns: minmax(0, 1fr);}
+  .help-page--why .help-why-content {gap: 28px;}
+}
+.help-entry-content { display: grid; gap: 32px; max-width: 960px; margin: 0 auto; line-height: 1.7; }
+.help-entry-content > section { padding: 24px; border: 1px solid var(--border-color, #e0e5e2); border-radius: 12px; }
+.help-entry-content p, .help-entry-content ol { max-width: 70ch; }
+.help-entry-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.help-entry-grid article { display: flex; flex-direction: column; align-items: flex-start; }
+.help-entry-grid article > a { margin-top: auto; }
+.help-entry-actions { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; }
+.help-entry-content a { overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .help-entry-grid { grid-template-columns: minmax(0, 1fr); }
+  .help-entry-content > section { padding: 18px; }
+}

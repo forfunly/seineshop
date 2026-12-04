@@ -1,21 +1,13 @@
 import {useCallback, useEffect, useRef, useState} from 'react';
-import {Link, useLoaderData, useSearchParams} from 'react-router';
+import {Link, useLoaderData, useLocation, useNavigate, useSearchParams} from 'react-router';
+import {faqQuestions, faqTopicDefinitions} from '~/data/faq';
 import {helpPage, supportLinks} from '~/data/header-destinations';
 import {useLocale} from '~/lib/i18n';
 import {contactTopics, initialContactTopic, validateContact} from '~/lib/contact';
 import {usePolicyReturnFocus} from '~/lib/use-policy-return-focus';
 
 const EMAIL = 'hello@seineshop.com';
-export const faqTopics = ['Account & Registration', 'Products & Service', 'Your Orders', 'Shipping & Delivery', 'Returns & Refunds', 'Payment, Pricing & Promotions'];
-const questions = [
-  [0, 'How do I create an account?', 'Open Sign in and follow the email verification steps. Shopify creates your customer account when you first sign in successfully.', '/account/login', 'Sign in'],
-  [1, 'How do I check product compatibility?', 'Compare the exact device model, connector and charging standard with the information on the product page.', '/collections', 'Browse collections'],
-  [2, 'Where can I find my orders?', 'Sign in with the email used at checkout and open My Orders.', '/account/orders', 'My Orders'],
-  [3, 'How do I track my order?', 'Enter the tracking number provided for your shipment on the tracking page.', '/page/order-tracking', 'Track package'],
-  [3, 'Where can I see shipping options?', 'Available delivery methods and charges are shown in checkout for your shipping address.', '/policies/shipping-policy', 'Shipping Policy'],
-  [4, 'What is the returns policy?', 'Review the published store policies. Include your order number when contacting support.', '/policies/refund-policy', 'Refund Policy'],
-  [5, 'How do I apply a coupon?', 'Enter a valid discount code in Shopify checkout. The checkout shows whether the code applies before you pay.', '/help/coupons', 'Get Coupons'],
-];
+export const faqTopics = faqTopicDefinitions.map(([, title]) => title);
 
 export function loader({params, request}) {
   const page = helpPage(params.handle);
@@ -36,7 +28,7 @@ const contactFeedback = {
   unconfigured: 'The contact form is temporarily unavailable. Please use the email address shown here.',
 };
 
-function Contact({initialTopic} = {}) {
+export function Contact({initialTopic, formOnly = false, formId = 'contact-form'} = {}) {
   const {t, localize} = useLocale();
   const [topic, setTopic] = useState(initialTopic ?? contactTopics[0]);
   const [setup, setSetup] = useState(null);
@@ -99,15 +91,15 @@ function Contact({initialTopic} = {}) {
       setBusy(false);
     }
   }
-  const errorFor = (name) => feedback?.errors?.[name] ? <span className="help-field-error" id={`contact-error-${name}`}>{t(name === 'email' ? 'Enter a valid email address.' : 'Please check this field.')}</span> : null;
-  const fieldProps = (name) => ({'aria-invalid': feedback?.errors?.[name] || undefined, 'aria-describedby': feedback?.errors?.[name] ? `contact-error-${name}` : undefined});
+  const errorFor = (name) => feedback?.errors?.[name] ? <span className="help-field-error" id={`${formId}-error-${name}`}>{t(name === 'email' ? 'Enter a valid email address.' : 'Please check this field.')}</span> : null;
+  const fieldProps = (name) => ({'aria-invalid': feedback?.errors?.[name] || undefined, 'aria-describedby': feedback?.errors?.[name] ? `${formId}-error-${name}` : undefined});
   return <>
-    <div className="help-contact-cards">
+    {!formOnly && <div className="help-contact-cards">
       <article><h2>{t('General Inquiry')}</h2><p>{t('Find answers to common product and order questions.')}</p><Link to={localize('/help/faq')}>{t('Explore FAQs')}</Link></article>
       <article><h2>{t('Feedback')}</h2><p>{t('Tell us about your shopping experience.')}</p><a href="#contact-form" onClick={() => {if (!busy) {setTopic('Feedback'); setFeedback(null);}}}>{t('Give Feedback')}</a></article>
       <article><h2>{t('Track package')}</h2><p>{t('Check an existing shipment using its tracking number.')}</p><Link to={localize('/page/order-tracking')}>{t('Track package')}</Link></article>
-    </div>
-    <section className="help-form" id="contact-form">
+    </div>}
+    <section className="help-form" id={formId}>
       <div><h2>{t('Get in Touch')}</h2><p>{t('Send your inquiry directly to our support team using this form.')}</p><a href={`mailto:${EMAIL}`}>{EMAIL}</a></div>
       <form method="post" action={endpoint} onChange={() => setFeedback(null)} onSubmit={submit} aria-busy={busy}>
         <fieldset disabled={busy}>
@@ -127,35 +119,115 @@ function Contact({initialTopic} = {}) {
   </>;
 }
 
-function FAQ() {
+function FAQAnswer({item, dialog = false, rememberPolicyFocus}) {
   const {t, localize} = useLocale();
-  const {policyFocusRef, rememberPolicyFocus} = usePolicyReturnFocus();
+  const policy = item.path.startsWith('/policies/');
+  const mobileLink = <Link className={policy && !dialog ? 'faq-policy--mobile' : undefined} to={localize(item.path)} data-policy-return-focus={policy ? item.path : undefined} onClick={rememberPolicyFocus}>{t(item.label)} →</Link>;
+  return <><p>{t(item.answer)}</p>{policy && !dialog && <Link className="faq-policy--desktop" to={localize(item.path)} target="_blank" rel="noopener noreferrer">{t(item.label)} →</Link>}{mobileLink}</>;
+}
+
+export function FAQ() {
+  const {t, localize} = useLocale();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const {policyFocusRef: dialogRef, rememberPolicyFocus, returnPolicyTarget} = usePolicyReturnFocus(['/policies/shipping-policy', '/policies/refund-policy', '/policies/privacy-policy']);
+  const dialogReturnTarget = useRef(null);
+  dialogReturnTarget.current = returnPolicyTarget;
+  const gridRef = useRef(null);
+  const openedFrom = useRef(null);
+  const lastQuestion = useRef(null);
   const [searchParams, setSearchParams] = useSearchParams();
   const term = searchParams.get('q') || '';
-  const topicKeys = ['account', 'products', 'orders', 'shipping', 'returns', 'payment'];
-  const topicIndex = topicKeys.indexOf(searchParams.get('topic'));
-  const topic = topicIndex < 0 ? null : topicIndex;
+  const topic = faqTopicDefinitions.some(([key]) => key === searchParams.get('topic')) ? searchParams.get('topic') : null;
+  const visible = faqQuestions.filter((item) => (topic === null || item.topic === topic) && [t(item.question), t(item.answer), t(faqTopicDefinitions.find(([key]) => key === item.topic)[1])].some((text) => text.toLowerCase().includes(term.trim().toLowerCase())));
+  const selected = visible.find((item) => item.id === searchParams.get('question'));
+  const listParams = new URLSearchParams(searchParams);
+  listParams.delete('question');
+  const listUrl = `${localize('/help/faq')}${listParams.size ? `?${listParams}` : ''}`;
+  function questionUrl(id) {
+    const next = new URLSearchParams(listParams);
+    next.set('question', id);
+    return `${localize('/help/faq')}?${next}`;
+  }
   function updateFilter(key, value) {
-    const next = new URLSearchParams(searchParams);
+    // Editing filters is not an answer return; keep focus on the edited control.
+    lastQuestion.current = null;
+    const next = new URLSearchParams(listParams);
     if (value) next.set(key, value);
     else next.delete(key);
     setSearchParams(next, {replace: true, preventScrollReset: true});
   }
-  const setTerm = (value) => updateFilter('q', value);
-  const setTopic = (value) => updateFilter('topic', value === null ? '' : topicKeys[value]);
-  const visible = questions.filter(([key, question, answer]) => (topic === null || key === topic) && [t(question), t(answer), t(faqTopics[key])].some((text) => text.toLowerCase().includes(term.trim().toLowerCase())));
+  function openQuestion(event, item) {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (selected?.id === item.id) {
+      void navigate(listUrl, {replace: true, preventScrollReset: true});
+      return;
+    }
+    // Only this mounted FAQ can authorize a one-step Back; direct entries never can.
+    if (!selected) openedFrom.current = {key: location.key, listUrl};
+    void navigate(questionUrl(item.id), {replace: Boolean(selected), preventScrollReset: true, state: selected ? location.state : {faqListKey: location.key, faqListUrl: listUrl}});
+  }
+  function closeAnswer(event) {
+    event.preventDefault();
+    const origin = openedFrom.current;
+    if (origin && origin.key === location.state?.faqListKey && origin.listUrl === listUrl && location.state?.faqListUrl === listUrl) {
+      openedFrom.current = null;
+      void navigate(-1);
+    } else void navigate(listUrl, {replace: true, preventScrollReset: true});
+  }
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    const media = window.matchMedia('(max-width: 760px)');
+    // Use once at opening, not on later resizes or after a user moves focus.
+    let pendingPolicyTarget = dialogReturnTarget.current;
+    function sync() {
+      if (selected && media.matches && typeof dialog?.showModal === 'function') {
+        if (!dialog.open) {
+          const target = pendingPolicyTarget && [...dialog.querySelectorAll('[data-policy-return-focus]')]
+            .find((link) => link.getAttribute('data-policy-return-focus') === pendingPolicyTarget);
+          pendingPolicyTarget = null;
+          const document = dialog.ownerDocument;
+          const neutralFocus = !document.activeElement || document.activeElement === document.body ||
+            document.activeElement === document.documentElement || document.activeElement === target;
+          const nativeAutofocus = target && neutralFocus && !target.hasAttribute('autofocus');
+          if (nativeAutofocus) target.setAttribute('autofocus', '');
+          try {dialog.showModal();}
+          finally {if (nativeAutofocus) target.removeAttribute('autofocus');}
+        }
+      } else if (dialog?.open) dialog.close();
+    }
+    sync();
+    media.addEventListener('change', sync);
+    return () => {media.removeEventListener('change', sync); if (dialog?.open) dialog.close();};
+  }, [selected, dialogRef, dialogReturnTarget]);
+  useEffect(() => {
+    if (selected) lastQuestion.current = selected.id;
+    else if (lastQuestion.current) {
+      gridRef.current?.querySelector(`[data-question="${lastQuestion.current}"] summary a`)?.focus({preventScroll: true});
+      lastQuestion.current = null;
+    }
+  }, [selected]);
   return <>
-    <div className="help-faq-search"><h2>{t('Hi, how can we help you?')}</h2><label>{t('Search FAQs')}<input type="search" value={term} onChange={(event) => setTerm(event.target.value)} /></label></div>
-    <div className="help-faq-grid" ref={policyFocusRef}>
+    <div className="help-faq-search"><h2>{t('Hi, how can we help you?')}</h2><label>{t('Search FAQs')}<input type="search" value={term} onChange={(event) => updateFilter('q', event.target.value)} /></label></div>
+    <div className="help-faq-grid" ref={gridRef}>
       <section><h2>{t('Frequently Asked Questions')}</h2>
         {!visible.length && <p role="status">{t('No answers found. Try a different search.')}</p>}
-        {visible.map(([, question, answer, path, label]) => <details key={question}><summary>{t(question)}</summary><p>{t(answer)}</p><Link to={localize(path)} data-policy-return-focus={path.startsWith('/policies/') ? path : undefined} onClick={rememberPolicyFocus}>{t(label)} →</Link></details>)}
+        {visible.map((item) => <details key={item.id} data-question={item.id} open={selected?.id === item.id || undefined}>
+          <summary onClick={(event) => openQuestion(event, item)}><Link className="faq-question-link" to={questionUrl(item.id)} onClick={(event) => openQuestion(event, item)}>{t(item.question)}</Link></summary>
+          <FAQAnswer item={item} rememberPolicyFocus={rememberPolicyFocus} />
+        </details>)}
       </section>
       <aside><h2>{t('All FAQ topics')}</h2>
-        <button type="button" aria-pressed={topic === null} onClick={() => setTopic(null)}>{t('All topics')}</button>
-        {faqTopics.map((label, index) => <button key={label} type="button" aria-pressed={topic === index} onClick={() => setTopic(index)}>{t(label)}</button>)}
+        <button type="button" aria-pressed={topic === null} onClick={() => updateFilter('topic', '')}>{t('All topics')}</button>
+        {faqTopicDefinitions.map(([key, label]) => <button key={key} type="button" aria-pressed={topic === key} onClick={() => updateFilter('topic', key)}>{t(label)}</button>)}
       </aside>
     </div>
+    {selected && <dialog className="faq-answer-dialog" ref={dialogRef} aria-labelledby="faq-answer-title" onCancel={closeAnswer}>
+      <Link className="faq-answer-back" to={listUrl} onClick={closeAnswer}>{t('Back to FAQs')}</Link>
+      <h2 id="faq-answer-title">{t(selected.question)}</h2>
+      <FAQAnswer item={selected} dialog rememberPolicyFocus={rememberPolicyFocus} />
+    </dialog>}
     <div className="navigation-empty"><h2>{t('Still need help?')}</h2><Link to={localize('/help/contact')}>{t('Contact Us')}</Link></div>
   </>;
 }
@@ -179,12 +251,28 @@ function API() {
 
 function WhyChoose() {
   const {t, localize} = useLocale();
-  return <div className="help-contact-cards">
-    {[
-      ['Device compatibility', 'Check exact fit and charging specifications before you choose.', '/collections', 'Browse collections'],
-      ['Wholesale & custom orders', 'Ask Seine Shop about buying mobile accessories in bulk or request a quote for a specific product and variant.', '/wholesale', 'Wholesale'],
-      ['Order support', 'Get help with account access, shipment tracking and store policies.', '/help/faq', 'Explore FAQs'],
-    ].map(([title, copy, url, cta]) => <article key={title}><h2>{t(title)}</h2><p>{t(copy)}</p><Link to={localize(url)}>{t(cta)}</Link></article>)}
+  return <div className="help-why-content">
+    <section className="help-why-section" aria-labelledby="why-reasons">
+      <h2 id="why-reasons">{t('Ways we can help')}</h2>
+      <div className="help-contact-cards help-why-reasons">
+        {[
+          ['Device compatibility', 'Check exact fit and charging specifications before you choose.', '/collections', 'Browse collections'],
+          ['Wholesale & custom orders', 'Ask Seine Shop about buying mobile accessories in bulk or request a quote for a specific product and variant.', '/wholesale', 'Wholesale'],
+          ['Order support', 'Get help with account access, shipment tracking and store policies.', '/help/faq', 'Explore FAQs'],
+        ].map(([title, copy, url, cta]) => <article key={title}><h3>{t(title)}</h3><p>{t(copy)}</p><Link to={localize(url)}>{t(cta)} →</Link></article>)}
+      </div>
+    </section>
+    <section className="help-why-section" aria-labelledby="why-services">
+      <h2 id="why-services">{t('Related services')}</h2>
+      <div className="help-why-services">
+        <article><h3>{t('Wholesale')}</h3><p>{t('Tell us the products and quantities you are considering. Use the wholesale page to choose how to inquire.')}</p><Link to={localize('/wholesale')}>{t('Wholesale')} →</Link></article>
+        <article><h3>{t('FAQs')}</h3><p>{t('Read answers about product compatibility, orders, payment and published policies before choosing your next step.')}</p><Link to={localize('/help/faq')}>{t('Explore FAQs')} →</Link></article>
+      </div>
+    </section>
+    <section className="help-why-contact" aria-labelledby="why-contact">
+      <div><h2 id="why-contact">{t('Choose your next step')}</h2><p>{t('Browse the catalog if you are still choosing. For a product, order or wholesale question, contact our team with the details available to you.')}</p></div>
+      <div className="help-why-actions"><Link className="help-page-action" to={localize('/help/contact')}>{t('Contact Us')}</Link><Link to={localize('/collections')}>{t('Browse collections')} →</Link></div>
+    </section>
   </div>;
 }
 
@@ -204,32 +292,72 @@ function AISetup() {
 
 function PaymentMethods() {
   const {t, localize} = useLocale();
-  return <div className="help-content">
-    <section>
-      <h2>{t('Paying at checkout')}</h2>
+  return <div className="help-content help-payment-layout">
+    <nav className="help-payment-nav" aria-label={t('Payment Methods')}>
+      <a href="#paying-at-checkout">{t('Paying at checkout')}</a>
+      <a href="#payment-status">{t('Payment status and questions')}</a>
+      <a href="#payment-refunds">{t('Returns & refunds')}</a>
+    </nav>
+    <div className="help-payment-content">
+    <section id="paying-at-checkout" aria-labelledby="paying-at-checkout-title" className="help-payment-section">
+      <h2 id="paying-at-checkout-title">{t('Paying at checkout')}</h2>
       <p>{t('Seine Shop uses Shopify-hosted checkout to complete payment. Available payment methods are shown at checkout and may vary by delivery region. Review the options offered for your order before paying.')}</p>
     </section>
-    <section>
-      <h2>{t('Payment status and questions')}</h2>
+    <section id="payment-status" aria-labelledby="payment-status-title" className="help-payment-section">
+      <h2 id="payment-status-title">{t('Payment status and questions')}</h2>
       <p>{t('Opening checkout or submitting an order does not by itself confirm successful payment. Do not treat an incomplete payment as successful. If payment fails or the status is unclear, contact us with the order reference, if available. Do not send card details, passwords or verification codes.')}</p>
-      <Link to={localize('/help/contact')}>{t('Contact Us')}</Link>
+      <Link className="help-page-action" to={localize('/help/contact')}>{t('Contact Us')}</Link>
     </section>
-    <section>
-      <h2>{t('Returns & refunds')}</h2>
+    <section id="payment-refunds" aria-labelledby="payment-refunds-title" className="help-payment-section">
+      <h2 id="payment-refunds-title">{t('Returns & refunds')}</h2>
       <p>{t('For refund conditions, read the published refund policy. Contact us if you have a question about your order.')}</p>
-      <Link to={localize('/policies/refund-policy')}>{t('Refund Policy')}</Link>
+      <Link className="help-page-action" to={localize('/policies/refund-policy')}>{t('Refund Policy')}</Link>
     </section>
+    </div>
   </div>;
 }
 
-const templates = {contact: Contact, faq: FAQ, api: API, coupons: Coupons, 'payment-methods': PaymentMethods, 'why-choose-us': WhyChoose, 'ai-assistant-setup-guide': AISetup};
+function AboutUs() {
+  const {t, localize} = useLocale();
+  return <div className="help-entry-content">
+    <section aria-labelledby="about-shopping"><h2 id="about-shopping">{t('Shop mobile accessories')}</h2><p>{t('Browse phone cases, screen protection and charging accessories. Check the exact device model, specifications, price and availability on each product page before ordering.')}</p><Link className="navigation-button" to={localize('/collections')}>{t('Browse collections')}</Link></section>
+    <section aria-labelledby="about-services"><h2 id="about-services">{t('Related services')}</h2><div className="help-entry-grid">
+      <article><h3>{t('Wholesale')}</h3><p>{t('Choose products and variants, then send the quantities and delivery destination for an inquiry.')}</p><Link to={localize('/wholesale')}>{t('Wholesale')} →</Link></article>
+      <article><h3>{t('Packaging & Labelling')}</h3><p>{t('Discuss branded packaging samples, production or customer-specified label printing and application.')}</p><Link to={localize('/labeling-and-packaging-service')}>{t('Packaging & Labelling')} →</Link></article>
+    </div></section>
+    <section aria-labelledby="about-support"><h2 id="about-support">{t('Customer support')}</h2><p>{t('Read our published policies or contact us with a product or order question. Do not send passwords, payment card details or verification codes.')}</p><div className="help-entry-actions"><Link to={localize('/help/contact')}>{t('Contact Us')}</Link><Link to={localize('/policies')}>{t('Store policies')}</Link><Link to={localize('/blogs/journal')}>{t('Blog & News')}</Link></div></section>
+  </div>;
+}
+
+function IntellectualProperty() {
+  const {t, localize} = useLocale();
+  return <div className="help-entry-content">
+    <section aria-labelledby="ip-details"><h2 id="ip-details">{t('Information to include')}</h2><ol><li>{t('The Seine Shop product URL and the specific content you are concerned about.')}</li><li>{t('Your name, contact email and relationship to the rights holder.')}</li><li>{t('A description of the right involved and supporting references or documentation.')}</li></ol></section>
+    <section aria-labelledby="ip-contact"><h2 id="ip-contact">{t('Send your inquiry')}</h2><p>{t('Use the contact form to describe your concern. If supporting files are needed, send them by email to hello@seineshop.com. Do not include unnecessary personal or confidential information.')}</p><div className="help-entry-actions"><Link className="navigation-button" to={localize('/help/contact')}>{t('Contact Us')}</Link><a href="mailto:hello@seineshop.com">hello@seineshop.com</a></div></section>
+  </div>;
+}
+
+function Sourcing() {
+  const {t, localize} = useLocale();
+  return <div className="help-entry-content">
+    <section aria-labelledby="sourcing-details"><h2 id="sourcing-details">{t('Share your requirements')}</h2><p>{t('Include the product type or reference, required specifications, estimated quantity and delivery destination. Our team needs to confirm whether the request can be supported; submitting an inquiry does not confirm supply, pricing or a delivery date.')}</p><Link className="navigation-button" to={localize('/help/contact?topic=wholesale')}>{t('Send a wholesale inquiry')}</Link></section>
+    <section aria-labelledby="sourcing-options"><h2 id="sourcing-options">{t('Choose your next step')}</h2><div className="help-entry-grid"><article><h3>{t('Search products')}</h3><p>{t('Check the existing catalog first for an available product and variant.')}</p><Link to={localize('/search')}>{t('Search products')} →</Link></article><article><h3>{t('Packaging & Labelling')}</h3><p>{t('Discuss branded packaging samples, production or customer-specified label printing and application.')}</p><Link to={localize('/labeling-and-packaging-service')}>{t('Packaging & Labelling')} →</Link></article></div></section>
+  </div>;
+}
+
+function Feedback() {
+  return <Contact formOnly initialTopic="Feedback" formId="feedback-form" />;
+}
+
+const templates = {contact: Contact, faq: FAQ, api: API, coupons: Coupons, 'payment-methods': PaymentMethods, 'why-choose-us': WhyChoose, 'ai-assistant-setup-guide': AISetup, 'about-us': AboutUs, 'intellectual-property': IntellectualProperty, sourcing: Sourcing, feedback: Feedback};
 export default function HelpPage() {
   const {t, localize} = useLocale();
   const {page, handle, initialTopic} = useLoaderData();
   const Template = templates[handle];
-  return <div className="navigation-page">
+  const modifier = handle === 'payment-methods' ? ' help-page--payment' : handle === 'why-choose-us' ? ' help-page--why' : '';
+  return <div className={`navigation-page${modifier}`}>
     <nav className="navigation-breadcrumb" aria-label={t('Breadcrumb')}><Link to={localize('/')}>{t('Home')}</Link> / <Link to={localize('/support')}>{t('Support Center')}</Link> / {t(page.title)}</nav>
-    <header className="navigation-hero"><h1>{t(page.title)}</h1><p>{t(page.description)}</p></header>
+    <header className="navigation-hero"><h1>{t(page.title)}</h1><p>{t(page.description)}</p>{handle === 'why-choose-us' && <Link className="help-page-action" to={localize('/help/contact')}>{t('Contact Us')}</Link>}</header>
     <Template key={initialTopic ?? handle} initialTopic={initialTopic} />
     <nav className="help-crosslinks" aria-label={t('Support Center')}>{supportLinks.filter(([title]) => title !== page.title).map(([title, url]) => <Link key={url} to={localize(url)}>{t(title)}</Link>)}</nav>
   </div>;

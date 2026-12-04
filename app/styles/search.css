@@ -244,3 +244,62 @@
 .image-upload p {margin: 0;}
 .search-quick-terms {overflow-x: auto; scrollbar-width: none;}
 @media (max-width: 760px) {.market-header .global-search {--search-image-width: 35px;}}
+
+/* The mobile input is a real utility route; desktop retains the existing search. */
+.header-desktop-search {flex: 1; min-width: 0;}
+.mobile-search-entry {display: none;}
+.search-input-page {max-width: 800px; margin: 0 auto; padding: 20px 16px 40px;}
+.search-input-back {display: inline-flex; gap: 8px; margin-bottom: 16px;}
+.search-input-page h1 {font-size: 24px;}
+.search-input-page .market-search {display: flex; align-items: stretch; border: 1px solid var(--brand-border); border-radius: 999px; overflow: hidden; height: 46px;}
+.search-input-page .market-search > input {flex: 1; min-width: 0; width: 0; font-size: 16px; border: 0;}
+.search-input-page .market-search button {padding: 0 12px; border: 0;}
+.search-input-page .search-scope-trigger {max-width: 110px;}
+.search-input-page .global-search-panel {position: static; margin-top: 24px; box-shadow: none; max-height: none; border: 0; padding: 0;}
+.search-input-page .search-recent {margin-top: 24px;}
+.search-input-page .search-recent h2 {font-size: 16px;}
+.search-input-page .global-search-explore a {display: inline-flex; padding: 8px 12px; border-radius: 6px; background: #f2f5f2;}
+@media (max-width: 760px) {
+  .market-header .header-desktop-search {display: none;}
+  .market-header .mobile-search-entry {display: flex; align-items: center; gap: 10px; flex: 1 0 100%; order: 3; min-height: 44px; box-sizing: border-box; border: 1px solid var(--brand-border); border-radius: 999px; padding: 0 16px; color: var(--brand-muted); background: #f6f8f6;}
+}
+
+/* Route-marked shell: preserve desktop layout and every page's main content. */
+.page-layout--search-input {display: contents;}
+/* This route wrapper alone replaces body > main; match reset.css on desktop. */
+.page-layout--search-input > #main-content {margin: 0 1rem 1rem 1rem;}
+.search-input-bar {display: contents;}
+.search-input-back--mobile,.search-input-clear,.search-input-scope-note,.search-status-keywords,.search-short-query {display: none;}
+@media (max-width: 760px) {
+  .page-layout--search-input > .market-header,
+  .page-layout--search-input > .market-footer {display: none;}
+  .page-layout--search-input > #main-content {width: 100%; max-width: none; margin: 0; padding: 0;}
+  .page-layout--search-input .search-input-page {padding: 10px 12px 40px;}
+  .page-layout--search-input .search-input-page h1 {position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;}
+  .page-layout--search-input .search-input-back--desktop {display: none;}
+  .page-layout--search-input .search-input-bar {display: flex; align-items: center; gap: 8px;}
+  .page-layout--search-input .search-input-back--mobile {display: inline-flex; flex: 0 0 32px; align-items: center; justify-content: center; min-height: 44px; margin: 0; font-size: 24px;}
+  .page-layout--search-input .market-search {flex: 1; min-width: 0; height: 44px;}
+  .page-layout--search-input .market-search > input {padding: 8px 10px;}
+  .page-layout--search-input .search-scope-trigger,
+  .page-layout--search-input .search-scope-panel {display: none;}
+  /* Static edge-aligned text must not inherit the popover’s rounded scroll clip. */
+  .page-layout--search-input .global-search-panel {border-radius: 0; overflow: visible;}
+  .page-layout--search-input .market-search > input[type='search']::-webkit-search-cancel-button {display: none; -webkit-appearance: none;}
+  .page-layout--search-input .search-image-trigger {display: inline-flex; align-items: center; justify-content: center; flex: 0 0 32px; padding: 0; background: transparent; color: var(--brand-ink);}
+  .page-layout--search-input .search-input-clear {display: inline-flex; align-items: center; justify-content: center; flex: 0 0 28px; padding: 0; font-size: 24px; background: transparent;}
+  .page-layout--search-input .market-search > button[type='submit'] {flex: 0 0 36px; padding: 0;}
+  .page-layout--search-input .search-input-scope-note {display: block; margin: 8px 0 0 40px; font-size: 12px; color: var(--brand-muted);}
+  .page-layout--search-input .global-search[data-has-term='true'] .search-recent,
+  .page-layout--search-input .global-search[data-has-term='true'] .global-search-explore,
+  .page-layout--search-input .global-search[data-has-term='true'] .global-search-panel-head,
+  .page-layout--search-input .search-content-suggestions,
+  .page-layout--search-input .global-search-products,
+  .page-layout--search-input .search-status-detailed {display: none;}
+  .page-layout--search-input .search-status-keywords,.page-layout--search-input .search-short-query {display: block;}
+  .page-layout--search-input .global-search-columns,
+  .page-layout--search-input .global-search-terms {display: block;}
+  .page-layout--search-input .search-keyword-suggestions h3 {display: none;}
+  .page-layout--search-input .search-keyword-suggestions a {display: block; padding: 14px 4px; border-bottom: 1px solid var(--brand-border); font-size: 15px;}
+  .page-layout--search-input .global-search[data-has-term='true'] .global-search-panel {margin-top: 14px;}
+}

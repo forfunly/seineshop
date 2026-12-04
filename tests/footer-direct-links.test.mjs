@@ -55,7 +55,7 @@ for (const locale of LOCALES) {
     assert.ok(html.includes(`rel="canonical" href="${origin}${prefix}/help/payment-methods"`));
     assert.match(html, /content="index, follow, max-image-preview:large"/);
     for (const other of LOCALES) assert.ok(html.includes(`href="${origin}${other.prefix}/help/payment-methods"`));
-    const content = html.match(/<div class="help-content">([\s\S]*?)<\/div>/)?.[1];
+    const content = html.match(/<div class="help-content help-payment-layout">([\s\S]*?)<\/div>\s*<\/div>/)?.[1];
     assert.ok(content);
     for (const path of ['/help/contact', '/policies/refund-policy']) assert.ok(content.includes(`href="${prefix}${path}"`));
     assert.match(content, /Shopify/);
@@ -74,16 +74,16 @@ for (const locale of LOCALES) {
 
   for (const [topic, activeIndex, destinations] of [
     ['shipping', 4, ['/page/order-tracking', '/policies/shipping-policy']],
-    ['returns', 5, ['/policies/refund-policy']],
+    ['returns', 5, ['/policies/refund-policy', '/help/contact', '/policies/refund-policy', '/policies/refund-policy', '/help/contact', '/policies/refund-policy']],
   ]) {
     test(`${language}: FAQ SSR restores the ${topic} topic from its URL`, async () => {
       const html = await render(`${prefix}/help/faq?topic=${topic}`);
-      const details = html.match(/<details>[\s\S]*?<\/details>/g) || [];
+      const details = html.match(/<details\b[^>]*>[\s\S]*?<\/details>/g) || [];
       assert.equal(details.length, destinations.length);
-      assert.deepEqual(details.map((entry) => entry.match(/href="([^"]+)"/)?.[1]), destinations.map((path) => prefix + path));
+      assert.deepEqual(details.map((entry) => [...entry.matchAll(/href="([^"]+)"/g)].map((match) => match[1]).find((href) => !href.includes('/help/faq?'))), destinations.map((path) => prefix + path));
       const buttons = html.match(/<aside>[\s\S]*?<\/aside>/)?.[0].match(/<button[^>]*>/g) || [];
-      assert.equal(buttons.length, 7);
-      assert.deepEqual(buttons.map((button) => button.includes('aria-pressed="true"')), Array.from({length: 7}, (_, index) => index === activeIndex));
+      assert.equal(buttons.length, 9);
+      assert.deepEqual(buttons.map((button) => button.includes('aria-pressed="true"')), Array.from({length: 9}, (_, index) => index === activeIndex));
     });
   }
 
@@ -97,7 +97,7 @@ for (const locale of LOCALES) {
     for (const topic of ['', 'shipping', 'returns']) {
       const html = await render(`${prefix}/help/faq?q=${term}${topic ? `&topic=${topic}` : ''}`);
       assert.match(html, new RegExp(`<input[^>]*type="search"[^>]*value="${term}"`));
-      assert.doesNotMatch(html, /<details>/);
+      assert.doesNotMatch(html, /<details\b/);
       assert.ok(html.includes(`<p role="status">${emptyMessage[language]}</p>`));
     }
   });
@@ -105,12 +105,12 @@ for (const locale of LOCALES) {
   test(`${language}: FAQ SSR falls back to all topics for an unknown topic`, async () => {
     const baseline = await render(`${prefix}/help/faq`);
     const html = await render(`${prefix}/help/faq?topic=unknown-topic`);
-    const details = html.match(/<details>[\s\S]*?<\/details>/g) || [];
-    assert.equal(details.length, 7);
-    assert.deepEqual(details, baseline.match(/<details>[\s\S]*?<\/details>/g));
+    const details = html.match(/<details\b[^>]*>[\s\S]*?<\/details>/g) || [];
+    assert.equal(details.length, 14);
+    assert.deepEqual(details.map((entry) => entry.replaceAll('topic=unknown-topic&amp;', '')), baseline.match(/<details\b[^>]*>[\s\S]*?<\/details>/g));
     const buttons = html.match(/<aside>[\s\S]*?<\/aside>/)?.[0].match(/<button[^>]*>/g) || [];
-    assert.equal(buttons.length, 7);
-    assert.deepEqual(buttons.map((button) => button.includes('aria-pressed="true"')), [true, false, false, false, false, false, false]);
+    assert.equal(buttons.length, 9);
+    assert.deepEqual(buttons.map((button) => button.includes('aria-pressed="true"')), [true, false, false, false, false, false, false, false, false]);
   });
 
   test(`${language}: footer opens the wholesale landing page and contact preselects wholesale`, async () => {
@@ -159,11 +159,11 @@ for (const locale of LOCALES) {
     assert.equal(footer?.match(/href="mailto:hello@seineshop\.com"/g)?.length, 1);
 
     const faq = await render(`${prefix}/help/faq`);
-    const details = faq.match(/<details>[\s\S]*?<\/details>/g);
+    const details = faq.match(/<details\b[^>]*>[\s\S]*?<\/details>/g);
     assert.ok(details?.some((entry) => entry.includes(`href="${prefix}/policies/refund-policy"`)));
     assert.ok(details?.some((entry) => entry.includes(`href="${prefix}/policies/shipping-policy"`)));
     const whyChoose = await render(`${prefix}/help/why-choose-us`);
-    const cards = whyChoose.match(/<div class="help-contact-cards">([\s\S]*?)<\/div>/)?.[1];
+    const cards = whyChoose.match(/<div class="help-contact-cards help-why-reasons">([\s\S]*?)<\/div>/)?.[1];
     assert.ok(cards?.includes(`href="${prefix}/wholesale"`));
   });
 
@@ -183,5 +183,39 @@ for (const locale of LOCALES) {
     const unavailable = new Error('Policy data unavailable');
     await assert.rejects(policyLoader(args(() => {throw unavailable;})), (error) => error === unavailable);
     await assert.rejects(policyLoader({...args(() => ({shop: {shippingPolicy: null}})), params: {handle: 'shipping-policy'}}), (error) => error.status === 404);
+  });
+}
+
+for (const {prefix, language} of LOCALES) {
+  test(`${language}: all newly connected page entries are real localized footer links`, async () => {
+    const html = await render(`${prefix}/`);
+    const footer = html.match(/<footer[\s\S]*?<\/footer>/)?.[0];
+    for (const path of ['/help/about-us', '/help/intellectual-property', '/help/sourcing', '/help/feedback', '/help/faq', '/help/why-choose-us', '/wishlist', '/image-search', '/downloads']) {
+      assert.equal(footer.split(`href="${prefix}${path}"`).length - 1, 1, path);
+    }
+  });
+  test(`${language}: new information pages have real sections, localized metadata and intentional index rules`, async () => {
+    for (const handle of ['about-us', 'intellectual-property', 'sourcing', 'feedback']) {
+      const html = await render(`${prefix}/help/${handle}`);
+      assert.equal((html.match(/<h1>/g) || []).length, 1);
+      assert.ok(html.includes(`rel="canonical" href="${origin}${prefix}/help/${handle}"`));
+      if (handle === 'sourcing' || handle === 'feedback') assert.doesNotMatch(html, /rel="alternate"/);
+      else for (const other of LOCALES) assert.ok(html.includes(`href="${origin}${other.prefix}/help/${handle}"`));
+      assert.ok(html.includes(handle === 'sourcing' || handle === 'feedback' ? 'content="noindex, follow"' : 'content="index, follow, max-image-preview:large"'));
+      if (handle !== 'feedback') {
+        const content = html.match(/<div class="help-entry-content">([\s\S]*?)<nav class="help-crosslinks"/)[1];
+        assert.ok((content.match(/<section /g) || []).length >= 2);
+        assert.ok(content.includes(`href="${prefix}/help/contact${handle === 'sourcing' ? '?topic=wholesale' : ''}"`));
+      } else {
+        assert.match(html, /id="feedback-form"/);
+        assert.match(html, /<option value="Feedback" selected=""/);
+        assert.ok(html.includes(`action="${prefix}/api/contact"`));
+        assert.doesNotMatch(html, /type="file"/);
+      }
+      if (language !== 'EN') {
+        assert.doesNotMatch(html, /<h1>(About Us|Intellectual Property|Sourcing|Give Feedback)<\/h1>/);
+        assert.doesNotMatch(html, /<meta name="description" content="(?:Discover Seine Shop and find|Contact Seine Shop about a product listing|Share your product requirements|Tell Seine Shop about your shopping experience)/);
+      }
+    }
   });
 }

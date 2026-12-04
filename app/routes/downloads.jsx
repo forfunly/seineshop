@@ -9,13 +9,15 @@ export function headers() {return privateHeaders;}
 export async function loader({context, request}) {
   const params = new URL(request.url).searchParams;
   const handle = params.get('handle');
-  if (!handle) return data({downloadProduct: null, handle: ''}, {headers: privateHeaders});
-  if (!PRODUCT_HANDLE.test(handle)) return data({downloadProduct: null, handle, unavailable: true}, {status: 400, headers: privateHeaders});
+  const batchCursor = params.get('after') || '';
+  if (!handle) return data({downloadProduct: null, handle: '', batchCursor}, {headers: privateHeaders});
+  if (!PRODUCT_HANDLE.test(handle)) return data({downloadProduct: null, handle, batchCursor, unavailable: true}, {status: 400, headers: privateHeaders});
   try {
-    const {product} = await context.storefront.query(DOWNLOAD_IMAGES_QUERY, {variables: {...context.storefront.i18n, handle, after: params.get('after')}});
-    return data({downloadProduct: product, handle}, {headers: privateHeaders});
+    const {product, errors} = await context.storefront.query(DOWNLOAD_IMAGES_QUERY, {variables: {...context.storefront.i18n, handle, after: params.get('after')}});
+    if (errors?.length) return data({downloadProduct: null, handle, batchCursor, unavailable: true}, {headers: privateHeaders});
+    return data({downloadProduct: product, handle, batchCursor}, {headers: privateHeaders});
   } catch {
-    return data({downloadProduct: null, handle, unavailable: true}, {headers: privateHeaders});
+    return data({downloadProduct: null, handle, batchCursor, unavailable: true}, {headers: privateHeaders});
   }
 }
 

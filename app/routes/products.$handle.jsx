@@ -24,6 +24,7 @@ import {ProductSpecifications} from '~/components/ProductSpecifications';
 import {ProductPrice} from '~/components/ProductPrice';
 import {ProductGallery} from '~/components/ProductGallery';
 import {ProductForm} from '~/components/ProductForm';
+import {ProductWishlistButton} from '~/components/ProductWishlistButton';
 import {ProductPurchaseModes} from '~/components/ProductPurchaseModes';
 import {redirectIfHandleIsLocalized} from '~/lib/redirect';
 
@@ -145,6 +146,7 @@ export default function Product() {
     selectedOrFirstAvailableVariant: selectedVariant,
   });
   const {title, descriptionHtml} = product;
+  const downloadImagesUrl = `${localize('/downloads')}?${new URLSearchParams({handle: product.handle})}`;
   const details = prepareProductDetails(descriptionHtml);
   const supplemental = (selectedVariant?.supplementalGallery?.references?.nodes || [])
     .map((node) => node?.image).filter(Boolean);
@@ -157,7 +159,7 @@ export default function Product() {
         <Link to={localize('/collections/all')}>{t('Shop')}</Link><span aria-hidden="true">/</span><span>{t(title)}</span>
       </nav>
       <div className="pdp-layout">
-        <div className="pdp-visual-column"><ProductGallery key={selectedVariant?.id} images={product.images.nodes} selectedImage={selectedVariant?.image} sku={selectedVariant?.sku} title={t(title)} supplemental={supplemental} /><SalesContact/></div>
+        <div className="pdp-visual-column"><ProductGallery key={selectedVariant?.id} images={product.images.nodes} selectedImage={selectedVariant?.image} sku={selectedVariant?.sku} title={t(title)} supplemental={supplemental} /><div className="pdp-service-links"><Link to={downloadImagesUrl}>{t('Download Images')}</Link></div><SalesContact/></div>
         <div className="pdp-summary">
           <ProductPurchaseModes mode={purchaseMode} onChange={setPurchaseMode} disabled={busy}/>
           <p className="pdp-eyebrow">SEINESHOP / {t('Everyday essentials')}</p>
@@ -183,6 +185,7 @@ export default function Product() {
           </>}
           <div id="product-purchase" tabIndex={-1}>
             <ProductForm product={product} optionImages={Object.fromEntries(product.options.flatMap((option) => option.optionValues.map((value) => [`${option.name}:${value.name}`, value.firstSelectableVariant?.image])))} key={product.id} productOptions={productOptions} selectedVariant={selectedVariant} quantity={quantity} setQuantity={setQuantity} purchaseMode={purchaseMode} onRequest={requestInquiry} />
+            <ProductWishlistButton handle={product.handle} />
           </div>
           {purchaseMode === 'Wholesale' && <><div className="pdp-payment-methods" role="group" aria-label={t('Payment options')}>
             {[['shop-pay', 'Shop Pay'], ['visa', 'Visa'], ['mastercard', 'Mastercard'], ['paypal', 'PayPal']].map(([key, name]) => (
@@ -223,6 +226,7 @@ export default function Product() {
       </section>
       <section className="pdp-more-images" id="product-photos" aria-labelledby="product-photos-heading">
         <h2 id="product-photos-heading">{t('More images')}</h2>
+        <p className="pdp-service-links"><Link to={downloadImagesUrl}>{t('Download Images')}</Link></p>
         <p>{selectedVariant?.title === 'Default Title' ? t(title) : t(catalogColorLabel(selectedVariant?.title))}</p>
         <div>{detailImages.map((image) => <Image key={image.url} data={image} alt={image.altText || title} loading="lazy" sizes="(min-width: 900px) 700px, 100vw" />)}</div>
       </section>

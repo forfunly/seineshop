@@ -7,9 +7,17 @@ export const supportLinks = [
   ['Get Coupons', '/help/coupons'],
   ['Why Choose Us', '/help/why-choose-us'],
   ['AI Assistant Setup Guide', '/help/ai-assistant-setup-guide'],
+  ['About Us', '/help/about-us'],
+  ['Intellectual Property', '/help/intellectual-property'],
+  ['Sourcing', '/help/sourcing'],
+  ['Give Feedback', '/help/feedback'],
 ];
 
 export const helpPages = {
+  'about-us': {title: 'About Us', description: 'Discover Seine Shop and find the right place to shop, request a wholesale quote or discuss packaging and labelling.'},
+  'intellectual-property': {title: 'Intellectual Property', description: 'Contact Seine Shop about a product listing or intellectual property concern with the information needed to review your inquiry.'},
+  sourcing: {title: 'Sourcing', description: 'Share your product requirements with Seine Shop. Product availability and the feasibility of a request need individual confirmation.'},
+  feedback: {title: 'Give Feedback', description: 'Tell Seine Shop about your shopping experience, a website issue or a suggestion.'},
   contact: {title: 'Contact Us', description: 'Get help with a Seine Shop order, product or wholesale inquiry.'},
   faq: {title: 'FAQs', description: 'Find Seine Shop answers about orders, shipping, returns and product compatibility.'},
   'payment-methods': {title: 'Payment Methods', description: 'Learn how payment works in Seine Shop checkout and where to get help with payment or refunds.'},
@@ -24,4 +32,4 @@ export function helpPage(handle) {
 }
 
 // An empty offer page is intentionally excluded until public offers exist.
-export const indexableHelpPaths = ['/help/contact', '/help/faq', '/help/payment-methods', '/help/api', '/help/why-choose-us', '/help/ai-assistant-setup-guide'];
+export const indexableHelpPaths = ['/help/contact', '/help/faq', '/help/payment-methods', '/help/api', '/help/why-choose-us', '/help/ai-assistant-setup-guide', '/help/about-us', '/help/intellectual-property'];

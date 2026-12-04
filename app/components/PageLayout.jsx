@@ -1,5 +1,5 @@
 import {useLocale} from '~/lib/i18n';
-import {Await, Link} from 'react-router';
+import {Await, Link, useMatches} from 'react-router';
 import {Suspense, useId} from 'react';
 import {Aside} from '~/components/Aside';
 import {Footer} from '~/components/Footer';
@@ -23,8 +23,9 @@ export function PageLayout({
   publicStoreDomain,
 }) {
   const {t} = useLocale();
-  return (
-    <Aside.Provider>
+  const compactSearch = useMatches().some(({handle}) => handle && typeof handle === 'object' && 'compactSearchInput' in handle && handle.compactSearchInput === true);
+  const content = (
+    <>
       <CartAside cart={cart} />
       <SearchAside />
       <MobileMenuAside header={header} publicStoreDomain={publicStoreDomain} />
@@ -42,6 +43,11 @@ export function PageLayout({
         header={header}
         publicStoreDomain={publicStoreDomain}
       />
+    </>
+  );
+  return (
+    <Aside.Provider>
+      {compactSearch ? <div className="page-layout page-layout--search-input">{content}</div> : content}
     </Aside.Provider>
   );
 }

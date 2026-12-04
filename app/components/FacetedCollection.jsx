@@ -8,6 +8,7 @@ import {
   useSubmit,
 } from 'react-router';
 import {useLocale} from '~/lib/i18n';
+import {CollectionBreadcrumbs} from './CollectionBreadcrumbs';
 import {
   CatalogIcon,
   CollectionCardsProvider,
@@ -86,10 +87,14 @@ function FacetedCollectionContent({collection, browse, searchMode = false, secti
   const {localization} = useRouteLoaderData('root');
   const currency = localization.country.currency.isoCode;
   const connection = collection.products || {nodes: []};
+  // Read native facets before sidebar-specific omissions (including Duo's).
+  const categoryFacet = ['filter.p.product_type', 'filter.p.m.custom.category_group']
+    .map((id) => (connection.filters || []).find((facet) => facet.id === id && facet.values?.length))
+    .find(Boolean);
   const facets = (connection.filters || []).filter(
     (f) =>
       f.type !== 'PRICE_RANGE' &&
-      f.values.length &&
+      f.values?.length &&
       !(
         collection.handle === 'iphone-duo' &&
         [
@@ -110,27 +115,6 @@ function FacetedCollectionContent({collection, browse, searchMode = false, secti
     'filter.p.m.custom.compatible_models': 'Compatible models',
     'filter.p.m.custom.customizable': 'Customization',
   };
-  if (
-    collection.handle === 'iphone-duo' &&
-    !facets.some((facet) => facet.id === 'filter.p.product_type')
-  ) {
-    facets.unshift({
-      id: 'filter.p.product_type',
-      label: 'Product categories',
-      type: 'LIST',
-      values: [
-        'iPhone Duo Cases',
-        'iPhone Duo Screen Protectors',
-        'iPhone Duo Camera Lens Protectors',
-        'iPhone Duo Back Protectors',
-        'Phone Pouches',
-      ].map((label) => ({
-        id: label,
-        label,
-        input: JSON.stringify({productType: label}),
-      })),
-    });
-  }
   if (sectionResults && !facets.some((facet) => facet.id === 'filter.p.product_type')) {
     facets.unshift({id: 'filter.p.product_type', label: 'Product Categories', type: 'LIST', values: []});
   }
@@ -270,22 +254,16 @@ function FacetedCollectionContent({collection, browse, searchMode = false, secti
     <div
       className={`browse-page ${collection.handle === 'iphone-duo' ? 'browse-page--catalog' : ''} ${bestSellers ? 'browse-page--best-sellers' : ''} ${sectionKind ? `browse-page--section-${sectionKind}` : ''}`}
     >
-      <nav className="browse-breadcrumb" aria-label={t('Breadcrumb')}>
-        <Link to={localize('/')}>{t('Home')}</Link>
-        <span aria-hidden="true">{bestSellers ? '›' : '/'}</span>
-        <span>{t(collection.title)}</span>
-      </nav>
+      <CollectionBreadcrumbs collection={collection} separator={bestSellers ? '›' : '/'} />
       {sectionNavigation}
       {!sectionKind && !bestSellers &&
-        facets.find((facet) => facet.id === 'filter.p.product_type') && (
+        categoryFacet && (
           <nav
             className="browse-category-links"
             aria-label={t('Product categories')}
           >
             <Link to={clearUrl}>{t('All products')}</Link>
-            {facets
-              .find((facet) => facet.id === 'filter.p.product_type')
-              .values.map((value) => (
+            {categoryFacet.values.map((value) => (
                 <Link key={value.id} to={href({filter: value.input})}>
                   {t(value.label)}{' '}
                   {value.count !== undefined && <small>({value.count})</small>}

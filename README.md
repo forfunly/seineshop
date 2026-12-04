@@ -25,6 +25,15 @@ Start with [AGENTS.md](AGENTS.md), then read the task-specific files it lists in
 
 ## Merchandising and service navigation
 
+- Footer and support navigation expose `/help/about-us`, `/help/intellectual-property`, `/help/sourcing` and `/help/feedback` in English, Japanese and German. Information pages have structured sections; sourcing is an individually confirmed inquiry, not a blanket supply promise. Feedback reuses the existing protected contact form with Feedback selected; it is not a rating system. Only the two substantive information pages enter sitemaps with the verified content date `2026-12-03`; sourcing/feedback stay noindex. Existing FAQ, Why Choose Us, wishlist, image search and download pages also have direct footer entries. Regression: `node --test tests/footer-direct-links.test.mjs tests/sitemaps.test.mjs`.
+
+- Packaging & Labelling uses `/labeling-and-packaging-service` and its Japanese/German counterparts: confirmed branded packaging samples/production and customer-label printing/application, organized into disclosure sections, labelling guidance, two four-step workflows, an inquiry dialog and FAQs. Footer and wholesale links expose the page. The existing protected contact form is reused; artwork attachments go by email, not a fake upload. Regression: `node --test tests/packaging-service.test.mjs tests/contact.test.mjs tests/sitemaps.test.mjs`.
+- Sitemap `lastmod` uses valid W3C dates from real resource modifications or explicitly verified static content edits. Shopify article dates are matched from the native ARTICLE sitemap only when both article-path and native-resource handles are unambiguous; publication dates are not a fallback. Unknown dates remain omitted, with no request/build timestamp substitution.
+
+- `/help/faq` uses eight topics and stable `question` query deep links. Tax/customs, privacy and individual return questions summarize the published store policies rather than competitor promises. Desktop policy links open a safe new tab; mobile questions open a full-screen answer with a localized list return. FAQ query states remain noindex and are excluded from the sitemap; the base FAQ URL is unchanged. Regressions: `node --test tests/faq-navigation.test.mjs tests/footer-direct-links.test.mjs tests/site-seo-render.test.mjs tests/sitemaps.test.mjs`.
+
+- Mobile search opens the localized `/search/input` utility route, reusing the existing predictive search and results. Real submitted terms are kept on this device per language (10 terms, 120 characters each); storage failure does not prevent searching. Results return to the input entry, while its page return uses a validated same-tab source or the same-language home for direct visits. Input pages are noindex and excluded from sitemaps. Regressions: `node --test tests/mobile-search.test.mjs tests/mobile-search-state.test.mjs`. The mobile-only input shell uses a compact back/search row, keyword-only suggestions and one explicit clear control; ordinary pages retain their original layout DOM. Layout regression: `node --test tests/mobile-search-layout.test.mjs`.
+
 - Shared collection Quick View keeps the card's selected option, and uses a single option state for the preview image, price, quantity rules, cart line and localized product-detail links. Returning to the same list history entry restores its card choices using a bounded window-scoped ID cache, then loads current product data; new entries/windows stay separate. Changing an option resets quantity to that option's real minimum; it does not create pricing tiers or preparation-time promises. Regression: `node --test tests/collection-preview.test.mjs`.
 
 - `/help/payment-methods` (also `/jp/help/payment-methods` and `/de/help/payment-methods`) explains Shopify-hosted checkout, region-dependent payment options, incomplete/unclear payments and the existing contact/refund-policy paths. The help registry supplies support/menu links and the indexable sitemap source; the footer also links directly. It does not assert specific payment providers or refund timelines. Regression: `node --test tests/footer-direct-links.test.mjs tests/header-destinations.test.mjs tests/sitemaps.test.mjs`.
@@ -33,6 +42,13 @@ Start with [AGENTS.md](AGENTS.md), then read the task-specific files it lists in
 - `/wholesale` links to the general wholesale inquiry form and to product browsing for SKU-specific quotes. The footer refund link opens the existing store policy, with a temporary help fallback only when the Storefront API explicitly reports no refund policy.
 
 配送与帮助导航复用 `/support`：配送政策、包裹追踪、退款正文及现有帮助页面提供直接链接；页脚联系入口指向站内表单，品牌栏保留邮箱。对应渲染回归见 `tests/footer-direct-links.test.mjs`，sitemap 资格见 `tests/sitemaps.test.mjs`。 Support/FAQ 的政策链接通过 `usePolicyReturnFocus` 在返回原历史项时恢复焦点及问答展开态；普通进入不抢焦点。回归见 `tests/policy-return-focus.test.mjs`。 搜索无结果时提供同语言分类浏览与站内联系入口，空态内仅在存在筛选条件时提供清除筛选。
+
+- Product gallery and More images expose `Download Images` links to the current product in the same-language `/downloads?handle=...` page. Navigation does not save a list entry or start a file download. Regression: `node --test tests/product-image-download.test.mjs`.
+- Search quick terms and search-page guidance use the existing Japanese/German translations; visible terms match the actual query parameters. `tests/global-search-dialog.test.mjs` covers the real search component's modal wiring, native Escape default and translated destinations; it does not replace browser focus/keyboard checks. `tests/image-tools.test.mjs` covers actual route loaders with mocked Storefront data and the installed schema, not image-recognition quality or completed downloads.
+
+- Image lookup loaders distinguish resolved GraphQL errors from legitimate empty or unavailable catalog data; incomplete responses are not presented as successful image lists. Image-search pagination keeps prior matches on a failed later batch and retries the failed cursor only on request. `tests/image-search-state.test.mjs` controls transport/decoding while exercising actual route state and handlers; real recognition quality and completed file downloads remain separate browser checks.
+
+- The complete cart accepts direct whole-quantity edits and the existing step controls, using the actual variant quantity rule and the store's 9999-unit cap. Enter/blur do not submit the same edit twice; pending or uncertain updates require checking the cart rather than automatically retrying. The cart action validates current cart membership/rules and accepts only line IDs and quantities. Desktop complete-cart titles open a safe new tab; mobile titles and drawer lines keep same-tab navigation. Regression: `node --test tests/cart-quantity.test.mjs`.
 
 ## Checks
 
@@ -247,3 +263,25 @@ Primary integration references: [Resend email API](https://resend.com/docs/api-r
 ### Search cards and category landings
 
 Search product results reuse the shared collection cards and on-demand preview data, including option-aware Quick View, quantity controls, and cart actions. Product-detail URLs retain search tracking and merge the currently selected options; articles/pages, filters, sort and pagination remain independent. Navigation category landings reuse the existing published category/series registry, without aggregating or assigning Shopify products. An unfiltered empty collection links to browsing rather than offering a no-op clear action. Regression: `node --test tests/search-product-cards.test.mjs tests/collection-category-navigation.test.mjs tests/collection-preview.test.mjs`.
+
+### Read-only parent collection membership audit
+
+`node scripts/audit-parent-collection-members.mjs` reads the fixed public Seine Shop Storefront `2026-04` endpoint without credentials or `.env`. It fully paginates the live series registered in `collection-navigation`, deduplicates by Product ID, reports overlaps and comparisons with publicly readable Apple/iPhone parent collections, and records whether optional public classification evidence is readable. It never calls Admin APIs or changes products, collection members, publication channels or prices. The API-default publication/market context is recorded and must not be assumed equivalent to Hydrogen's context.
+
+Reports are private, Git-ignored `.cache/parent-collection-members/audit-<UTC timestamp>.json` files, not storefront resources. A nonzero exit or `complete: false` means the observed scope is incomplete; partial counts are not a full inventory. Even complete output means only the registered-series union, **not all Apple/iPhone products**, and is not approval to create/publish collections. Review membership and obtain separate write authorization first. No historical reports are overwritten or automatically deleted. Regression: `node --test tests/parent-collection-members.test.mjs`.
+
+### Cart link and drawer navigation regressions
+
+`node --test tests/cart-navigation.test.mjs tests/collection-preview.test.mjs` verifies real mini-cart line option URLs, localized full-cart drawer links and shipping/tax notes, and Quick View detail exits that open a new tab while preserving selected options and search tracking. Ordinary product-card and cart-line links retain their existing opening behavior.
+
+### Product detail wishlist
+
+Product details share the existing handle-based, device-local wishlist with collection/search cards, the header count and `/wishlist`. The native toggle keeps a stable accessible name, exposes pressed state and a separate localized status, and does not add a backend or cross-device account sync. Variant changes preserve product membership. Regression: `node --test tests/product-wishlist.test.mjs tests/cart-navigation.test.mjs`.
+
+## Blog category navigation (local candidate, 2026-12-02)
+
+- 博客分类树归属 `app/data/blog-navigation.js`；文章只按已审核的真实文章身份归类，不写 Shopify 后台标签或虚构文章。7个主分类与22个子分类通过现有 `/blogs/category/:categoryHandle/:subcategoryHandle?` 可直达，Latest为 `/blogs/journal`；仅本地候选，不代表已上线。
+- `app/lib/blog-categories.js` 统一真实文章分页读取、分类过滤及父子路径；分类接口失败与合法空分类分开处理。空分类不进入 sitemap。
+- 已通过且未受本次修改影响的购物链路不重复人工测试；本轮仅验证博客分类、正文返回、多语言、SEO 与相关自动测试。
+
+- 集合父子导航由 `app/lib/collection-hierarchy.js` 从现有分类树、已发布系列 family 和机型子类推导；`CollectionBreadcrumbs` 与集合 JSON-LD 复用该父链。它只描述导航归属，不代表父集合商品成员已补齐。Pro Max/Duo 的子类入口只取当前 Shopify 返回的真实 facet，不凭名称造集合。

@@ -1,3 +1,5 @@
+import journalStyles from '~/styles/journal.css?url';
+export const links = () => [{rel: 'stylesheet', href: journalStyles}];
 import {useLoaderData} from 'react-router';
 import {articlesByTag, blogTags} from '~/lib/journal';
 import {JournalIndex} from '~/components/JournalIndex';

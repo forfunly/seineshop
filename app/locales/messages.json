@@ -1,4 +1,247 @@
 {
+  "About Us": {
+    "ja": "私たちについて",
+    "de": "Über uns"
+  },
+  "Intellectual Property": {
+    "ja": "知的財産",
+    "de": "Geistiges Eigentum"
+  },
+  "Sourcing": {
+    "ja": "商品調達のご相談",
+    "de": "Beschaffungsanfrage"
+  },
+  "Discover Seine Shop and find the right place to shop, request a wholesale quote or discuss packaging and labelling.": {
+    "ja": "Seine Shopの商品、卸売のお見積もり、パッケージやラベルのご相談窓口をご案内します。",
+    "de": "Entdecken Sie Seine Shop: Produkte einkaufen, Großhandelsangebote anfragen oder Verpackung und Etikettierung besprechen."
+  },
+  "Contact Seine Shop about a product listing or intellectual property concern with the information needed to review your inquiry.": {
+    "ja": "商品掲載や知的財産に関するご相談は、確認に必要な情報を添えてSeine Shopへお問い合わせください。",
+    "de": "Kontaktieren Sie Seine Shop bei Fragen zu einem Produkteintrag oder geistigem Eigentum mit den Angaben zur Prüfung Ihrer Anfrage."
+  },
+  "Share your product requirements with Seine Shop. Product availability and the feasibility of a request need individual confirmation.": {
+    "ja": "ご希望の商品条件をSeine Shopへお知らせください。在庫や対応可否は個別に確認いたします。",
+    "de": "Teilen Sie Seine Shop Ihre Produktanforderungen mit. Verfügbarkeit und Umsetzbarkeit müssen im Einzelfall bestätigt werden."
+  },
+  "Tell Seine Shop about your shopping experience, a website issue or a suggestion.": {
+    "ja": "お買い物のご感想、サイトの問題、ご提案をSeine Shopへお寄せください。",
+    "de": "Teilen Sie Seine Shop Ihre Einkaufserfahrung, ein Websiteproblem oder einen Vorschlag mit."
+  },
+  "Shop mobile accessories": {
+    "ja": "モバイルアクセサリーを探す",
+    "de": "Mobilzubehör entdecken"
+  },
+  "Browse phone cases, screen protection and charging accessories. Check the exact device model, specifications, price and availability on each product page before ordering.": {
+    "ja": "スマートフォンケース、画面保護、充電アクセサリーをご覧いただけます。ご注文前に各商品ページで対応機種、仕様、価格、在庫をご確認ください。",
+    "de": "Entdecken Sie Handyhüllen, Displayschutz und Ladezubehör. Prüfen Sie vor der Bestellung auf der Produktseite das genaue Gerätemodell, die technischen Daten, den Preis und die Verfügbarkeit."
+  },
+  "Choose products and variants, then send the quantities and delivery destination for an inquiry.": {
+    "ja": "商品と仕様を選び、数量と配送先を添えてお問い合わせください。",
+    "de": "Wählen Sie Produkte und Varianten und senden Sie uns für eine Anfrage die Mengen und das Lieferziel."
+  },
+  "Read our published policies or contact us with a product or order question. Do not send passwords, payment card details or verification codes.": {
+    "ja": "公開されているポリシーをご確認いただくか、商品や注文についてお問い合わせください。パスワード、カード情報、認証コードは送信しないでください。",
+    "de": "Lesen Sie unsere veröffentlichten Richtlinien oder kontaktieren Sie uns bei Produkt- oder Bestellfragen. Senden Sie keine Passwörter, Zahlungskartendaten oder Bestätigungscodes."
+  },
+  "Information to include": {
+    "ja": "必要な情報",
+    "de": "Benötigte Angaben"
+  },
+  "The Seine Shop product URL and the specific content you are concerned about.": {
+    "ja": "対象のSeine Shop商品URLと、ご懸念のある具体的な内容。",
+    "de": "Die URL des Seine-Shop-Produkts und der konkrete beanstandete Inhalt."
+  },
+  "Your name, contact email and relationship to the rights holder.": {
+    "ja": "お名前、連絡用メールアドレス、権利者との関係。",
+    "de": "Ihr Name, Ihre Kontakt-E-Mail und Ihre Beziehung zum Rechteinhaber."
+  },
+  "A description of the right involved and supporting references or documentation.": {
+    "ja": "対象の権利の説明、および参考情報や裏付け資料。",
+    "de": "Eine Beschreibung des betroffenen Rechts sowie unterstützende Verweise oder Unterlagen."
+  },
+  "Send your inquiry": {
+    "ja": "お問い合わせを送る",
+    "de": "Anfrage senden"
+  },
+  "Use the contact form to describe your concern. If supporting files are needed, send them by email to hello@seineshop.com. Do not include unnecessary personal or confidential information.": {
+    "ja": "お問い合わせフォームで内容をご説明ください。補足ファイルが必要な場合はhello@seineshop.comへメールでお送りください。不要な個人情報や機密情報は含めないでください。",
+    "de": "Beschreiben Sie Ihr Anliegen im Kontaktformular. Falls Belege erforderlich sind, senden Sie diese per E-Mail an hello@seineshop.com. Übermitteln Sie keine unnötigen persönlichen oder vertraulichen Informationen."
+  },
+  "Include the product type or reference, required specifications, estimated quantity and delivery destination. Our team needs to confirm whether the request can be supported; submitting an inquiry does not confirm supply, pricing or a delivery date.": {
+    "ja": "商品の種類や参考資料、必要な仕様、予定数量、配送先をお知らせください。対応可否は個別確認が必要です。お問い合わせの送信によって、供給、価格、納期が確定するものではありません。",
+    "de": "Nennen Sie Produkttyp oder Referenz, benötigte Spezifikationen, geschätzte Menge und Lieferziel. Unser Team muss die Umsetzbarkeit bestätigen; eine Anfrage bestätigt weder Lieferung noch Preis oder Liefertermin."
+  },
+  "Check the existing catalog first for an available product and variant.": {
+    "ja": "まず既存の商品一覧で、ご希望の商品と仕様をご確認ください。",
+    "de": "Prüfen Sie zuerst den vorhandenen Katalog auf ein passendes Produkt und eine verfügbare Variante."
+  },
+  "Ways we can help": {
+    "ja": "お手伝いできること",
+    "de": "So können wir helfen"
+  },
+  "Related services": {
+    "ja": "関連サービス",
+    "de": "Passende Services"
+  },
+  "Choose your next step": {
+    "ja": "次のステップを選ぶ",
+    "de": "Wählen Sie Ihren nächsten Schritt"
+  },
+  "Tell us the products and quantities you are considering. Use the wholesale page to choose how to inquire.": {
+    "ja": "ご検討中の商品と数量をお知らせください。卸売ページでお問い合わせ方法をお選びいただけます。",
+    "de": "Teilen Sie uns mit, welche Produkte und Mengen Sie in Betracht ziehen. Auf der Großhandelsseite können Sie den passenden Anfrageweg wählen."
+  },
+  "Read answers about product compatibility, orders, payment and published policies before choosing your next step.": {
+    "ja": "商品の対応状況、注文、お支払い、公開ポリシーに関する回答を確認し、次のステップをお選びください。",
+    "de": "Lesen Sie Antworten zu Produktkompatibilität, Bestellungen, Zahlung und veröffentlichten Richtlinien, bevor Sie Ihren nächsten Schritt wählen."
+  },
+  "Browse the catalog if you are still choosing. For a product, order or wholesale question, contact our team with the details available to you.": {
+    "ja": "商品をお探しの場合はカタログをご覧ください。商品、注文、卸売に関するご質問は、お分かりの情報を添えてチームへお問い合わせください。",
+    "de": "Stöbern Sie im Katalog, wenn Sie noch auswählen. Bei Fragen zu Produkten, Bestellungen oder Großhandel kontaktieren Sie unser Team mit den Ihnen vorliegenden Angaben."
+  },
+  "Sign in": {
+    "ja": "ログイン",
+    "de": "Anmelden"
+  },
+  "Taxes & Customs": {
+    "ja": "税金・通関",
+    "de": "Steuern und Zoll"
+  },
+  "Security & Privacy": {
+    "ja": "セキュリティとプライバシー",
+    "de": "Sicherheit und Datenschutz"
+  },
+  "Back to FAQs": {
+    "ja": "FAQ一覧に戻る",
+    "de": "Zurück zu den FAQs"
+  },
+  "Read the published refund policy and contact us before sending anything back. Returns without a prior request are not accepted.": {
+    "ja": "公開されている返金ポリシーを確認し、返送前にお問い合わせください。事前申請のない返品は受け付けていません。",
+    "de": "Lesen Sie die veröffentlichte Rückerstattungsrichtlinie und kontaktieren Sie uns vor der Rücksendung. Rücksendungen ohne vorherige Anfrage werden nicht angenommen."
+  },
+  "How do I request a return?": {
+    "ja": "返品はどのように申請しますか？",
+    "de": "Wie beantrage ich eine Rücksendung?"
+  },
+  "Contact support first with your order reference and the issue. After your return is approved, we provide return instructions. Do not send the item back before receiving approval.": {
+    "ja": "まず注文番号と問題の内容をサポートにお知らせください。返品が承認された後に返送方法をご案内します。承認前には返送しないでください。",
+    "de": "Kontaktieren Sie zunächst den Support mit Ihrer Bestellreferenz und einer Beschreibung des Problems. Nach Genehmigung Ihrer Rücksendung erhalten Sie Anweisungen. Senden Sie den Artikel nicht vor der Genehmigung zurück."
+  },
+  "Who pays for return shipping?": {
+    "ja": "返品の送料は誰が負担しますか？",
+    "de": "Wer trägt die Rücksendekosten?"
+  },
+  "The refund policy states that return shipping is free and a return label is provided. Contact us first for approval and instructions.": {
+    "ja": "返金ポリシーでは、返品送料は無料で、返送用ラベルを提供すると定めています。まずは承認と手順についてお問い合わせください。",
+    "de": "Laut Rückerstattungsrichtlinie ist die Rücksendung kostenlos und ein Rücksendeetikett wird bereitgestellt. Kontaktieren Sie uns zunächst für die Genehmigung und Anweisungen."
+  },
+  "When will I receive my refund?": {
+    "ja": "返金はいつ受け取れますか？",
+    "de": "Wann erhalte ich meine Rückerstattung?"
+  },
+  "After we receive and inspect the return, we notify you whether the refund is approved. Approved refunds go to the original payment method. Your bank may need additional processing time.": {
+    "ja": "返品を受領・検品した後、返金の承認可否をお知らせします。承認された返金は元のお支払い方法に対して行われます。銀行の処理に追加の時間がかかる場合があります。",
+    "de": "Nach Erhalt und Prüfung der Rücksendung informieren wir Sie, ob die Rückerstattung genehmigt wurde. Genehmigte Erstattungen erfolgen über die ursprüngliche Zahlungsmethode. Ihre Bank benötigt möglicherweise zusätzliche Bearbeitungszeit."
+  },
+  "What if my item is damaged or incorrect?": {
+    "ja": "商品が破損していたり、注文と違っていた場合はどうすればよいですか？",
+    "de": "Was soll ich bei einem beschädigten oder falschen Artikel tun?"
+  },
+  "Contact us immediately if an item arrives damaged or you receive the wrong item, so we can review the issue.": {
+    "ja": "商品が破損して届いた場合や違う商品を受け取った場合は、状況を確認するため、すぐにお問い合わせください。",
+    "de": "Kontaktieren Sie uns umgehend, wenn ein Artikel beschädigt ankommt oder Sie den falschen Artikel erhalten, damit wir den Fall prüfen können."
+  },
+  "How do I exchange an item?": {
+    "ja": "交換はどのように手続きしますか？",
+    "de": "Wie tausche ich einen Artikel um?"
+  },
+  "Contact us before arranging an exchange. Support will explain the next steps for your order under the published refund policy.": {
+    "ja": "交換を手配する前にお問い合わせください。公開されている返金ポリシーに基づき、ご注文の次の手順をサポートからご案内します。",
+    "de": "Kontaktieren Sie uns, bevor Sie einen Umtausch veranlassen. Der Support erläutert die nächsten Schritte für Ihre Bestellung gemäß der veröffentlichten Rückerstattungsrichtlinie."
+  },
+  "Do I have to pay taxes?": {
+    "ja": "税金を支払う必要がありますか？",
+    "de": "Muss ich Steuern zahlen?"
+  },
+  "Deliveries to Canada, the UK or the EU may involve taxes, import duties or carrier fees. Amounts collected at checkout should not be paid again. Charges not collected may be payable before or at delivery. Customs processing may affect delivery times. Read the shipping policy for details.": {
+    "ja": "カナダ、英国、EUへの配送では、税金、輸入関税、配送業者の手数料が発生する場合があります。チェックアウトで徴収された金額を再度支払う必要はありません。未徴収の料金は配達前または配達時に支払いが必要になる場合があります。通関手続きが配送日数に影響することがあります。詳しくは配送ポリシーをご確認ください。",
+    "de": "Bei Lieferungen nach Kanada, in das Vereinigte Königreich oder in die EU können Steuern, Einfuhrabgaben oder Gebühren des Versanddienstleisters anfallen. Bereits im Checkout erhobene Beträge sollten nicht erneut gezahlt werden. Nicht erhobene Gebühren können vor oder bei der Zustellung fällig werden. Die Zollabwicklung kann die Lieferzeit beeinflussen. Einzelheiten finden Sie in der Versandrichtlinie."
+  },
+  "How is my personal information handled?": {
+    "ja": "個人情報はどのように取り扱われますか？",
+    "de": "Wie werden meine personenbezogenen Daten behandelt?"
+  },
+  "The privacy policy explains how personal information is collected, used and disclosed, including the role of Shopify in hosting the store. Your rights depend on where you live. Read the policy and contact support with privacy questions.": {
+    "ja": "プライバシーポリシーでは、ストアをホストするShopifyの役割を含め、個人情報の収集、利用、開示について説明しています。お客様の権利は居住地によって異なります。ポリシーをご確認のうえ、プライバシーに関するご質問はサポートへお問い合わせください。",
+    "de": "Die Datenschutzerklärung erläutert die Erhebung, Verwendung und Offenlegung personenbezogener Daten sowie die Rolle von Shopify beim Hosting des Shops. Ihre Rechte hängen von Ihrem Wohnort ab. Lesen Sie die Erklärung und kontaktieren Sie den Support bei Datenschutzfragen."
+  },
+  "Cases": {"ja": "ケース", "de": "Hüllen"},
+  "Browse published articles in this topic.": {"ja": "このテーマの公開記事をご覧ください。", "de": "Entdecken Sie veröffentlichte Beiträge zu diesem Thema."},
+  "Published accessory guides for Apple models. Check the exact device generation and fit.": {"ja": "Appleの機種向けアクセサリーの公開ガイドです。端末の正確な世代と対応状況をご確認ください。", "de": "Veröffentlichte Zubehör-Ratgeber für Apple-Modelle. Prüfen Sie die genaue Gerätegeneration und Passform."},
+  "Published accessory guides for Samsung models. Check the exact device generation and fit.": {"ja": "Samsungの機種向けアクセサリーの公開ガイドです。端末の正確な世代と対応状況をご確認ください。", "de": "Veröffentlichte Zubehör-Ratgeber für Samsung-Modelle. Prüfen Sie die genaue Gerätegeneration und Passform."},
+  "Published accessory guides for Huawei and Honor models. Check the exact model and fit.": {"ja": "Huawei・Honorの機種向けアクセサリーの公開ガイドです。正確な機種と対応状況をご確認ください。", "de": "Veröffentlichte Zubehör-Ratgeber für Huawei- und Honor-Modelle. Prüfen Sie das genaue Modell und die Passform."},
+  "Published accessory guides for Xiaomi models. Check the exact model and fit.": {"ja": "Xiaomiの機種向けアクセサリーの公開ガイドです。正確な機種と対応状況をご確認ください。", "de": "Veröffentlichte Zubehör-Ratgeber für Xiaomi-Modelle. Prüfen Sie das genaue Modell und die Passform."},
+  "Published compatibility guides for other device models. Check the exact model and fit.": {"ja": "その他の機種向けの公開互換性ガイドです。正確な機種と対応状況をご確認ください。", "de": "Veröffentlichte Kompatibilitätsratgeber für weitere Gerätemodelle. Prüfen Sie das genaue Modell und die Passform."},
+  "The latest published stories and practical accessory guides from Seine Shop.": {"ja": "Seine Shopの最新記事と、アクセサリー選びに役立つガイドをご覧ください。", "de": "Die neuesten veröffentlichten Beiträge und praktischen Zubehör-Ratgeber von Seine Shop."},
+  "Published guides to planning accessory purchases and preparing a first wholesale order.": {"ja": "アクセサリーの仕入れ計画や、初めての卸売注文に役立つ公開ガイドです。", "de": "Veröffentlichte Ratgeber zur Planung von Zubehöreinkäufen und zur Vorbereitung einer ersten Großhandelsbestellung."},
+  "Published articles about accessory designs, features and everyday use.": {"ja": "アクセサリーのデザイン、機能、日常の使い方に関する公開記事です。", "de": "Veröffentlichte Beiträge zu Zubehördesigns, Funktionen und Nutzung im Alltag."},
+  "Compare accessory fit and features for the exact device model before choosing.": {"ja": "購入前に、お使いの機種に合うアクセサリーの対応状況と機能をご確認ください。", "de": "Vergleichen Sie vor der Auswahl Passform und Funktionen des Zubehörs für Ihr genaues Gerätemodell."},
+  "Published brand partnership stories, when available. An empty category does not imply a partnership.": {"ja": "ブランドパートナーシップに関する記事を公開後に掲載します。カテゴリーの設置は提携関係を意味しません。", "de": "Beiträge zu Markenpartnerschaften erscheinen hier, sobald sie veröffentlicht sind. Eine leere Kategorie bedeutet nicht, dass eine Partnerschaft besteht."},
+  "Published updates about Seine Shop, when available. No company activities are implied by this category.": {"ja": "Seine Shopに関するお知らせを公開後に掲載します。カテゴリーの設置は特定の企業活動を意味しません。", "de": "Veröffentlichte Neuigkeiten über Seine Shop erscheinen hier, sobald sie verfügbar sind. Die Kategorie allein belegt keine Unternehmensaktivitäten."},
+  "Published leadership and personal perspective articles, when available.": {"ja": "リーダーシップや個人の視点に関する記事を公開後に掲載します。", "de": "Veröffentlichte Beiträge zu Führung und persönlichen Perspektiven erscheinen hier, sobald sie verfügbar sind."},
+  "Articles in this topic will appear here when published.": {"ja": "このテーマの記事は公開後にここに表示されます。", "de": "Beiträge zu diesem Thema erscheinen hier, sobald sie veröffentlicht sind."},
+  "Published articles: Marketing.": {"ja": "マーケティングの公開記事です。", "de": "Veröffentlichte Beiträge: Marketing."},
+  "Published articles: How To Series.": {"ja": "実践ガイドの公開記事です。", "de": "Veröffentlichte Beiträge: Praxisratgeber."},
+  "Published articles: Thriving Services.": {"ja": "ビジネス支援サービスの公開記事です。", "de": "Veröffentlichte Beiträge: Services für Geschäftswachstum."},
+  "Published articles: Business Ideas & Tips.": {"ja": "ビジネスのアイデアとヒントの公開記事です。", "de": "Veröffentlichte Beiträge: Geschäftsideen & Tipps."},
+  "Published articles: Market Reports.": {"ja": "市場レポートの公開記事です。", "de": "Veröffentlichte Beiträge: Marktberichte."},
+  "Published articles: Industry Insights.": {"ja": "業界インサイトの公開記事です。", "de": "Veröffentlichte Beiträge: Brancheneinblicke."},
+  "Published articles: Must Know Series.": {"ja": "知っておきたい知識の公開記事です。", "de": "Veröffentlichte Beiträge: Wissenswertes."},
+  "Published articles: Quarterly Top Model Rankings.": {"ja": "四半期の人気機種ランキングの公開記事です。", "de": "Veröffentlichte Beiträge: Vierteljährliche Modell-Ranglisten."},
+  "Published articles: Top Picks & Recommendations.": {"ja": "おすすめと選び方の公開記事です。", "de": "Veröffentlichte Beiträge: Empfehlungen & ausgewählte Produkte."},
+  "Published articles: Brand Distribution.": {"ja": "ブランド販売の公開記事です。", "de": "Veröffentlichte Beiträge: Markenvertrieb."},
+  "Published articles: Customer Success Stories.": {"ja": "お客様の成功事例の公開記事です。", "de": "Veröffentlichte Beiträge: Kundenerfolgsgeschichten."},
+  "Published articles: Seine Shop Stars.": {"ja": "Seine Shopのスタッフの公開記事です。", "de": "Veröffentlichte Beiträge: Menschen bei Seine Shop."},
+  "Published articles: Seine Shop Updates.": {"ja": "Seine Shopからのお知らせの公開記事です。", "de": "Veröffentlichte Beiträge: Neuigkeiten von Seine Shop."},
+  "Published articles: Community Initiatives.": {"ja": "地域・社会への取り組みの公開記事です。", "de": "Veröffentlichte Beiträge: Gemeinschaftsinitiativen."},
+  "Published articles: CEO Insights.": {"ja": "CEOの視点の公開記事です。", "de": "Veröffentlichte Beiträge: Einblicke des CEO."},
+  "Published articles: Life Inspirations.": {"ja": "暮らしのインスピレーションの公開記事です。", "de": "Veröffentlichte Beiträge: Inspirationen fürs Leben."},
+  "Published articles: Leadership Lessons.": {"ja": "リーダーシップの学びの公開記事です。", "de": "Veröffentlichte Beiträge: Lektionen zur Führung."},
+  "Marketing": {"ja": "マーケティング", "de": "Marketing"},
+  "How To Series": {"ja": "実践ガイド", "de": "Praxisratgeber"},
+  "Thriving Services": {"ja": "ビジネス支援サービス", "de": "Services für Geschäftswachstum"},
+  "Business Ideas & Tips": {"ja": "ビジネスのアイデアとヒント", "de": "Geschäftsideen & Tipps"},
+  "Market Reports": {"ja": "市場レポート", "de": "Marktberichte"},
+  "Industry Insights": {"ja": "業界インサイト", "de": "Brancheneinblicke"},
+  "Must Know Series": {"ja": "知っておきたい知識", "de": "Wissenswertes"},
+  "Quarterly Top Model Rankings": {"ja": "四半期の人気機種ランキング", "de": "Vierteljährliche Modell-Ranglisten"},
+  "Top Picks & Recommendations": {"ja": "おすすめと選び方", "de": "Empfehlungen & ausgewählte Produkte"},
+  "Brand Distribution": {"ja": "ブランド販売", "de": "Markenvertrieb"},
+  "Customer Success Stories": {"ja": "お客様の成功事例", "de": "Kundenerfolgsgeschichten"},
+  "Seine Shop Stars": {"ja": "Seine Shopのスタッフ", "de": "Menschen bei Seine Shop"},
+  "Seine Shop Updates": {"ja": "Seine Shopからのお知らせ", "de": "Neuigkeiten von Seine Shop"},
+  "Community Initiatives": {"ja": "地域・社会への取り組み", "de": "Gemeinschaftsinitiativen"},
+  "The CEO Blog": {"ja": "CEOブログ", "de": "Der CEO-Blog"},
+  "CEO Insights": {"ja": "CEOの視点", "de": "Einblicke des CEO"},
+  "Life Inspirations": {"ja": "暮らしのインスピレーション", "de": "Inspirationen fürs Leben"},
+  "Leadership Lessons": {"ja": "リーダーシップの学び", "de": "Lektionen zur Führung"},
+  "No published articles in this category yet.": {"ja": "このカテゴリーにはまだ公開記事がありません。", "de": "In dieser Kategorie gibt es noch keine veröffentlichten Beiträge."},
+  "Articles are temporarily unavailable. Please try again later.": {"ja": "現在、記事を読み込めません。しばらくしてからもう一度お試しください。", "de": "Die Beiträge sind vorübergehend nicht verfügbar. Bitte versuchen Sie es später erneut."},
+  "Latest": {"ja": "最新記事", "de": "Neueste Beiträge"},
+  "Business Thrive": {"ja": "ビジネス成長", "de": "Geschäftsentwicklung"},
+  "Product Trend": {"ja": "製品トレンド", "de": "Produkttrends"},
+  "Model Compatibility Comparison": {"ja": "機種の互換性比較", "de": "Modell-Kompatibilitätsvergleich"},
+  "Brand Partnership": {"ja": "ブランドパートナーシップ", "de": "Markenpartnerschaften"},
+  "Inside Seine Shop": {"ja": "Seine Shopについて", "de": "Einblicke in Seine Shop"},
+  "Apple Models": {"ja": "Appleの機種", "de": "Apple-Modelle"},
+  "Samsung Models": {"ja": "Samsungの機種", "de": "Samsung-Modelle"},
+  "Huawei/Honor Models": {"ja": "Huawei／Honorの機種", "de": "Huawei-/Honor-Modelle"},
+  "Xiaomi Models": {"ja": "Xiaomiの機種", "de": "Xiaomi-Modelle"},
+  "Other Models": {"ja": "その他の機種", "de": "Weitere Modelle"},
+  "Blog categories": {"ja": "ブログのカテゴリー", "de": "Blog-Kategorien"},
+  "No articles in this category yet.": {"ja": "このカテゴリーにはまだ記事がありません。", "de": "In dieser Kategorie gibt es noch keine Beiträge."},
+  "Previous page": {"ja": "前のページ", "de": "Vorherige Seite"},
+  "Next page": {"ja": "次のページ", "de": "Nächste Seite"},
   "iPhone 18 Accessories": {
     "ja": "iPhone 18 アクセサリー",
     "de": "iPhone 18 Zubehör"
@@ -2935,10 +3178,6 @@
     "ja": "対応スマートフォン、ワイヤレスイヤホン、Samsung Galaxy Watch向けB-20A折りたたみ式3-in-1充電スタンドをご紹介。",
     "de": "Entdecke die faltbare B-20A 3-in-1-Ladestation für kompatible Smartphones, kabellose Ohrhörer und Samsung Galaxy Watch Modelle."
   },
-  "Blog": {
-    "ja": "ブログ",
-    "de": "Blog"
-  },
   "Welcome to your account.": {
     "ja": "マイアカウントへようこそ。",
     "de": "Willkommen in deinem Konto."
@@ -2990,6 +3229,18 @@
   "Opening checkout…": {
     "ja": "購入手続きへ移動中…",
     "de": "Kasse wird geöffnet…"
+  },
+  "GET INSPIRED": {
+    "ja": "インスピレーションを見つける",
+    "de": "INSPIRIEREN LASSEN"
+  },
+  "Secure checkout by Shopify": {
+    "ja": "Shopifyの安全な決済",
+    "de": "Sicherer Checkout mit Shopify"
+  },
+  "Shipping and taxes calculated at checkout.": {
+    "ja": "送料・税金は購入手続きで計算されます。",
+    "de": "Versand und Steuern werden an der Kasse berechnet."
   },
   "Secure checkout by Shopify. Shipping and taxes calculated at checkout.": {
     "ja": "Shopifyの安全な決済。送料・税金は購入手続きで計算されます。",
@@ -3315,6 +3566,14 @@
     "ja": "設定を保存",
     "de": "Einstellungen speichern"
   },
+  "Check your cart": {
+    "ja": "カートを確認",
+    "de": "Warenkorb prüfen"
+  },
+  "Choose a whole quantity from 1 to 9999 that meets this option’s minimum, step and maximum.": {
+    "ja": "このオプションの最小数量、増加単位、最大数量を満たす1～9999の整数を入力してください。",
+    "de": "Geben Sie eine ganze Menge von 1 bis 9999 ein, die Mindestmenge, Schrittweite und Höchstmenge dieser Option einhält."
+  },
   "Updating…": {
     "ja": "更新中…",
     "de": "Wird aktualisiert…"
@@ -3404,8 +3663,8 @@
     "de": "Vom Konzept zur Produktbeschreibung."
   },
   "Share your requirements": {
-    "ja": "要件の共有",
-    "de": "Anforderungen teilen"
+    "ja": "ご希望の条件をお知らせください",
+    "de": "Anforderungen mitteilen"
   },
   "Receive a quotation": {
     "ja": "見積もりの確認",
@@ -4083,6 +4342,30 @@
     "ja": "商品を検索",
     "de": "Produkte suchen"
   },
+  "iPhone case": {
+    "ja": "iPhoneケース",
+    "de": "iPhone-Hülle"
+  },
+  "wireless charger": {
+    "ja": "ワイヤレス充電器",
+    "de": "Kabelloses Ladegerät"
+  },
+  "screen protector": {
+    "ja": "画面保護フィルム",
+    "de": "Displayschutzfolie"
+  },
+  "USB cable": {
+    "ja": "USBケーブル",
+    "de": "USB-Kabel"
+  },
+  "Find the right accessory. Refine by category, availability and price.": {
+    "ja": "ぴったりのアクセサリーを見つけましょう。カテゴリー、在庫状況、価格で絞り込めます。",
+    "de": "Finden Sie das passende Zubehör. Filtern Sie nach Kategorie, Verfügbarkeit und Preis."
+  },
+  "Download Images": {
+    "ja": "画像をダウンロード",
+    "de": "Bilder herunterladen"
+  },
   "Hot Search:": {
     "ja": "注目の検索：",
     "de": "Beliebte Suchanfragen:"
@@ -4166,6 +4449,18 @@
   "JPG, PNG or WebP. Up to 8 MB. Your image stays on this device.": {
     "ja": "JPG、PNG、WebP に対応（8 MB 以下）。画像はこの端末内で処理されます。",
     "de": "JPG, PNG oder WebP bis 8 MB. Ihr Bild bleibt auf diesem Gerät."
+  },
+  "Add to Wishlist": {
+    "ja": "お気に入りに追加",
+    "de": "Zur Merkliste hinzufügen"
+  },
+  "In your wishlist": {
+    "ja": "お気に入りに登録済み",
+    "de": "In Ihrer Merkliste"
+  },
+  "Not in your wishlist": {
+    "ja": "お気に入りに未登録",
+    "de": "Nicht in Ihrer Merkliste"
   },
   "Wishlist": {
     "ja": "お気に入り",
@@ -4866,5 +5161,237 @@
   "For refund conditions, read the published refund policy. Contact us if you have a question about your order.": {
     "ja": "返金条件は公開されている返金ポリシーをご確認ください。ご注文についてご不明な点がある場合はお問い合わせください。",
     "de": "Die Bedingungen für Erstattungen finden Sie in der veröffentlichten Erstattungsrichtlinie. Kontaktieren Sie uns bei Fragen zu Ihrer Bestellung."
+  },
+  "Recent searches": {
+    "ja": "最近の検索",
+    "de": "Letzte Suchanfragen"
+  },
+  "No recent searches on this device.": {
+    "ja": "この端末には最近の検索履歴がありません。",
+    "de": "Auf diesem Gerät gibt es noch keine letzten Suchanfragen."
+  },
+  "Back": {
+    "ja": "戻る",
+    "de": "Zurück"
+  },
+  "Packaging & Labelling": {
+    "ja": "パッケージ・ラベルサービス",
+    "de": "Verpackung & Etikettierung"
+  },
+  "Discuss branded packaging samples, production or customer-specified label printing and application.": {
+    "ja": "ブランド包装のサンプル・生産、お客様指定ラベルの印刷・貼付についてご相談ください。",
+    "de": "Besprechen Sie Muster und Produktion von Markenverpackungen sowie Druck und Anbringung kundenspezifischer Etiketten."
+  },
+  "Explore packaging and labelling": {
+    "ja": "包装・ラベルサービスを見る",
+    "de": "Verpackung und Etikettierung entdecken"
+  },
+  "Packaging for your brand": {
+    "ja": "ブランドのための包装",
+    "de": "Verpackung für Ihre Marke"
+  },
+  "Branded packaging samples and production": {
+    "ja": "ブランド包装のサンプル・生産",
+    "de": "Muster und Produktion von Markenverpackungen"
+  },
+  "Customer-specified label printing and application": {
+    "ja": "お客様指定ラベルの印刷・貼付",
+    "de": "Druck und Anbringung kundenspezifischer Etiketten"
+  },
+  "Requirements confirmed for each request": {
+    "ja": "条件はご依頼ごとに確認",
+    "de": "Anforderungen werden je Anfrage abgestimmt"
+  },
+  "Share Your Requirements": {
+    "ja": "ご要望をお聞かせください",
+    "de": "Anforderungen mitteilen"
+  },
+  "Contact our team": {
+    "ja": "担当チームに相談する",
+    "de": "Unser Team kontaktieren"
+  },
+  "Packaging illustration — not a product or customer sample.": {
+    "ja": "包装の概念図です。実際の商品やお客様のサンプルではありません。",
+    "de": "Verpackungsskizze – kein Produkt- oder Kundenmuster."
+  },
+  "Custom Packaging Solutions": {
+    "ja": "カスタム包装",
+    "de": "Individuelle Verpackungslösungen"
+  },
+  "Tell us about your packaging concept. Our team can contact the factory to arrange branded samples and production.": {
+    "ja": "包装のご希望をお知らせください。工場に連絡し、ブランド包装のサンプルと生産を手配できます。",
+    "de": "Teilen Sie uns Ihr Verpackungskonzept mit. Unser Team kann Muster und Produktion mit der Fabrik abstimmen."
+  },
+  "Brand artwork": {
+    "ja": "ブランドデザイン",
+    "de": "Markengestaltung"
+  },
+  "Share your logo, colors and final artwork, together with any instructions for how they should appear on the packaging.": {
+    "ja": "ロゴ、色、最終デザインデータと、包装への表示方法をご提示ください。",
+    "de": "Senden Sie Logo, Farben und finale Druckdaten mit Hinweisen zur Darstellung auf der Verpackung."
+  },
+  "Product and packaging requirements": {
+    "ja": "商品・包装の要件",
+    "de": "Produkt- und Verpackungsanforderungen"
+  },
+  "Include the product reference, dimensions, expected quantity and any packaging concept or reference you want us to review.": {
+    "ja": "商品番号、寸法、予定数量、確認を希望する包装の案や参考資料をお知らせください。",
+    "de": "Nennen Sie Produktreferenz, Maße und Menge sowie Ihr Verpackungskonzept oder Referenzen zur Prüfung."
+  },
+  "Samples and production": {
+    "ja": "サンプル・生産",
+    "de": "Muster und Produktion"
+  },
+  "Ask us to arrange a sample and discuss the production requirements. Materials, quantities, charges and timing are confirmed for your request.": {
+    "ja": "サンプル手配や生産条件をご相談ください。素材、数量、費用、日程は個別に確認します。",
+    "de": "Fragen Sie nach einem Muster und besprechen Sie die Produktion. Material, Menge, Kosten und Termine werden individuell bestätigt."
+  },
+  "Have your own packaging concept?": {
+    "ja": "包装のアイデアをお持ちですか？",
+    "de": "Haben Sie ein eigenes Verpackungskonzept?"
+  },
+  "Share your product details, artwork and expected quantity so we can discuss your request.": {
+    "ja": "商品情報、デザインデータ、予定数量をお知らせください。ご要望を確認します。",
+    "de": "Teilen Sie Produktdetails, Druckdaten und gewünschte Menge mit, damit wir Ihre Anfrage besprechen können."
+  },
+  "Label illustration — supply your own final content and placement instructions.": {
+    "ja": "ラベルの概念図です。最終的な内容と貼付位置をご指定ください。",
+    "de": "Etikettenskizze – bitte finale Inhalte und Platzierungsanweisungen bereitstellen."
+  },
+  "Custom Labelling Solutions": {
+    "ja": "カスタムラベル",
+    "de": "Individuelle Etikettierungslösungen"
+  },
+  "We can arrange for the warehouse or supplier to print and apply customer-specified labels.": {
+    "ja": "倉庫や仕入先によるお客様指定ラベルの印刷・貼付を手配できます。",
+    "de": "Wir können den Druck und die Anbringung kundenspezifischer Etiketten durch Lager oder Lieferant organisieren."
+  },
+  "Label content": {
+    "ja": "ラベルの内容",
+    "de": "Etiketteninhalt"
+  },
+  "Provide the final text or artwork and identify which product or SKU each label belongs to.": {
+    "ja": "最終テキストやデザインと、各ラベルに対応する商品・SKUをご指定ください。",
+    "de": "Stellen Sie finale Texte oder Druckdaten bereit und ordnen Sie jedes Etikett dem Produkt oder der SKU zu."
+  },
+  "Size and placement": {
+    "ja": "サイズ・貼付位置",
+    "de": "Größe und Platzierung"
+  },
+  "Tell us the label dimensions, quantity and placement instructions for review.": {
+    "ja": "ラベルの寸法、数量、貼付位置をお知らせください。内容を確認します。",
+    "de": "Teilen Sie Maße, Menge und Platzierungsanweisungen zur Prüfung mit."
+  },
+  "Printing and application": {
+    "ja": "印刷・貼付",
+    "de": "Druck und Anbringung"
+  },
+  "Confirm the label proof and agreed instructions with our team before printing and application.": {
+    "ja": "印刷・貼付前に、ラベルの校正内容と作業指示を担当チームとご確認ください。",
+    "de": "Bestätigen Sie Korrekturabzug und vereinbarte Anweisungen vor Druck und Anbringung mit unserem Team."
+  },
+  "How Packaging & Labelling Works": {
+    "ja": "包装・ラベルサービスの流れ",
+    "de": "So funktionieren Verpackung und Etikettierung"
+  },
+  "Service process": {
+    "ja": "サービスの流れ",
+    "de": "Serviceablauf"
+  },
+  "Packaging Made Better": {
+    "ja": "包装の流れ",
+    "de": "Verpackung gestalten"
+  },
+  "Labelling Made Easy": {
+    "ja": "ラベルの流れ",
+    "de": "Etikettierung planen"
+  },
+  "Share the product, quantity, packaging concept and brand artwork you want us to review.": {
+    "ja": "商品、数量、包装の案、確認するブランドデザインをお知らせください。",
+    "de": "Teilen Sie Produkt, Menge, Verpackungskonzept und Markengestaltung zur Prüfung mit."
+  },
+  "Receive Your Quote": {
+    "ja": "見積もりの確認",
+    "de": "Angebot erhalten"
+  },
+  "Confirm the packaging specification, sample requirements, price and timing with our team.": {
+    "ja": "包装仕様、サンプルの条件、価格、日程を担当チームと確認します。",
+    "de": "Stimmen Sie Verpackungsspezifikation, Musteranforderungen, Preis und Termine mit unserem Team ab."
+  },
+  "Review & Confirm": {
+    "ja": "内容の確認・合意",
+    "de": "Prüfen und bestätigen"
+  },
+  "Review the proposed artwork or sample and confirm the agreed production requirements.": {
+    "ja": "提案デザインやサンプルを確認し、生産条件に合意します。",
+    "de": "Prüfen Sie den Entwurf oder das Muster und bestätigen Sie die vereinbarten Produktionsanforderungen."
+  },
+  "Arrange Production": {
+    "ja": "生産の手配",
+    "de": "Produktion organisieren"
+  },
+  "We can coordinate branded packaging production with the factory against the agreed requirements.": {
+    "ja": "合意した要件に基づき、工場とブランド包装の生産を調整できます。",
+    "de": "Wir können die Produktion der Markenverpackung gemäß den vereinbarten Anforderungen mit der Fabrik koordinieren."
+  },
+  "Provide the final label content, dimensions, quantity and intended placement for each product.": {
+    "ja": "商品ごとにラベルの最終内容、寸法、数量、貼付位置をご提示ください。",
+    "de": "Geben Sie je Produkt finale Etiketteninhalte, Maße, Menge und vorgesehene Platzierung an."
+  },
+  "Confirm printing, application requirements, price and timing for your request.": {
+    "ja": "ご依頼の印刷・貼付条件、価格、日程を確認します。",
+    "de": "Bestätigen Sie Druck, Anbringungsanforderungen, Preis und Termine für Ihre Anfrage."
+  },
+  "Check the label proof and placement instructions before confirming the work.": {
+    "ja": "作業の確定前に、ラベルの校正内容と貼付位置をご確認ください。",
+    "de": "Prüfen Sie Korrekturabzug und Platzierungsanweisungen, bevor Sie den Auftrag bestätigen."
+  },
+  "Arrange Labelling": {
+    "ja": "ラベル作業の手配",
+    "de": "Etikettierung organisieren"
+  },
+  "We can arrange for the warehouse or supplier to print and apply the agreed customer labels.": {
+    "ja": "合意したお客様のラベルを、倉庫や仕入先が印刷・貼付するよう手配できます。",
+    "de": "Wir können die vereinbarten Kundenetiketten durch Lager oder Lieferant drucken und anbringen lassen."
+  },
+  "Tell us what you need": {
+    "ja": "ご要望をお知らせください",
+    "de": "Teilen Sie uns Ihren Bedarf mit"
+  },
+  "For artwork or reference files, email our team. This form does not upload attachments.": {
+    "ja": "デザインや参考ファイルはメールでお送りください。このフォームでは添付できません。",
+    "de": "Senden Sie Druckdaten oder Referenzdateien per E-Mail an unser Team. Dieses Formular lädt keine Anhänge hoch."
+  },
+  "What is the minimum order quantity for custom packaging?": {
+    "ja": "カスタム包装の最低注文数量は？",
+    "de": "Wie hoch ist die Mindestbestellmenge für individuelle Verpackungen?"
+  },
+  "Quantity requirements are confirmed for each packaging request. Share your expected quantity so our team can check the options.": {
+    "ja": "数量条件はご依頼ごとに確認します。予定数量をお知らせいただければ、対応可能な内容を確認します。",
+    "de": "Mengenanforderungen werden je Verpackungsanfrage bestätigt. Teilen Sie Ihre gewünschte Menge mit, damit unser Team die Optionen prüfen kann."
+  },
+  "Do you offer samples for custom packaging?": {
+    "ja": "カスタム包装のサンプルは手配できますか？",
+    "de": "Bieten Sie Muster für individuelle Verpackungen an?"
+  },
+  "We can arrange branded packaging samples. Sample specifications, charges and timing are confirmed individually before proceeding.": {
+    "ja": "ブランド包装のサンプルを手配できます。仕様、費用、日程は進行前に個別確認します。",
+    "de": "Wir können Muster von Markenverpackungen organisieren. Spezifikation, Kosten und Termine werden vorab individuell bestätigt."
+  },
+  "Can I customize the packaging design?": {
+    "ja": "包装デザインはカスタマイズできますか？",
+    "de": "Kann ich das Verpackungsdesign individuell gestalten?"
+  },
+  "Share your brand artwork and packaging requirements. Our team can contact the factory to discuss a suitable sample and production specification.": {
+    "ja": "ブランドデザインと包装要件をお知らせください。担当チームが工場に連絡し、サンプルや生産仕様を相談できます。",
+    "de": "Teilen Sie Markengestaltung und Verpackungsanforderungen mit. Unser Team kann mit der Fabrik geeignete Muster- und Produktionsspezifikationen besprechen."
+  },
+  "How long does custom packaging take?": {
+    "ja": "カスタム包装にはどのくらいかかりますか？",
+    "de": "Wie lange dauert die individuelle Verpackung?"
+  },
+  "Sample and production timing depend on the agreed requirements. Contact us for confirmation rather than relying on a standard lead time.": {
+    "ja": "サンプル・生産の日程は合意する要件によります。一律の納期ではなく、担当チームにご確認ください。",
+    "de": "Muster- und Produktionstermine hängen von den vereinbarten Anforderungen ab. Lassen Sie sich Termine bestätigen, statt von einer Standardlieferzeit auszugehen."
   }
 }

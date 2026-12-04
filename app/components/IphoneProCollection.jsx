@@ -3,6 +3,7 @@ import {useState} from 'react';
 import {useLocale} from '~/lib/i18n';
 import {CollectionCardsProvider, CollectionProductCard} from './BestSellerQuickView';
 import {PHONE_CATEGORIES, phoneCategory} from '~/lib/iphone-pro-collection';
+import {CollectionBreadcrumbs} from './CollectionBreadcrumbs';
 
 const sorts = [['featured', 'Popularity'], ['price-asc', 'Price Low to High'], ['price-desc', 'Price High to Low'], ['newest', 'Newest'], ['best-selling', 'Best Sellers']];
 const early = new Set(['Product Tags', 'Estimated Lead Time', 'Brand', 'Manufacturer', 'Model', 'Material', 'Color']);
@@ -29,12 +30,8 @@ export function IphoneProCollection({collection, phone, series}) {
   const preserve = (...keys) => [...new Map([...params].filter(([key]) => key !== 'page' && !keys.includes(key)).map(([key,value]) => [JSON.stringify([key,value]), [key,value]]))].map(([id,[key,value]]) => <input key={id} type="hidden" name={key} value={value} />);
   const catLinks = PHONE_CATEGORIES.map(({key,title}, i) => <Link key={key} to={localize(`${path}-${key}`)}>{t(`${series.title} ${title}`)} <small>[{phone.counts[i]}]</small></Link>);
   const currency = collection.products.nodes[0]?.priceRange.minVariantPrice.currencyCode;
-  const outline = [['Home','/'], ['Apple Accessories','/collections/apple-accessories'], ['iPhone Accessories','/collections/iphone-accessories']];
-  if (category) outline.push([series.title,path]);
   return <div className="iphone-pro-catalog">
-    <nav className="ipc-crumbs" aria-label={t('Breadcrumb')}>
-      {outline.map(([label,url]) => <Link key={url} to={localize(url)}>{t(label)}</Link>)} <span aria-current="page">{t(category ? collection.title : `Wholesale ${series.title}`)}</span>
-    </nav>
+    <CollectionBreadcrumbs collection={collection} className="ipc-crumbs" separator={null} />
     {(!category || category.topics.length > 0) && <nav className="ipc-chips" aria-label={t('Product categories')}>
       {category ? <>{category.topics.map((topic) => <Link key={topic} to={href({topic: phone.topic === topic ? '' : topic})} aria-current={phone.topic === topic ? 'true' : undefined}>{t(topic)}</Link>)}{PHONE_CATEGORIES.filter(({key}) => key !== category.key).map(({key,title}) => <Link key={key} to={localize(`${path}-${key}`)}>{t(title)}</Link>)}</> : catLinks}
     </nav>}

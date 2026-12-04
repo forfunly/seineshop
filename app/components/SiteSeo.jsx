@@ -1,3 +1,5 @@
+import {categoryBreadcrumbs, categoryPath} from '~/lib/blog-categories';
+import {collectionBreadcrumbs} from '~/lib/collection-hierarchy';
 import {shopifyArticlePath} from '~/lib/shopify-blog';
 import {reviewSchema} from '~/lib/business-tools';
 import {useLocale} from '~/lib/i18n';
@@ -46,6 +48,7 @@ export function SiteSeo() {
     '/collections': 'Shop Collections',
     '/collections/all': 'Shop All Accessories',
     '/search': 'Search',
+    '/search/input': 'Search',
     '/cart': 'Your Shopping Bag',
     '/wishlist': 'Wishlist',
     '/image-search': 'Search by Image',
@@ -58,6 +61,7 @@ export function SiteSeo() {
     '/discover/b20a': 'B-20A 3-in-1 Wireless Charging Station',
   };
   const descriptions = {
+    '/search/input': 'Find the right accessory. Refine by category, availability and price.',
     '/dropshipping': 'Manage your store connection and product imports with Seine Shop.',
     '/page/order-tracking': 'Track your Seineshop delivery with your shipment tracking number. View carrier updates with 17TRACK and get help with your package.',
     '/': 'Shop phone cases, screen protectors, chargers and mobile accessories at SeineShop. Order online or request wholesale pricing and OEM/ODM customization.',
@@ -92,7 +96,7 @@ export function SiteSeo() {
     );
   }
   const description = searchSnippet(
-    t(
+    data.blogCategory ? `${t(data.blogCategory.child?.title || data.blogCategory.parent.title)} — ${t(content?.seo?.description)}` : t(
       commerce?.description || content?.seo?.description ||
         content?.description ||
         content?.excerpt ||
@@ -108,8 +112,9 @@ export function SiteSeo() {
     location.search,
   );
   const params = new URLSearchParams(location.search);
-  const utility = /^\/(account|cart|search|preview|dropshipping|wishlist|downloads|image-search|help\/coupons)(\/|$)/.test(pathname);
+  const utility = /^\/(account|cart|search|preview|dropshipping|wishlist|downloads|image-search|help\/(coupons|sourcing|feedback))(\/|$)/.test(pathname);
   const filtered =
+    (pathname === '/help/faq' && params.has('question')) ||
     [
       'q',
       'type',
@@ -131,6 +136,7 @@ export function SiteSeo() {
     utility ||
     filtered ||
     data.preview ||
+    data.blogCategory?.total === 0 ||
     data.collection?.products?.nodes?.length === 0 ||
     Boolean(error);
   const image =
@@ -150,21 +156,12 @@ export function SiteSeo() {
     structured.push({
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
-      itemListElement: [
-        {'@type': 'ListItem', position: 1, name: 'Home', item: settings.origin},
-        {
-          '@type': 'ListItem',
-          position: 2,
-          name: 'Collections',
-          item: `${settings.origin}/collections`,
-        },
-        {
-          '@type': 'ListItem',
-          position: 3,
-          name: data.collection.title,
-          item: canonical,
-        },
-      ],
+      itemListElement: collectionBreadcrumbs(data.collection).map(({title: label, path}, index, crumbs) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: t(label),
+        item: index === crumbs.length - 1 ? canonical : `${settings.origin}${localize(path)}`,
+      })),
     });
     structured.push(collectionSchema(data.collection, canonical, settings.origin, localize));
   }
@@ -215,7 +212,7 @@ export function SiteSeo() {
             '@type': 'ListItem',
             position: index + 1,
             name: article.title,
-            url: settings.origin + localizePath(data.editorial ? `/blog/${article.handle}` : shopifyArticlePath(article.blog.handle, article.handle), locale),
+            url: settings.origin + localizePath(article.href || (data.editorial && !article.shopify ? `/blog/${article.handle}` : shopifyArticlePath(article.blog.handle, article.handle)), locale),
           }),
         ),
       },
@@ -228,11 +225,13 @@ export function SiteSeo() {
         {
           '@type': 'ListItem',
           position: 2,
-          name: data.blog.title,
-          item: data.tag
-            ? `${settings.origin}/blogs`
-            : `${settings.origin}/blogs/${data.blog.handle}`,
+          name: t('Blog & News'),
+          item: settings.origin + localizePath('/blogs/journal', locale),
         },
+        ...(data.blogCategory && data.blogCategory.parent.handle !== 'latest' ? [
+          {title: data.blogCategory.parent.title, path: categoryPath(data.blogCategory.parent.handle)},
+          ...(data.blogCategory.child ? [{title: data.blogCategory.child.title, path: categoryPath(data.blogCategory.parent.handle, data.blogCategory.child.handle)}] : []),
+        ].map((item, index) => ({'@type': 'ListItem', position: index + 3, name: t(item.title), item: settings.origin + localizePath(item.path, locale)})) : []),
         ...(data.tag
           ? [
               {
@@ -248,6 +247,12 @@ export function SiteSeo() {
   }
   if (!error && data.article) {
     const a = data.article;
+    const trail = [{title: 'Home', path: '/'}, {title: 'Blog & News', path: '/blogs/journal'}, ...categoryBreadcrumbs(a)];
+    structured.push({
+      '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+      itemListElement: [...trail.map((item, index) => ({'@type': 'ListItem', position: index + 1, name: t(item.title), item: settings.origin + localizePath(item.path, locale)})),
+        {'@type': 'ListItem', position: trail.length + 1, name: a.title, item: canonical}],
+    });
     structured.push({
       '@context': 'https://schema.org',
       '@type': 'BlogPosting',
@@ -287,20 +292,7 @@ export function SiteSeo() {
         url: settings.origin,
       },
     });
-    structured.push({
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        {'@type': 'ListItem', position: 1, name: 'Home', item: settings.origin},
-        {
-          '@type': 'ListItem',
-          position: 2,
-          name: a.blog?.title || 'Journal',
-          item: `${settings.origin}/blogs/${a.blog?.handle || 'journal'}`,
-        },
-        {'@type': 'ListItem', position: 3, name: a.title, item: canonical},
-      ],
-    });
+
   }
   return (
     <>

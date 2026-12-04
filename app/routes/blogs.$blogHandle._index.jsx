@@ -1,4 +1,7 @@
-import {journalBlogPath, loadShopifyBlogArticle, mergeBlogCards, redirectBlogPath, shopifyArticlePath, wholesaleArticleHandle} from '~/lib/shopify-blog';
+import journalStyles from '~/styles/journal.css?url';
+export const links = () => [{rel: 'stylesheet', href: journalStyles}];
+import {loadBlogCategory} from '~/lib/blog-categories';
+import {journalBlogPath, redirectBlogPath, shopifyArticlePath, wholesaleArticleHandle} from '~/lib/shopify-blog';
 import {useLocale} from '~/lib/i18n';
 import {blogArticles, blogTags} from '~/lib/journal';
 import {JournalIndex} from '~/components/JournalIndex';
@@ -40,22 +43,12 @@ export async function loader(args) {
  * @param {Route.LoaderArgs}
  */
 async function loadCriticalData({context, request, params}) {
+  if (params.blogHandle === 'journal') return loadBlogCategory({context, request});
   const articles = blogArticles(params.blogHandle);
   if (articles.length) {
-    let cards = articles;
-    if (params.blogHandle === 'journal') {
-      try {
-        const result = await loadShopifyBlogArticle({context, request, params: {
-          blogHandle: 'journal', articleHandle: wholesaleArticleHandle,
-        }});
-        if (!(result instanceof Response)) cards = mergeBlogCards(articles, [result.article]);
-      } catch (error) {
-        if (!(error instanceof Response && error.status === 404)) throw error;
-      }
-    }
     return {
       blog: articles[0].blog,
-      articles: cards,
+      articles,
       tags: blogTags(params.blogHandle),
       editorial: true,
     };
@@ -107,10 +100,10 @@ function loadDeferredData() {
 export default function Blog() {
   const {t} = useLocale();
   /** @type {LoaderReturnData} */
-  const {blog, editorial, articles: editorialArticles, tags} = useLoaderData();
+  const {blog, editorial, articles: editorialArticles, tags, blogCategory} = useLoaderData();
   if (editorial)
     return (
-      <JournalIndex articles={editorialArticles} blog={blog} tags={tags} />
+      <JournalIndex articles={editorialArticles} blog={blog} tags={tags} blogCategory={blogCategory} />
     );
   const {articles} = blog;
   return (

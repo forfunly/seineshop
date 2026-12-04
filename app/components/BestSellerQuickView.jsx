@@ -510,7 +510,7 @@ function CollectionQuickView({product: card, initialVariant, searchTerm, onClose
           {error ? (
             <p role="alert">
               {t('Quick View is unavailable.')}{' '}
-              <Link to={detailsUrl}>{t('View full details')}</Link>
+              <Link to={detailsUrl} target="_blank" rel="noopener noreferrer">{t('View full details')}</Link>
             </p>
           ) : result ? (
             <PreviewPurchase
@@ -579,7 +579,7 @@ function PreviewGallery({images, title, detailsUrl}) {
             </button>
           </div>
         )}
-        <Link to={detailsUrl}>{t('View full details')} ›</Link>
+        <Link to={detailsUrl} target="_blank" rel="noopener noreferrer">{t('View full details')} ›</Link>
       </div>
     </div>
   );
@@ -652,7 +652,7 @@ function PreviewPurchase({product, variant, onVariantChange, detailsUrl, onClose
             </button>
           ))}
           {product.variants.pageInfo.hasNextPage && (
-            <Link to={detailsUrl}>{t('View full details')}</Link>
+            <Link to={detailsUrl} target="_blank" rel="noopener noreferrer">{t('View full details')}</Link>
           )}
         </fieldset>
       )}
