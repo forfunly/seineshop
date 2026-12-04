@@ -734,13 +734,23 @@ export type SeineSitemapCountsQueryVariables = StorefrontAPI.Exact<{
 }>;
 
 export type SeineSitemapCountsQuery = {
-  products: {
-    pagesCount?: StorefrontAPI.Maybe<Pick<StorefrontAPI.Count, 'count'>>;
-  };
-  collections: {
-    pagesCount?: StorefrontAPI.Maybe<Pick<StorefrontAPI.Count, 'count'>>;
-  };
   pages: {pagesCount?: StorefrontAPI.Maybe<Pick<StorefrontAPI.Count, 'count'>>};
+};
+
+export type SeineSitemapProductsQueryVariables = StorefrontAPI.Exact<{
+  after?: StorefrontAPI.InputMaybe<StorefrontAPI.Scalars['String']['input']>;
+  reverse: StorefrontAPI.Scalars['Boolean']['input'];
+}>;
+
+export type SeineSitemapProductsQuery = {
+  products: {
+    nodes: Array<
+      Pick<StorefrontAPI.Product, 'id' | 'handle' | 'updatedAt'> & {
+        featuredImage?: StorefrontAPI.Maybe<Pick<StorefrontAPI.Image, 'url'>>;
+      }
+    >;
+    pageInfo: Pick<StorefrontAPI.PageInfo, 'hasNextPage' | 'endCursor'>;
+  };
 };
 
 export type SeineSitemapResourcesQueryVariables = StorefrontAPI.Exact<{
@@ -2258,9 +2268,13 @@ interface GeneratedQueryTypes {
     return: ShopifyBlogArticlePathsQuery;
     variables: ShopifyBlogArticlePathsQueryVariables;
   };
-  '#graphql\n  query SeineSitemapCounts {\n    products: sitemap(type: PRODUCT) { pagesCount { count } }\n    collections: sitemap(type: COLLECTION) { pagesCount { count } }\n    pages: sitemap(type: PAGE) { pagesCount { count } }\n  }\n': {
+  '#graphql\n  query SeineSitemapCounts {\n    pages: sitemap(type: PAGE) { pagesCount { count } }\n  }\n': {
     return: SeineSitemapCountsQuery;
     variables: SeineSitemapCountsQueryVariables;
+  };
+  '#graphql\n  query SeineSitemapProducts($after: String, $reverse: Boolean!) {\n    products(first: 250, after: $after, sortKey: ID, reverse: $reverse) {\n      nodes { id handle updatedAt featuredImage { url } }\n      pageInfo { hasNextPage endCursor }\n    }\n  }\n': {
+    return: SeineSitemapProductsQuery;
+    variables: SeineSitemapProductsQueryVariables;
   };
   '#graphql\n  query SeineSitemapResources($type: SitemapType!, $page: Int!) {\n    sitemap(type: $type) { resources(page: $page) { items { handle updatedAt ... on SitemapResource { image { filepath } } } } }\n  }\n': {
     return: SeineSitemapResourcesQuery;

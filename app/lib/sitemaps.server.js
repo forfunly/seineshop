@@ -18,10 +18,10 @@ export const RESOURCE_TYPES = [
   'policies',
 ];
 const REMOTE_TYPES = {
-  products: 'PRODUCT',
   collections: 'COLLECTION',
   pages: 'PAGE',
 };
+export const PRODUCTS_PER_SITEMAP = 250;
 const STATIC_PAGES = ['/', '/collections', '/support', '/page/order-tracking', '/wholesale', '/labeling-and-packaging-service', '/discover/b20a', ...indexableHelpPaths];
 // Substantive source-content edits verified in this task; never a build/request clock.
 const STATIC_PAGE_MODIFIED = {
@@ -46,7 +46,7 @@ export function xmlResponse(body, enabled = true) {
   return new Response(prefix + body, {
     headers: {
       'Content-Type': 'application/xml; charset=utf-8',
-      'Cache-Control': 'public, max-age=3600',
+      'Cache-Control': 'public, max-age=300',
       ...(!enabled ? {'X-Robots-Tag': 'noindex'} : {}),
     },
   });
@@ -115,11 +115,93 @@ export const sitemapPath = (type, page = 1, language = 'en') =>
   `/sitemap.${language}.${type}-${page}.xml`;
 export const COUNTS_QUERY = `#graphql
   query SeineSitemapCounts {
-    products: sitemap(type: PRODUCT) { pagesCount { count } }
-    collections: sitemap(type: COLLECTION) { pagesCount { count } }
     pages: sitemap(type: PAGE) { pagesCount { count } }
   }
 `;
+export const PRODUCTS_QUERY = `#graphql
+  query SeineSitemapProducts($after: String, $reverse: Boolean!) {
+    products(first: 250, after: $after, sortKey: ID, reverse: $reverse) {
+      nodes { id handle updatedAt featuredImage { url } }
+      pageInfo { hasNextPage endCursor }
+    }
+  }
+`;
+// PRODUCT sitemap resource timestamps represent feed generation in the observed
+// upstream response. Read Product.updatedAt and complete cursor pagination instead.
+export async function readSitemapProducts(storefront) {
+  async function readPage(after, reverse) {
+    const result = await storefront.query(PRODUCTS_QUERY, {
+      variables: {after, reverse}, cache: storefront.CacheNone?.(),
+    });
+    const products = result.products;
+    if (result.errors?.length || !Array.isArray(products?.nodes) ||
+        typeof products.pageInfo?.hasNextPage !== 'boolean')
+      throw new Error('Incomplete sitemap product catalog');
+    return products;
+  }
+  const head = [], tail = [];
+  const headIds = new Set(), tailIds = new Set();
+  const frontCursors = new Set(), backCursors = new Set();
+  let after = null, before = null;
+  function collect(nodes, seen) {
+    for (const product of nodes) {
+      if (!product?.id || !product.handle || /[\s/?#]/.test(product.handle) || seen.has(product.id))
+        throw new Error('Invalid or duplicate sitemap product identity');
+      seen.add(product.id);
+    }
+  }
+  function nextCursor(products, seen) {
+    const next = products.pageInfo.endCursor;
+    if (!products.nodes.length || !next || seen.has(next))
+      throw new Error('Sitemap product pagination did not advance');
+    seen.add(next);
+    return next;
+  }
+  // Match the existing collection-index approach: walk both ends concurrently,
+  // using only opaque Shopify cursors and verify the overlap before joining.
+  for (;;) {
+    const [front, back] = await Promise.all([readPage(after, false), readPage(before, true)]);
+    collect(front.nodes, headIds); collect(back.nodes, tailIds);
+    head.push(...front.nodes); tail.unshift(...[...back.nodes].reverse());
+    const overlap = front.nodes.some(({id}) => tailIds.has(id)) || back.nodes.some(({id}) => headIds.has(id));
+    if (overlap) {
+      const start = head.findIndex(({id}) => id === tail[0]?.id);
+      if (start < 0 || head.slice(start).some(({id}, i) => id !== tail[i]?.id))
+        throw new Error('Sitemap product ordering changed during pagination');
+    }
+    if (overlap || !front.pageInfo.hasNextPage || !back.pageInfo.hasNextPage) {
+      if (!overlap && (head.length || tail.length))
+        throw new Error('Sitemap product catalog changed during pagination');
+      const products = [...head, ...tail.filter(({id}) => !headIds.has(id))];
+      const handles = new Set();
+      return products.map((product) => {
+        if (handles.has(product.handle)) throw new Error('Duplicate sitemap product handle');
+        handles.add(product.handle);
+        return {path: `/products/${product.handle}`, updatedAt: product.updatedAt,
+          image: product.featuredImage?.url};
+      });
+    }
+    after = nextCursor(front, frontCursors);
+    before = nextCursor(back, backCursors);
+  }
+}
+const requestProductCatalogs = new WeakMap();
+function productEntries(storefront, catalogCache) {
+  if (!catalogCache) return readSitemapProducts(storefront);
+  let pending = requestProductCatalogs.get(storefront);
+  if (!pending) {
+    pending = catalogCache.run({
+      // Query deliberately has no visitor country/language context. Handles are
+      // default-language identities; localized public URLs are added below.
+      cacheKey: ['sitemap-products-v1', storefront.getShopifyDomain()],
+      cacheStrategy: storefront.CacheCustom({mode: 'public', maxAge: 300, staleWhileRevalidate: 0}),
+      shouldCacheResult: (result) => Array.isArray(result),
+    }, () => readSitemapProducts(storefront));
+    requestProductCatalogs.set(storefront, pending);
+    pending.catch(() => requestProductCatalogs.delete(storefront));
+  }
+  return pending;
+}
 export const RESOURCES_QUERY = `#graphql
   query SeineSitemapResources($type: SitemapType!, $page: Int!) {
     sitemap(type: $type) { resources(page: $page) { items { handle updatedAt ... on SitemapResource { image { filepath } } } } }
@@ -238,18 +320,21 @@ async function collectionEntries(storefront) {
   entries.push(...childEntries.flat().filter(({path}) => !existing.has(path)));
   return entries;
 }
-export async function sitemapCounts(storefront, settings) {
+export async function sitemapCounts(storefront, settings, catalogCache) {
   const counts = settings.indexable ? await storefront.query(COUNTS_QUERY) : {};
-  if (settings.indexable)
+  if (settings.indexable) {
+    const products = await productEntries(storefront, catalogCache);
+    counts.products = {pagesCount: {count: Math.ceil(products.length / PRODUCTS_PER_SITEMAP)}};
     counts.collections = {
       pagesCount: {
         count: Math.ceil((await collectionEntries(storefront)).length / 1000),
       },
     };
+  }
   return Object.fromEntries(
     RESOURCE_TYPES.filter((type) => isAllowed(type, settings)).map((type) => [
       type,
-      REMOTE_TYPES[type]
+      type === 'products' || REMOTE_TYPES[type]
         ? Math.max(
             type === 'pages' ? 1 : 0,
             counts[type]?.pagesCount?.count || 0,
@@ -260,7 +345,7 @@ export async function sitemapCounts(storefront, settings) {
 }
 export async function indexLoader({request, context}) {
   const settings = siteSettings(context.env, request.url);
-  const counts = await sitemapCounts(context.storefront, settings);
+  const counts = await sitemapCounts(context.storefront, settings, context.catalogCache);
   const paths = LOCALES.flatMap((locale) =>
     Object.entries(counts).flatMap(([type, count]) =>
       Array.from({length: count}, (_, i) =>
@@ -284,7 +369,7 @@ export async function resourceLoader({request, context, params}) {
   const [, type, pageText] = match;
   const page = Number(pageText);
   const settings = siteSettings(context.env, request.url);
-  const counts = await sitemapCounts(context.storefront, settings);
+  const counts = await sitemapCounts(context.storefront, settings, context.catalogCache);
   if (!isAllowed(type, settings) || page > (counts[type] || 0))
     throw new Response('Sitemap not found', {status: 404});
   const locale = LOCALES.find((item) => item.code === params.language);
@@ -298,7 +383,10 @@ export async function resourceLoader({request, context, params}) {
     const articles = await shopifyBlogArticleEntries(context.storefront, locale.language);
     entries.push(...await articleModificationEntries(context.storefront, articles));
   }
-  if (type === 'collections') {
+  if (type === 'products') {
+    entries = (await productEntries(context.storefront, context.catalogCache))
+      .slice((page - 1) * PRODUCTS_PER_SITEMAP, page * PRODUCTS_PER_SITEMAP);
+  } else if (type === 'collections') {
     entries = (await collectionEntries(context.storefront)).slice((page - 1) * 1000, page * 1000);
   } else if (REMOTE_TYPES[type]) {
     const result = await context.storefront.query(RESOURCES_QUERY, {
