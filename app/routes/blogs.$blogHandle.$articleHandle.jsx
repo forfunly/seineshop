@@ -87,7 +87,7 @@ export default function ShopifyBlogArticle() {
     timeZone: 'UTC',
   }).format(new Date(article.publishedAt));
   const blogLink = (
-    <Link to={localize(`/blogs/${article.blog.handle}`)}>
+    <Link to={localize('/blog/')}>
       {article.blog.title}
     </Link>
   );

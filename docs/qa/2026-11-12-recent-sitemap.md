@@ -56,3 +56,26 @@
 5. 补重要类目／指南到商品的可抓取内链，复核 canonical／hreflang 和真实 lastmod。发布少量有实质改善的代表 URL 后请求索引，大量 URL 依靠更新后的地图；按发布后第 7／14／28 天手动对比抓取／索引／展示。这是建议复查节点，未创建自动任务，也不是收录期限承诺。
 
 当前仅本地候选，未 push／未部署／未向 Google 重新提交，未修改正式商品或翻译，2.4 万未收录没有据此变成已收录。参考 Google 官方 build-sitemap 与 ask-google-to-recrawl 文档；请求重复抓取不会加速，同样不保证纳入结果。
+
+
+### 2026-12-09 博客规范路径迁移（本地候选，生产未发布）
+
+用户确认不加 `.html`，文章位于主分类下，子分类用于列表与面包屑；本次与响应式分类导航同一任务实施。商品地图算法、商品发布与真实日期来源未改变。
+
+| 旧路径 | 最终路径 |
+| --- | --- |
+| `/blogs`、`/blogs/journal`、`/blogs/category/latest` | `/blog/` |
+| `/blogs/category/<parent>` | `/blog/<parent>/` |
+| `/blogs/category/<parent>/<child>` | `/blog/<parent>/<child>/` |
+| `/blog/iphone-18-pro-max-case-review`、`/blogs/journal/iphone-18-pro-max-case-review` | `/blog/product-trend/iphone-18-pro-max-case-review` |
+| `/blogs/news/how-to-buy-wholesale-phone-cases`、Journal及单段旧别名 | `/blog/business-thrive/how-to-buy-wholesale-phone-cases` |
+| `/blogs/tag/<tag>`、旧Journal主题别名 | `/blog/tag/<tag>` |
+
+- 英、日、德保留原语言前缀，查询参数在旧址301中保留，最终页面返回200；目录结尾 `/` 与文章不带 `/` 统一。未分类的其他Shopify文章保留其旧规范身份，不在本次臆测归类。
+- 使用真实公开Storefront数据调用本地生成器，读取三语9张博客地图：articles各2条、blog-collections各5条、blog-tags各1条。列表仅为首页、Business Thrive／How To Series、Product Trend／Top Picks & Recommendations；没有空类、搜索、旧址或重复条目。原始报告`.cache/tooling/blog-real-sitemap-20261209.json`。这是真实数据生成验收，不是生产XML已更新。
+- 本地合成正式域名请求验证三语博客子图仍由总索引指向；全目录分片计数沿用已验证商品生成器，本轮未重新宣称生产135子图已迁移。英文／日文／德文HTTP共42项检查包括新地址200、自指canonical、旧址直接301、query保留、合法空类及搜索noindex；报告`.cache/tooling/blog-http-check-20261209.json`。受保护的localhost索引状态不当作生产索引许可。
+- 初轮真实浏览器发现默认React Router把尾斜杠从SSR location与`.data`请求中移除，分类点击产生重复202跳转响应。已在现有配置启用`future.v8_trailingSlashAwareDataRequests`，复验初始HTML保留`/blog/`，客户端使用保留斜杠的数据请求，实际分类点击与搜索能加载正确文章；没有通过去掉canonical校验或跳过301规避。
+- 文章真实`updatedAt`来源不变，不以改址／构建时钟更新文章日期。canonical／hreflang／结构化数据／作者链接／首页卡片／页脚及帮助入口同步。
+- 生产待本次push及独立发布授权后，复查正式旧址跳转、三语新址、总图及9张博客子图缓存；不重复GSC提交代替验收，不保证收录。
+
+- 本轮最终验证569/569、lint0error／2原有warning、codegen/build、集合筛选、构建来源审计及diff检查通过；scope清单与浏览器结果见原导航QA“2026-12-09 博客导航与路径迁移”。本轮保留既有nonce警告及构建分析metafile缺失提示，不改为无警告结论。

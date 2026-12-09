@@ -34,7 +34,7 @@ test('pages fallback lists only real custom routes, collections omit empty ones'
 });
 test('blog paths match canonical article and global tag routes',()=>{
  assert.ok(localEntries('articles').every(e=>e.path.startsWith('/blog/')));
- assert.ok(localEntries('blog-tags').every(e=>e.path.startsWith('/blogs/tag/')));
+ assert.ok(localEntries('blog-tags').every(e=>e.path.startsWith('/blog/tag/')));
  assert.equal(localEntries('articles',0).length,0);
 });
 test('invalid language, page and type return 404',async()=>{
@@ -147,9 +147,9 @@ test('registered empty Apple navigation pages stay outside every collection site
 });
 
 test('Shopify articles use canonical blog paths in localized article and collection sitemaps', async () => {
- const post = '/blogs/journal/how-to-buy-wholesale-phone-cases';
+ const post = '/blog/business-thrive/how-to-buy-wholesale-phone-cases';
  for (const [language, prefix] of [['en', ''], ['ja', '/jp'], ['de', '/de']]) {
-  for (const [resource, path] of [['articles-1', post], ['blog-collections-1', '/blogs/journal']]) {
+  for (const [resource, path] of [['articles-1', post], ['blog-collections-1', '/blog/']]) {
    const a = args(resource);
    a.params.language = language;
    const xml = await (await resourceLoader(a)).text();
@@ -197,7 +197,7 @@ test('lastmod accepts only real W3C calendar dates and zoned times without inven
 
 test('real remote resource and local editorial modification dates survive all language mappings', async () => {
  for (const [language,prefix] of [['en',''],['ja','/jp'],['de','/de']]) {
-  for (const [resource,path,date] of [['products-1','/products/test-product','2026-10-29T00:00:00Z'],['collections-1','/collections/full','2026-10-29T00:00:00Z'],['pages-1','/pages/about','2026-11-15T12:30:00+02:00'],['articles-1','/blog/iphone-18-pro-max-case-review','2026-11-01T08:00:00Z']]) {
+  for (const [resource,path,date] of [['products-1','/products/test-product','2026-10-29T00:00:00Z'],['collections-1','/collections/full','2026-10-29T00:00:00Z'],['pages-1','/pages/about','2026-11-15T12:30:00+02:00'],['articles-1','/blog/product-trend/iphone-18-pro-max-case-review','2026-11-01T08:00:00Z']]) {
    const a=args(resource);a.params.language=language;
    a.context.storefront={query:(query,options)=>query.includes('SeineSitemapResources')&&options.variables.type==='PAGE'
     ? {sitemap:{resources:{items:[{handle:'about',updatedAt:date}]}}}:storefront.query(query,options)};
@@ -243,8 +243,8 @@ test('local editorial articles without updatedAt omit lastmod rather than fallin
   bundle: true, write: false, platform: 'node', format: 'esm',
   plugins: [{name: 'editorial-date-fixture', setup(builder) {
    builder.onLoad({filter: /\/data\/journal\.json$/}, () => ({loader: 'json', contents: JSON.stringify([
-    {handle:'publication-only',publishedAt:'2026-01-01T00:00:00Z'},
-    {handle:'modified',publishedAt:'2026-01-01T00:00:00Z',updatedAt:'2026-02-01T00:00:00Z'},
+    {handle:'publication-only',blog:{handle:'journal'},publishedAt:'2026-01-01T00:00:00Z'},
+    {handle:'modified',blog:{handle:'journal'},publishedAt:'2026-01-01T00:00:00Z',updatedAt:'2026-02-01T00:00:00Z'},
    ])}));
   }}],
  });

@@ -58,7 +58,7 @@ export function pageTitle(value, page) {
 export function isJournalPath(pathname) {
   const clean = stripLocale(pathname);
   if (journalPaths().includes(clean)) return true;
-  const match = /^\/blogs\/category\/([^/]+)(?:\/([^/]+))?$/.exec(clean);
+  const match = /^\/blog\/([^/]+)(?:\/([^/]+))?\/$/.exec(clean);
   if (!match) return false;
   const category = blogNavigation.find((item) => item.handle === match[1] && item.handle !== 'latest');
   return !!category && (!match[2] || !!category.children?.some((child) => child.handle === match[2]));

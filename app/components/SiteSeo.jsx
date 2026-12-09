@@ -213,7 +213,7 @@ export function SiteSeo() {
             '@type': 'ListItem',
             position: index + 1,
             name: article.title,
-            url: settings.origin + localizePath(article.href || (data.editorial && !article.shopify ? `/blog/${article.handle}` : shopifyArticlePath(article.blog.handle, article.handle)), locale),
+            url: settings.origin + localizePath(article.href || shopifyArticlePath(article.blog.handle, article.handle), locale),
           }),
         ),
       },
@@ -227,7 +227,7 @@ export function SiteSeo() {
           '@type': 'ListItem',
           position: 2,
           name: t('Blog & News'),
-          item: settings.origin + localizePath('/blogs/journal', locale),
+          item: settings.origin + localizePath('/blog/', locale),
         },
         ...(data.blogCategory && data.blogCategory.parent.handle !== 'latest' ? [
           {title: data.blogCategory.parent.title, path: categoryPath(data.blogCategory.parent.handle)},
@@ -248,7 +248,7 @@ export function SiteSeo() {
   }
   if (!error && data.article) {
     const a = data.article;
-    const trail = [{title: 'Home', path: '/'}, {title: 'Blog & News', path: '/blogs/journal'}, ...categoryBreadcrumbs(a)];
+    const trail = [{title: 'Home', path: '/'}, {title: 'Blog & News', path: '/blog/'}, ...categoryBreadcrumbs(a)];
     structured.push({
       '@context': 'https://schema.org', '@type': 'BreadcrumbList',
       itemListElement: [...trail.map((item, index) => ({'@type': 'ListItem', position: index + 1, name: t(item.title), item: settings.origin + localizePath(item.path, locale)})),

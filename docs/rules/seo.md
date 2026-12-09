@@ -20,6 +20,14 @@
 
 ## 商品测评博客与推荐链接
 
+### 博客路径与分类导航（2026-12-09，用户已确认的实施约定）
+
+- 博客首页统一 `/blog/`；主分类 `/blog/<category>/`；子分类 `/blog/<category>/<subcategory>/`；文章 `/blog/<category>/<article-handle>`，不加 `.html`，文章不再嵌套子分类。主题页统一 `/blog/tag/<tag>`。英、日、德沿用无前缀、`/jp`、`/de`。
+- 已发表保护壳选购指南归 Product Trend → Top Picks & Recommendations；批发首单清单归 Business Thrive → How To Series。分类由审核后的文章身份映射决定，不根据标题猜测；未归类的其他 Shopify 文章暂保留原规范地址并在 Latest 展示，后续发表时先审核归类。
+- 旧 `/blogs/journal`、旧分类／主题／文章地址及单段文章别名直接 301 到最终地址；同步内链、canonical、hreflang、结构化数据与 articles／blog-collections／blog-tags 地图。已知空分类 noindex、不入图，未知分类或错误父子关系返回 404；不因路径变更伪造文章修改日期。
+- 当前 React Router 7.16 使用 `future.v8_trailingSlashAwareDataRequests` 保留分类路径末尾斜杠，避免客户端 `.data` 请求丢失斜杠后反复永久跳转；验收必须包含真实点击与服务端 HTML canonical，不只静态路由测试。
+- 导航按参考站本轮公开 DOM／CSS 和真实交互适配：Blog、Latest、横向主分类下拉，宽度不足的分类按原顺序收入“…”并侧向展开子类，右侧 Search Blog 实际搜索本站已发表文章。手机使用可展开分类面板；支持触摸、键盘、Escape 和点击外部关闭。本站主题配色与品牌不变，不导入参考站脚本、身份或服务宣称。`q` 搜索结果 noindex、不入地图。
+
 依据用户2026-11-17的要求，后续建设围绕特定商品自动撰写测评文章的能力，并采用 SEO 友好的博客页面模板；本节记录开发要求，不代表自动生成或模板功能已经实现。
 
 - 每篇围绕明确的本站商品及用户实际选购问题组织内容，以可核实的商品规格、功能、使用场景、优缺点及适用人群为依据；没有实际测试证据时不得虚构亲测经历、测试数据、效果、评价或比较结论，并说明分析依据与信息限制。

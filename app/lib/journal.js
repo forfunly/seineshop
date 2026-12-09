@@ -1,3 +1,4 @@
+import {articlePath, journalBlogPath, tagPath} from './blog-paths.js';
 import journal from '../data/journal.json' with {type: 'json'};
 
 export function blogArticles(handle) {
@@ -20,14 +21,10 @@ export function blogTags(handle = '') {
 }
 
 export function journalPaths() {
-  const blogs = [...new Set(journal.map((article) => article.blog.handle))];
   return [
-    ...blogTags().map((tag) => `/blogs/tag/${tag.handle}`),
-    ...blogs.flatMap((handle) => [
-      `/blogs/${handle}`,
-
-      ...blogArticles(handle).map((article) => `/blog/${article.handle}`),
-    ]),
+    journalBlogPath,
+    ...blogTags().map((tag) => tagPath(tag.handle)),
+    ...journal.map((article) => articlePath(article.blog.handle, article.handle)),
   ];
 }
 

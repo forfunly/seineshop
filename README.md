@@ -288,8 +288,9 @@ Product details share the existing handle-based, device-local wishlist with coll
 
 ## Blog category navigation (local candidate, 2026-12-02)
 
-- 博客分类树归属 `app/data/blog-navigation.js`；文章只按已审核的真实文章身份归类，不写 Shopify 后台标签或虚构文章。7个主分类与22个子分类通过现有 `/blogs/category/:categoryHandle/:subcategoryHandle?` 可直达，Latest为 `/blogs/journal`；仅本地候选，不代表已上线。
-- `app/lib/blog-categories.js` 统一真实文章分页读取、分类过滤及父子路径；分类接口失败与合法空分类分开处理。空分类不进入 sitemap。
+- 博客分类树归属 `app/data/blog-navigation.js`；文章只按已审核的真实文章身份归类，不写 Shopify 后台标签或虚构文章。Latest 与6个主分类、22个子分类共用响应式博客导航：主分类下拉、自动收入“…”的剩余分类与侧向子菜单；搜索只筛选真实已发表文章。首页 `/blog/`，主／子分类 `/blog/:category/`、`/blog/:category/:subcategory/`，文章 `/blog/:category/:article`，主题 `/blog/tag/:tag`；旧地址直接301。仅本地候选，生产待发布。
+- `app/lib/blog-paths.js` 统一规范路径与审核后的文章身份映射；`app/lib/blog-categories.js` 统一真实文章分页读取、分类／搜索过滤。空分类及搜索 noindex、不进入 sitemap，读取失败返回503。现有保护壳指南归 Product Trend → Top Picks & Recommendations；首单清单归 Business Thrive → How To Series；未审核的其他 Shopify 文章保留原地址。
+- `react-router.config.js` 开启 `v8_trailingSlashAwareDataRequests`，保留分类页末尾 `/`，避免客户端数据请求的301循环及SSR canonical丢失斜杠。验证包含真实点击、三语旧址跳转、初始HTML及地图：`node --test tests/blog-categories.test.mjs tests/journal-routes.test.mjs tests/shopify-blog.test.mjs tests/sitemaps.test.mjs`。
 - 已通过且未受本次修改影响的购物链路不重复人工测试；本轮仅验证博客分类、正文返回、多语言、SEO 与相关自动测试。
 
 - 集合父子导航由 `app/lib/collection-hierarchy.js` 从现有分类树、已发布系列 family 和机型子类推导；`CollectionBreadcrumbs` 与集合 JSON-LD 复用该父链。它只描述导航归属，不代表父集合商品成员已补齐。Pro Max/Duo 的子类入口只取当前 Shopify 返回的真实 facet，不凭名称造集合。

@@ -1,3 +1,4 @@
+import {articlePath, journalBlogPath, tagPath} from './blog-paths.js';
 import {loadCategoryArticles, populatedCategoryPaths} from './blog-categories.js';
 import {shopifyBlogArticleEntries} from './shopify-blog.js';
 import {NEW_ARRIVALS_PATH} from '../data/discovery-navigation.js';
@@ -95,16 +96,16 @@ export function localEntries(type, now = Date.now()) {
   const published = journal.filter((a) => Date.parse(a.publishedAt) <= now);
   if (type === 'articles')
     return published.map((a) => ({
-      path: `/blog/${a.handle}`,
+      path: articlePath(a.blog.handle, a.handle),
       updatedAt: a.updatedAt,
     }));
   if (type === 'blog-collections')
     return [
-      ...published.map((a) => ({path: `/blogs/${a.blog.handle}`})),
+      ...published.map(() => ({path: journalBlogPath})),
     ];
   if (type === 'blog-tags')
     return published.flatMap((a) =>
-      (a.tags || []).map((t) => ({path: `/blogs/tag/${t.handle}`})),
+      (a.tags || []).map((t) => ({path: tagPath(t.handle)})),
     );
   return [];
 }
@@ -378,7 +379,7 @@ export async function resourceLoader({request, context, params}) {
   if (type === 'blog-collections') {
     const cards = await loadCategoryArticles(context.storefront, locale.language);
     entries.push(...populatedCategoryPaths(cards).map((path) => ({path})),
-      ...cards.filter((article) => article.shopify).map((article) => ({path: article.href.slice(0, article.href.lastIndexOf('/'))})));
+      ...cards.filter((article) => article.shopify && article.href.startsWith('/blogs/')).map((article) => ({path: `/blogs/${article.blog.handle}`})));
   }
   if (type === 'articles') {
     const articles = await shopifyBlogArticleEntries(context.storefront, locale.language);

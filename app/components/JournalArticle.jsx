@@ -408,7 +408,7 @@ export function JournalArticle({article, products = {}}) {
             aria-label={t('More from SeineShop')}
           >
             <h2>{t('Keep exploring')}</h2>
-            <Link to={localize('/blogs/tag/iphone-18')}>
+            <Link to={localize('/blog/tag/iphone-18')}>
               {t('More iPhone buying guides')} ↗
             </Link>
             <Link to={localize('/policies/refund-policy')}>

@@ -9,6 +9,8 @@ import {hydrogenPreset} from '@shopify/hydrogen/react-router-preset';
  */
 export default {
   presets: [hydrogenPreset()],
+  // Keep canonical listing slashes intact in client-side loader requests.
+  future: {v8_trailingSlashAwareDataRequests: true},
 };
 
 /** @typedef {import('@react-router/dev/config').Config} Config */

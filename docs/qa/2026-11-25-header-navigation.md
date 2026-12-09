@@ -1086,3 +1086,64 @@ tests/sitemaps.test.mjs
 - 本机3078（仅::1）：390px触摸，加购抽屉成功打开，抽屉→Order info后expanded overlay为0，下一步可用，width=scrollWidth=390；正常cart→真实托管checkout→后退返回核对页按钮可用。Buy now独立purchase cart仍为1件，原保存cart保留。
 - 新鲜验证：相关30/30、全量552/552测试，lint 0 error/2既有warning，codegen、build、集合筛选、built来源审计、diff检查通过。Toolkit版本2026-04；其验证器未检查原生React组件，不能替代应用测试。既有nonce hydration提示保留。
 - 未改正式商品重量/价格/库存/运费/支付设置；未push/部署，待本次具体授权。物流成本与后台限制细节仅归本地被忽略的docs/logistics/quote-notes.md，不进入公开仓库。未新增/改址可索引页面，sitemap来源无需变更。
+
+
+## 2026-12-09 博客导航与路径迁移（本地候选）
+
+- 用户已确认路由方案，并补充要求直接参考公开代码提高精度。现场读取参考站`/blog/`的导航DOM、已加载blog-layout CSS、实际悬停下拉及“…”子菜单；确认其横向菜单按宽度溢出，一级向下展开，更多分类侧向展开且空间不足时反向。未取得其XML sitemap结构，仍不声称已核实其地图排列。
+- 本站用现有React组件适配同样的导航顺序、56px栏高、14px菜单字、200px起的浮层、240px搜索及轻阴影，按真实翻译宽度测量收入“…”；用本站品牌与绿色变量。鼠标下拉、触摸按钮、普通分类链接和键盘均可操作；键盘ArrowDown进入子类，Escape逐层关闭并返还焦点，Tab保持原生顺序，外部点击关闭。
+- 手机390×844触摸：分类按钮、全部主／子类、滚动面板和真实搜索可达；打开后锁背景并按可用高度限制面板，关闭／导航后解除锁定。桌面1100／1440与手机390页面未见横溢，日文及德文菜单本轮实际显示正常。
+- 实测点击Product Trend → Top Picks & Recommendations后进入新地址、只显示保护壳指南、面板自动关闭；Search Blog提交wholesale后仅返回已发表首单文章，并为noindex。迁移后的批发正文仍显示原首单清单增强模板，日文保护壳页返回正常，文章页也使用共用导航。
+- 真实点击发现并修复尾斜杠数据请求循环，另修复路由切换后已销毁菜单的ResizeObserver回调访问空ref；已加入组件销毁保护，再次导航／调整视口复查。静态569项首次通过并未作为替代真实点击的结论。
+- 本轮为同一实现者直接双站观察与实测，不冒充“未读源码的独立黑盒”验收。仅此导航范围已实测，未重验无关支付／购物流程，也不宣称整页内容编排与参考站全部等同。
+- URL映射、三语42项HTTP及9张真实数据地图验收见原recent-sitemap QA本轮小节。生产版本仍是原路由，待本轮逐次push与生产发布授权；主目录并行结账诊断改动不属于博客候选。
+
+### 本轮验证结果与候选范围
+
+- 最后源码检查：569/569全量测试、lint零错误／2条原有脚本warning、codegen、build、集合筛选、构建来源暴露审计及`git diff --check`通过。日志归`.cache/tooling/blog-*-final-20261209.log`；真实HTTP42项及真实数据9张地图另存JSON。Toolkit按2026-04检索并运行validator，返回组件不在其Polaris验证范围，未把该结果冒充应用验证；应用由实际构建／测试／浏览器验收。
+- 既有本机nonce hydration警告仍可见；本轮修复菜单销毁回调后，以键盘进入How To Series、实际载入单篇首单文章及再次切换手机视口，未再现空ref异常。独立视觉黑盒及生产正式域名仍待复验，不能称整站无警告或生产迁移完成。
+- 收尾fetch后本地主线与origin/main仍为63cc8c6，无本轮push。本轮拟提交以下37个文件中的**博客相关差异**；messages及已修改文档须按段／hunk拆分，不能夹带并行结账诊断或历史未提交成果。
+
+- `app/components/BlogNavigation.jsx`
+- `app/components/Footer.jsx`
+- `app/components/JournalArticle.jsx`
+- `app/components/JournalIndex.jsx`
+- `app/components/LatestArticles.jsx`
+- `app/components/SiteSeo.jsx`
+- `app/data/blog-navigation.js`
+- `app/data/header-destinations.js`
+- `app/data/journal.json`
+- `app/lib/blog-paths.js`
+- `app/lib/blog-categories.js`
+- `app/lib/journal.js`
+- `app/lib/seo.js`
+- `app/lib/shopify-blog.js`
+- `app/lib/sitemaps.server.js`
+- `app/locales/messages.json`
+- `app/routes/blog.$articleHandle.jsx`
+- `app/routes/blog.$categoryHandle.$entryHandle.jsx`
+- `app/routes/blog._index.jsx`
+- `app/routes/blog.tag.$tagHandle.jsx`
+- `app/routes/blogs.$blogHandle.$articleHandle.jsx`
+- `app/routes/blogs.$blogHandle._index.jsx`
+- `app/routes/blogs.category.$categoryHandle.($subcategoryHandle).jsx`
+- `app/routes/blogs.tag.$tagHandle.jsx`
+- `app/routes/help.$handle.jsx`
+- `app/styles/journal.css`
+- `react-router.config.js`
+- `tests/blog-categories.test.mjs`
+- `tests/journal-routes.test.mjs`
+- `tests/shopify-blog.test.mjs`
+- `tests/sitemaps.test.mjs`
+- `README.md`
+- `RELEASE-NOTES.md`
+- `docs/rules/seo.md`
+- `docs/project-state.md`
+- `docs/qa/2026-11-12-recent-sitemap.md`
+- `docs/qa/2026-11-25-header-navigation.md`
+
+- 本任务参考／验收标签24、27已关闭，其余已有及其他任务标签保留，专用浏览器仍被使用未退出。本机3010预览服务保留供用户审核，应用内打开预览返回queued，不声称已在用户窗口显示。
+
+### 本轮发布隔离（2026-12-09，已获用户确认并部署授权）
+
+为避免并行结账诊断进入生产，使用 `/Users/a1234/.codex/worktrees/blog-release/seineshop` 固定本轮博客提交，仅用于验证、构建及Production发布；已检查既有主目录及旧sitemap受保护副本，后者不覆盖。复用同锁依赖及既有.shopify关联，不复制或修改.env／凭据。发布后核对远程包含、全部修改及忽略资料，证据保存在主目录.cache/tooling；满足条件后申请删除，不自动清理。

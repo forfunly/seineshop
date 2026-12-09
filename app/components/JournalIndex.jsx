@@ -1,3 +1,4 @@
+import {articlePath} from '~/lib/blog-paths';
 import {useLocale} from '~/lib/i18n';
 import {Link} from 'react-router';
 import {blogTags} from '~/lib/journal';
@@ -14,10 +15,16 @@ export function JournalIndex({
   const {t, localize} = useLocale();
   const blog = suppliedBlog || articles[0]?.blog;
   const tags = suppliedTags || blogTags(blog?.handle);
+  const pagePath = (page) => {
+    const params = new URLSearchParams();
+    if (blogCategory.search) params.set('q', blogCategory.search);
+    if (page > 1) params.set('page', String(page));
+    return blogCategory.path + (params.size ? `?${params}` : '');
+  };
   return (
     <section className="journal-index">
       <BlogBreadcrumbs category={blogCategory} />
-      <BlogNavigation category={blogCategory?.parent.handle || (activeTag ? '' : 'latest')} subcategory={blogCategory?.child?.handle} />
+      <BlogNavigation category={blogCategory?.parent.handle || (activeTag ? '' : 'latest')} subcategory={blogCategory?.child?.handle} search={blogCategory?.search} />
       <p className="eyebrow">{t('THE SEINESHOP JOURNAL')}</p>
       <h1>
         {t(
@@ -37,7 +44,7 @@ export function JournalIndex({
       {blog && (
         <nav className="journal-tags" aria-label={t('Blog topics')}>
           <Link
-            to={localize(allArticlesPath || (activeTag ? '/blogs/journal' : `/blogs/${blog.handle}`))}
+            to={localize(allArticlesPath || '/blog/')}
             aria-current={!activeTag && (!blogCategory || blogCategory.parent.handle === 'latest') ? 'page' : undefined}
           >
             {t('All articles')}
@@ -45,7 +52,7 @@ export function JournalIndex({
           {tags.map((tag) => (
             <Link
               key={tag.handle}
-              to={localize(`/blogs/tag/${tag.handle}`)}
+              to={localize(`/blog/tag/${tag.handle}`)}
               aria-current={
                 activeTag?.handle === tag.handle ? 'page' : undefined
               }
@@ -55,11 +62,12 @@ export function JournalIndex({
           ))}
         </nav>
       )}
-      {blogCategory?.total === 0 && <p role="status">{t('No published articles in this category yet.')}</p>}
+      {blogCategory?.search && <p role="status">{t('Search Blog')}: <strong>{blogCategory.search}</strong> · {blogCategory.total}</p>}
+      {blogCategory?.total === 0 && <p role="status">{t(blogCategory.search ? 'No matching articles found.' : 'No published articles in this category yet.')}</p>}
       <div className="journal-index-grid">
         {articles.map((a) => (
           <article key={a.href || a.handle}>
-            <Link to={localize(a.href || `/blog/${a.handle}`)}>
+            <Link to={localize(a.href || articlePath(a.blog?.handle || 'journal', a.handle))}>
               {a.image && (
                 <Image
                   data={a.image}
@@ -81,9 +89,9 @@ export function JournalIndex({
         ))}
       </div>
       {blogCategory?.pageCount > 1 && <nav className="blog-pagination" aria-label={t('Pagination')}>
-        {blogCategory.page > 1 && <Link rel="prev" to={localize(`${blogCategory.path}${blogCategory.page > 2 ? `?page=${blogCategory.page - 1}` : ''}`)}>{t('Previous')}</Link>}
+        {blogCategory.page > 1 && <Link rel="prev" to={localize(pagePath(blogCategory.page - 1))}>{t('Previous')}</Link>}
         <span>{blogCategory.page} / {blogCategory.pageCount}</span>
-        {blogCategory.page < blogCategory.pageCount && <Link rel="next" to={localize(`${blogCategory.path}?page=${blogCategory.page + 1}`)}>{t('Next')}</Link>}
+        {blogCategory.page < blogCategory.pageCount && <Link rel="next" to={localize(pagePath(blogCategory.page + 1))}>{t('Next')}</Link>}
       </nav>}
     </section>
   );

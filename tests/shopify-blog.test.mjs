@@ -15,7 +15,7 @@ const newsQuery = async (query, {variables}) => {
 };
 
 test('reads a published article by both Shopify handles and retains merchant HTML', async () => {
-  const result = await loadShopifyBlogArticle(args(`/jp/blogs/journal/${handle}`, 'journal', handle, async (query, options) => {
+  const result = await loadShopifyBlogArticle(args(`/jp/blog/business-thrive/${handle}`, 'journal', handle, async (query, options) => {
     assert.equal(options.variables.language, 'JA');
     return newsQuery(query, options);
   }));
@@ -28,16 +28,16 @@ test('reads a published article by both Shopify handles and retains merchant HTM
 test('redirects the old News link without losing locale or search; missing content stays 404', async () => {
   const result = await redirectLegacyNewsArticle(args(`/de/blog/${handle}?utm_source=test`, undefined, handle, newsQuery));
   assert.equal(result.status, 301);
-  assert.equal(result.headers.get('location'), `/de/blogs/journal/${handle}?utm_source=test`);
+  assert.equal(result.headers.get('location'), `/de/blog/business-thrive/${handle}?utm_source=test`);
   await assert.rejects(loadShopifyBlogArticle(args('/blogs/news/missing', 'news', 'missing', newsQuery)), (error) => error.status === 404);
 });
 
 test('maintains existing Journal redirects without looking up Shopify', async () => {
   const unavailable = () => assert.fail('static paths must not call Shopify');
   const response = await loadShopifyBlogArticle(args('/jp/blogs/journal/iphone-18-pro-max-case-review', 'journal', 'iphone-18-pro-max-case-review', unavailable));
-  assert.equal(response.headers.get('location'), '/jp/blog/iphone-18-pro-max-case-review');
+  assert.equal(response.headers.get('location'), '/jp/blog/product-trend/iphone-18-pro-max-case-review');
   const tag = await loadShopifyBlogArticle(args('/blogs/journal/iphone-18', 'journal', 'iphone-18', unavailable));
-  assert.equal(tag.headers.get('location'), '/blogs/tag/iphone-18');
+  assert.equal(tag.headers.get('location'), '/blog/tag/iphone-18');
 });
 
 test('paginates published Shopify paths and omits legacy aliases', async () => {
@@ -49,7 +49,7 @@ test('paginates published Shopify paths and omits legacy aliases', async () => {
       : {nodes: [{handle: 'iphone-18', blog: {handle: 'journal'}}], pageInfo: {hasNextPage: true, endCursor: 'next'}}};
   }}, 'EN');
   assert.deepEqual(cursors, [null, 'next']);
-  assert.deepEqual(entries, [{path: `/blogs/journal/${handle}`, blogPath: '/blogs/journal'}]);
+  assert.deepEqual(entries, [{path: `/blog/business-thrive/${handle}`, blogPath: '/blog/'}]);
 });
 
  test('Journal shows Shopify posts with editorial articles, newest first and with canonical links', async () => {
@@ -58,7 +58,7 @@ test('paginates published Shopify paths and omits legacy aliases', async () => {
   const news = {...article, blog: {handle: 'news', title: 'News'}, publishedAt: '2026-11-30T02:03:11Z', image: null};
   const collision = {...editorial, blog: {handle: 'journal'}};
   const cards = mergeBlogCards([editorial], [collision, news, news]);
-  assert.deepEqual(cards.map(({href}) => href), [`/blogs/journal/${handle}`, `/blog/${editorial.handle}`]);
+  assert.deepEqual(cards.map(({href}) => href), [`/blog/business-thrive/${handle}`, `/blog/product-trend/${editorial.handle}`]);
   assert.equal(cards[0].title, article.title);
   assert.equal(cards[0].image, null);
   assert.equal(cards[0].shopify, true);
@@ -67,7 +67,7 @@ test('paginates published Shopify paths and omits legacy aliases', async () => {
 test('old wholesale article URL redirects without a Shopify read', async () => {
   const response = await loadShopifyBlogArticle(args('/jp/blogs/news/' + handle + '?ref=old', 'news', handle, () => assert.fail('redirect must not read Shopify')));
   assert.equal(response.status, 301);
-  assert.equal(response.headers.get('location'), '/jp/blogs/journal/' + handle + '?ref=old');
+  assert.equal(response.headers.get('location'), '/jp/blog/business-thrive/' + handle + '?ref=old');
 });
 
 test('installed Storefront schema validates actual article paths without inventing updatedAt', async () => {
