@@ -22,6 +22,7 @@ const REMOTE_TYPES = {
   pages: 'PAGE',
 };
 export const PRODUCTS_PER_SITEMAP = 250;
+// Private /order-review is intentionally excluded; only public content belongs here.
 const STATIC_PAGES = ['/', '/collections', '/support', '/page/order-tracking', '/wholesale', '/labeling-and-packaging-service', '/discover/b20a', ...indexableHelpPaths];
 // Substantive source-content edits verified in this task; never a build/request clock.
 const STATIC_PAGE_MODIFIED = {

@@ -3,11 +3,11 @@ import {useLocale} from '~/lib/i18n';
 import {getCheckoutAnalytics} from '~/lib/ga4-client';
 
 /** Normal form fallback remains available without JS or a functioning Google tag. */
-export function CheckoutForm({fetcher, children, intent = 'buy-now'}) {
+export function CheckoutForm({fetcher, children, intent = 'buy-now', action: formAction, onChange}) {
   const {localize} = useLocale();
   const pending = useRef(false);
   const [reading, setReading] = useState(false);
-  const action = localize('/checkout');
+  const action = formAction || localize('/checkout');
   const reset = fetcher.reset;
   useEffect(() => {
     const restore = (event) => {
@@ -20,12 +20,14 @@ export function CheckoutForm({fetcher, children, intent = 'buy-now'}) {
     window.addEventListener('pageshow', restore);
     return () => window.removeEventListener('pageshow', restore);
   }, [reset]);
-  return <fetcher.Form method="post" action={action} onSubmit={async (event) => {
+  return <fetcher.Form onChange={onChange} method="post" action={action} onSubmit={async (event) => {
     event.preventDefault();
     if (pending.current || fetcher.state !== 'idle') return;
     pending.current = true;
     setReading(true);
     const values = new FormData(event.currentTarget);
+    const submitter = event.nativeEvent.submitter;
+    if (submitter?.name) values.set(submitter.name, submitter.value);
     try {
       const context = await getCheckoutAnalytics();
       for (const [key, value] of Object.entries(context)) {

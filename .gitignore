@@ -17,3 +17,8 @@ h2_deploy_log.json
 SEINESHOP-SETUP.md
 *.log
 .DS_Store
+
+# Supplier freight quotes are local private business records (repository is public).
+/docs/logistics/*.xlsx
+/docs/logistics/*.md
+!/docs/logistics/README.md

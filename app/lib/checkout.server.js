@@ -21,7 +21,7 @@ export async function createBuyNowCheckout(formData, cart, env = {}) {
     }
     const url = new URL(result.cart?.checkoutUrl || '');
     if (url.protocol !== 'https:' || url.username || url.password) throw new Error('Invalid checkout');
-    return {checkoutUrl: url.href, errors: []};
+    return {checkoutUrl: url.href, cartId: result.cart?.id, errors: []};
   } catch {
     return {errors: [{message: 'Checkout is temporarily unavailable. Please try again or use your cart.'}]};
   }

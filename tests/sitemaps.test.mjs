@@ -307,6 +307,11 @@ test('new information entries have unique canonical dated URLs, inquiry utilitie
 });
 
 
+test('private order review never enters sitemap index or localized public pages', async () => {
+ assert.ok(!(await (await indexLoader(args())).text()).includes('order-review'));
+ for(const language of ['en','ja','de']) {const a=args('pages-1');a.params.language=language;assert.ok(!(await (await resourceLoader(a)).text()).includes('order-review'));}
+});
+
 const productConnection = (nodes, hasNextPage = false, endCursor = null) =>
  ({products:{nodes,pageInfo:{hasNextPage,endCursor}}});
 const publicProduct = (id, extra = {}) => ({id,handle:`product-${id}`,updatedAt:'2026-11-01T12:02:00Z',...extra});

@@ -19,6 +19,8 @@ Open http://localhost:3000. Keep indexing disabled locally. Real environment fil
 
 ## Shared project rules
 
+物流任务先读 [内部物流报价入口](docs/logistics/README.md) 与当前报价全文。原 Excel 原样保留，全文由 `python3 scripts/extract-logistics-quote.py <source.xlsx> <new-output.md>` 生成（Python 需已有 `openpyxl`；输出拒绝覆盖）。输入只读，输出含单元格坐标／公式缓存／SHA-256，不读取凭据；不导入公开构建。报价更新、币种及后台运费核查规则以该入口为准。
+
 Clone this repository into a local directory of your choice. Paths in the project rules are relative to the repository root and do not depend on an operating system, username or external memory file.
 
 Start with [AGENTS.md](AGENTS.md), then read the task-specific files it lists in [docs/rules/](docs/rules/). Read the latest summary in [docs/project-state.md](docs/project-state.md) when taking over work or handling platform connections; historical records are not current authorization. Linked documents must be explicitly read as directed; a link does not automatically load their contents. Keep credentials in authorized, Git-ignored local configuration.
@@ -289,3 +291,7 @@ Product details share the existing handle-based, device-local wishlist with coll
 - 已通过且未受本次修改影响的购物链路不重复人工测试；本轮仅验证博客分类、正文返回、多语言、SEO 与相关自动测试。
 
 - 集合父子导航由 `app/lib/collection-hierarchy.js` 从现有分类树、已发布系列 family 和机型子类推导；`CollectionBreadcrumbs` 与集合 JSON-LD 复用该父链。它只描述导航归属，不代表父集合商品成员已补齐。Pro Max/Duo 的子类入口只取当前 Shopify 返回的真实 facet，不凭名称造集合。
+
+## 下单前核对
+
+商品 Buy now 与购物车结账先进入私有 `/order-review`（英／日／德）：SKU／数量／公开重量、订单备注、包装去标识请求及批量 SKU 追加，保存并读回后进入 Shopify 托管结账。Buy now 使用独立 session 购物车映射，保留原购物车；最多保留最近三个直接购买核对上下文。批量输入每行 `SKU, quantity`，最多20行，仅接受唯一精确公开 SKU，不读取内部来源字段或浏览器报价。包装请求需确认；运费、税费与支付方式以实际 Shopify checkout 为准。测试：`node --test tests/order-review.test.mjs tests/checkout.test.mjs tests/sitemaps.test.mjs`。本地实现不代表已发布。

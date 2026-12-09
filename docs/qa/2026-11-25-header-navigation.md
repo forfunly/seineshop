@@ -1058,3 +1058,22 @@ tests/sitemaps.test.mjs
 - 提交准备fetch挂起超过一分钟，确认仅本次52795 git-remote-https后SIGTERM，父命令明确网络中断并完成指定stage；未改持久Git配置，未push。最后可证origin/main仍177b7e8，推送前需重新fetch核实。当前暂存30文件（原29+header-destinations），完整候选79文件；并行文件未暂存，未擅自commit夹带或发布。
 
 - 2026-12-03用户明确批准上述累计79文件候选普通push至origin/main；仅推送，不含生产部署。并行三QA／两历史图继续排除。用户同时清除持续目标，本轮不另建或恢复目标。上传结果待远程实际哈希读回，不把授权当上传成功。
+
+
+## 2026-12-04：下单前 Order info 核对（本地候选）
+
+2026-12-09续办：用户批准本次推送及Production部署。新鲜全量552/552、lint零错误两旧warning、codegen、build、筛选与构建来源审计通过；未将并行sitemap QA与旧图片纳入候选。物流原件/213单元格全文归docs/logistics，根规范要求先读。用户完成Shopify安全验证后，后台只读确认已有Standard12/Fast18 USD、100.01免邮、重量0lb起无上限；国际继承配送。现有真实商品6630000794A×1三份独立一次性估算cart美/德/英分别USD12/18、EUR11.21/16.81、GBP9.35/14.03。最小另建Buy now cart带Internal QA备注，商品→Order info→托管checkout，美国公共样本地址/Internal QA姓名、邮箱和支付留空/取消营销，实际显示两种运费；未提交最终订单，不发邮件、不支付。原生weight0与技术毛重0.267kg不一致；支付后台Accepting payments但Can't receive payouts，均留待具体业务处理，不当作已证实断链原因。详细计费缺口和地址验证范围并入物流README，不按批次另建QA。
+
+用户要求本聊天按参考流程复刻，取消另开聊天，并撤销商品价格修改。本轮仅改前台流程，未改商品价格、库存、店铺运费或生产 checkout 配置。
+
+- 已实现 Buy now／购物车结账 → `/order-review` → Shopify 托管地址、配送、支付。独立 Buy now 购物车通过签名 HttpOnly session 映射，最多最近三个上下文；原购物车保留。页面响应 private/no-store/noindex，公开头部 SEO 标记同样 noindex，不携带 checkout URL、购物车私有 ID 或客户身份到核对页 loader 数据。
+- 对照实际 Order info 增加四步骤、Item No. or Title 筛选、SKU／MOQ、Gross／Volume／Price／Quantity／Amount、总毛重／体积重、备注、包装去标识请求、保存反馈及 Proceed to Checkout。批量 SKU 追加最多20行，逐项精确匹配公开 SKU、可售状态和数量规则，忽略客户端报价；写后读回，未知／重复映射、警告或网络不确定不显示成功。真实重量仅用已公开技术规格，不推算不存在的数据。
+- 最小真实测试位于独立浏览器上下文：SKU 6601161776A，数量1→2，备注 `Internal QA — order review, no payment / 日本語 / Deutsch`，包装勾选；保存、刷新、英／日／德切换均读回一致。Bulk Buy 实际追加 6601161776B ×1，显示2种3件、小计8.49美元；原购物车仍为空。进入真实 Shopify checkout 后返回，备注、包装和数量保留、按钮可用。没有邮箱、地址、支付或最终订单提交；仅留下未付款测试购物车。
+- 独立黑盒双站检查：四步骤、商品6列、备注／包装展示与读回2/2，桌面1440主体布局2/2；500窄屏无页面溢出，商品表格内部横滚。独立发现的按钮对比度已修为白字／深绿。主线程再用真实390×844移动模拟核对日、德页面（width=scrollWidth=390），修正德语标题与管理链接挤出；键盘Tab可进入批量入口并有焦点轮廓。实际日语截图确认文字显示。来源站自建标签由黑盒关闭；主线程任务标签27、28完成后关闭，其他任务标签保留。
+- 新鲜验证：全量 `node --test tests/*.test.mjs` 552/552；lint零错误、两个既有脚本console警告；`npm run codegen` 和 `npm run build` exit0；`node scripts/audit-source-exposure.mjs --built` 通过；`git diff --check`通过。Toolkit 2026-04官方搜索已用，组件validator未覆盖普通React组件，不能当行为验证。构建仍有既有bundle分析文件缺失提示；开发浏览器仍观察到根Layout既有nonce hydration警告，记录为未解决的共用层问题。
+- sitemap源保持核对页不进入公共列表，生成器测试覆盖三语索引及pages XML排除。实际本机 `/sitemap.xml`200、application/xml;charset=utf-8，因预览域名门控为空；本机pages分片404符合该门控，不冒充生产分片实测。生产新路由、索引和结账尚未发布与验收。
+- 同工作区并行出现独立 sitemap分页修改，原生产／其他QA修改与截图均保留。本轮仅适配 `tests/mobile-search.test.mjs` 的空商品查询替身，恢复全量检查；不将并行sitemap业务修改归为本轮成果。
+
+仍有明确差异：Shopify地址／配送／付款页布局保留平台实现；参考站订单信息中的临时Order No.、订单后续页的申报比例／运费申报、Transaction Fee及发票控件未复刻，本站没有对应已确认业务能力，不虚构编号、手续费或申报承诺。包装为需确认的请求。没有把本轮称为整个付款流程完全1:1。
+
+本次候选文件范围（未提交、未push、未Production）：`app/components/CheckoutForm.jsx`、`app/components/SiteSeo.jsx`、`app/lib/checkout.server.js`、`app/lib/order-review.js`、`app/lib/order-review.server.js`、`app/lib/fragments.js`、`app/lib/sitemaps.server.js`中私有核对页排除注释、`app/routes/checkout.jsx`、`app/routes/order-review.jsx`、`app/locales/messages.json`、`app/styles/cart.css`、`server.js`、`storefrontapi.generated.d.ts`中本轮查询类型；`tests/order-review.test.mjs`、`tests/sitemaps.test.mjs`中本轮排除测试、`tests/mobile-search.test.mjs`空商品查询替身；README／RELEASE-NOTES、本方案／业务工具规范、本QA和项目状态中本轮小节。任何推送均需逐次明确批准，混合文件只提交本轮对应段落。

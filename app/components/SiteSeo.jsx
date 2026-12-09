@@ -50,6 +50,7 @@ export function SiteSeo() {
     '/search': 'Search',
     '/search/input': 'Search',
     '/cart': 'Your Shopping Bag',
+    '/order-review': 'Order info',
     '/wishlist': 'Wishlist',
     '/image-search': 'Search by Image',
     '/downloads': 'Images Download List',
@@ -112,7 +113,7 @@ export function SiteSeo() {
     location.search,
   );
   const params = new URLSearchParams(location.search);
-  const utility = /^\/(account|cart|search|preview|dropshipping|wishlist|downloads|image-search|help\/(coupons|sourcing|feedback))(\/|$)/.test(pathname);
+  const utility = /^\/(account|cart|order-review|search|preview|dropshipping|wishlist|downloads|image-search|help\/(coupons|sourcing|feedback))(\/|$)/.test(pathname);
   const filtered =
     (pathname === '/help/faq' && params.has('question')) ||
     [

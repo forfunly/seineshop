@@ -1,6 +1,6 @@
-import {data, redirectDocument} from 'react-router';
-import {createBuyNowCheckout, createSavedCartCheckout} from '~/lib/checkout.server';
-import {localeFromPath} from '~/lib/locale';
+import {data, redirect} from 'react-router';
+import {createBuyNowCheckout} from '~/lib/checkout.server';
+import {localeFromPath, localizePath} from '~/lib/locale';
 
 export async function action({request, context}) {
   const headers = {'Cache-Control': 'private, no-store'};
@@ -8,13 +8,15 @@ export async function action({request, context}) {
     return data({errors: [{message: 'Checkout is temporarily unavailable. Please try again or use your cart.'}]}, {status: 403, headers});
   }
   const formData = await request.formData();
-  const result = formData.get('intent') === 'cart'
-    ? await createSavedCartCheckout(formData, context.cart, context.env, context.customerAccount)
-    : await createBuyNowCheckout(formData, context.cart, context.env);
-  if (!result.checkoutUrl) return data(result, {status: 422, headers});
-  const url = new URL(result.checkoutUrl);
-  url.searchParams.set('locale', localeFromPath(new URL(request.url).pathname).code);
-  return redirectDocument(url.href, {status: 303, headers});
+  const locale = localeFromPath(new URL(request.url).pathname);
+  const reviewPath = localizePath('/order-review', locale);
+  if (formData.get('intent') === 'cart') return redirect(reviewPath, {status: 303, headers});
+  const result = await createBuyNowCheckout(formData, context.cart, context.env);
+  if (!result.cartId) return data({errors: result.errors?.length ? result.errors : [{message: 'Checkout is temporarily unavailable. Please try again or use your cart.'}]}, {status: 422, headers});
+  const purchase = crypto.randomUUID();
+  const reviews = Object.entries(context.session.get('purchaseReviews') || {}).slice(-2);
+  context.session.set('purchaseReviews', Object.fromEntries([...reviews, [purchase, result.cartId]]));
+  return redirect(`${reviewPath}?purchase=${purchase}`, {status: 303, headers});
 }
 
 export function loader() {
