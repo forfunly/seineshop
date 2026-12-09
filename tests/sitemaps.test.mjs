@@ -388,3 +388,19 @@ test('a complete manifest is shared inside a request, store-scoped and failures 
  assert.match(await (await resourceLoader(a)).text(),/product-recovered/);
  assert.equal(attempts,4);
 });
+
+test('complete catalog homepage enters each page sitemap only with public products', async () => {
+ for (const [language, prefix] of [['en', ''], ['ja', '/jp'], ['de', '/de']]) {
+  const a = args('pages-1');
+  a.params.language = language;
+  const xml = await (await resourceLoader(a)).text();
+  assert.equal(xml.split(`<loc>${env.PUBLIC_SITE_URL}${prefix}/collections/all</loc>`).length - 1, 1);
+  assert.match(xml, /\/collections\/all<\/loc>\s*<lastmod>2026-12-09<\/lastmod>/);
+  assert.ok(!xml.includes('cursor='));
+  a.context = {...a.context, storefront: {query: (query, options) => query.includes('SeineSitemapProducts')
+   ? {products: {nodes: [], pageInfo: {hasNextPage: false}}}
+   : storefront.query(query, options)}};
+  const empty = await (await resourceLoader(a)).text();
+  assert.ok(!empty.includes('/collections/all</loc>'));
+ }
+});

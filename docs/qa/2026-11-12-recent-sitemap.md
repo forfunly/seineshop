@@ -79,3 +79,17 @@
 - 生产待本次push及独立发布授权后，复查正式旧址跳转、三语新址、总图及9张博客子图缓存；不重复GSC提交代替验收，不保证收录。
 
 - 本轮最终验证569/569、lint0error／2原有warning、codegen/build、集合筛选、构建来源审计及diff检查通过；scope清单与浏览器结果见原导航QA“2026-12-09 博客导航与路径迁移”。本轮保留既有nonce警告及构建分析metafile缺失提示，不改为无警告结论。
+
+### 2026-12-09 抓取入口优化（本地候选，未推送／未部署）
+
+用户要求继续推进最初GSC问题，先完成可逆的代码优化；本轮没有新增push／生产部署授权，没有改Shopify实际商品、翻译、发布状态或凭据。
+
+- GSC抓取统计上次更新2026-12-07：过去90天www主机50,183请求、裸域42请求，平均响应348ms；两个主机均“没有问题”；200显示100%（界面四舍五入，其余响应各小于1%，不能解释为零错误），发现64%／刷新36%，HTML76%／JSON23%。不是完全不抓或已证实服务器过慢，不把本机外网测时替代Google统计。索引报告仍为12月4日，提交范围已收录7,642／发现未索引20,233／抓取未索引50；这轮本地修改不能追溯归因为该报告增长。
+- 代表URL：德语`/de/products/07ce0004-shockproof-motorcycle-phone-mount-holder-bike-handlebar-waterproof-navigation-stand-6348000156a`。实际URL检查显示“已发现、尚未编入索引”，来源含总sitemap及对应日语页，上次抓取／用户canonical／Googlecanonical均“不适用”；未点请求索引或验证修正。公开HTTP抽查该页及德语鞋垫商品均200、index/follow、自指canonical、lang=de，H1仍英文；不能外推所有商品，也不能把尚未抓取解释为Google已判低质量。iPhone18分类也在发现未索引样本中，其公开HTML含79个商品链接，不能笼统归因为所有分类没有链接。
+- 已证实的目录弱点：正式`/collections/all`初始HTML仅8个唯一商品链接，分页已有真实href；页脚没有直达全部商品；三语正式collections子地图均不含这个目录。此次每页改为80，前三图eager／其余lazy，保留原生双向游标分页和商品URL，页脚新增已有翻译的All products。按此前9,605个公开商品、只沿此目录遍历计算，由1,201页降至121页；并非整个站点实际点击深度或Google必走路径。
+- sitemap同任务同步：目录有商品时三语规范首页进入现有pages子地图，可信本次页面修改日2026-12-09；游标页不批量入图。空目录noindex／不入图。真实公开目录调用本地生成器，总索引135子图，三语pages各19条，均包含一次对应全部商品URL，UTF-8／lastmod正确。只重验总索引和3张受影响pages子图，没有声称本轮重做135张全量商品对账或已正式生效。
+- 自动验证：576/576通过；lint 0error／2既有console warning；codegen、build、集合筛选、构建来源暴露审计均退出0。保留envFile／Router future及bundle分析metafile缺失提示，不称零告警。Shopify AI Toolkit按Hydrogen2026-04核对getPaginationVariables；组件校验未发现受支持组件可查，因此不替代真实项目构建和SSR测试。
+- 真实本机三语首页及下一页共6次HTTP均200，每页80个独立商品链接、两页无重叠、自指canonical正确；本机保持noindex。HTML约421–459KB（80卡片），保留lazy图；本机测时不当生产性能基准。真实浏览器英文Load more累加至160卡片；德语390px手机无横向溢出，新增Alle Produkte入口可见且指向本语言目录。现有nonce mismatch仍出现。手机快速预览并发请求出现500，响应为本机Miniflare “The script will never generate a response”；失败的代表接口单独本机重试及正式域均200，未查清并发根因，也不称快速预览稳定性已解决。本轮不以该结果推断Google线上抓取被同一错误阻断。
+- 下一阶段：发布获准后验证正式三语目录、分页和总图／pages子图实际响应；从GSC继续抽样并优先补商品母语标题、正文、SEO和规格证据，检查真实分类归属／指南内链。按同口径跟踪新抓取和收录变化，不反复提交地图、不保证期限或全量收录。
+
+原始证据沿用私有`.cache/tooling/`：gsc-crawl-stats-20261209.json、crawl-http-20261209.json（修改前正式公开HTTP）、catalog-crawl-http-20261209.json（修改后本机真实HTTP）、catalog-crawl-sitemaps-20261209.json（真实数据本地生成器）、catalog-crawl-tests-20261209.log、catalog-crawl-full-tests-20261209.log、catalog-crawl-lint-20261209.log、catalog-crawl-codegen-20261209.log、catalog-crawl-build-20261209.log、catalog-crawl-source-audit-20261209.log。未创建自动定时任务。

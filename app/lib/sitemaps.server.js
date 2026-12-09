@@ -27,6 +27,7 @@ export const PRODUCTS_PER_SITEMAP = 250;
 const STATIC_PAGES = ['/', '/collections', '/support', '/page/order-tracking', '/wholesale', '/labeling-and-packaging-service', '/discover/b20a', ...indexableHelpPaths];
 // Substantive source-content edits verified in this task; never a build/request clock.
 const STATIC_PAGE_MODIFIED = {
+  '/collections/all': '2026-12-09',
   '/help/about-us': '2026-12-03',
   '/help/intellectual-property': '2026-12-03',
   '/help/faq': '2026-12-02',
@@ -400,7 +401,7 @@ export async function resourceLoader({request, context, params}) {
       image: sitemapImageUrl(item.image?.filepath, context.env.PUBLIC_STORE_DOMAIN),
     }));
     if (type === 'pages' && page === 1) {
-      const paths = counts.products ? [...STATIC_PAGES, NEW_ARRIVALS_PATH] : STATIC_PAGES;
+      const paths = counts.products ? [...STATIC_PAGES, '/collections/all', NEW_ARRIVALS_PATH] : STATIC_PAGES;
       entries.unshift(...paths.map((path) => ({
         path,
         // Confirmed substantive service content date, not request/build time.

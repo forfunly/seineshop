@@ -23,6 +23,7 @@ export function Footer() {
         <nav aria-label={t('Footer shop')}>
           <h2>{t('Shop & discover')}</h2>
           <Link to={localize('/collections')}>{t('All collections')}</Link>
+          <Link to={localize('/collections/all')}>{t('All products')}</Link>
           <Link to={localize('/collections/iphone-18-pro-max')}>
             {t('iPhone 18 Pro Max')}
           </Link>

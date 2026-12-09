@@ -139,6 +139,7 @@ export function SiteSeo() {
     data.preview ||
     data.blogCategory?.total === 0 ||
     data.collection?.products?.nodes?.length === 0 ||
+    (pathname === '/collections/all' && data.products?.nodes?.length === 0) ||
     Boolean(error);
   const image =
     content?.featuredImage?.url ||
