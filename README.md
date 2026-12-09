@@ -27,6 +27,8 @@ Start with [AGENTS.md](AGENTS.md), then read the task-specific files it lists in
 
 ## Merchandising and service navigation
 
+- Shared side panels close when navigation completes, including cart drawer → Order info. Cart mutations keep their success drawer open; returning from hosted checkout leaves the review controls usable. Regression: `node --test tests/cart-navigation.test.mjs tests/order-review.test.mjs tests/checkout.test.mjs` plus mobile drawer-to-review navigation.
+
 - Footer and support navigation expose `/help/about-us`, `/help/intellectual-property`, `/help/sourcing` and `/help/feedback` in English, Japanese and German. Information pages have structured sections; sourcing is an individually confirmed inquiry, not a blanket supply promise. Feedback reuses the existing protected contact form with Feedback selected; it is not a rating system. Only the two substantive information pages enter sitemaps with the verified content date `2026-12-03`; sourcing/feedback stay noindex. Existing FAQ, Why Choose Us, wishlist, image search and download pages also have direct footer entries. Regression: `node --test tests/footer-direct-links.test.mjs tests/sitemaps.test.mjs`.
 
 - Packaging & Labelling uses `/labeling-and-packaging-service` and its Japanese/German counterparts: confirmed branded packaging samples/production and customer-label printing/application, organized into disclosure sections, labelling guidance, two four-step workflows, an inquiry dialog and FAQs. Footer and wholesale links expose the page. The existing protected contact form is reused; artwork attachments go by email, not a fake upload. Regression: `node --test tests/packaging-service.test.mjs tests/contact.test.mjs tests/sitemaps.test.mjs`.

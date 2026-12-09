@@ -1077,3 +1077,12 @@ tests/sitemaps.test.mjs
 仍有明确差异：Shopify地址／配送／付款页布局保留平台实现；参考站订单信息中的临时Order No.、订单后续页的申报比例／运费申报、Transaction Fee及发票控件未复刻，本站没有对应已确认业务能力，不虚构编号、手续费或申报承诺。包装为需确认的请求。没有把本轮称为整个付款流程完全1:1。
 
 本次候选文件范围（未提交、未push、未Production）：`app/components/CheckoutForm.jsx`、`app/components/SiteSeo.jsx`、`app/lib/checkout.server.js`、`app/lib/order-review.js`、`app/lib/order-review.server.js`、`app/lib/fragments.js`、`app/lib/sitemaps.server.js`中私有核对页排除注释、`app/routes/checkout.jsx`、`app/routes/order-review.jsx`、`app/locales/messages.json`、`app/styles/cart.css`、`server.js`、`storefrontapi.generated.d.ts`中本轮查询类型；`tests/order-review.test.mjs`、`tests/sitemaps.test.mjs`中本轮排除测试、`tests/mobile-search.test.mjs`空商品查询替身；README／RELEASE-NOTES、本方案／业务工具规范、本QA和项目状态中本轮小节。任何推送均需逐次明确批准，混合文件只提交本轮对应段落。
+
+
+### 2026-12-09 手机购物车与结账续查（本地候选）
+
+- 生产390px移动触摸/iPhone UA：样本Add to cart成功，抽屉Continue to Checkout到Order info但抽屉仍遮挡核对页；手动关闭后实际进入Shopify地址/配送/支付页。该样本原生0重量仍显示当前配送选项，不能认定0重阻断当前结账。未填邮箱/卡，不勾营销，未点Pay now。
+- 局部修复：Aside.Provider随完成导航的history key关闭侧栏；加购mutation不变history key，保留成功抽屉。没有更改Shopify返回的checkout URL或新增Shop Pay绕过参数；此前偶发Shop错误本轮未复现，根因仍未知。
+- 本机3078（仅::1）：390px触摸，加购抽屉成功打开，抽屉→Order info后expanded overlay为0，下一步可用，width=scrollWidth=390；正常cart→真实托管checkout→后退返回核对页按钮可用。Buy now独立purchase cart仍为1件，原保存cart保留。
+- 新鲜验证：相关30/30、全量552/552测试，lint 0 error/2既有warning，codegen、build、集合筛选、built来源审计、diff检查通过。Toolkit版本2026-04；其验证器未检查原生React组件，不能替代应用测试。既有nonce hydration提示保留。
+- 未改正式商品重量/价格/库存/运费/支付设置；未push/部署，待本次具体授权。物流成本与后台限制细节仅归本地被忽略的docs/logistics/quote-notes.md，不进入公开仓库。未新增/改址可索引页面，sitemap来源无需变更。
