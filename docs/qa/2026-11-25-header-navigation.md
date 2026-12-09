@@ -1147,3 +1147,18 @@ tests/sitemaps.test.mjs
 ### 本轮发布隔离（2026-12-09，已获用户确认并部署授权）
 
 为避免并行结账诊断进入生产，使用 `/Users/a1234/.codex/worktrees/blog-release/seineshop` 固定本轮博客提交，仅用于验证、构建及Production发布；已检查既有主目录及旧sitemap受保护副本，后者不覆盖。复用同锁依赖及既有.shopify关联，不复制或修改.env／凭据。发布后核对远程包含、全部修改及忽略资料，证据保存在主目录.cache/tooling；满足条件后申请删除，不自动清理。
+
+## 结账技术诊断（2026-12-09，本地候选）
+
+用户要求补齐可用于后续结账故障定位的记录。本轮仅增加诊断及错误提示；不改商品、运费、支付、分析许可或托管结账流程，不引入外部服务、数据库、依赖或凭据配置。
+
+- 维护规则先并入工程规范；读取项目状态／Git／工程／SEO／README／RELEASE-NOTES，使用当前Hydrogen 2026.4.7／React Router 7.16.0。官方Toolkit已查询2026-04 Oxygen runtime logs，组件校验明确未覆盖普通HTML／fetcher.Form，不把工具success当作组件行为验收。
+- 新增每次提交的随机诊断编号，服务端验证后串联received、固定阶段、失败类别及redirect_prepared；无JS、非法Origin、格式错误及核对页加载异常也有服务端编号。前台提交、20秒仍等待、运行错误、未处理拒绝、路由／渲染错误及BFCache返回经同源资源端写入runtime logs。错误提示显示编号，重试等待不会显示上一次响应的旧编号。
+- 隐私与可靠性：只记录有限枚举、随机编号、时间、耗时及安全错误类别／状态／已知上游代码；不记录邮箱、地址、备注、私有购物车／结账标识、完整URL、原始异常文本／堆栈。接收端限制同源JSON／1KiB及每worker120条每分钟、每编号8条；限频为best-effort。日志失败不阻断结账，等待不自动重试、不解锁重复提交。全局监听仅关联最长5分钟内的活动提交，不能据此认定因果或支付结果。
+- 本机故障注入使用独立Chrome for Testing上下文与实际构建Worker，未创建新购物车：商品Buy now隐藏数量设0，服务端422、前台错误与日志均为编号c36e4120-4164-4ee1-a160-e10234740d72，准确定位validate_selection；表单恢复可用。一次TypeError注入产生runtime_error／同编号，仅含TypeError，无原始异常文字。
+- 真正20秒等待实测：仅暂停本机checkout.data网络请求，日志waiting耗时20008ms，按钮保持disabled，只提交1次；恢复后服务端同编号进入校验并422。最新构建390×844手机再测“已有422→再次提交并等待”：新编号c03b1c09-7dd9-4baa-99f1-32407a05fe70与上次f14e92fb-3ebb-400e-8451-8dd6fbb0f061不同，页面、submit、20006ms waiting三者一致；width=scrollWidth=390，仍只有1次请求。没有自动重试或真实订单／付款／通知。
+- 本机标准dev／CLI preview触发已有CLI登录等待，未要求用户重新登录或改凭据；改用项目既有本地Oxygen preview配置，仅127.0.0.1:3084，实际GET资源405、POST报告204、结账失败422均已读回。默认应用内Node受macOS原生绑定签名限制，使用已有可加载原生模块的Node24运行检查，未安装依赖／改系统。主工作区有并行博客／历史QA修改，本轮不夹带。
+- 最新构建真实路由错误测试：仅将本机checkout.data的fetch拒绝为TypeError，页面进入Oops／500并显示dd781864-bc77-4e5b-9184-1a93ae871b5c；浏览器submit／route_error与服务端204接收日志同编号，错误类别TypeError，消息／堆栈未进入结构日志。390手机width=scrollWidth；该次无服务端结账action调用或业务写入。任务新建标签40已按规则关闭，其他已有标签保留。
+- 本轮最新全量569/569、lint0error／2既有脚本warning、codegen、build、集合筛选、构建来源暴露审计与diff检查通过。首轮4个并行博客测试失败后其实现更新，最新全量已通过；不将首轮失败隐去或改成诊断测试失败。检查日志归现有.cache/checkout-diagnostics-{tests,focused,lint,codegen,build,filters,source,toolkit}.log，运行日志归.cache/checkout-diagnostics-preview-local.log；生产日志保留期／可读性及正式站部署仍待发布后核验。
+- 新资源/api/checkout-diagnostics含private/no-store/noindex及显式UTF-8，GET405；既有地图测试验证所有API不入地图。本轮不变更可索引页面／规范URL／sitemap日期。
+- 本轮18文件候选：app/components/CheckoutForm.jsx；app/entry.client.jsx；app/root.jsx；app/lib/checkout-diagnostics.js、checkout-diagnostics-client.js、checkout-diagnostics.server.js、checkout.server.js、order-review.server.js；app/routes/checkout.jsx、order-review.jsx、api.checkout-diagnostics.jsx；app/locales/messages.json；tests/checkout-diagnostics.test.mjs；README.md；RELEASE-NOTES.md；docs/rules/engineering.md；本QA；docs/project-state.md。混合文档只纳入本轮段落；用户已回复“允许”批准本次推送及Production部署，正在执行；生产日志须发布后另验。

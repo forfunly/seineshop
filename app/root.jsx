@@ -26,6 +26,9 @@ import navigationPageStyles from '~/styles/navigation-pages.css?url';
 import {PageLayout} from './components/PageLayout';
 import {CommerceAnalytics} from './components/CommerceAnalytics';
 import {ClarityAnalytics} from './components/ClarityAnalytics';
+import {useEffect, useState} from 'react';
+import {reportActiveCheckoutError} from '~/lib/checkout-diagnostics-client';
+import {useLocale} from '~/lib/i18n';
 
 /**
  * This is important to avoid re-fetching root queries on sub-navigations
@@ -235,6 +238,9 @@ export default function App() {
 
 export function ErrorBoundary() {
   const error = useRouteError();
+  const {t} = useLocale();
+  const [diagnosticId, setDiagnosticId] = useState(null);
+  useEffect(() => {setDiagnosticId(reportActiveCheckoutError('route_error', error));}, [error]);
   let errorMessage = 'Unknown error';
   let errorStatus = 500;
 
@@ -249,6 +255,7 @@ export function ErrorBoundary() {
     <div className="route-error">
       <h1>Oops</h1>
       <h2>{errorStatus}</h2>
+      {diagnosticId && <p>{t('Diagnostic ID')}: <code>{diagnosticId}</code></p>}
       {errorMessage && (
         <fieldset>
           <pre>{errorMessage}</pre>

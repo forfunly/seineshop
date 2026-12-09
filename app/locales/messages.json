@@ -1,4 +1,12 @@
 {
+  "Diagnostic ID": {
+    "ja": "診断番号",
+    "de": "Diagnose-ID"
+  },
+  "Checkout is taking longer than expected. Please wait before trying again.": {
+    "ja": "購入手続きに時間がかかっています。再試行せず、しばらくお待ちください。",
+    "de": "Der Checkout dauert länger als erwartet. Bitte warte, bevor du es erneut versuchst."
+  },
   "About Us": {
     "ja": "私たちについて",
     "de": "Über uns"

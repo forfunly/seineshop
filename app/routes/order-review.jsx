@@ -7,40 +7,70 @@ import {reviewWeights, totalReviewWeights, PACKAGING_KEY, REVIEW_ERROR} from '~/
 import {CheckoutForm} from '~/components/CheckoutForm';
 import {createSavedCartCheckout} from '~/lib/checkout.server';
 import {reviewCart, saveOrderReview, addReviewItems} from '~/lib/order-review.server';
+import {createCheckoutDiagnostic} from '~/lib/checkout-diagnostics.server';
 
 const privateHeaders = {'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow'};
 export const headers = () => privateHeaders;
 export const meta = () => [{title: 'Order info | Seine Shop'}, {name: 'robots', content: 'noindex,nofollow'}];
 export async function loader({request, context}) {
   const purchase = new URL(request.url).searchParams.get('purchase') || '';
+  const diagnostic = createCheckoutDiagnostic(request, null, 'review-load');
   try {
+    diagnostic.step('review_load');
     const cart = await reviewCart(context, purchase)?.get({numCartLines: 250});
     if (cart?.errors?.length) throw new Error('Cart unavailable');
     return data({cart: cart ? {lines: cart.lines, cost: cart.cost, totalQuantity: cart.totalQuantity, note: cart.note, attributes: (cart.attributes || []).filter(({key}) => key === PACKAGING_KEY)} : null, purchase}, {headers: privateHeaders});
-  } catch {
-    return data({cart: null, purchase, unavailable: true}, {status: 503, headers: privateHeaders});
+  } catch (error) {
+    diagnostic.failure(error);
+    return data({cart: null, purchase, unavailable: true, diagnosticId: diagnostic.id}, {status: 503, headers: {...privateHeaders, ...diagnostic.headers}});
   }
 }
 export async function action({request, context}) {
-  if (request.headers.get('Origin') !== new URL(request.url).origin) return data({errors: [{message: REVIEW_ERROR}]}, {status: 403, headers: privateHeaders});
-  const form = await request.formData();
-  const purchase = new URL(request.url).searchParams.get('purchase') || '';
-  const cart = reviewCart(context, purchase);
-  const saved = cart ? await saveOrderReview(form, cart) : {errors: [{message: REVIEW_ERROR}]};
-  if (saved.errors.length) return data(saved, {status: 422, headers: privateHeaders});
-  if (form.getAll('intent').includes('bulk')) {
-    const result = await addReviewItems(form, cart, context.storefront);
-    return data(result, {status: result.errors ? 422 : 200, headers: privateHeaders});
+  let diagnostic = createCheckoutDiagnostic(request, null, 'review');
+  const headers = () => ({...privateHeaders, ...diagnostic.headers});
+  const failure = (status, result = {errors: [{message: REVIEW_ERROR}]}) => {
+    diagnostic.record('response_failed');
+    return data({...result, diagnosticId: diagnostic.id}, {status, headers: headers()});
+  };
+  try {
+    if (request.headers.get('Origin') !== new URL(request.url).origin) {
+      diagnostic.step('origin_check'); diagnostic.failure();
+      return failure(403);
+    }
+    const form = await request.formData();
+    const intent = ['bulk', 'save'].find((value) => form.getAll('intent').includes(value)) || 'review';
+    diagnostic = createCheckoutDiagnostic(request, form, intent);
+    diagnostic.record('received');
+    diagnostic.step('review_cart_bind');
+    const purchase = new URL(request.url).searchParams.get('purchase') || '';
+    const cart = reviewCart(context, purchase);
+    const saved = cart ? await saveOrderReview(form, cart, diagnostic) : {errors: [{message: REVIEW_ERROR}]};
+    if (saved.errors.length) return failure(422, {errors: saved.errors});
+    if (intent === 'bulk') {
+      const result = await addReviewItems(form, cart, context.storefront, diagnostic);
+      if (result.errors) return failure(422, result);
+      diagnostic.record('saved');
+      return data(result, {headers: headers()});
+    }
+    if (intent === 'save') {
+      diagnostic.record('saved');
+      return data({saved: true}, {headers: headers()});
+    }
+    const result = await createSavedCartCheckout(form, cart, context.env, context.customerAccount, diagnostic);
+    if (!result.checkoutUrl) return failure(422, result);
+    diagnostic.step('hosted_redirect');
+    const url = new URL(result.checkoutUrl);
+    url.searchParams.set('locale', localeFromPath(new URL(request.url).pathname).code);
+    diagnostic.record('redirect_prepared');
+    return redirectDocument(url.href, {status: 303, headers: headers()});
+  } catch (error) {
+    diagnostic.failure(error);
+    return failure(503);
   }
-  if (form.getAll('intent').includes('save')) return data({saved: true}, {headers: privateHeaders});
-  const result = await createSavedCartCheckout(form, cart, context.env, context.customerAccount);
-  if (!result.checkoutUrl) return data(result, {status: 422, headers: privateHeaders});
-  const url = new URL(result.checkoutUrl);
-  url.searchParams.set('locale', localeFromPath(new URL(request.url).pathname).code);
-  return redirectDocument(url.href, {status: 303, headers: privateHeaders});
 }
+
 export default function OrderReview() {
-  const {cart, purchase, unavailable} = useLoaderData();
+  const {cart, purchase, unavailable, diagnosticId} = useLoaderData();
   const {t, localize} = useLocale();
   const fetcher = useFetcher();
   const [bulkOpen, setBulkOpen] = useState(false);
@@ -55,7 +85,7 @@ export default function OrderReview() {
   return <div className="order-review" data-clarity-mask="true">
     <nav aria-label={t('Checkout progress')}><ol className="order-review-steps">{['Order info', 'Address', 'Payment', 'Complete'].map((step, i) => <li key={step} aria-current={i === 0 ? 'step' : undefined}><span>{i + 1}</span>{t(step)}</li>)}</ol></nav>
     <header className="order-review-heading"><div><h1>{t('Order info')}</h1><p>{t('Review your items before choosing delivery and payment.')}</p></div><Link to={localize('/cart')}>{t('Manage Cart')}</Link></header>
-    {!lines.length ? <section className="order-review-panel"><h2>{t(unavailable ? REVIEW_ERROR : 'Your cart is empty')}</h2><Link to={localize('/cart')}>{t('View cart')}</Link></section> :
+    {!lines.length ? <section className="order-review-panel"><h2>{t(unavailable ? REVIEW_ERROR : 'Your cart is empty')}</h2><Link to={localize('/cart')}>{t('View cart')}</Link>{diagnosticId && <p>{t('Diagnostic ID')}: <code>{diagnosticId}</code></p>}</section> :
       <CheckoutForm fetcher={fetcher} intent="review" action={actionUrl} onChange={() => setDirty(true)}>
         <div className="order-review-layout"><div>
           <section className="order-review-panel"><div className="order-review-section-heading"><h2>{t('Shopping Cart')}</h2><span>{lines.length} {t('Items')} · {cart.totalQuantity} {t('Pieces')}</span></div>
