@@ -1,10 +1,10 @@
 import {blogArticles, blogTags} from './journal.js';
+import {articlePath, articleAssignment, journalBlogPath, tagPath} from './blog-paths.js';
+export {journalBlogPath} from './blog-paths.js';
 import {localeFromPath, localizePath} from './locale.js';
 
-export const journalBlogPath = '/blogs/journal';
 export const wholesaleArticleHandle = 'how-to-buy-wholesale-phone-cases';
-const isWholesaleNews = (blog, article) => blog === 'news' && article === wholesaleArticleHandle;
-export const shopifyArticlePath = (blog, article) => '/blogs/' + (isWholesaleNews(blog, article) ? 'journal' : blog) + '/' + article;
+export const shopifyArticlePath = articlePath;
 
 export function redirectBlogPath(request, path) {
   const url = new URL(request.url);
@@ -16,7 +16,7 @@ export function redirectBlogPath(request, path) {
 
 export function mergeBlogCards(editorial, published) {
   const cards = new Map(editorial.map((article) => {
-    const href = `/blog/${article.handle}`;
+    const href = articlePath(article.blog?.handle || 'journal', article.handle);
     return [href, {...article, href}];
   }));
   for (const article of published) {
@@ -63,22 +63,22 @@ export async function loadShopifyBlogArticle({params, request, context}) {
     headers: {Location: `${localizePath(path, locale)}${url.search}`},
   });
   if (blogArticles(blogHandle).some((item) => item.handle === articleHandle)) {
-    return localRedirect(`/blog/${articleHandle}`);
+    return localRedirect(articlePath(blogHandle, articleHandle));
   }
   if (blogTags(blogHandle).some((tag) => tag.handle === articleHandle)) {
-    return localRedirect(`/blogs/tag/${articleHandle}`);
+    return localRedirect(tagPath(articleHandle));
   }
-  if (isWholesaleNews(blogHandle, articleHandle)) {
+  if (articleAssignment(blogHandle, articleHandle) && localizePath(shopifyArticlePath(blogHandle, articleHandle), locale) !== url.pathname) {
     return localRedirect(shopifyArticlePath(blogHandle, articleHandle));
   }
-  const isJournalWholesale = blogHandle === 'journal' && articleHandle === wholesaleArticleHandle;
+  const isJournalWholesale = ['journal', 'news'].includes(blogHandle) && articleHandle === wholesaleArticleHandle;
   const sourceBlog = isJournalWholesale ? 'news' : blogHandle;
   const {blog} = await context.storefront.query(ARTICLE_QUERY, {
     variables: {blog: sourceBlog, article: articleHandle, language: locale.language},
   });
   if (!blog?.articleByHandle) throw new Response('Not found', {status: 404});
   const {articleByHandle: article, ...parent} = blog;
-  if (parent.handle !== sourceBlog || article.handle !== articleHandle) {
+  if (parent.handle !== sourceBlog || article.handle !== articleHandle || localizePath(shopifyArticlePath(parent.handle, article.handle), locale) !== url.pathname) {
     return localRedirect(shopifyArticlePath(parent.handle, article.handle));
   }
   return {article: {...article, tags: (article.tags || []).map((title) => ({title})), blog: isJournalWholesale ? blogArticles('journal')[0].blog : parent}, shopifyArticle: true};
@@ -106,7 +106,7 @@ export async function shopifyBlogArticleEntries(storefront, language) {
       const blog = article.blog.handle;
       if (blogArticles(blog).some((item) => item.handle === article.handle) ||
           blogTags(blog).some((tag) => tag.handle === article.handle)) continue;
-      entries.push({path: shopifyArticlePath(blog, article.handle), blogPath: isWholesaleNews(blog, article.handle) ? journalBlogPath : `/blogs/${blog}`});
+      entries.push({path: shopifyArticlePath(blog, article.handle), blogPath: articlePath(blog, article.handle).startsWith('/blog/') ? journalBlogPath : `/blogs/${blog}`});
     }
     const pageInfo = articles?.pageInfo;
     after = pageInfo?.hasNextPage && pageInfo.endCursor !== after ? pageInfo.endCursor : null;

@@ -2,8 +2,10 @@ import {HydratedRouter} from 'react-router/dom';
 import {startTransition, StrictMode} from 'react';
 import {hydrateRoot} from 'react-dom/client';
 import {NonceProvider} from '@shopify/hydrogen';
+import {installCheckoutDiagnostics, reportActiveCheckoutError} from '~/lib/checkout-diagnostics-client';
 
 if (!window.location.origin.includes('webcache.googleusercontent.com')) {
+  installCheckoutDiagnostics();
   startTransition(() => {
     // Extract nonce from existing script tags
     const existingNonce = document.querySelector('script[nonce]')?.nonce;
@@ -15,6 +17,10 @@ if (!window.location.origin.includes('webcache.googleusercontent.com')) {
           <HydratedRouter />
         </NonceProvider>
       </StrictMode>,
+      {onRecoverableError: (error) => {
+        console.error(error);
+        reportActiveCheckoutError('render_error', error);
+      }},
     );
   });
 }

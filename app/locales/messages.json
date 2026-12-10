@@ -1,4 +1,12 @@
 {
+  "Diagnostic ID": {
+    "ja": "診断番号",
+    "de": "Diagnose-ID"
+  },
+  "Checkout is taking longer than expected. Please wait before trying again.": {
+    "ja": "購入手続きに時間がかかっています。再試行せず、しばらくお待ちください。",
+    "de": "Der Checkout dauert länger als erwartet. Bitte warte, bevor du es erneut versuchst."
+  },
   "About Us": {
     "ja": "私たちについて",
     "de": "Über uns"
@@ -238,6 +246,9 @@
   "Huawei/Honor Models": {"ja": "Huawei／Honorの機種", "de": "Huawei-/Honor-Modelle"},
   "Xiaomi Models": {"ja": "Xiaomiの機種", "de": "Xiaomi-Modelle"},
   "Other Models": {"ja": "その他の機種", "de": "Weitere Modelle"},
+  "Search Blog": {"ja": "ブログを検索", "de": "Blog durchsuchen"},
+  "More categories": {"ja": "その他のカテゴリー", "de": "Weitere Kategorien"},
+  "No matching articles found.": {"ja": "一致する記事はありません。", "de": "Keine passenden Beiträge gefunden."},
   "Blog categories": {"ja": "ブログのカテゴリー", "de": "Blog-Kategorien"},
   "No articles in this category yet.": {"ja": "このカテゴリーにはまだ記事がありません。", "de": "In dieser Kategorie gibt es noch keine Beiträge."},
   "Previous page": {"ja": "前のページ", "de": "Vorherige Seite"},
@@ -5393,5 +5404,40 @@
   "Sample and production timing depend on the agreed requirements. Contact us for confirmation rather than relying on a standard lead time.": {
     "ja": "サンプル・生産の日程は合意する要件によります。一律の納期ではなく、担当チームにご確認ください。",
     "de": "Muster- und Produktionstermine hängen von den vereinbarten Anforderungen ab. Lassen Sie sich Termine bestätigen, statt von einer Standardlieferzeit auszugehen."
-  }
+  },
+  "Checkout progress": {"ja": "購入手順", "de": "Bestellfortschritt"},
+  "Order info": {"ja": "注文情報", "de": "Bestellinformationen"},
+  "Address": {"ja": "住所", "de": "Adresse"},
+  "Payment": {"ja": "お支払い", "de": "Zahlung"},
+  "Complete": {"ja": "完了", "de": "Abgeschlossen"},
+  "Review your items before choosing delivery and payment.": {"ja": "配送・お支払い方法の選択前に商品をご確認ください。", "de": "Prüfen Sie Ihre Artikel vor der Auswahl von Versand und Zahlung."},
+  "Manage Cart": {"ja": "カートを管理", "de": "Warenkorb bearbeiten"},
+  "Shopping Cart": {"ja": "ショッピングカート", "de": "Warenkorb"},
+  "Items": {"ja": "種類", "de": "Artikel"},
+  "Pieces": {"ja": "点", "de": "Stück"},
+  "Product Name": {"ja": "商品名", "de": "Produktname"},
+  "Amount": {"ja": "金額", "de": "Betrag"},
+  "Add more items": {"ja": "商品を追加", "de": "Weitere Artikel hinzufügen"},
+  "Add Remarks to the Order": {"ja": "注文に備考を追加", "de": "Anmerkungen zur Bestellung hinzufügen"},
+  "Remove the Seine Shop logo from the package": {"ja": "パッケージからSeine Shopのロゴを除去する", "de": "Seine Shop Logo von der Verpackung entfernen"},
+  "Packaging requests are subject to confirmation.": {"ja": "梱包のご要望は確認後の対応となります。", "de": "Verpackungswünsche bedürfen einer Bestätigung."},
+  "Gross weight / Volume weight": {"ja": "総重量 / 容積重量", "de": "Brutto- / Volumengewicht"},
+  "Not provided": {"ja": "未提供", "de": "Nicht angegeben"},
+  "Choose your shipping method in the next step.": {"ja": "次のステップで配送方法を選択してください。", "de": "Wählen Sie im nächsten Schritt Ihre Versandart."},
+  "Proceed to Checkout": {"ja": "レジに進む", "de": "Weiter zur Kasse"},
+  "Saving…": {"ja": "保存中…", "de": "Wird gespeichert…"},
+  "Save order information": {"ja": "注文情報を保存", "de": "Bestellinformationen speichern"},
+  "Order information saved.": {"ja": "注文情報を保存しました。", "de": "Bestellinformationen gespeichert."},
+  "Please review a smaller cart before checkout.": {"ja": "商品数を減らしてから再度ご確認ください。", "de": "Bitte reduzieren Sie den Warenkorb vor dem Fortfahren."},
+  "We could not save your order information. Check the details and try again.": {"ja": "注文情報を保存できませんでした。内容を確認して再度お試しください。", "de": "Ihre Bestellinformationen konnten nicht gespeichert werden. Prüfen Sie die Angaben und versuchen Sie es erneut."},
+  "Save your changes to update the order summary.": {"ja": "変更を保存して注文概要を更新してください。", "de": "Speichern Sie Ihre Änderungen, um die Bestellübersicht zu aktualisieren."},
+  "Gross(kg)": {"ja": "総重量(kg)", "de": "Brutto(kg)"},
+  "Volume(kg)": {"ja": "容積重量(kg)", "de": "Volumen(kg)"},
+  "Item No. or Title": {"ja": "商品番号または商品名", "de": "Artikelnummer oder Titel"},
+  "Add Items Info": {"ja": "商品情報を追加", "de": "Artikelinformationen hinzufügen"},
+  "Enter one SKU and quantity per line, separated by a comma. Up to 20 items.": {"ja": "1行にSKUと数量をカンマで区切って入力してください。最大20件。", "de": "Geben Sie pro Zeile SKU und Menge, durch Komma getrennt, ein. Bis zu 20 Artikel."},
+  "Add items": {"ja": "商品を追加", "de": "Artikel hinzufügen"},
+  "Browse more items": {"ja": "ほかの商品を見る", "de": "Weitere Artikel ansehen"},
+  "We could not confirm these items. Check the SKU and quantity, then review your order before trying again.": {"ja": "商品を確認できませんでした。SKU・数量と注文内容を確認してから再度お試しください。", "de": "Diese Artikel konnten nicht bestätigt werden. Prüfen Sie SKU, Menge und Bestellung vor einem erneuten Versuch."},
+  "Estimated total": {"ja": "概算合計", "de": "Geschätzte Gesamtsumme"}
 }

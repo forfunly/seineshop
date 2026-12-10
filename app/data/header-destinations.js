@@ -3,7 +3,7 @@ export const supportLinks = [
   ['FAQs', '/help/faq'],
   ['Payment Methods', '/help/payment-methods'],
   ['Seine Shop API', '/help/api'],
-  ['Blog & News', '/blogs/journal'],
+  ['Blog & News', '/blog/'],
   ['Get Coupons', '/help/coupons'],
   ['Why Choose Us', '/help/why-choose-us'],
   ['AI Assistant Setup Guide', '/help/ai-assistant-setup-guide'],

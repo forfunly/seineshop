@@ -1,6 +1,5 @@
 import journalStyles from '~/styles/journal.css?url';
 export const links = () => [{rel: 'stylesheet', href: journalStyles}];
-import {loadBlogCategory} from '~/lib/blog-categories';
 import {journalBlogPath, redirectBlogPath, shopifyArticlePath, wholesaleArticleHandle} from '~/lib/shopify-blog';
 import {useLocale} from '~/lib/i18n';
 import {blogArticles, blogTags} from '~/lib/journal';
@@ -43,7 +42,7 @@ export async function loader(args) {
  * @param {Route.LoaderArgs}
  */
 async function loadCriticalData({context, request, params}) {
-  if (params.blogHandle === 'journal') return loadBlogCategory({context, request});
+  if (params.blogHandle === 'journal') return redirectBlogPath(request, journalBlogPath);
   const articles = blogArticles(params.blogHandle);
   if (articles.length) {
     return {

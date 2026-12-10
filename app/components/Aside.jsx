@@ -8,6 +8,7 @@ import {
   useCallback,
 } from 'react';
 import {useId} from 'react';
+import {useLocation} from 'react-router';
 
 /**
  * A side bar component with Overlay
@@ -106,6 +107,10 @@ const AsideContext = createContext(null);
 Aside.Provider = function AsideProvider({children}) {
   const [type, setType] = useState('closed');
   const close = useCallback(() => setType('closed'), []);
+  const location = useLocation();
+  // A completed navigation must reveal its destination, including order review.
+  // Cart mutations do not change the history entry, so their feedback stays open.
+  useEffect(() => { close(); }, [location.key, close]);
   return (
     <AsideContext.Provider
       value={{

@@ -1,3 +1,4 @@
+import {articlePath} from '~/lib/blog-paths';
 import {useLocale} from '~/lib/i18n';
 import {Link} from 'react-router';
 import {Image} from '@shopify/hydrogen';
@@ -11,7 +12,7 @@ export function LatestArticles({articles}) {
           <p className="eyebrow">{t('FROM THE SEINESHOP JOURNAL')}</p>
           <h2 id="latest-articles">{t('Latest stories & guides')}</h2>
         </div>
-        <Link to={localize('/blogs/journal')}>{t('View all articles \u2192')}</Link>
+        <Link to={localize('/blog/')}>{t('View all articles \u2192')}</Link>
       </div>
       <div
         className={`home-journal-grid${articles.length === 1 ? ' home-journal-single' : ''}`}
@@ -20,7 +21,7 @@ export function LatestArticles({articles}) {
           <article className="home-journal-card" key={article.handle}>
             <Link
               className="home-journal-image"
-              to={localize(`/blog/${article.handle}`)}
+              to={localize(articlePath(article.blog?.handle || 'journal', article.handle))}
               aria-label={t(`Read ${article.title}`)}
             >
               <Image
@@ -43,14 +44,14 @@ export function LatestArticles({articles}) {
                 {article.readTime && <span> · {t(article.readTime)}</span>}
               </p>
               <h3>
-                <Link to={localize(`/blog/${article.handle}`)}>
+                <Link to={localize(articlePath(article.blog?.handle || 'journal', article.handle))}>
                   {t(article.title)}
                 </Link>
               </h3>
               <p>{t(article.excerpt)}</p>
               <Link
                 className="home-journal-read"
-                to={localize(`/blog/${article.handle}`)}
+                to={localize(articlePath(article.blog?.handle || 'journal', article.handle))}
               >
                 {t('Read article \u2192')}
               </Link>

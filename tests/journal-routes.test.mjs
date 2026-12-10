@@ -11,8 +11,8 @@ test('every tag has matching articles and never collides with article URLs', () 
   }
   const paths = journalPaths();
   assert.equal(new Set(paths).size, paths.length);
-  assert.ok(paths.includes('/blogs/tag/iphone-18'));
-  assert.ok(paths.includes('/blog/iphone-18-pro-max-case-review'));
+  assert.ok(paths.includes('/blog/tag/iphone-18'));
+  assert.ok(paths.includes('/blog/product-trend/iphone-18-pro-max-case-review'));
   assert.ok(paths.every(isJournalPath));
   assert.equal(isJournalPath('/blogs/journal/nonexistent'), false);
   assert.deepEqual(blogTags('unknown'), []);

@@ -57,6 +57,10 @@ export default {
       }
 
       const privatePath = stripLocale(requestUrl.pathname).replace(/\.data$/, '');
+      if (privatePath === '/order-review') {
+        response.headers.set('Cache-Control', 'private, no-store');
+        response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+      }
       if (hydrogenContext.session.get('marketCountry') || privatePath === '/account' || privatePath.startsWith('/account/')) {
         response.headers.set('Cache-Control', 'private, no-store');
       }

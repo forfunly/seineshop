@@ -1,8 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {indexLoader, resourceLoader, urlset, localEntries} from '../app/lib/sitemaps.server.js';
+import {indexLoader, resourceLoader, urlset, localEntries, readSitemapProducts} from '../app/lib/sitemaps.server.js';
 const env = {PUBLIC_SITE_URL: 'https://www.seineshop.com', PUBLIC_INDEXABLE: 'true', PUBLIC_JOURNAL_INDEXABLE: 'true'};
 const storefront = {query: async (query, {variables} = {}) => {
+  if (query.includes('SeineSitemapProducts')) {
+    const start = Number(variables.after || 0), end = Math.min(start + 250, 501);
+    return {products:{nodes:Array.from({length:end-start},(_,i)=>{const n=variables.reverse?500-start-i:start+i;return {id:String(n+1),handle:n?`test-product-${n}`:'test-product',updatedAt:'2026-10-29T00:00:00Z'};}),pageInfo:{hasNextPage:end<501,endCursor:String(end)}}};
+  }
   if (query.includes('SeineArticleModificationDates')) return {sitemap:{pagesCount:{count:0},resources:{items:[]}}};
   if (query.includes('SeineSitemapCounts')) return {products:{pagesCount:{count:3}},collections:{pagesCount:{count:1}},pages:{pagesCount:{count:0}}};
   if (query.includes('SeineSitemapCollections')) return {collections:{nodes:[{handle:'full',updatedAt:'2026-10-29T00:00:00Z',products:{nodes:[{id:'1'}]}},{handle:'empty',products:{nodes:[]}}],pageInfo:{hasNextPage:false,endCursor:null}}};
@@ -30,7 +34,7 @@ test('pages fallback lists only real custom routes, collections omit empty ones'
 });
 test('blog paths match canonical article and global tag routes',()=>{
  assert.ok(localEntries('articles').every(e=>e.path.startsWith('/blog/')));
- assert.ok(localEntries('blog-tags').every(e=>e.path.startsWith('/blogs/tag/')));
+ assert.ok(localEntries('blog-tags').every(e=>e.path.startsWith('/blog/tag/')));
  assert.equal(localEntries('articles',0).length,0);
 });
 test('invalid language, page and type return 404',async()=>{
@@ -55,7 +59,7 @@ test('Japanese and German sitemaps prefix every resource URL', async () => {
   for (const language of ['en', 'ja', 'de']) {
    const a=args('products-1'); a.params.language=language;
    const xml=await (await resourceLoader(a)).text();
-   const links=[...xml.matchAll(/<xhtml:link[^>]+\/>/g)].map(m=>m[0]);
+   const links=[...xml.slice(0,xml.indexOf('</url>')).matchAll(/<xhtml:link[^>]+\/>/g)].map(m=>m[0]);
    assert.equal(links.length,4);
    assert.ok(xml.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"'));
    assert.ok(links.some(link=>link.includes('hreflang="ja"') && link.includes('/jp/products/')));
@@ -64,8 +68,8 @@ test('Japanese and German sitemaps prefix every resource URL', async () => {
  });
  test('images come from Shopify resources and escape query parameters', async () => {
   const a=args('products-1');
-  a.context={...a.context,storefront:{query:async(query, options)=>query.includes('SeineSitemapResources')
-   ? {sitemap:{resources:{items:[{handle:'photo',image:{filepath:'https://cdn.shopify.com/image.jpg?v=1&width=900'}}]}}}
+  a.context={...a.context,storefront:{query:async(query, options)=>query.includes('SeineSitemapProducts')
+   ? {products:{nodes:[{id:'photo',handle:'photo',featuredImage:{url:'https://cdn.shopify.com/image.jpg?v=1&width=900'}}],pageInfo:{hasNextPage:false}}}
    : storefront.query(query, options)}};
   const xml=await (await resourceLoader(a)).text();
   assert.ok(xml.includes('<image:loc>https://cdn.shopify.com/image.jpg?v=1&amp;width=900</image:loc>'));
@@ -143,9 +147,9 @@ test('registered empty Apple navigation pages stay outside every collection site
 });
 
 test('Shopify articles use canonical blog paths in localized article and collection sitemaps', async () => {
- const post = '/blogs/journal/how-to-buy-wholesale-phone-cases';
+ const post = '/blog/business-thrive/how-to-buy-wholesale-phone-cases';
  for (const [language, prefix] of [['en', ''], ['ja', '/jp'], ['de', '/de']]) {
-  for (const [resource, path] of [['articles-1', post], ['blog-collections-1', '/blogs/journal']]) {
+  for (const [resource, path] of [['articles-1', post], ['blog-collections-1', '/blog/']]) {
    const a = args(resource);
    a.params.language = language;
    const xml = await (await resourceLoader(a)).text();
@@ -193,7 +197,7 @@ test('lastmod accepts only real W3C calendar dates and zoned times without inven
 
 test('real remote resource and local editorial modification dates survive all language mappings', async () => {
  for (const [language,prefix] of [['en',''],['ja','/jp'],['de','/de']]) {
-  for (const [resource,path,date] of [['products-1','/products/test-product','2026-10-29T00:00:00Z'],['collections-1','/collections/full','2026-10-29T00:00:00Z'],['pages-1','/pages/about','2026-11-15T12:30:00+02:00'],['articles-1','/blog/iphone-18-pro-max-case-review','2026-11-01T08:00:00Z']]) {
+  for (const [resource,path,date] of [['products-1','/products/test-product','2026-10-29T00:00:00Z'],['collections-1','/collections/full','2026-10-29T00:00:00Z'],['pages-1','/pages/about','2026-11-15T12:30:00+02:00'],['articles-1','/blog/product-trend/iphone-18-pro-max-case-review','2026-11-01T08:00:00Z']]) {
    const a=args(resource);a.params.language=language;
    a.context.storefront={query:(query,options)=>query.includes('SeineSitemapResources')&&options.variables.type==='PAGE'
     ? {sitemap:{resources:{items:[{handle:'about',updatedAt:date}]}}}:storefront.query(query,options)};
@@ -239,8 +243,8 @@ test('local editorial articles without updatedAt omit lastmod rather than fallin
   bundle: true, write: false, platform: 'node', format: 'esm',
   plugins: [{name: 'editorial-date-fixture', setup(builder) {
    builder.onLoad({filter: /\/data\/journal\.json$/}, () => ({loader: 'json', contents: JSON.stringify([
-    {handle:'publication-only',publishedAt:'2026-01-01T00:00:00Z'},
-    {handle:'modified',publishedAt:'2026-01-01T00:00:00Z',updatedAt:'2026-02-01T00:00:00Z'},
+    {handle:'publication-only',blog:{handle:'journal'},publishedAt:'2026-01-01T00:00:00Z'},
+    {handle:'modified',blog:{handle:'journal'},publishedAt:'2026-01-01T00:00:00Z',updatedAt:'2026-02-01T00:00:00Z'},
    ])}));
   }}],
  });
@@ -299,5 +303,104 @@ test('new information entries have unique canonical dated URLs, inquiry utilitie
    assert.equal((matching[0].match(/<xhtml:link/g)||[]).length,4);
   }
   for(const handle of ['sourcing','feedback']) assert.ok(!xml.includes(`/help/${handle}`));
+ }
+});
+
+
+test('private order review never enters sitemap index or localized public pages', async () => {
+ assert.ok(!(await (await indexLoader(args())).text()).includes('order-review'));
+ for(const language of ['en','ja','de']) {const a=args('pages-1');a.params.language=language;assert.ok(!(await (await resourceLoader(a)).text()).includes('order-review'));}
+});
+
+const productConnection = (nodes, hasNextPage = false, endCursor = null) =>
+ ({products:{nodes,pageInfo:{hasNextPage,endCursor}}});
+const publicProduct = (id, extra = {}) => ({id,handle:`product-${id}`,updatedAt:'2026-11-01T12:02:00Z',...extra});
+
+test('public Product catalog overrides inflated native shard counts and generated feed timestamps', async () => {
+ const a=args('products-1');
+ a.context.storefront={query:(query,options)=>query.includes('SeineSitemapProducts')
+  ? productConnection([publicProduct('one')])
+  : query.includes('SeineSitemapCounts') ? {products:{pagesCount:{count:45}},pages:{pagesCount:{count:0}}}
+  : query.includes('SeineSitemapResources')&&options.variables.type==='PRODUCT'
+   ? {sitemap:{resources:{items:[{handle:'product-one',updatedAt:'2026-12-04T12:00:00Z'}]}}}
+   : storefront.query(query,options)};
+ const index=await (await indexLoader(a)).text();
+ assert.ok(index.includes('/sitemap.en.products-1.xml'));
+ assert.ok(!index.includes('/sitemap.en.products-2.xml'));
+ const xml=await (await resourceLoader(a)).text();
+ assert.match(xml, /<lastmod>2026-11-01T12:02:00Z<\/lastmod>/);
+ assert.ok(!xml.includes('2026-12-04T12:00:00Z'));
+ a.params.resource='products-40';
+ await assert.rejects(resourceLoader(a),e=>e.status===404);
+});
+
+test('every public product appears once across real 250-item shard boundaries in each language', async () => {
+ for(const language of ['en','ja','de']) {
+  const all=[];
+  for(let page=1;page<=3;page++) {
+   const a=args(`products-${page}`);a.params.language=language;
+   const xml=await (await resourceLoader(a)).text();
+   const locs=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+   assert.equal(locs.length,page===3?1:250);
+   all.push(...locs);
+  }
+  assert.equal(all.length,501);assert.equal(new Set(all).size,501);
+ }
+});
+
+test('sold-out public products remain eligible and an empty catalog has no product shards', async () => {
+ const a=args('products-1');
+ a.context.storefront={query:(query,options)=>query.includes('SeineSitemapProducts')
+  ? productConnection([publicProduct('sold-out',{availableForSale:false})]) : storefront.query(query,options)};
+ assert.match(await (await resourceLoader(a)).text(), /products\/product-sold-out/);
+ a.context.storefront={query:(query,options)=>query.includes('SeineSitemapProducts')
+  ? productConnection([]) : storefront.query(query,options)};
+ assert.doesNotMatch(await (await indexLoader(a)).text(),/\.products-/);
+ await assert.rejects(resourceLoader(a),e=>e.status===404);
+});
+
+test('partial responses, repeated identities and stalled cursors never produce a successful partial product map', async () => {
+ const invalid = [
+  () => ({errors:[{message:'upstream unavailable'}]}),
+  () => ({products:{nodes:[]}}),
+  () => productConnection([],true,'next'),
+  () => productConnection([publicProduct('a'),publicProduct('a')]),
+  () => productConnection([publicProduct('a'),publicProduct('b',{handle:'product-a'})]),
+  () => productConnection([publicProduct('a',{handle:'invalid?query'})]),
+  (_q,{variables}) => productConnection([publicProduct(`${variables.reverse?'back':'front'}-${variables.after?'b':'a'}`)],true,'loop'),
+ ];
+ for(const query of invalid) await assert.rejects(readSitemapProducts({query}),/sitemap|Sitemap/);
+});
+
+test('a complete manifest is shared inside a request, store-scoped and failures are retried', async () => {
+ const a=args('products-1');let reads=0,runs=0;const keys=[];
+ const sf={...storefront,getShopifyDomain:()=> 'public-shop.example',CacheCustom:(value)=>value,
+  query:(query,options)=>query.includes('SeineSitemapProducts')
+   ? (reads++,productConnection([publicProduct('cached')])) : storefront.query(query,options)};
+ a.context.storefront=sf;
+ a.context.catalogCache={run:async(options,fn)=>{runs++;keys.push(options.cacheKey);assert.equal(options.cacheStrategy.staleWhileRevalidate,0);const value=await fn();assert.ok(options.shouldCacheResult(value));return value;}};
+ await indexLoader(a);await resourceLoader(a);
+ assert.equal(reads,2);assert.equal(runs,1);assert.ok(keys[0].includes('public-shop.example'));
+ let attempts=0;
+ a.context.storefront={...sf,query:(query,options)=>query.includes('SeineSitemapProducts')
+  ? (++attempts<=2?{errors:[{message:'temporary'}]}:productConnection([publicProduct('recovered')])) : storefront.query(query,options)};
+ await assert.rejects(indexLoader(a));
+ assert.match(await (await resourceLoader(a)).text(),/product-recovered/);
+ assert.equal(attempts,4);
+});
+
+test('complete catalog homepage enters each page sitemap only with public products', async () => {
+ for (const [language, prefix] of [['en', ''], ['ja', '/jp'], ['de', '/de']]) {
+  const a = args('pages-1');
+  a.params.language = language;
+  const xml = await (await resourceLoader(a)).text();
+  assert.equal(xml.split(`<loc>${env.PUBLIC_SITE_URL}${prefix}/collections/all</loc>`).length - 1, 1);
+  assert.match(xml, /\/collections\/all<\/loc>\s*<lastmod>2026-12-09<\/lastmod>/);
+  assert.ok(!xml.includes('cursor='));
+  a.context = {...a.context, storefront: {query: (query, options) => query.includes('SeineSitemapProducts')
+   ? {products: {nodes: [], pageInfo: {hasNextPage: false}}}
+   : storefront.query(query, options)}};
+  const empty = await (await resourceLoader(a)).text();
+  assert.ok(!empty.includes('/collections/all</loc>'));
  }
 });

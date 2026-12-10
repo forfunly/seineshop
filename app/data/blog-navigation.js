@@ -39,7 +39,7 @@ export const blogNavigation = [
 
 // Only reviewed article identities are assigned; unknown articles remain in Latest.
 export const blogArticleAssignments = [
-  {blog: 'journal', article: 'iphone-18-pro-max-case-review', category: 'model-compatibility-comparison', subcategory: 'apple-models'},
+  {blog: 'journal', article: 'iphone-18-pro-max-case-review', category: 'product-trend', subcategory: 'top-picks-recommendations'},
   {blog: 'news', article: 'how-to-buy-wholesale-phone-cases', category: 'business-thrive', subcategory: 'how-to-series'},
   {blog: 'journal', article: 'how-to-buy-wholesale-phone-cases', category: 'business-thrive', subcategory: 'how-to-series'},
 ];

@@ -87,8 +87,11 @@ export type CartLineFragment = Pick<
   };
   merchandise: Pick<
     StorefrontAPI.ProductVariant,
-    'id' | 'availableForSale' | 'requiresShipping' | 'title'
+    'id' | 'sku' | 'availableForSale' | 'requiresShipping' | 'title'
   > & {
+    technicalSpecifications?: StorefrontAPI.Maybe<
+      Pick<StorefrontAPI.Metafield, 'value'>
+    >;
     quantityRule: Pick<
       StorefrontAPI.QuantityRule,
       'minimum' | 'maximum' | 'increment'
@@ -100,7 +103,14 @@ export type CartLineFragment = Pick<
     image?: StorefrontAPI.Maybe<
       Pick<StorefrontAPI.Image, 'id' | 'url' | 'altText' | 'width' | 'height'>
     >;
-    product: Pick<StorefrontAPI.Product, 'handle' | 'title' | 'id' | 'vendor'>;
+    product: Pick<
+      StorefrontAPI.Product,
+      'handle' | 'title' | 'id' | 'vendor'
+    > & {
+      technicalSpecifications?: StorefrontAPI.Maybe<
+        Pick<StorefrontAPI.Metafield, 'value'>
+      >;
+    };
     selectedOptions: Array<
       Pick<StorefrontAPI.SelectedOption, 'name' | 'value'>
     >;
@@ -124,8 +134,11 @@ export type CartLineComponentFragment = Pick<
   };
   merchandise: Pick<
     StorefrontAPI.ProductVariant,
-    'id' | 'availableForSale' | 'requiresShipping' | 'title'
+    'id' | 'sku' | 'availableForSale' | 'requiresShipping' | 'title'
   > & {
+    technicalSpecifications?: StorefrontAPI.Maybe<
+      Pick<StorefrontAPI.Metafield, 'value'>
+    >;
     quantityRule: Pick<
       StorefrontAPI.QuantityRule,
       'minimum' | 'maximum' | 'increment'
@@ -137,7 +150,14 @@ export type CartLineComponentFragment = Pick<
     image?: StorefrontAPI.Maybe<
       Pick<StorefrontAPI.Image, 'id' | 'url' | 'altText' | 'width' | 'height'>
     >;
-    product: Pick<StorefrontAPI.Product, 'handle' | 'title' | 'id' | 'vendor'>;
+    product: Pick<
+      StorefrontAPI.Product,
+      'handle' | 'title' | 'id' | 'vendor'
+    > & {
+      technicalSpecifications?: StorefrontAPI.Maybe<
+        Pick<StorefrontAPI.Metafield, 'value'>
+      >;
+    };
     selectedOptions: Array<
       Pick<StorefrontAPI.SelectedOption, 'name' | 'value'>
     >;
@@ -157,8 +177,11 @@ export type CartLineComponentFragment = Pick<
       };
       merchandise: Pick<
         StorefrontAPI.ProductVariant,
-        'id' | 'availableForSale' | 'requiresShipping' | 'title'
+        'id' | 'sku' | 'availableForSale' | 'requiresShipping' | 'title'
       > & {
+        technicalSpecifications?: StorefrontAPI.Maybe<
+          Pick<StorefrontAPI.Metafield, 'value'>
+        >;
         quantityRule: Pick<
           StorefrontAPI.QuantityRule,
           'minimum' | 'maximum' | 'increment'
@@ -176,7 +199,11 @@ export type CartLineComponentFragment = Pick<
         product: Pick<
           StorefrontAPI.Product,
           'handle' | 'title' | 'id' | 'vendor'
-        >;
+        > & {
+          technicalSpecifications?: StorefrontAPI.Maybe<
+            Pick<StorefrontAPI.Metafield, 'value'>
+          >;
+        };
         selectedOptions: Array<
           Pick<StorefrontAPI.SelectedOption, 'name' | 'value'>
         >;
@@ -225,8 +252,11 @@ export type CartApiQueryFragment = Pick<
           };
           merchandise: Pick<
             StorefrontAPI.ProductVariant,
-            'id' | 'availableForSale' | 'requiresShipping' | 'title'
+            'id' | 'sku' | 'availableForSale' | 'requiresShipping' | 'title'
           > & {
+            technicalSpecifications?: StorefrontAPI.Maybe<
+              Pick<StorefrontAPI.Metafield, 'value'>
+            >;
             quantityRule: Pick<
               StorefrontAPI.QuantityRule,
               'minimum' | 'maximum' | 'increment'
@@ -244,7 +274,11 @@ export type CartApiQueryFragment = Pick<
             product: Pick<
               StorefrontAPI.Product,
               'handle' | 'title' | 'id' | 'vendor'
-            >;
+            > & {
+              technicalSpecifications?: StorefrontAPI.Maybe<
+                Pick<StorefrontAPI.Metafield, 'value'>
+              >;
+            };
             selectedOptions: Array<
               Pick<StorefrontAPI.SelectedOption, 'name' | 'value'>
             >;
@@ -267,8 +301,11 @@ export type CartApiQueryFragment = Pick<
           };
           merchandise: Pick<
             StorefrontAPI.ProductVariant,
-            'id' | 'availableForSale' | 'requiresShipping' | 'title'
+            'id' | 'sku' | 'availableForSale' | 'requiresShipping' | 'title'
           > & {
+            technicalSpecifications?: StorefrontAPI.Maybe<
+              Pick<StorefrontAPI.Metafield, 'value'>
+            >;
             quantityRule: Pick<
               StorefrontAPI.QuantityRule,
               'minimum' | 'maximum' | 'increment'
@@ -286,7 +323,11 @@ export type CartApiQueryFragment = Pick<
             product: Pick<
               StorefrontAPI.Product,
               'handle' | 'title' | 'id' | 'vendor'
-            >;
+            > & {
+              technicalSpecifications?: StorefrontAPI.Maybe<
+                Pick<StorefrontAPI.Metafield, 'value'>
+              >;
+            };
             selectedOptions: Array<
               Pick<StorefrontAPI.SelectedOption, 'name' | 'value'>
             >;
@@ -309,8 +350,11 @@ export type CartApiQueryFragment = Pick<
               };
               merchandise: Pick<
                 StorefrontAPI.ProductVariant,
-                'id' | 'availableForSale' | 'requiresShipping' | 'title'
+                'id' | 'sku' | 'availableForSale' | 'requiresShipping' | 'title'
               > & {
+                technicalSpecifications?: StorefrontAPI.Maybe<
+                  Pick<StorefrontAPI.Metafield, 'value'>
+                >;
                 quantityRule: Pick<
                   StorefrontAPI.QuantityRule,
                   'minimum' | 'maximum' | 'increment'
@@ -328,7 +372,11 @@ export type CartApiQueryFragment = Pick<
                 product: Pick<
                   StorefrontAPI.Product,
                   'handle' | 'title' | 'id' | 'vendor'
-                >;
+                > & {
+                  technicalSpecifications?: StorefrontAPI.Maybe<
+                    Pick<StorefrontAPI.Metafield, 'value'>
+                  >;
+                };
                 selectedOptions: Array<
                   Pick<StorefrontAPI.SelectedOption, 'name' | 'value'>
                 >;
@@ -589,6 +637,31 @@ export type MarketLocalizationQuery = {
   };
 };
 
+export type OrderReviewSkuQueryVariables = StorefrontAPI.Exact<{
+  query: StorefrontAPI.Scalars['String']['input'];
+}>;
+
+export type OrderReviewSkuQuery = {
+  predictiveSearch?: StorefrontAPI.Maybe<{
+    products: Array<{
+      variants: {
+        pageInfo: Pick<StorefrontAPI.PageInfo, 'hasNextPage'>;
+        nodes: Array<
+          Pick<
+            StorefrontAPI.ProductVariant,
+            'id' | 'sku' | 'availableForSale'
+          > & {
+            quantityRule: Pick<
+              StorefrontAPI.QuantityRule,
+              'minimum' | 'maximum' | 'increment'
+            >;
+          }
+        >;
+      };
+    }>;
+  }>;
+};
+
 export type BulkPurchaseVariantsQueryVariables = StorefrontAPI.Exact<{
   handle: StorefrontAPI.Scalars['String']['input'];
   after?: StorefrontAPI.InputMaybe<StorefrontAPI.Scalars['String']['input']>;
@@ -734,13 +807,23 @@ export type SeineSitemapCountsQueryVariables = StorefrontAPI.Exact<{
 }>;
 
 export type SeineSitemapCountsQuery = {
-  products: {
-    pagesCount?: StorefrontAPI.Maybe<Pick<StorefrontAPI.Count, 'count'>>;
-  };
-  collections: {
-    pagesCount?: StorefrontAPI.Maybe<Pick<StorefrontAPI.Count, 'count'>>;
-  };
   pages: {pagesCount?: StorefrontAPI.Maybe<Pick<StorefrontAPI.Count, 'count'>>};
+};
+
+export type SeineSitemapProductsQueryVariables = StorefrontAPI.Exact<{
+  after?: StorefrontAPI.InputMaybe<StorefrontAPI.Scalars['String']['input']>;
+  reverse: StorefrontAPI.Scalars['Boolean']['input'];
+}>;
+
+export type SeineSitemapProductsQuery = {
+  products: {
+    nodes: Array<
+      Pick<StorefrontAPI.Product, 'id' | 'handle' | 'updatedAt'> & {
+        featuredImage?: StorefrontAPI.Maybe<Pick<StorefrontAPI.Image, 'url'>>;
+      }
+    >;
+    pageInfo: Pick<StorefrontAPI.PageInfo, 'hasNextPage' | 'endCursor'>;
+  };
 };
 
 export type SeineSitemapResourcesQueryVariables = StorefrontAPI.Exact<{
@@ -2242,6 +2325,10 @@ interface GeneratedQueryTypes {
     return: MarketLocalizationQuery;
     variables: MarketLocalizationQueryVariables;
   };
+  '#graphql\n  query OrderReviewSku($query: String!) {\n    predictiveSearch(query: $query, types: [PRODUCT], searchableFields: [VARIANTS_SKU], limit: 10) {\n      products { variants(first: 100) { pageInfo { hasNextPage } nodes { id sku availableForSale quantityRule { minimum maximum increment } } } }\n    }\n  }\n': {
+    return: OrderReviewSkuQuery;
+    variables: OrderReviewSkuQueryVariables;
+  };
   '#graphql\n  query BulkPurchaseVariants($handle: String!, $after: String, $country: CountryCode, $language: LanguageCode)\n    @inContext(country: $country, language: $language) {\n    product(handle: $handle) {\n      id title handle\n      variants(first: 50, after: $after) {\n        nodes {\n          id title sku availableForSale\n          selectedOptions { name value }\n          quantityRule { minimum maximum increment }\n          image { url altText width height }\n          price { amount currencyCode }\n        }\n        pageInfo { hasNextPage endCursor }\n      }\n    }\n  }\n': {
     return: BulkPurchaseVariantsQuery;
     variables: BulkPurchaseVariantsQueryVariables;
@@ -2258,9 +2345,13 @@ interface GeneratedQueryTypes {
     return: ShopifyBlogArticlePathsQuery;
     variables: ShopifyBlogArticlePathsQueryVariables;
   };
-  '#graphql\n  query SeineSitemapCounts {\n    products: sitemap(type: PRODUCT) { pagesCount { count } }\n    collections: sitemap(type: COLLECTION) { pagesCount { count } }\n    pages: sitemap(type: PAGE) { pagesCount { count } }\n  }\n': {
+  '#graphql\n  query SeineSitemapCounts {\n    pages: sitemap(type: PAGE) { pagesCount { count } }\n  }\n': {
     return: SeineSitemapCountsQuery;
     variables: SeineSitemapCountsQueryVariables;
+  };
+  '#graphql\n  query SeineSitemapProducts($after: String, $reverse: Boolean!) {\n    products(first: 250, after: $after, sortKey: ID, reverse: $reverse) {\n      nodes { id handle updatedAt featuredImage { url } }\n      pageInfo { hasNextPage endCursor }\n    }\n  }\n': {
+    return: SeineSitemapProductsQuery;
+    variables: SeineSitemapProductsQueryVariables;
   };
   '#graphql\n  query SeineSitemapResources($type: SitemapType!, $page: Int!) {\n    sitemap(type: $type) { resources(page: $page) { items { handle updatedAt ... on SitemapResource { image { filepath } } } } }\n  }\n': {
     return: SeineSitemapResourcesQuery;

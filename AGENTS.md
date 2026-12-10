@@ -49,6 +49,7 @@
 | 店铺连接、App/凭据、部署发布或线上源码 | [项目状态与授权](docs/project-state.md)，并核对实际状态 |
 | 商品评价/邀评、B2B 批发询价/MOQ/草稿订单、物流查询/跟踪，或安装与接入相关应用 | [第三方业务工具](docs/rules/business-tools.md)、[项目状态](docs/project-state.md)；实施前读取对应官方接入文档 |
 | 修改前台功能 | [README](README.md)、[RELEASE-NOTES](RELEASE-NOTES.md)及工程规范中的项目记忆约定 |
+| 任何物流、运费、配送范围、重量计费或结账配送故障 | 先读 [物流报价入口](docs/logistics/README.md) 及其中当前报价全文，再读 [业务工具](docs/rules/business-tools.md)；报价原件不等于 Shopify 已生效配置 |
 
 ## 实施底线
 

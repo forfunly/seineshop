@@ -23,6 +23,7 @@ export function Footer() {
         <nav aria-label={t('Footer shop')}>
           <h2>{t('Shop & discover')}</h2>
           <Link to={localize('/collections')}>{t('All collections')}</Link>
+          <Link to={localize('/collections/all')}>{t('All products')}</Link>
           <Link to={localize('/collections/iphone-18-pro-max')}>
             {t('iPhone 18 Pro Max')}
           </Link>
@@ -31,7 +32,7 @@ export function Footer() {
           <Link to={localize('/image-search')}>{t('Search by Image')}</Link>
           <Link to={localize('/wishlist')}>{t('Wishlist')}</Link>
           <Link to={localize('/downloads')}>{t('Images Download List')}</Link>
-          <Link to={localize('/blogs/journal')}>{t('Journal & guides')}</Link>
+          <Link to={localize('/blog/')}>{t('Journal & guides')}</Link>
         </nav>
         <nav aria-label={t('Footer support')}>
           <h2>{t('Customer support')}</h2>

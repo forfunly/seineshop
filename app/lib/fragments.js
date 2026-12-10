@@ -25,6 +25,8 @@ export const CART_QUERY_FRAGMENT = `#graphql
     merchandise {
       ... on ProductVariant {
         id
+        sku
+        technicalSpecifications: metafield(namespace: "custom", key: "technical_specifications") { value }
         availableForSale
         quantityRule {
           minimum
@@ -52,6 +54,7 @@ export const CART_QUERY_FRAGMENT = `#graphql
           title
           id
           vendor
+          technicalSpecifications: metafield(namespace: "custom", key: "technical_specifications") { value }
         }
         selectedOptions {
           name
@@ -86,6 +89,8 @@ export const CART_QUERY_FRAGMENT = `#graphql
     merchandise {
       ... on ProductVariant {
         id
+        sku
+        technicalSpecifications: metafield(namespace: "custom", key: "technical_specifications") { value }
         availableForSale
         quantityRule {
           minimum
@@ -112,6 +117,7 @@ export const CART_QUERY_FRAGMENT = `#graphql
           title
           id
           vendor
+          technicalSpecifications: metafield(namespace: "custom", key: "technical_specifications") { value }
         }
         selectedOptions {
           name

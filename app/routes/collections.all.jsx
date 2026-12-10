@@ -38,7 +38,8 @@ export async function loader(args) {
 async function loadCriticalData({context, request}) {
   const {storefront} = context;
   const paginationVariables = getPaginationVariables(request, {
-    pageBy: 8,
+    // Keep the complete public catalog reachable without thousands of tiny pages.
+    pageBy: 80,
   });
   const [{products}] = await Promise.all([
     storefront.query(CATALOG_QUERY, {

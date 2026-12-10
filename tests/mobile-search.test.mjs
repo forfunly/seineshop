@@ -130,6 +130,7 @@ test('actual localized sitemap index and generated page XML exclude utility inpu
   const env = {PUBLIC_SITE_URL: 'https://www.seineshop.com', PUBLIC_INDEXABLE: 'true'};
   const storefront = {query: async (query) => {
     if (query.includes('SeineSitemapCounts')) return {products: {pagesCount: {count: 0}}, collections: {pagesCount: {count: 0}}, pages: {pagesCount: {count: 1}}};
+    if (query.includes('SeineSitemapProducts')) return {products: {nodes: [], pageInfo: {hasNextPage: false}}};
     if (query.includes('SeineSitemapCollections')) return {collections: {nodes: [], pageInfo: {hasNextPage: false}}};
     if (query.includes('SeineSitemapResources')) return {sitemap: {resources: {items: [{handle: 'published-page'}]}}};
     throw Error('unexpected sitemap query');

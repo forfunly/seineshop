@@ -325,7 +325,7 @@ function AboutUs() {
       <article><h3>{t('Wholesale')}</h3><p>{t('Choose products and variants, then send the quantities and delivery destination for an inquiry.')}</p><Link to={localize('/wholesale')}>{t('Wholesale')} →</Link></article>
       <article><h3>{t('Packaging & Labelling')}</h3><p>{t('Discuss branded packaging samples, production or customer-specified label printing and application.')}</p><Link to={localize('/labeling-and-packaging-service')}>{t('Packaging & Labelling')} →</Link></article>
     </div></section>
-    <section aria-labelledby="about-support"><h2 id="about-support">{t('Customer support')}</h2><p>{t('Read our published policies or contact us with a product or order question. Do not send passwords, payment card details or verification codes.')}</p><div className="help-entry-actions"><Link to={localize('/help/contact')}>{t('Contact Us')}</Link><Link to={localize('/policies')}>{t('Store policies')}</Link><Link to={localize('/blogs/journal')}>{t('Blog & News')}</Link></div></section>
+    <section aria-labelledby="about-support"><h2 id="about-support">{t('Customer support')}</h2><p>{t('Read our published policies or contact us with a product or order question. Do not send passwords, payment card details or verification codes.')}</p><div className="help-entry-actions"><Link to={localize('/help/contact')}>{t('Contact Us')}</Link><Link to={localize('/policies')}>{t('Store policies')}</Link><Link to={localize('/blog/')}>{t('Blog & News')}</Link></div></section>
   </div>;
 }
 

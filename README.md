@@ -19,16 +19,26 @@ Open http://localhost:3000. Keep indexing disabled locally. Real environment fil
 
 ## Shared project rules
 
+物流任务先读 [内部物流报价入口](docs/logistics/README.md) 与当前报价全文。原 Excel 原样保留，全文由 `python3 scripts/extract-logistics-quote.py <source.xlsx> <new-output.md>` 生成（Python 需已有 `openpyxl`；输出拒绝覆盖）。输入只读，输出含单元格坐标／公式缓存／SHA-256，不读取凭据；不导入公开构建。报价更新、币种及后台运费核查规则以该入口为准。
+
 Clone this repository into a local directory of your choice. Paths in the project rules are relative to the repository root and do not depend on an operating system, username or external memory file.
 
 Start with [AGENTS.md](AGENTS.md), then read the task-specific files it lists in [docs/rules/](docs/rules/). Read the latest summary in [docs/project-state.md](docs/project-state.md) when taking over work or handling platform connections; historical records are not current authorization. Linked documents must be explicitly read as directed; a link does not automatically load their contents. Keep credentials in authorized, Git-ignored local configuration.
 
 ## Merchandising and service navigation
 
+- The complete catalog at `/collections/all` and its Japanese/German routes exposes 80 product cards per server-rendered page, retains native cursor pagination and lazy images, and has a localized footer entry. The canonical catalog homepage enters the existing pages sitemap only with public products; empty catalogs stay noindex. Regression: `node --test tests/catalog-crawl.test.mjs tests/sitemaps.test.mjs`. This local crawl-discovery improvement does not establish Google indexation; evidence stays in `docs/qa/2026-11-12-recent-sitemap.md`.
+
+- Shared side panels close when navigation completes, including cart drawer → Order info. Cart mutations keep their success drawer open; returning from hosted checkout leaves the review controls usable. Regression: `node --test tests/cart-navigation.test.mjs tests/order-review.test.mjs tests/checkout.test.mjs` plus mobile drawer-to-review navigation.
+
 - Footer and support navigation expose `/help/about-us`, `/help/intellectual-property`, `/help/sourcing` and `/help/feedback` in English, Japanese and German. Information pages have structured sections; sourcing is an individually confirmed inquiry, not a blanket supply promise. Feedback reuses the existing protected contact form with Feedback selected; it is not a rating system. Only the two substantive information pages enter sitemaps with the verified content date `2026-12-03`; sourcing/feedback stay noindex. Existing FAQ, Why Choose Us, wishlist, image search and download pages also have direct footer entries. Regression: `node --test tests/footer-direct-links.test.mjs tests/sitemaps.test.mjs`.
 
 - Packaging & Labelling uses `/labeling-and-packaging-service` and its Japanese/German counterparts: confirmed branded packaging samples/production and customer-label printing/application, organized into disclosure sections, labelling guidance, two four-step workflows, an inquiry dialog and FAQs. Footer and wholesale links expose the page. The existing protected contact form is reused; artwork attachments go by email, not a fake upload. Regression: `node --test tests/packaging-service.test.mjs tests/contact.test.mjs tests/sitemaps.test.mjs`.
 - Sitemap `lastmod` uses valid W3C dates from real resource modifications or explicitly verified static content edits. Shopify article dates are matched from the native ARTICLE sitemap only when both article-path and native-resource handles are unambiguous; publication dates are not a fallback. Unknown dates remain omitted, with no request/build timestamp substitution.
+
+- Product sitemaps use the complete public `products` connection and `Product.updatedAt`, not native PRODUCT sitemap page counts or feed-generation timestamps. The reader walks both ends with opaque cursors and verifies the overlap; a complete store-scoped manifest is cached for 300 seconds, and XML has the same freshness limit. Each nonempty shard contains at most 250 products. Errors, duplicate identities and stalled/changed pagination fail instead of emitting a partial successful map; sold-out public products stay eligible. Existing root filenames and English/Japanese/German URL prefixes remain supported. Regression: `node --test tests/sitemaps.test.mjs tests/sitemap-audit.test.mjs`.
+
+- Run `python3 scripts/audit-sitemaps.py` to reconcile the deployed index and every shard against a fully paginated, tokenless public Storefront `2026-04` product read. No credentials or `.env` are needed. A new timestamped JSON report goes under existing private `.cache/tooling/`; `--output <new-file>` selects another new report path. It reports per-language omissions, obsolete URLs, duplicate URLs, empty shards and modification-date differences. Exit 0 requires complete evidence and no differences; exit 1 preserves the report and distinguishes incomplete reads (`complete: false`) from verified discrepancies. The scope is public Storefront visibility, not Admin inventory or Google indexing. Reports are never overwritten or automatically deleted.
 
 - `/help/faq` uses eight topics and stable `question` query deep links. Tax/customs, privacy and individual return questions summarize the published store policies rather than competitor promises. Desktop policy links open a safe new tab; mobile questions open a full-screen answer with a localized list return. FAQ query states remain noindex and are excluded from the sitemap; the base FAQ URL is unchanged. Regressions: `node --test tests/faq-navigation.test.mjs tests/footer-direct-links.test.mjs tests/site-seo-render.test.mjs tests/sitemaps.test.mjs`.
 
@@ -112,7 +122,31 @@ The product photo and business inquiry dialogs share `app/lib/use-modal-dialog.j
 - The product option area and shared collection cards include **Bulk Buy** for selecting several variants in one cart action. Cards show it only for multiple distinct variants with at least one purchasable option; desktop loads on intent, touchscreens load only visible cards. `app/lib/product-variants.server.js` reads public, localized variant data in pages of 50 without Sectionly credentials; `app/lib/bulk-buy.js` validates actual option minimum/increment/maximum quantities and at most 250 distinct lines and strips client pricing before Shopify. The modal is portaled to the document body to avoid nested collection filter forms; its focus listeners attach after hydration. Stock warnings or an uncertain response direct the buyer to review the cart before retrying. Run `node --test tests/bulk-buy.test.mjs tests/checkout.test.mjs` for purchase validation checks.
 - **Estimate shipping** below the wholesale purchase buttons estimates the current SKU/quantity using Shopify's configured fixed delivery rates. `app/lib/shipping-quote.server.js` creates a separate estimate cart, validates the returned quantity, and returns only delivery names/descriptions/costs. It never changes the shopper's saved cart or creates an order. `/api/shipping-quote` and localized equivalents use private/no-store/noindex responses and CSRF protection; addresses stay in POST bodies and component memory. The form lists supported Shopify markets and region selectors from `app/lib/shipping-regions.js`. No new credentials are required. Run `node --test tests/shipping-quote.test.mjs` for privacy, validation, stock and error handling. Estimates cover this item only; carrier-calculated rates and delivery-date guarantees are outside the current integration.
 - Checkout is Shopify-hosted. Payment availability and shipping/taxes are determined at checkout.
+- Checkout failures and prolonged requests have a shared diagnostic ID. Read [Checkout diagnostics](#checkout-diagnostics) before investigating checkout/navigation failures; this is operational diagnosis, separate from ecommerce analytics.
 - GA4 retains the existing shared-head initialization and measurement ID `G-BKLZMJ9EP7` for the current release candidate, as requested by the merchant.
+
+## Checkout diagnostics
+
+Local candidate, 2026-12-09. `CheckoutForm` creates a fresh random ID for each explicit submission and posts it in `_diagnosticId`. Server-rendered/no-JS submissions generate an ID on the server. Failed action responses expose `diagnosticId` and `X-Checkout-Diagnostic`; the form, failed review loader and active-checkout route error page display the ID in English, Japanese or German.
+
+The server writes JSON lines with `kind: checkout_diagnostic` to Oxygen runtime logs. Browser reports go to the same-origin `/api/checkout-diagnostics` resource endpoint, which validates origin, JSON, a 1 KiB limit, a finite event vocabulary and a bounded per-worker quota (120/minute, 8/attempt). This quota is best-effort and is not a distributed abuse-prevention service. Browser events are auxiliary observations, not trusted transaction outcomes. No new credentials, database, analytics vendor or dependency is required.
+
+When investigating, collect the diagnostic ID, approximate time/timezone and affected language/device. Open the relevant Hydrogen deployment's runtime logs and locate that ID and `checkout_diagnostic`; use the deployment identity and platform request ID when available. For a private local log export, `rg --fixed-strings '<diagnostic-id>' <log-file>` finds the matching lines. Keep exports in ignored `.cache/`, never `public/` or Git. Log access and retention depend on Oxygen; this implementation does not provision permanent storage, log drains or automatic alerts. Verify production ingestion after deployment rather than assuming a queued beacon was received. Official platform reference: [Oxygen runtime logs and log drains](https://shopify.dev/docs/storefronts/headless/legacy/hydrogen/logging).
+
+| Record | Interpretation |
+| --- | --- |
+| `source: browser`, `submit` | This tab started a submission; not proof that the action arrived. |
+| `source: server`, `received` / `stage` | The action arrived or entered a named stage: validation, cart creation/read, review quantities/note/packaging/readback, buyer identity or analytics attributes. |
+| `failed` / `response_failed` | A stage failed or an action returned an error. Known error class, HTTP status, transport code and allowlisted Shopify codes are included when available. Raw exception text/stack is deliberately omitted. |
+| `nonblocking_failure` | Optional analytics attributes failed; checkout remains available. |
+| `redirect_prepared`, `review_redirect` / `hosted_redirect` | The server prepared a redirect to Order info / hosted checkout. This does not establish that the browser arrived, paid or placed an order. |
+| `waiting` | The page was still waiting after 20 seconds. The button remains locked; no automatic mutation retry occurs. |
+| `runtime_error` / `unhandled_rejection` / `route_error` / `render_error` | An error was observed during the active submission window; investigate alongside server stages rather than assuming every JavaScript error caused abandonment. |
+| `returned` | The browser restored the page from its back/forward cache. The suspended checkout form is reset. |
+
+Only an anonymous per-attempt ID, fixed event/flow/stage, locale, timestamps, elapsed time and allowlisted error categories are recorded. Notes, email, addresses, customer/cart IDs, payment data, complete URLs, checkout tokens and raw payloads are not part of diagnostic messages. Browser correlation uses tab memory/sessionStorage for at most five minutes; failures of storage, beacon, fetch or the log sink cannot block checkout. Global listeners are scoped to that active attempt, not all browsing. Clarity exclusions and analytics consent behavior remain independent. Shopify/Shop pages run on another origin; their detailed failures still require platform evidence. Offline reports can be lost and missing records alone do not prove customer intent.
+
+Run `node --test tests/checkout-diagnostics.test.mjs tests/checkout.test.mjs tests/order-review.test.mjs tests/cart-navigation.test.mjs tests/analytics-consent.test.mjs`. Browser acceptance and deployment status are maintained in the existing [navigation/checkout QA](docs/qa/2026-11-25-header-navigation.md). `/api/checkout-diagnostics` returns private/no-store/noindex responses and stays out of all sitemaps.
 
 ## GA4 ecommerce — local candidate (2026-11-17)
 
@@ -280,8 +314,13 @@ Product details share the existing handle-based, device-local wishlist with coll
 
 ## Blog category navigation (local candidate, 2026-12-02)
 
-- 博客分类树归属 `app/data/blog-navigation.js`；文章只按已审核的真实文章身份归类，不写 Shopify 后台标签或虚构文章。7个主分类与22个子分类通过现有 `/blogs/category/:categoryHandle/:subcategoryHandle?` 可直达，Latest为 `/blogs/journal`；仅本地候选，不代表已上线。
-- `app/lib/blog-categories.js` 统一真实文章分页读取、分类过滤及父子路径；分类接口失败与合法空分类分开处理。空分类不进入 sitemap。
+- 博客分类树归属 `app/data/blog-navigation.js`；文章只按已审核的真实文章身份归类，不写 Shopify 后台标签或虚构文章。Latest 与6个主分类、22个子分类共用响应式博客导航：主分类下拉、自动收入“…”的剩余分类与侧向子菜单；搜索只筛选真实已发表文章。首页 `/blog/`，主／子分类 `/blog/:category/`、`/blog/:category/:subcategory/`，文章 `/blog/:category/:article`，主题 `/blog/tag/:tag`；旧地址直接301。仅本地候选，生产待发布。
+- `app/lib/blog-paths.js` 统一规范路径与审核后的文章身份映射；`app/lib/blog-categories.js` 统一真实文章分页读取、分类／搜索过滤。空分类及搜索 noindex、不进入 sitemap，读取失败返回503。现有保护壳指南归 Product Trend → Top Picks & Recommendations；首单清单归 Business Thrive → How To Series；未审核的其他 Shopify 文章保留原地址。
+- `react-router.config.js` 开启 `v8_trailingSlashAwareDataRequests`，保留分类页末尾 `/`，避免客户端数据请求的301循环及SSR canonical丢失斜杠。验证包含真实点击、三语旧址跳转、初始HTML及地图：`node --test tests/blog-categories.test.mjs tests/journal-routes.test.mjs tests/shopify-blog.test.mjs tests/sitemaps.test.mjs`。
 - 已通过且未受本次修改影响的购物链路不重复人工测试；本轮仅验证博客分类、正文返回、多语言、SEO 与相关自动测试。
 
 - 集合父子导航由 `app/lib/collection-hierarchy.js` 从现有分类树、已发布系列 family 和机型子类推导；`CollectionBreadcrumbs` 与集合 JSON-LD 复用该父链。它只描述导航归属，不代表父集合商品成员已补齐。Pro Max/Duo 的子类入口只取当前 Shopify 返回的真实 facet，不凭名称造集合。
+
+## 下单前核对
+
+商品 Buy now 与购物车结账先进入私有 `/order-review`（英／日／德）：SKU／数量／公开重量、订单备注、包装去标识请求及批量 SKU 追加，保存并读回后进入 Shopify 托管结账。Buy now 使用独立 session 购物车映射，保留原购物车；最多保留最近三个直接购买核对上下文。批量输入每行 `SKU, quantity`，最多20行，仅接受唯一精确公开 SKU，不读取内部来源字段或浏览器报价。包装请求需确认；运费、税费与支付方式以实际 Shopify checkout 为准。测试：`node --test tests/order-review.test.mjs tests/checkout.test.mjs tests/sitemaps.test.mjs`。本地实现不代表已发布。

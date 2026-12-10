@@ -5,9 +5,8 @@ import {mergeBlogCards, shopifyArticlePath, redirectBlogPath} from './shopify-bl
 import {localeFromPath} from './locale.js';
 
 export const BLOG_PAGE_SIZE = 12;
-export const categoryPath = (category, subcategory) => category === 'latest'
-  ? '/blogs/journal'
-  : `/blogs/category/${category}${subcategory ? `/${subcategory}` : ''}`;
+export {categoryPath} from './blog-paths.js';
+import {categoryPath, journalBlogPath} from './blog-paths.js';
 export function findBlogCategory(category, subcategory) {
   const parent = blogNavigation.find((item) => item.handle === category);
   const child = subcategory && parent?.children?.find((item) => item.handle === subcategory);
@@ -73,7 +72,7 @@ export async function loadBlogCategory({context, request, params = {}}) {
   if (!match) throw new Response('Not found', {status: 404});
   const pageText = new URL(request.url).searchParams.get('page') || '1';
   if (!/^[1-9]\d*$/.test(pageText) || !Number.isSafeInteger(Number(pageText))) throw new Response('Not found', {status: 404});
-  if (category === 'latest' && params.categoryHandle) return redirectBlogPath(request, '/blogs/journal');
+  if (category === 'latest' && params.categoryHandle) return redirectBlogPath(request, journalBlogPath);
   let all;
   try {
     all = await loadCategoryArticles(context.storefront, localeFromPath(new URL(request.url).pathname).language);
@@ -84,10 +83,18 @@ export async function loadBlogCategory({context, request, params = {}}) {
       status: 503, headers: {'X-Robots-Tag': 'noindex, follow', 'Cache-Control': 'private, no-store'},
     });
   }
-  const filtered = category === 'latest' ? all : all.filter((article) => {
+  const categorized = category === 'latest' ? all : all.filter((article) => {
     const assigned = articleCategories(article);
     return assigned?.parent.handle === category && (!match.child || assigned.child?.handle === match.child.handle);
   });
+  const search = (new URL(request.url).searchParams.get('q') || '').trim().slice(0, 200);
+  const language = localeFromPath(new URL(request.url).pathname).code;
+  const translate = (value) => messages[value]?.[language] || value || '';
+  const words = search.toLocaleLowerCase(language).split(/\s+/).filter(Boolean);
+  const filtered = words.length ? categorized.filter((article) => {
+    const text = [article.title, article.excerpt].map(translate).join(' ').toLocaleLowerCase(language);
+    return words.every((word) => text.includes(word));
+  }) : categorized;
   const page = Number(pageText);
   const pageCount = Math.max(1, Math.ceil(filtered.length / BLOG_PAGE_SIZE));
   if (page > pageCount) throw new Response('Not found', {status: 404});
@@ -97,9 +104,9 @@ export async function loadBlogCategory({context, request, params = {}}) {
     blog: {handle: 'journal', title, seo: {title, description}},
     articles: filtered.slice((page - 1) * BLOG_PAGE_SIZE, page * BLOG_PAGE_SIZE),
     editorial: true,
-    blogCategory: {...match, total: filtered.length, page, pageCount, path: categoryPath(category, match.child?.handle)},
+    blogCategory: {...match, total: filtered.length, page, pageCount, path: categoryPath(category, match.child?.handle), search},
   };
 }
 
-// Resolve canonical card links without changing any article URL or provenance.
+// Resolve reviewed canonical card links while retaining source identity.
 export const categoryArticlePath = (article) => article.href || shopifyArticlePath(article.blog.handle, article.handle);
