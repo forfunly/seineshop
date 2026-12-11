@@ -4,7 +4,7 @@ import {spawnSync} from 'node:child_process';
 
 const base = 'https://www.seineshop.com';
 function reconcile(products, rows) {
-  const result = spawnSync('python3', ['-c', `
+  const result = spawnSync(process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3'), ['-c', `
 import importlib.util,json,sys
 spec=importlib.util.spec_from_file_location('sitemap_audit','scripts/audit-sitemaps.py')
 audit=importlib.util.module_from_spec(spec)

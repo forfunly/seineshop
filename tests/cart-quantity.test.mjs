@@ -19,7 +19,7 @@ await build({
   outfile: fileURLToPath(output), bundle: true, platform: 'node', format: 'esm', packages: 'external', jsx: 'automatic', alias: {'~': fileURLToPath(new URL('../app', import.meta.url))},
   plugins: [{name: 'quantity-boundaries', setup(builder) {
     builder.onLoad({filter: /\/CartLineItem\.jsx$/}, async ({path}) => ({loader: 'jsx', contents: `${await readFile(path, 'utf8')}\nexport {CartLineQuantity};`}));
-    builder.onResolve({filter: /^react-router$/}, ({path, importer}) => importer.endsWith('/CartLineItem.jsx') ? {path, namespace: 'quantity-router'} : undefined);
+    builder.onResolve({filter: /^react-router$/}, ({path, importer}) => importer.replaceAll('\\', '/').endsWith('/CartLineItem.jsx') ? {path, namespace: 'quantity-router'} : undefined);
     builder.onLoad({filter: /.*/, namespace: 'quantity-router'}, () => ({loader: 'js', contents: `export {Link} from 'react-router'; export const useFetcher = () => globalThis[Symbol.for('cart-quantity-test')].fetcher;`, resolveDir: fileURLToPath(new URL('..', import.meta.url))}));
   }}],
 });

@@ -21,8 +21,28 @@
 .header-disclosure--support .header-disclosure-panel {inset-inline-start: auto; inset-inline-end: 0;}
 .header-disclosure-panel > a {display: block; padding: 11px 14px; font-size: 13px; color: var(--brand-ink);}
 .header-disclosure-panel > a:is(:hover, :focus-visible) {background: #e8f8ed;}
-.header-disclosure--categories .header-disclosure-panel:not([hidden]) {width: min(1040px, 92vw);}
 .header-disclosure-panel .taxonomy-mega.mega-menu {position: static; width: 100%; max-height: min(620px, 68dvh); border-radius: 10px;}
+@media (width > 760px) {
+  .header-disclosure--categories .header-disclosure-panel:not([hidden]) {width: min(1528px, 92vw);}
+  .market-nav .taxonomy-mega.mega-menu {
+    width: 100%;
+    box-sizing: border-box;
+    grid-template-columns: clamp(210px, 18vw, 260px) minmax(0, 1fr);
+  }
+  .taxonomy-mega .mega-category-panels {padding-inline: 16px;}
+  .taxonomy-mega .mega-family-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 232px), 1fr));
+    column-gap: 18px;
+  }
+  .taxonomy-mega .mega-family a {
+    padding-block: 6px;
+    line-height: 17px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .taxonomy-mega .mega-family a:focus-visible {outline-offset: -2px;}
+}
 @keyframes header-panel-in {from {opacity: 0; transform: translateY(-4px);} to {opacity: 1; transform: translateY(0);}}
 @media (761px <= width < 1000px) {
   .market-header .market-nav, .market-header .header-primary-links {gap: 6px;}

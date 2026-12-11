@@ -1,6 +1,7 @@
 import {catalogColorLabel, catalogDisplayTitle} from './catalog-labels.js';
 
 export const PHONE_COLLECTIONS = [
+  {handle: 'iphone-17-pro-max', title: 'iPhone 17 Pro Max'},
   {handle: 'iphone-18-pro', title: 'iPhone 18 Pro'},
   {handle: 'iphone-18', title: 'iPhone 18', showTopics: false},
 ];

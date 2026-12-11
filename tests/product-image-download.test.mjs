@@ -15,7 +15,7 @@ await build({
   packages: 'external', jsx: 'automatic', alias: {'~': fileURLToPath(new URL('../app', import.meta.url))},
   plugins: [{name: 'product-image-download-boundaries', setup(builder) {
     builder.onResolve({filter: /^(@shopify\/hydrogen|~\/components\/)/}, ({path, importer}) =>
-      importer.endsWith('/products.$handle.jsx') && path !== '~/components/ProductGallery'
+      importer.replaceAll('\\', '/').endsWith('/products.$handle.jsx') && path !== '~/components/ProductGallery'
         ? {path, namespace: 'product-download-test'} : undefined);
     builder.onLoad({filter: /.*/, namespace: 'product-download-test'}, ({path}) => ({loader: 'js', resolveDir: fileURLToPath(new URL('..', import.meta.url)), contents: path === '@shopify/hydrogen'
       ? `export {Image} from '@shopify/hydrogen'; export const Analytics = {ProductView: () => null};

@@ -251,7 +251,7 @@ export function HeaderMenu({viewport}) {
 /**
  * @param {Pick<HeaderProps, 'isLoggedIn' | 'cart'>}
  */
-function HeaderActionPopover({className = '', label, name, href, onClick = undefined, children, badge = 0}) {
+export function HeaderActionPopover({className = '', label, name, href, onClick = undefined, children, badge = 0}) {
   const {t, localize} = useLocale();
   const wrapper = useRef(null);
   const trigger = useRef(null);
@@ -333,7 +333,7 @@ function HeaderMenuMobileToggle() {
 /**
  * @param {{count: number}}
  */
-function CartBadge({count, summary = null}) {
+export function CartBadge({count, summary = null}) {
   const {t, localize} = useLocale();
   const {pathname} = useLocation();
   const {publish, shop, cart, prevCart} = useAnalytics();

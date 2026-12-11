@@ -582,6 +582,13 @@ SEO：新增可索引静态页面入口为 `/help/contact`、`/help/faq`、`/hel
 - 唯一一次本机加购：原车碳纤纹Black1/USD3.08；新增YIKATU Black SKU6601161776B 1件/USD2.83，抽屉两行各1件/小计USD5.91，差额+1/+USD2.83。未结账付款、未删除测试车。商品名/部分颜色英文两站均有，不据此判本站独有缺口。
 - 黑盒自建页和弹出页已关闭，初始其他任务页保留。该轮未读取源码/项目文件/测试结果；结果仅本机候选，不代替发布后复验。父级真实商品聚合仍未完成，目标继续；新品暂停。
 
+## Apple 桌面菜单名称换行（2026-12-03，北京时间，本机候选）
+
+- 正式首页 All Categories → Apple Accessories：1040px 菜单把右侧均分为五列，每列约 138px，iPhone Duo 和三个 iPhone 18 系列名称均换成两行。旧集合提交 `f1b4e71` 已有等宽五列规则；iPhone 集合入口仍在。
+- 参考站当前首页分类样式为 260px 分类栏、252px 子列（含两侧内边距）、13px/17px 单行条目，过长时省略。候选沿用本站品牌及现有栏目，只调整 Apple 的桌面菜单空间和列数，保留完整链接文字和手机抽屉。参考站的实际 Apple 展开面板未读到，样式对照不代表整套菜单视觉等价。
+- Chrome 本机：1875px 下五列，各约 221px，四个 iPhone 系列均单行且未截断；1280px 下三列，Apple 链接无截断或横向溢出；1000px 下两列，iPhone 系列未截断，Esc 关闭并回焦；312px 下手机抽屉可展开 Apple 分类，系列链接可见，无页面横向溢出。链接和规范 URL 不变。
+- 全量测试 282/282，lint 零错误（两条既有脚本警告），构建与 codegen、集合筛选检查、构建来源审计通过；Hydrogen 包分析摘要不可用，构建产物正常生成。构建产生的类型变化和 Python 缓存不纳入提交。未推送或部署。
+
 ## 父级成员审计与购物车新一轮（2026-12-01，进行中）
 
 - 上轮b91448a已本地提交14文件，用户尚未批准本批push/部署；本次仅继续独立任务，不将目标自动续跑视为发布授权。首次fetch出现HTTPS低速超时，保留已有提交与三份并行QA/历史图，重试只读获取，不盲目合并或覆盖。
@@ -1171,3 +1178,41 @@ tests/sitemaps.test.mjs
 - 同五张真实图片在1920px/DPR2从800px改为560px，响应体合计426127→234350 bytes，减少45.0%；只代表该样本图片字节，不代表整页提速倍数。悬停后打开Quick View前后均1次预览GET，消除第二次读取。进行中请求按窗口/语言隔离，完成/失败移除，15秒超时，回访重读当前价格库存。新增回归覆盖并发合并、失败重试、完成后新读、语言及窗口隔离。
 - 新鲜578/578测试；lint零错误/两个既有console警告；独立codegen、build、集合筛选、构建来源审计通过。普通专用浏览器仍见既有根html hydration418/423及Shopify遥测CSP拦截，本轮未改根布局/CSP，不宣称修复。未测出整站100倍，不承诺此倍数。
 - npm run dev尝试后因CLI登录等待未完成响应而停止；复用已有Codex runtime及.cache/bulk-buy-preview-2026-11-27.mjs运行当前构建，预览http://127.0.0.1:3077，仅本机监听。未修改凭据、依赖、系统配置。无商品内容、URL、canonical/hreflang或sitemap源变化，不伪造lastmod。保留已有并行QA、规则与entry.client诊断，不夹带提交；未推送/部署。
+
+## 桌面所有分类沿用 iPhone 菜单尺寸（2026-12-11，北京时间）
+
+- 桌面 All Categories 共用原 Apple 面板宽度和高度上限，左侧切换分类不改变面板大小；右侧按可用宽度自动调整列数，子分类名称单行。手机抽屉及集合链接不变，无新增或变更的规范 URL。
+- 本机英文预览在 1875、1280、1000、800px 下逐一切换全部 16 个分类：同一宽度下面板尺寸一致，无越出窗口、换行或截断。390px 手机抽屉可打开，页面宽度与视口同为 390px。
+
+
+## 17 Pro Max 集合接入与分批商品发布（2026-12-11，北京时间）
+
+- Native collection 489284567299 已读回1660商品/7225公开SKU及三个原渠道；源数据和旧SKU差异见项目状态。旧2草稿图库缺项仍保留，未为凑数发布。Excel同步至1294行。
+- 机型注册复用既有Cases/Screen Protectors筛选、排序、分页和SEO；Apple子菜单新增真实系列入口和日德文案。动态地图只按已公开且非空的真实类别生成子路由；新系列地图回归已覆盖。
+- Windows全量测试的既有平台阻塞已修复：Python命令按平台选择，URL转本机路径，esbuild导入边界统一路径分隔符；补回测试使用的3个现有命名组件导出，无业务逻辑改写。新系列使原4系列测试断言失效，改为核对全部实际系列。全量594/594通过。
+- 发布候选检查、真实本机子类和sitemap结果以本轮日志及下方补记为准；未push或Oxygen部署。
+
+- 本轮交付检查：594/594测试、lint零错误/两条既有警告、codegen、build、集合筛选及构建来源审计通过。构建仍有既有包分析器提示，不称包分析报告成功。
+- 本机Chrome刷新显示1660 Group Items/首屏80商品且无来源品牌泄露。正式源Storefront数据经当前候选地图生成器实测英/日/德各返回200，系列父/病例/保护膜共9个规范URL均在地图；仅在内存启用索引进行验证，未修改.env或生产配置。本机常规地图入口因本机noindex为空，不将其空数组计为资源通过。生产代码未发布，正式站子路由及XML部署后仍需复验。
+- 本次推送候选文件（其他未提交的采集监督工具、README/工程规范段落、缓存和生成物保留，不夹带）：
+  - `app/components/Header.jsx`
+  - `app/components/CartLineItem.jsx`
+  - `app/data/collection-navigation.js`
+  - `app/lib/iphone-pro-collection.js`
+  - `app/locales/messages.json`
+  - `app/styles/header.css`
+  - `tests/cart-navigation.test.mjs`
+  - `tests/cart-quantity.test.mjs`
+  - `tests/global-search-dialog.test.mjs`
+  - `tests/image-search-state.test.mjs`
+  - `tests/mobile-search-layout.test.mjs`
+  - `tests/product-image-download.test.mjs`
+  - `tests/product-wishlist.test.mjs`
+  - `tests/sitemap-audit.test.mjs`
+  - `tests/tvcmall-import.test.mjs`
+  - `tests/sitemaps.test.mjs`
+  - `tests/parent-collection-members.test.mjs`
+  - `tests/iphone-pro-collection.test.mjs`
+  - `docs/qa/2026-11-25-header-navigation.md`
+  - `docs/project-state.md`
+  - `RELEASE-NOTES.md`

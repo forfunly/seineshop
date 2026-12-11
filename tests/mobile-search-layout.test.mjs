@@ -15,7 +15,7 @@ await build({stdin: {contents: `
   export {default as Input, handle, loader} from './app/routes/search_.input.jsx';
 `, resolveDir: root}, outfile: fileURLToPath(output), bundle: true, platform: 'node', format: 'esm', packages: 'external', jsx: 'automatic', alias: {'~': `${root}/app`}, plugins: [{name: 'layout-unrelated-services', setup(builder) {
   // Keep the actual PageLayout, router matching, input and GlobalSearch. No cart operations.
-  builder.onResolve({filter: /^~\/components\/(Header|Footer|Aside|CartMain)$/}, ({path, importer}) => importer.endsWith('/PageLayout.jsx') ? {path, namespace: 'layout-service'} : undefined);
+  builder.onResolve({filter: /^~\/components\/(Header|Footer|Aside|CartMain)$/}, ({path, importer}) => importer.replaceAll('\\', '/').endsWith('/PageLayout.jsx') ? {path, namespace: 'layout-service'} : undefined);
   builder.onLoad({filter: /.*/, namespace: 'layout-service'}, ({path}) => ({loader: 'jsx', resolveDir: root, contents: path.endsWith('/Header') ? `export const Header = () => <header className="market-header">Site header</header>; export const HeaderMenu = () => null;`
     : path.endsWith('/Footer') ? `export const Footer = () => <footer className="market-footer">Site footer</footer>;`
       : path.endsWith('/Aside') ? `export const Aside = () => null; Aside.Provider = ({children}) => children;`

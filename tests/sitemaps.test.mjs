@@ -1,3 +1,4 @@
+import {fileURLToPath} from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {indexLoader, resourceLoader, urlset, localEntries, readSitemapProducts} from '../app/lib/sitemaps.server.js';
@@ -123,13 +124,13 @@ test('base and Pro collections contribute only their own nonempty child URLs', a
   a.params.language = 'de';
   const pageInfo = {hasNextPage: false, endCursor: null};
   a.context.storefront = {query: (query, options) => {
-    if (query.includes('SeineSitemapCollections')) return {collections:{nodes:['iphone-18','iphone-18-pro'].map(handle=>({handle,products:{nodes:[{id:handle}]}})),pageInfo}};
+    if (query.includes('SeineSitemapCollections')) return {collections:{nodes:['iphone-18','iphone-18-pro','iphone-17-pro-max'].map(handle=>({handle,products:{nodes:[{id:handle}]}})),pageInfo}};
     if (query.includes('IphoneProSitemapMembers')) return {collection:{products:{nodes:[{productType:options.variables.handle==='iphone-18'?'Phone Cases':'Screen Protectors'}],pageInfo}}};
     return storefront.query(query, options);
   }};
   const xml = await (await resourceLoader(a)).text();
-  for(const path of ['iphone-18','iphone-18-cases','iphone-18-pro','iphone-18-pro-screen-protectors']) assert.ok(xml.includes(`<loc>https://www.seineshop.com/de/collections/${path}</loc>`),path);
-  for(const path of ['iphone-18-screen-protectors','iphone-18-pro-cases']) assert.ok(!xml.includes(`<loc>https://www.seineshop.com/de/collections/${path}</loc>`),path);
+  for(const path of ['iphone-18','iphone-18-cases','iphone-18-pro','iphone-18-pro-screen-protectors','iphone-17-pro-max','iphone-17-pro-max-screen-protectors']) assert.ok(xml.includes(`<loc>https://www.seineshop.com/de/collections/${path}</loc>`),path);
+  for(const path of ['iphone-18-screen-protectors','iphone-18-pro-cases','iphone-17-pro-max-cases']) assert.ok(!xml.includes(`<loc>https://www.seineshop.com/de/collections/${path}</loc>`),path);
 });
 
 
@@ -239,10 +240,10 @@ test('packaging service appears once per language in pages only with its confirm
 test('local editorial articles without updatedAt omit lastmod rather than falling back to publication', async () => {
  const {build} = await import('esbuild');
  const result = await build({
-  entryPoints: [new URL('../app/lib/sitemaps.server.js', import.meta.url).pathname],
+  entryPoints: [fileURLToPath(new URL('../app/lib/sitemaps.server.js', import.meta.url))],
   bundle: true, write: false, platform: 'node', format: 'esm',
   plugins: [{name: 'editorial-date-fixture', setup(builder) {
-   builder.onLoad({filter: /\/data\/journal\.json$/}, () => ({loader: 'json', contents: JSON.stringify([
+   builder.onLoad({filter: /[\\/]data[\\/]journal\.json$/}, () => ({loader: 'json', contents: JSON.stringify([
     {handle:'publication-only',blog:{handle:'journal'},publishedAt:'2026-01-01T00:00:00Z'},
     {handle:'modified',blog:{handle:'journal'},publishedAt:'2026-01-01T00:00:00Z',updatedAt:'2026-02-01T00:00:00Z'},
    ])}));
