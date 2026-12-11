@@ -14,7 +14,7 @@ await build({
   outfile: fileURLToPath(output), bundle: true, platform: 'node', format: 'esm', packages: 'external', jsx: 'automatic',
   alias: {'~': fileURLToPath(new URL('../app', import.meta.url))},
   plugins: [{name: 'cart-header-test', setup(builder) {
-    builder.onLoad({filter: /\/Header\.jsx$/}, async ({path}) => ({contents: `${await readFile(path, 'utf8')}\nexport {CartBadge, HeaderActionPopover};`, loader: 'jsx'}));
+    builder.onLoad({filter: /\/Header\.jsx$/}, async ({path}) => ({contents: `${await readFile(path, 'utf8')}`, loader: 'jsx'}));
     // Analytics is not a cart-link dependency. Keep actual Hydrogen cart/price rendering.
     builder.onResolve({filter: /^@shopify\/hydrogen$/}, ({path, importer}) => importer.replaceAll('\\', '/').endsWith('/Header.jsx') ? {path, namespace: 'header-analytics-test'} : undefined);
     builder.onLoad({filter: /.*/, namespace: 'header-analytics-test'}, () => ({contents: `export {Money, useOptimisticCart} from '@shopify/hydrogen'; export const useAnalytics = () => ({publish() {}, shop: {}, cart: null, prevCart: null});`, loader: 'js', resolveDir: fileURLToPath(new URL('..', import.meta.url))}));
