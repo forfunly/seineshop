@@ -1,5 +1,11 @@
 # 项目连接状态与授权记录
 
+## 当前生产：商品卡布局与读取优化（2026-12-11）
+
+- 已授权5758e31已普通push origin/main并独立读取远程确认；官方CLI Production／production／main构建／上传／可路由验证成功。部署地址https://01m9j8vvzd3mcsbb8kxwwv0k10-d7e83d6aec4307f1a21e.myshopify.dev。正式五列卡片264.8×363.7及同排按钮已核；德语手机两列无横溢。
+- 发布前579/579、lint0错误两旧warning、codegen/build、集合筛选及来源审计通过；部署后审计再PASS。45%仅为五张样本图片字节下降，不是整站100倍。既有hydration418/423未修复。
+- 新Bulk Buy右侧抽屉另为本地候选，待最终集成核验和本次push许可；隔离副本bulk-buy-release保留，内有尚未发布成果。详细证据沿用header-navigation QA。
+
 ## iPhone 17 Pro Max 分批上架（2026-12-11，北京时间）
 
 - 原来源快照3558组/16970 SKU已采集；本轮通过官方Toolkit 2026-10校验操作并读回全店11238商品/28576 SKU，按精确SKU对账，不重复创建既有商品。

@@ -1216,3 +1216,40 @@ tests/sitemaps.test.mjs
   - `docs/qa/2026-11-25-header-navigation.md`
   - `docs/project-state.md`
   - `RELEASE-NOTES.md`
+
+### 商品卡Production发布（2026-12-11）
+
+- 登录由用户本人完成；已授权候选5758e31正常push至origin/main，ls-remote独立核对一致。官方CLI明确Production／production／main，干净隔离候选构建、上传及可路由验证exit0，部署地址https://01m9j8vvzd3mcsbb8kxwwv0k10-d7e83d6aec4307f1a21e.myshopify.dev。部署后构建来源审计PASS；未使用force。
+- 正式1920px五列、卡264.8×363.7；数量、加购及Bulk Buy同y且高28px。德语390px两列、width=scrollWidth=390，长翻译与同排控件已目视。既有React418/423仍见，未称修复。
+- 英／德集合与robots／llms／sitemap响应UTF-8已核。总图156子图；/agents.md不存在，未新增该资源。日语规范前缀为/jp，错误探测/ja是404，不能作为日语功能失败。商品URL和地图源不受本次卡片样式影响。详细HTTP结果在.cache/tooling/card-production-http-20261211.json。
+
+### 采购抽屉本机验收（2026-12-11）
+
+- 1920px面板x1260/w660、图库x728/w500、间隔32、底栏80px；390px图库y64/h260、标题y340，无重叠和横溢；数量按钮44px、底栏80px。图库按真实SKU图片前缀筛选、可切换与预览。
+- 一次加购结果由服务端购物车读回：Sapphire1／Orange2，共3件$16.62；页头Cart(3)，重开抽屉In cart分别1／2。Modify All2令6规格共12件$66.48，仅观察未提交；Escape回焦。
+- 样本零quantityPriceBreaks，展示真实1+基础价及无数量折扣说明。价格不作为购物车信任输入，不配置折扣／商品价格。批量暂存输入与实际选购数量验证分开，未应用的文字不会触发原生数量校验阻断加购。
+- 主目录最终583/583、lint0错误两旧warning、独立codegen/build、集合筛选／来源审计及diff检查通过。集成远程候选584/584、lint0错误两旧warning及独立codegen通过；复用隔离副本，排除entry.client诊断与其他规则／历史QA；新增抽屉尚未push或部署。
+
+- 集成候选build、集合筛选及构建来源审计通过。正式日语/jp/集合200／UTF-8／自指canonical，专用浏览器日文显示正常；商品介绍仍有既有英文，未写商品翻译。
+
+### 新抽屉待推送清单（2026-12-11）
+
+- 新鲜集成候选584/584、lint0错误两旧warning、codegen/build、集合筛选、构建来源审计及diff检查通过。真实最小购物车验证沿用本轮唯一一次结果，不重复加购。
+- 日语390px实测卡片选择第二规格后打开抽屉：SKU 6601249790B、数量1，其余0；图库与标题分离、页宽390、底栏80px，日文显示正常。德语桌面卡片入口／Tab在模态内／Escape回焦通过；未改商品翻译。
+- 正式总图156子图与三语collections子图已检查HTTP、XML和UTF-8；本次没有商品URL／可索引内容变更，不更改sitemap源和日期。
+- 任务新建参考8及登录／正式验收9标签已关闭；保留本机审核7，其他已有标签1–6保留。隔离副本和本机预览保留供新增候选审核。
+- 候选仅以下13文件；目标origin/main，新增抽屉尚未push／Production部署：
+
+- `app/components/BestSellerQuickView.jsx`
+- `app/components/ProductBulkBuy.jsx`
+- `app/components/ProductForm.jsx`
+- `app/lib/bulk-buy.js`
+- `app/lib/product-variants.server.js`
+- `app/locales/messages.json`
+- `app/styles/brand.css`
+- `storefrontapi.generated.d.ts`
+- `tests/bulk-buy.test.mjs`
+- `README.md`
+- `RELEASE-NOTES.md`
+- `docs/project-state.md`
+- `docs/qa/2026-11-25-header-navigation.md`

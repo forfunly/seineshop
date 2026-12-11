@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {addPurchaseLines, bulkQuantityLimits, canShowBulkBuy, purchaseLines, validBulkQuantity} from '../app/lib/bulk-buy.js';
+import {addPurchaseLines, bulkGalleryImages, bulkPriceTiers, bulkUnitPrice, stepBulkQuantity, bulkQuantityLimits, canShowBulkBuy, purchaseLines, validBulkQuantity} from '../app/lib/bulk-buy.js';
 import {productVariantsLoader} from '../app/lib/product-variants.server.js';
 import {fileURLToPath} from 'node:url';
 import {build} from 'esbuild';
@@ -157,4 +157,51 @@ test('invalid paging never queries Shopify and lookup failures remain private an
     assert.match(response.headers.get('X-Robots-Tag'), /noindex/);
     assert.doesNotMatch(await response.text(), /secret/);
   }
+});
+
+
+test('bulk tier totals use each variant quantity, never mix currencies or invent absent discounts', () => {
+  const price = (amount, currencyCode = 'USD') => ({amount, currencyCode});
+  const variant = {price: price('10'), quantityPriceBreaks: {nodes: [
+    {minimumQuantity: 10, price: price('8')}, {minimumQuantity: 2, price: price('9')},
+    {minimumQuantity: 20, price: price('1', 'EUR')}, {minimumQuantity: 30, price: price('NaN')},
+  ], pageInfo: {hasNextPage: false}}};
+  assert.deepEqual(bulkPriceTiers(variant).map((tier) => tier.minimumQuantity), [1, 2, 10]);
+  for (const [quantity, amount] of [[0, '10'], [1, '10'], [2, '9'], [9, '9'], [10, '8'], [99, '8']]) assert.equal(bulkUnitPrice(variant, quantity).amount, amount);
+  assert.equal(bulkUnitPrice({price: price('7')}, 9999).amount, '7');
+  assert.equal(bulkUnitPrice({...variant, quantityPriceBreaks: {...variant.quantityPriceBreaks, pageInfo: {hasNextPage: true}}}, 9999).amount, '10');
+});
+
+test('bulk step buttons jump between permitted quantities including zero and bounded maximum', () => {
+  const rule = {minimum: 5, increment: 3, maximum: 20};
+  for (const [quantity, direction, expected] of [[0, 1, '6'], [6, 1, '9'], [18, 1, '18'], [18, -1, '15'], [6, -1, '0'], [0, -1, '0'], [7, 1, '9'], ['', 1, '6']]) assert.equal(stepBulkQuantity(quantity, rule, direction), expected);
+  assert.equal(stepBulkQuantity(0, {minimum: 20, maximum: 10}, 1), '0');
+});
+
+test('variant preview starts with its own image and keeps real gallery order without duplicates', () => {
+  const red = {url: 'red.jpg'}, blue = {url: 'blue.jpg'}, detail = {url: 'detail.jpg'};
+  assert.deepEqual(bulkGalleryImages(blue, [red, blue, detail, null]), [blue, red, detail]);
+  assert.deepEqual(bulkGalleryImages(null, []), []);
+});
+
+test('bulk purchase gallery and real quantity tiers validate against the installed Storefront schema', async () => {
+  const {buildClientSchema, parse, validate} = await import('graphql');
+  const schema = JSON.parse(readFileSync(new URL('../node_modules/@shopify/hydrogen/dist/storefront.schema.json', import.meta.url), 'utf8'));
+  const response = await productVariantsLoader({request: new Request('https://example.com/api/product-variants?handle=qa'), context: {storefront: {
+    CacheNone: () => ({}), query: async (query) => {
+      assert.deepEqual(validate(buildClientSchema(schema.data || schema), parse(query)), []);
+      assert.match(query, /images\(first: 100\)/);
+      assert.match(query, /quantityPriceBreaks\(first: 100\)/);
+      return {product: {id: 'qa'}};
+    },
+  }}});
+  assert.equal(response.status, 200);
+});
+
+
+test('SKU gallery keeps only actual images belonging to the focused option when names identify it', () => {
+  const image = (sku, n) => ({url: `https://cdn.shopify.com/files/${sku}-${n}.webp`});
+  const gallery = [image('QA-A', 1), image('QA-A', 2), image('QA-B', 1), image('QA-B', 2)];
+  assert.deepEqual(bulkGalleryImages(gallery[2], gallery, 'QA-B'), gallery.slice(2));
+  assert.deepEqual(bulkGalleryImages(gallery[0], gallery, 'unknown'), gallery);
 });

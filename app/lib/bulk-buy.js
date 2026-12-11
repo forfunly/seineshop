@@ -48,3 +48,43 @@ export async function addPurchaseLines(lines, cart) {
     return {uncertain: true, errors: [{message: 'We could not confirm your cart update. Check your cart before trying again.'}]};
   }
 }
+
+/** Resolve only complete Shopify price breaks in the variant's own currency. */
+export function bulkPriceTiers(variant) {
+  if (!variant?.price) return [];
+  const tiers = [{minimumQuantity: bulkQuantityLimits(variant.quantityRule).minimum, price: variant.price}];
+  const connection = variant.quantityPriceBreaks;
+  if (connection?.pageInfo?.hasNextPage) return tiers;
+  for (const tier of connection?.nodes || []) {
+    if (Number.isInteger(tier.minimumQuantity) && tier.minimumQuantity >= tiers[0].minimumQuantity &&
+      tier.price?.currencyCode === variant.price.currencyCode && Number.isFinite(Number(tier.price.amount)) && Number(tier.price.amount) >= 0) {
+      const existing = tiers.findIndex((item) => item.minimumQuantity === tier.minimumQuantity);
+      if (existing >= 0) tiers[existing] = tier;
+      else tiers.push(tier);
+    }
+  }
+  return tiers.sort((a, b) => a.minimumQuantity - b.minimumQuantity);
+}
+
+export function bulkUnitPrice(variant, quantity) {
+  return bulkPriceTiers(variant).filter((tier) => tier.minimumQuantity <= Number(quantity)).at(-1)?.price || variant.price;
+}
+
+/** Increment buttons skip forbidden quantities and stop at the real purchase limit. */
+export function stepBulkQuantity(value, rule, direction) {
+  const {minimum, maximum, increment} = bulkQuantityLimits(rule);
+  const first = Math.ceil(minimum / increment) * increment;
+  const last = Math.floor(maximum / increment) * increment;
+  if (first > last) return '0';
+  const quantity = Number(value) || 0;
+  if (direction > 0) return String(Math.min(last, quantity < first ? first : (Math.floor(quantity / increment) + 1) * increment));
+  return String(quantity <= first ? 0 : Math.max(first, (Math.ceil(quantity / increment) - 1) * increment));
+}
+
+export function bulkGalleryImages(image, images = [], sku) {
+  const matching = sku && images.filter((item) => {
+    try {return decodeURIComponent(new URL(item.url).pathname.split('/').at(-1)).toLowerCase().startsWith(`${sku.toLowerCase()}-`);} catch {return false;}
+  });
+  if (matching?.length) images = matching;
+  return [...new Map([image, ...images].filter((item) => item?.url).map((item) => [item.url, item])).values()];
+}

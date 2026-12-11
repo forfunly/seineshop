@@ -327,3 +327,7 @@ Product details share the existing handle-based, device-local wishlist with coll
 
 
 Shared collection cards use five columns above 1440px, four above 1240px, three on smaller desktops and two on phones. Quantity, add-to-cart and Bulk Buy share one row. Column-aware responsive images reduce overfetching. Hover and Quick View share in-flight reads; loaded cards open without another read, while later visits read current data. Reads time out after 15 seconds. Regression: `node --test tests/collection-preview.test.mjs`. Visual and image-byte evidence is recorded in the 2026-12-11 section of `docs/qa/2026-11-25-header-navigation.md`.
+
+## Bulk Buy drawer
+
+The shared card and product-page entry opens a right-side purchase panel with a variant image gallery, Shopify quantity-price breaks, per-option quantities, Modify All and existing cart counts. Only complete same-currency Shopify tiers are displayed; products without breaks retain their real base price. Quantity minimums, increments, limits, pagination and uncertain cart responses retain the existing safeguards. Regression: `node --test tests/bulk-buy.test.mjs tests/collection-preview.test.mjs`.

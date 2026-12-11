@@ -222,7 +222,7 @@ export function CollectionProductCard({product, loading, badge, searchTerm}) {
         {variant ? (
           <>
             <HoverCart key={variant.id} variant={variant} product={product}>
-              {canShowBulkBuy(result) && <ProductBulkBuy handle={product.handle} title={title} triggerClassName="collection-product-card-bulk"/>}
+              {canShowBulkBuy(result) && <ProductBulkBuy handle={product.handle} title={title} initialVariantId={variant.id} triggerClassName="collection-product-card-bulk"/>}
             </HoverCart>
             {variant.sku && (
               <HoverSku key={`sku-${variant.id}`} sku={variant.sku} />

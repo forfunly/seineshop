@@ -43,7 +43,7 @@ export function ProductForm({product, productOptions, selectedVariant, quantity,
         if (option.optionValues.length === 1) return null;
         return (
           <div className="product-options" key={option.name}>
-            <div className="product-options-heading"><h5>{t(option.name)} <span className="pdp-option-selected">{t(catalogColorLabel(option.optionValues.find((value) => value.selected)?.name))}</span></h5>{purchaseMode === 'Wholesale' && option.name === bulkOption && <ProductBulkBuy handle={product.handle} title={product.title} disabled={busy}/>}</div>
+            <div className="product-options-heading"><h5>{t(option.name)} <span className="pdp-option-selected">{t(catalogColorLabel(option.optionValues.find((value) => value.selected)?.name))}</span></h5>{purchaseMode === 'Wholesale' && option.name === bulkOption && <ProductBulkBuy handle={product.handle} title={product.title} initialVariantId={selectedVariant?.id} disabled={busy}/>}</div>
             <div className="product-options-grid">
               {option.optionValues.map((value) => {
                 const {

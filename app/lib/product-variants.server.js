@@ -5,11 +5,13 @@ const VARIANTS_QUERY = `#graphql
     @inContext(country: $country, language: $language) {
     product(handle: $handle) {
       id title handle
+      images(first: 100) { nodes { url altText width height } }
       variants(first: 50, after: $after) {
         nodes {
           id title sku availableForSale
           selectedOptions { name value }
           quantityRule { minimum maximum increment }
+          quantityPriceBreaks(first: 100) { nodes { minimumQuantity price { amount currencyCode } } pageInfo { hasNextPage } }
           image { url altText width height }
           price { amount currencyCode }
         }

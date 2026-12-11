@@ -5447,5 +5447,33 @@
   "iPhone 17 Pro Max": {
     "ja": "iPhone 17 Pro Max",
     "de": "iPhone 17 Pro Max"
+  },
+  "No quantity discounts are available for this option.": {
+    "ja": "このバリエーションには数量割引がありません。",
+    "de": "Für diese Variante sind keine Mengenrabatte verfügbar."
+  },
+  "Quantity for all loaded options": {
+    "ja": "読み込んだ全バリエーションの数量",
+    "de": "Menge für alle geladenen Varianten"
+  },
+  "Modify loaded options": {
+    "ja": "読み込み済みを変更",
+    "de": "Geladene ändern"
+  },
+  "Modify All": {
+    "ja": "すべて変更",
+    "de": "Alle ändern"
+  },
+  "In cart": {
+    "ja": "カート内",
+    "de": "Im Warenkorb"
+  },
+  "Total price": {
+    "ja": "合計金額",
+    "de": "Gesamtpreis"
+  },
+  "MOQ": {
+    "ja": "最小数",
+    "de": "Min."
   }
 }
