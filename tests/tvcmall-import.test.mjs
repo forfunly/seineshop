@@ -8,7 +8,7 @@ m = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(m)
 `;
 function python(code) {
-  return execFileSync('python3', ['-c', setup + code], {encoding: 'utf8'}).trim();
+  return execFileSync(process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3'), ['-c', setup + code], {encoding: 'utf8'}).trim();
 }
 
 test('uses displayed ordinary USD quote rather than wholesale tiers', () => {

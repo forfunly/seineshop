@@ -14,6 +14,7 @@ const SERIES = [
   {label: 'iPhone 18 Pro Max Accessories', handle: 'iphone-18-pro-max', family: 'iphone-accessories', status: 'live'},
   {label: 'iPhone 18 Pro Accessories', handle: 'iphone-18-pro', family: 'iphone-accessories', status: 'live'},
   {label: 'iPhone 18 Accessories', handle: 'iphone-18', family: 'iphone-accessories', status: 'live'},
+  {label: 'iPhone 17 Pro Max Accessories', handle: 'iphone-17-pro-max', family: 'iphone-accessories', status: 'live'},
 ];
 
 export function publishedNavigationSeries(localPreview = false) {

@@ -5439,5 +5439,13 @@
   "Add items": {"ja": "商品を追加", "de": "Artikel hinzufügen"},
   "Browse more items": {"ja": "ほかの商品を見る", "de": "Weitere Artikel ansehen"},
   "We could not confirm these items. Check the SKU and quantity, then review your order before trying again.": {"ja": "商品を確認できませんでした。SKU・数量と注文内容を確認してから再度お試しください。", "de": "Diese Artikel konnten nicht bestätigt werden. Prüfen Sie SKU, Menge und Bestellung vor einem erneuten Versuch."},
-  "Estimated total": {"ja": "概算合計", "de": "Geschätzte Gesamtsumme"}
+  "Estimated total": {"ja": "概算合計", "de": "Geschätzte Gesamtsumme"},
+  "iPhone 17 Pro Max Accessories": {
+    "ja": "iPhone 17 Pro Max用アクセサリー",
+    "de": "iPhone 17 Pro Max-Zubehör"
+  },
+  "iPhone 17 Pro Max": {
+    "ja": "iPhone 17 Pro Max",
+    "de": "iPhone 17 Pro Max"
+  }
 }

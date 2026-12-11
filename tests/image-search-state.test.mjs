@@ -18,7 +18,7 @@ await build({
   alias: {'~': fileURLToPath(new URL('../app', import.meta.url))},
   plugins: [{name: 'image-state-boundaries', setup(builder) {
     builder.onResolve({filter: /^(react-router|~\/lib\/visual-search|~\/components\/)/}, ({path, importer}) =>
-      importer.endsWith('/image-search.jsx') ? {path, namespace: 'image-state-stub'} : undefined);
+      importer.replaceAll('\\', '/').endsWith('/image-search.jsx') ? {path, namespace: 'image-state-stub'} : undefined);
     builder.onLoad({filter: /.*/, namespace: 'image-state-stub'}, ({path}) => {
       const shared = `const runtime = new Proxy({}, {get: (_, key) => globalThis[Symbol.for('image-search-state-test')][key], set: (_, key, value) => {globalThis[Symbol.for('image-search-state-test')][key] = value; return true;}});`;
       const modules = {

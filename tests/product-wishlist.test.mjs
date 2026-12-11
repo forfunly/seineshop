@@ -17,7 +17,7 @@ await build({
   outfile: fileURLToPath(output), bundle: true, platform: 'node', format: 'esm', packages: 'external', jsx: 'automatic',
   alias: {'~': fileURLToPath(new URL('../app', import.meta.url))},
   plugins: [{name: 'product-route-test-boundaries', setup(builder) {
-    builder.onResolve({filter: /^(react-router|@shopify\/hydrogen)$/}, ({path, importer}) => importer.endsWith('/products.$handle.jsx') ? {path, namespace: 'product-route-test'} : undefined);
+    builder.onResolve({filter: /^(react-router|@shopify\/hydrogen)$/}, ({path, importer}) => importer.replaceAll('\\', '/').endsWith('/products.$handle.jsx') ? {path, namespace: 'product-route-test'} : undefined);
     builder.onLoad({filter: /.*/, namespace: 'product-route-test'}, ({path}) => ({contents: path === 'react-router'
       ? `const runtime = globalThis[Symbol.for('product-wishlist-test')]; export const Link = 'a'; export const useLoaderData = () => ({product: runtime.product, reviews: []}); export const useFetchers = () => []; export const useNavigation = () => ({state: 'idle'});`
       : `const runtime = globalThis[Symbol.for('product-wishlist-test')]; export const Image = 'img'; export const Analytics = {ProductView: 'qa-analytics'}; export const useOptimisticVariant = () => runtime.variant; export const getProductOptions = () => []; export const getAdjacentAndFirstAvailableVariants = () => []; export function useSelectedOptionInUrlParam() {} export function getSelectedProductOptions() {return [];}`, loader: 'js'}));

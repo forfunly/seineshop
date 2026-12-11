@@ -110,7 +110,7 @@ function mockStore({missing, denied = true, fail = false, brokenCursor = false} 
   return {fetchImpl, requests, handles};
 }
 
-test('full audit follows the four actual live navigation series, records permissions and never writes APIs', async () => {
+test('full audit follows every actual live navigation series, records permissions and never writes APIs', async () => {
   const mock = mockStore();
   const report = await auditParentMembers({fetchImpl: mock.fetchImpl});
   assert.equal(report.complete, true);
@@ -120,10 +120,10 @@ test('full audit follows the four actual live navigation series, records permiss
   assert.equal(report.scope.membershipReviewed, false);
   assert.match(report.scope.claim, /NOT all Apple/);
   assert.deepEqual(report.series.map(({handle}) => handle), mock.handles);
-  assert.equal(mock.handles.length, 4);
+  assert.equal(mock.handles.length, publishedNavigationSeries().length);
   assert.ok(report.series.every((c) => c.observedCount === 3 && c.pages === 2));
-  assert.equal(report.summary.unionCount, 9);
-  assert.equal(report.summary.duplicateMembershipCount, 3);
+  assert.equal(report.summary.unionCount, 1 + mock.handles.length * 2);
+  assert.equal(report.summary.duplicateMembershipCount, mock.handles.length - 1);
   assert.ok(report.parents.every((p) => p.publicState === 'not_publicly_readable'));
   assert.equal(report.evidencePermissions.categoryGroup, 'access_denied');
   assert.deepEqual(report.series[0].products[0].evidence.compatibleModels, {status: 'returned', value: '["iPhone 18"]'});
@@ -156,7 +156,7 @@ test('publicly readable parents are fully paginated before computing differences
   }});
   assert.equal(report.complete, true);
   assert.ok(report.parents.every((p) => p.pages === 2 && p.observedCount === 2));
-  assert.ok(report.summary.parentComparisons.every((p) => p.comparable && p.seriesUnionOnly.length === 8));
+  assert.ok(report.summary.parentComparisons.every((p) => p.comparable && p.seriesUnionOnly.length === publishedNavigationSeries().length * 2));
   assert.deepEqual(report.summary.parentComparisons[0].parentOnly, [id(99)]);
   assert.deepEqual(report.summary.parentComparisons[0].intersection, [id(1)]);
 });
@@ -202,7 +202,7 @@ test('CLI returns nonzero and preserves incomplete report on missing series / AP
     assert.ok(saved.series.some((series) => !series.complete && series.error));
     assert.equal(JSON.parse(output).complete, false);
     assert.equal(saved.summary.validForCompleteScope, false);
-    if (options.fail) assert.equal(mock.requests.length, 6, 'one request per handle, no automatic retries');
+    if (options.fail) assert.equal(mock.requests.length, publishedNavigationSeries().length + PARENTS.length, 'one request per handle, no automatic retries');
   }
 });
 

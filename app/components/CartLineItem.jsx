@@ -101,7 +101,7 @@ export function CartLineItem({layout, line, childrenMap}) {
  * hasn't yet responded that it was successfully added to the cart.
  * @param {{line: CartLine, layout: CartLayout}}
  */
-function CartLineQuantity({line, layout}) {
+export function CartLineQuantity({line, layout}) {
   const {t, localize} = useLocale();
   const fetcher = useFetcher({key: getUpdateKey([line?.id])});
   const inputId = useId();

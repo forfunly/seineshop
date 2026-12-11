@@ -54,3 +54,10 @@ test('ordinary iPhone 18 routes use their own collection with only verified chil
   assert.ok(phoneCollection('iphone-18-pro-screen-protectors').category.topics.length);
   assert.equal(phoneCollection('iphone-18-pro-max'), null);
 });
+
+test('17 Pro Max reuses parent, cases and protector browsing without guessing other series', () => {
+  assert.equal(phoneCollection('iphone-17-pro-max').series.title, 'iPhone 17 Pro Max');
+  assert.deepEqual(run('iphone-17-pro-max-cases', '').ids, ['a']);
+  assert.deepEqual(run('iphone-17-pro-max-screen-protectors', '').ids, ['b', 'c']);
+  assert.equal(phoneCollection('iphone-17-pro'), null);
+});

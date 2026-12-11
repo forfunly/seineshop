@@ -1169,3 +1169,42 @@ tests/sitemaps.test.mjs
 - 本轮最新全量569/569、lint0error／2既有脚本warning、codegen、build、集合筛选、构建来源暴露审计与diff检查通过。首轮4个并行博客测试失败后其实现更新，最新全量已通过；不将首轮失败隐去或改成诊断测试失败。检查日志归现有.cache/checkout-diagnostics-{tests,focused,lint,codegen,build,filters,source,toolkit}.log，运行日志归.cache/checkout-diagnostics-preview-local.log；生产日志保留期／可读性及正式站部署仍待发布后核验。
 - 新资源/api/checkout-diagnostics含private/no-store/noindex及显式UTF-8，GET405；既有地图测试验证所有API不入地图。本轮不变更可索引页面／规范URL／sitemap日期。
 - 本轮18文件候选：app/components/CheckoutForm.jsx；app/entry.client.jsx；app/root.jsx；app/lib/checkout-diagnostics.js、checkout-diagnostics-client.js、checkout-diagnostics.server.js、checkout.server.js、order-review.server.js；app/routes/checkout.jsx、order-review.jsx、api.checkout-diagnostics.jsx；app/locales/messages.json；tests/checkout-diagnostics.test.mjs；README.md；RELEASE-NOTES.md；docs/rules/engineering.md；本QA；docs/project-state.md。混合文档只纳入本轮段落；用户已回复“允许”批准本次推送及Production部署，正在执行；生产日志须发布后另验。
+
+
+## 桌面所有分类沿用 iPhone 菜单尺寸（2026-12-11，北京时间）
+
+- 桌面 All Categories 共用原 Apple 面板宽度和高度上限，左侧切换分类不改变面板大小；右侧按可用宽度自动调整列数，子分类名称单行。手机抽屉及集合链接不变，无新增或变更的规范 URL。
+- 本机英文预览在 1875、1280、1000、800px 下逐一切换全部 16 个分类：同一宽度下面板尺寸一致，无越出窗口、换行或截断。390px 手机抽屉可打开，页面宽度与视口同为 390px。
+
+
+## 17 Pro Max 集合接入与分批商品发布（2026-12-11，北京时间）
+
+- Native collection 489284567299 已读回1660商品/7225公开SKU及三个原渠道；源数据和旧SKU差异见项目状态。旧2草稿图库缺项仍保留，未为凑数发布。Excel同步至1294行。
+- 机型注册复用既有Cases/Screen Protectors筛选、排序、分页和SEO；Apple子菜单新增真实系列入口和日德文案。动态地图只按已公开且非空的真实类别生成子路由；新系列地图回归已覆盖。
+- Windows全量测试的既有平台阻塞已修复：Python命令按平台选择，URL转本机路径，esbuild导入边界统一路径分隔符；补回测试使用的3个现有命名组件导出，无业务逻辑改写。新系列使原4系列测试断言失效，改为核对全部实际系列。全量594/594通过。
+- 发布候选检查、真实本机子类和sitemap结果以本轮日志及下方补记为准；未push或Oxygen部署。
+
+- 本轮交付检查：594/594测试、lint零错误/两条既有警告、codegen、build、集合筛选及构建来源审计通过。构建仍有既有包分析器提示，不称包分析报告成功。
+- 本机Chrome刷新显示1660 Group Items/首屏80商品且无来源品牌泄露。正式源Storefront数据经当前候选地图生成器实测英/日/德各返回200，系列父/病例/保护膜共9个规范URL均在地图；仅在内存启用索引进行验证，未修改.env或生产配置。本机常规地图入口因本机noindex为空，不将其空数组计为资源通过。生产代码未发布，正式站子路由及XML部署后仍需复验。
+- 本次推送候选文件（其他未提交的采集监督工具、README/工程规范段落、缓存和生成物保留，不夹带）：
+  - `app/components/Header.jsx`
+  - `app/components/CartLineItem.jsx`
+  - `app/data/collection-navigation.js`
+  - `app/lib/iphone-pro-collection.js`
+  - `app/locales/messages.json`
+  - `app/styles/header.css`
+  - `tests/cart-navigation.test.mjs`
+  - `tests/cart-quantity.test.mjs`
+  - `tests/global-search-dialog.test.mjs`
+  - `tests/image-search-state.test.mjs`
+  - `tests/mobile-search-layout.test.mjs`
+  - `tests/product-image-download.test.mjs`
+  - `tests/product-wishlist.test.mjs`
+  - `tests/sitemap-audit.test.mjs`
+  - `tests/tvcmall-import.test.mjs`
+  - `tests/sitemaps.test.mjs`
+  - `tests/parent-collection-members.test.mjs`
+  - `tests/iphone-pro-collection.test.mjs`
+  - `docs/qa/2026-11-25-header-navigation.md`
+  - `docs/project-state.md`
+  - `RELEASE-NOTES.md`

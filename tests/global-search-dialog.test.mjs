@@ -12,7 +12,7 @@ await build({
   outfile: fileURLToPath(output), bundle: true, platform: 'node', format: 'esm',
   packages: 'external', jsx: 'automatic', alias: {'~': fileURLToPath(new URL('../app', import.meta.url))},
   plugins: [{name: 'search-router-test-boundaries', setup(builder) {
-    builder.onResolve({filter: /^react-router$/}, ({path, importer}) => importer.endsWith('/GlobalSearch.jsx') ? {path, namespace: 'search-router-test'} : undefined);
+    builder.onResolve({filter: /^react-router$/}, ({path, importer}) => importer.replaceAll('\\', '/').endsWith('/GlobalSearch.jsx') ? {path, namespace: 'search-router-test'} : undefined);
     builder.onLoad({filter: /.*/, namespace: 'search-router-test'}, () => ({contents: `export const Form = 'form'; export const Link = 'a'; export const useFetcher = () => ({state: 'idle', load() {}}); export const useLocation = () => ({pathname: '/', search: '', key: 'qa-search'}); export const useNavigate = () => () => {};`, loader: 'js'}));
   }}],
 });
