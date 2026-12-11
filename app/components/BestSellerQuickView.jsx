@@ -114,6 +114,7 @@ export function CollectionCardsProvider({children}) {
           key={quickProduct.product.id}
           product={quickProduct.product}
           initialVariant={quickProduct.variant}
+          previewProduct={quickProduct.previewProduct}
           searchTerm={quickProduct.searchTerm}
           onClose={() => setQuickProduct(null)}
         />
@@ -150,7 +151,7 @@ export function CollectionProductCard({product, loading, badge, searchTerm}) {
   const variant =
     result?.variants.nodes.find(({id}) => id === choice) ||
     result?.selectedOrFirstAvailableVariant;
-  const onPreview = () => setQuickProduct({product, variant: choice ? variant || {id: choice} : null, searchTerm});
+  const onPreview = () => setQuickProduct({product, variant: choice ? variant || {id: choice} : null, previewProduct: result, searchTerm});
   const image =
     choice && variant?.image ? variant.image : product.featuredImage;
   const itemUrl = localize(`/products/${product.handle}`);
@@ -177,7 +178,8 @@ export function CollectionProductCard({product, loading, badge, searchTerm}) {
             data={image}
             alt={image.altText || title}
             loading={loading}
-            sizes="(max-width: 760px) 50vw, 25vw"
+            sizes="(max-width: 760px) calc((100vw - 64px) / 2), (max-width: 1240px) calc((100vw - 310px) / 3), (max-width: 1440px) calc((100vw - 370px) / 4), 250px"
+            srcSetOptions={{startingWidth: 160, incrementSize: 80, intervals: 9}}
           />
         )}
         <div className="collection-product-card-copy">
@@ -219,8 +221,9 @@ export function CollectionProductCard({product, loading, badge, searchTerm}) {
       <div className="collection-product-card-panel">
         {variant ? (
           <>
-            <HoverCart key={variant.id} variant={variant} product={product} />
-            {canShowBulkBuy(result) && <ProductBulkBuy handle={product.handle} title={title} triggerClassName="collection-product-card-bulk"/>}
+            <HoverCart key={variant.id} variant={variant} product={product}>
+              {canShowBulkBuy(result) && <ProductBulkBuy handle={product.handle} title={title} triggerClassName="collection-product-card-bulk"/>}
+            </HoverCart>
             {variant.sku && (
               <HoverSku key={`sku-${variant.id}`} sku={variant.sku} />
             )}
@@ -315,7 +318,7 @@ function HoverSku({sku}) {
   );
 }
 
-function HoverCart({variant, product}) {
+function HoverCart({variant, product, children}) {
   const {t, localize} = useLocale();
   const {open} = useAside();
   const fetcher = useFetcher();
@@ -382,6 +385,7 @@ function HoverCart({variant, product}) {
         >
           <CatalogIcon name="cart" />
         </button>
+        {children}
       </div>
       {createPortal(
         <fetcher.Form
@@ -417,41 +421,55 @@ function HoverCart({variant, product}) {
   );
 }
 
-function usePreviewProduct(handle) {
+// Share only in-flight reads within one browser window. Settled reads are
+// removed so returning to a list still checks current prices and availability.
+const previewRequests = new WeakMap();
+function requestPreviewProduct(url) {
+  let pending = previewRequests.get(window);
+  if (!pending) {pending = new Map(); previewRequests.set(window, pending);}
+  if (!pending.has(url)) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
+    const request = fetch(url, {headers: {Accept: 'application/json'}, signal: controller.signal})
+      .then((response) => {
+        if (!response.ok) throw new Error('Product unavailable');
+        return response.json();
+      })
+      .finally(() => {clearTimeout(timer); pending.delete(url);});
+    pending.set(url, request);
+  }
+  return pending.get(url);
+}
+
+function usePreviewProduct(handle, initialProduct) {
   const {localize} = useLocale();
   const url = handle
     ? localize(`/api/collection-preview/${encodeURIComponent(handle)}`)
     : null;
   const [load, setLoad] = useState(null);
   useEffect(() => {
-    if (!url) return;
-    const controller = new AbortController();
-    fetch(url, {
-      signal: controller.signal,
-      headers: {Accept: 'application/json'},
-    })
-      .then((response) => {
-        if (!response.ok) throw new Error('Product unavailable');
-        return response.json();
-      })
+    if (!url || initialProduct) return;
+    let active = true;
+    requestPreviewProduct(url)
       .then(({product}) => {
-        if (!controller.signal.aborted)
+        if (active)
           setLoad({url, result: product, error: !product});
       })
       .catch(() => {
-        if (!controller.signal.aborted)
+        if (active)
           setLoad({url, result: null, error: true});
       });
-    return () => controller.abort();
-  }, [url]);
+    return () => {active = false;};
+  }, [url, initialProduct]);
+  if (initialProduct) return {result: initialProduct, error: false};
   return load?.url === url ? load : {result: null, error: false};
 }
 
-function CollectionQuickView({product: card, initialVariant, searchTerm, onClose}) {
+function CollectionQuickView({product: card, initialVariant, previewProduct, searchTerm, onClose}) {
   const {t, localize} = useLocale();
   const dialog = useRef(null);
   const titleId = useId();
-  const {result, error} = usePreviewProduct(card.handle);
+  const {result, error} = usePreviewProduct(card.handle, previewProduct);
   // One option owner drives the gallery, details URL and purchase controls.
   const [variantId, setVariantId] = useState(initialVariant?.id ?? null);
   const variant = result

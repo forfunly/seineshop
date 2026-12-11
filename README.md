@@ -324,3 +324,6 @@ Product details share the existing handle-based, device-local wishlist with coll
 ## 下单前核对
 
 商品 Buy now 与购物车结账先进入私有 `/order-review`（英／日／德）：SKU／数量／公开重量、订单备注、包装去标识请求及批量 SKU 追加，保存并读回后进入 Shopify 托管结账。Buy now 使用独立 session 购物车映射，保留原购物车；最多保留最近三个直接购买核对上下文。批量输入每行 `SKU, quantity`，最多20行，仅接受唯一精确公开 SKU，不读取内部来源字段或浏览器报价。包装请求需确认；运费、税费与支付方式以实际 Shopify checkout 为准。测试：`node --test tests/order-review.test.mjs tests/checkout.test.mjs tests/sitemaps.test.mjs`。本地实现不代表已发布。
+
+
+Shared collection cards use five columns above 1440px, four above 1240px, three on smaller desktops and two on phones. Quantity, add-to-cart and Bulk Buy share one row. Column-aware responsive images reduce overfetching. Hover and Quick View share in-flight reads; loaded cards open without another read, while later visits read current data. Reads time out after 15 seconds. Regression: `node --test tests/collection-preview.test.mjs`. Visual and image-byte evidence is recorded in the 2026-12-11 section of `docs/qa/2026-11-25-header-navigation.md`.

@@ -84,7 +84,7 @@ await build({
   packages: 'external', jsx: 'automatic',
   plugins: [{name: 'preview-test-integrations', setup(builder) {
     builder.onLoad({filter: /BestSellerQuickView\.jsx$/}, async ({path}) => ({
-      contents: `${await readFile(path, 'utf8')}\nexport {CollectionQuickView, PreviewPurchase, PreviewGallery};`, loader: 'jsx',
+      contents: `${await readFile(path, 'utf8')}\nexport {CollectionQuickView, PreviewPurchase, PreviewGallery, usePreviewProduct};`, loader: 'jsx',
     }));
     builder.onResolve({filter: /^(react-router|react-dom|~\/lib\/|\.\/)/}, ({path, importer, namespace}) => {
       if (!importer.endsWith('BestSellerQuickView.jsx') && namespace !== 'preview-stub') return;
@@ -111,7 +111,7 @@ await build({
   }}],
 });
 const components = await import(output.href);
-const {CollectionCardsProvider, CollectionProductCard, CollectionQuickView, PreviewPurchase, PreviewGallery} = components;
+const {CollectionCardsProvider, CollectionProductCard, CollectionQuickView, PreviewPurchase, PreviewGallery, usePreviewProduct} = components;
 
 function harness(Component, initialStates = []) {
   const states = [...initialStates];
@@ -140,6 +140,68 @@ function harness(Component, initialStates = []) {
     try {return Component(props);} finally {internals.ReactCurrentDispatcher.current = previous;}
   }};
 }
+
+test('hover and Quick View share an in-flight read, then fetch fresh data on later visits', async () => {
+  runtime.prefix = '';
+  globalThis.window = {matchMedia: () => ({matches: false})};
+  const requests = [];
+  const resolvers = [];
+  globalThis.fetch = (url) => {
+    requests.push(url);
+    return new Promise((resolve) => resolvers.push(resolve));
+  };
+  try {
+    const card = harness(() => usePreviewProduct('qa-case'));
+    const dialog = harness(() => usePreviewProduct('qa-case'));
+    card.render({}); card.flushEffects();
+    dialog.render({}); dialog.flushEffects();
+    assert.deepEqual(requests, ['/api/collection-preview/qa-case']);
+    resolvers.shift()({ok: true, json: async () => ({product})});
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.equal(card.render({}).result, product);
+    assert.equal(dialog.render({}).result, product);
+    const later = harness(() => usePreviewProduct('qa-case'));
+    later.render({}); later.flushEffects();
+    assert.equal(requests.length, 2, 'settled reads must not freeze prices across visits');
+    resolvers.shift()({ok: false});
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.equal(later.render({}).error, true);
+    const retry = harness(() => usePreviewProduct('qa-case'));
+    retry.render({}); retry.flushEffects();
+    assert.equal(requests.length, 3, 'failed reads must not poison future requests');
+    resolvers.shift()({ok: true, json: async () => ({product})});
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.equal(retry.render({}).result, product);
+    const seeded = harness(() => usePreviewProduct('qa-case', product));
+    assert.equal(seeded.render({}).result, product);
+    seeded.flushEffects();
+    assert.equal(requests.length, 3, 'an already loaded card opens without another request');
+  } finally {globalThis.fetch = previousFetch;}
+});
+
+test('pending preview reads remain separate for different languages and browser windows', async () => {
+  const requests = [];
+  let resolveAll;
+  const response = new Promise((resolve) => {resolveAll = resolve;});
+  globalThis.fetch = (url) => {requests.push(url); return response;};
+  try {
+    for (const prefix of ['', '/de', '/jp']) {
+      runtime.prefix = prefix;
+      const read = harness(() => usePreviewProduct('qa-case'));
+      read.render({}); read.flushEffects();
+    }
+    globalThis.window = {matchMedia: () => ({matches: false})};
+    runtime.prefix = '';
+    const otherWindow = harness(() => usePreviewProduct('qa-case'));
+    otherWindow.render({}); otherWindow.flushEffects();
+    assert.deepEqual(requests, ['/api/collection-preview/qa-case', '/de/api/collection-preview/qa-case', '/jp/api/collection-preview/qa-case', '/api/collection-preview/qa-case']);
+  } finally {
+    resolveAll({ok: true, json: async () => ({product})});
+    await new Promise((resolve) => setImmediate(resolve));
+    globalThis.fetch = previousFetch;
+    runtime.prefix = '';
+  }
+});
 function elements(tree) {
   if (!tree || typeof tree !== 'object') return [];
   if (Array.isArray(tree)) return tree.flatMap(elements);

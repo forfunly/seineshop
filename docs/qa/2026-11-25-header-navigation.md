@@ -1162,3 +1162,12 @@ tests/sitemaps.test.mjs
 - 本轮最新全量569/569、lint0error／2既有脚本warning、codegen、build、集合筛选、构建来源暴露审计与diff检查通过。首轮4个并行博客测试失败后其实现更新，最新全量已通过；不将首轮失败隐去或改成诊断测试失败。检查日志归现有.cache/checkout-diagnostics-{tests,focused,lint,codegen,build,filters,source,toolkit}.log，运行日志归.cache/checkout-diagnostics-preview-local.log；生产日志保留期／可读性及正式站部署仍待发布后核验。
 - 新资源/api/checkout-diagnostics含private/no-store/noindex及显式UTF-8，GET405；既有地图测试验证所有API不入地图。本轮不变更可索引页面／规范URL／sitemap日期。
 - 本轮18文件候选：app/components/CheckoutForm.jsx；app/entry.client.jsx；app/root.jsx；app/lib/checkout-diagnostics.js、checkout-diagnostics-client.js、checkout-diagnostics.server.js、checkout.server.js、order-review.server.js；app/routes/checkout.jsx、order-review.jsx、api.checkout-diagnostics.jsx；app/locales/messages.json；tests/checkout-diagnostics.test.mjs；README.md；RELEASE-NOTES.md；docs/rules/engineering.md；本QA；docs/project-state.md。混合文档只纳入本轮段落；用户已回复“允许”批准本次推送及Production部署，正在执行；生产日志须发布后另验。
+
+
+## 商品卡布局与加载优化（2026-12-11，本地候选，未发布）
+
+- 当日参考页面 https://www.tvcmall.com/c/iphone-duo-c131202/：宽屏五列、1440px以下四列、1240px以下三列；数量60×28、加购44×28与Bulk Buy高28同排。1920px参考卡约265×364、方图247×247。
+- 本站最终本机实测1920px五列、卡265×364、图247×247；1440px四列、1240px三列；标题两行。桌面采购行三个控件同y且高28。390px德语两列，三个控件同y且高44，无横溢；长翻译在按钮内换行。真实Bulk Buy读取3个变体，Escape关闭并回焦触发器。未创建购物车或写入商品、订单。
+- 同五张真实图片在1920px/DPR2从800px改为560px，响应体合计426127→234350 bytes，减少45.0%；只代表该样本图片字节，不代表整页提速倍数。悬停后打开Quick View前后均1次预览GET，消除第二次读取。进行中请求按窗口/语言隔离，完成/失败移除，15秒超时，回访重读当前价格库存。新增回归覆盖并发合并、失败重试、完成后新读、语言及窗口隔离。
+- 新鲜578/578测试；lint零错误/两个既有console警告；独立codegen、build、集合筛选、构建来源审计通过。普通专用浏览器仍见既有根html hydration418/423及Shopify遥测CSP拦截，本轮未改根布局/CSP，不宣称修复。未测出整站100倍，不承诺此倍数。
+- npm run dev尝试后因CLI登录等待未完成响应而停止；复用已有Codex runtime及.cache/bulk-buy-preview-2026-11-27.mjs运行当前构建，预览http://127.0.0.1:3077，仅本机监听。未修改凭据、依赖、系统配置。无商品内容、URL、canonical/hreflang或sitemap源变化，不伪造lastmod。保留已有并行QA、规则与entry.client诊断，不夹带提交；未推送/部署。
