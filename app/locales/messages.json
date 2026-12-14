@@ -1,4 +1,7 @@
 {
+  "Qty": {"ja": "数量", "de": "Menge"},
+  "Same Model in Different Color": {"ja": "同じモデルの色違い", "de": "Gleiches Modell in verschiedenen Farben"},
+  "Same Model in Different Options": {"ja": "同じモデルのバリエーション", "de": "Gleiches Modell in verschiedenen Varianten"},
   "Diagnostic ID": {
     "ja": "診断番号",
     "de": "Diagnose-ID"

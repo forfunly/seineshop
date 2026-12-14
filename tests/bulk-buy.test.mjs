@@ -136,7 +136,8 @@ test('variant paging forwards locale and cursor without app credentials or priva
       assert.match(query, /variants\(first: 50, after: \$after\)/);
       assert.match(query, /quantityRule \{ minimum maximum increment \}/);
       assert.match(query, /selectedOptions \{ name value \}/);
-      assert.doesNotMatch(query, /metafield|source_|customer|email|token/i);
+      assert.doesNotMatch(query, /sourcing|source_|customer|email|token/i);
+      assert.deepEqual([...query.matchAll(/metafield\([^)]*\)/g)].map(([field]) => field), ['metafield(namespace: "custom", key: "lead_time")']);
       return {product};
     },
   }}});

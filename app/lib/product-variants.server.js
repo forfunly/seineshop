@@ -5,6 +5,7 @@ const VARIANTS_QUERY = `#graphql
     @inContext(country: $country, language: $language) {
     product(handle: $handle) {
       id title handle
+      leadTime: metafield(namespace: "custom", key: "lead_time") { value }
       images(first: 100) { nodes { url altText width height } }
       variants(first: 50, after: $after) {
         nodes {

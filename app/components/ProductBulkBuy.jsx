@@ -8,7 +8,7 @@ import {bulkGalleryImages, bulkPriceTiers, bulkUnitPrice, stepBulkQuantity, bulk
 import {useAside} from './Aside';
 import {CartAnalyticsInput} from './CommerceAnalytics';
 
-export function ProductBulkBuy({handle, title, disabled, triggerClassName = '', initialVariantId}) {
+export function ProductBulkBuy({handle, title, disabled, triggerClassName = '', initialVariantId, initialImage}) {
   const {t, localize} = useLocale();
   const {open} = useAside();
   const cart = useFetcher();
@@ -26,7 +26,10 @@ export function ProductBulkBuy({handle, title, disabled, triggerClassName = '', 
   const [active, setActive] = useState(false);
   const [variants, setVariants] = useState([]);
   const [images, setImages] = useState([]);
+  const [leadTime, setLeadTime] = useState(null);
   const [focusedId, setFocusedId] = useState(null);
+  const [previewedId, setPreviewedId] = useState(null);
+  const [copyStatus, setCopyStatus] = useState(null);
   const [imageIndex, setImageIndex] = useState(0);
   const [allQuantity, setAllQuantity] = useState('');
   const [quantities, setQuantities] = useState({});
@@ -63,6 +66,7 @@ export function ProductBulkBuy({handle, title, disabled, triggerClassName = '', 
         return [...entries.values()];
       });
       setImages(product.images?.nodes || []);
+      setLeadTime(product.leadTime?.value || null);
       if (!after) {
         const initial = product.variants.nodes.find((variant) => variant.id === initialVariantId && variant.availableForSale) || product.variants.nodes.find((variant) => variant.availableForSale);
         setFocusedId(initial?.id);
@@ -120,40 +124,45 @@ export function ProductBulkBuy({handle, title, disabled, triggerClassName = '', 
   const canSubmit = lines.length > 0 && lines.length <= MAX_CART_LINES && !invalid && sameCurrency && !busy && !loading && !mustCheckCart;
 
   const focused = variants.find((variant) => variant.id === focusedId) || variants[0];
-  const gallery = bulkGalleryImages(focused?.image, images, focused?.sku);
+  const gallery = (previewedId ? bulkGalleryImages(focused?.image, images, focused?.sku) : [focused?.image || initialImage].filter(Boolean)).slice(0, 6);
+  const colorOptions = variants.length > 0 && variants.every((variant) => variant.selectedOptions?.length === 1 && /^(colou?r|farbe|カラー|色|颜色)$/i.test(variant.selectedOptions[0].name));
   const tiers = bulkPriceTiers(focused);
   const focusedPrice = focused && bulkUnitPrice(focused, quantities[focused.id]);
   const cartCounts = new Map();
   for (const line of savedCart?.lines?.nodes || []) cartCounts.set(line.merchandise?.id, (cartCounts.get(line.merchandise?.id) || 0) + line.quantity);
-  const focusVariant = (variant) => {setFocusedId(variant.id); if (focusedId !== variant.id) setImageIndex(0);};
+  const focusVariant = (variant) => {setFocusedId(variant.id); setPreviewedId(variant.id); if (focusedId !== variant.id) setImageIndex(0);};
 
   return <>
     <button type="button" ref={triggerRef} className={`pdp-bulk-entry ${triggerClassName}`.trim()} aria-haspopup="dialog" disabled={disabled || !portalTarget} onClick={() => {
-      setVariants([]); setImages([]); setFocusedId(null); setImageIndex(0); setAllQuantity(''); setQuantities({}); setPageInfo(null); setOutcome(null); setActive(true);
+      setVariants([]); setImages([]); setLeadTime(null); setFocusedId(null); setPreviewedId(null); setCopyStatus(null); setImageIndex(0); setAllQuantity(''); setQuantities({}); setPageInfo(null); setOutcome(null); setActive(true);
       openDialog();
       void loadPage();
     }}>{t('Bulk Buy')} <span aria-hidden="true">↗</span></button>
     {portalTarget && createPortal(<dialog ref={dialogRef} className="pdp-bulk-dialog" aria-labelledby={headingId} onClose={close}>
       {active && <>
         <button type="button" className="pdp-bulk-backdrop" tabIndex={-1} aria-label={t('Close')} onClick={closeDialog}/>
+        <section className="pdp-bulk-panel">
         {gallery.length > 0 && <div className="pdp-bulk-gallery" aria-label={t('Product images')}>
           <div className="pdp-bulk-gallery-main">
             <Image key={gallery[imageIndex]?.url || gallery[0].url} data={gallery[imageIndex] || gallery[0]} alt={t(focused?.title || title)} width={500} height={500} sizes="(max-width: 760px) 240px, (max-width: 1239px) 293px, 500px" loading="eager"/>
-            <button type="button" aria-label={t('Previous image')} disabled={imageIndex === 0} onClick={() => setImageIndex((index) => index - 1)}>‹</button>
-            <button type="button" aria-label={t('Next image')} disabled={imageIndex >= gallery.length - 1} onClick={() => setImageIndex((index) => index + 1)}>›</button>
-            <span aria-live="polite">{imageIndex + 1} / {gallery.length}</span>
+            {gallery.length > 1 && <>
+              <button type="button" aria-label={t('Previous image')} disabled={imageIndex === 0} onClick={() => setImageIndex((index) => index - 1)}>‹</button>
+              <button type="button" aria-label={t('Next image')} disabled={imageIndex >= gallery.length - 1} onClick={() => setImageIndex((index) => index + 1)}>›</button>
+              <span aria-live="polite">{imageIndex + 1} / {gallery.length}</span>
+            </>}
           </div>
-          <div className="pdp-bulk-thumbnails">{gallery.map((img, index) => <button type="button" key={img.url} aria-label={`${t('Product images')} ${index + 1}`} aria-pressed={index === imageIndex} onClick={() => setImageIndex(index)}><Image data={img} alt="" width={44} height={44} sizes="44px" loading="lazy"/></button>)}</div>
         </div>}
-        <section className="pdp-bulk-panel">
           <div className="pdp-bulk-heading">
-            <div><h2 id={headingId}>{t('Bulk Buy')}</h2><p className="sr-only">{t('Choose quantities for multiple options')}</p></div>
+            <div><h2 id={headingId}>{t(colorOptions ? 'Same Model in Different Color' : 'Same Model in Different Options')}</h2><p className="sr-only">{t('Choose quantities for multiple options')}</p></div>
             <button type="button" ref={closeButtonRef} aria-label={t('Close')} onClick={closeDialog}>×</button>
           </div>
-          <p className="pdp-bulk-product">{title}</p>
-          {focused?.sku && <p className="pdp-bulk-sku">SKU: <strong>{focused.sku}</strong></p>}
+          <p className="pdp-bulk-product">{title}{focused && focused.title !== 'Default Title' ? ` - ${t(focused.title)}` : ''}</p>
+          {focused?.sku && <div className="pdp-bulk-sku"><span>{t('Item No.')}: <strong>{focused.sku}</strong></span><button type="button" aria-label={t('Copy item number')} title={t('Copy item number')} onClick={async () => {
+            const sku = focused.sku;
+            try {await navigator.clipboard.writeText(sku); setCopyStatus({sku, message: 'Copied'});}
+            catch {setCopyStatus({sku, message: 'Could not copy'});}
+          }}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M8 4H4v12h4"/><rect x="8" y="8" width="12" height="12" rx="1"/></svg></button><small className="sr-only" role="status">{copyStatus?.sku === focused.sku ? t(copyStatus.message) : ''}</small>{leadTime && <span className="pdp-bulk-lead-time">{t('Estimated Lead Time')}: {t(leadTime)}</span>}</div>}
           {tiers.length > 0 && <div className="pdp-bulk-tiers" aria-label={`${t('Unit price')} — ${t(focused.title)}`}>{tiers.map((tier) => <div key={tier.minimumQuantity} className={focusedPrice === tier.price ? 'is-active' : ''}><span>{tier.minimumQuantity}+ {t('pieces')}</span><Money data={tier.price}/></div>)}</div>}
-          {focused && tiers.length === 1 && <p className="pdp-bulk-pricing-note">{t('No quantity discounts are available for this option.')}</p>}
           <cart.Form method="post" action={localize('/cart')} onSubmit={(event) => {
             if (!canSubmit || submitted.current) {event.preventDefault(); return;}
             setOutcome(null);
@@ -165,17 +174,17 @@ export function ProductBulkBuy({handle, title, disabled, triggerClassName = '', 
             <fieldset disabled={busy || mustCheckCart} className="pdp-bulk-options">
               <legend className="sr-only">{t('Options and quantities')}</legend>
               <table className="pdp-bulk-table">
-                <thead><tr><th>{t('Options')}</th><th>{t('Unit price')}</th><th>{t('MOQ')}</th><th><div className="pdp-bulk-modify"><input aria-label={t('Quantity for all loaded options')} type="text" inputMode="numeric" value={allQuantity} onChange={(event) => setAllQuantity(event.target.value)}/><button type="button" disabled={loading || !variants.some((variant) => variant.availableForSale) || variants.some((variant) => variant.availableForSale && !validBulkQuantity(allQuantity, variant.quantityRule))} onClick={() => setQuantities((previous) => ({...previous, ...Object.fromEntries(variants.filter((variant) => variant.availableForSale).map((variant) => [variant.id, allQuantity]))}))}>{t(pageInfo?.hasNextPage ? 'Modify loaded options' : 'Modify All')}</button></div></th><th>{t('Subtotal')}</th></tr></thead>
+                <thead><tr><th>{t(colorOptions ? 'Color' : 'Options')}</th><th>{t('Price')}</th><th>{t('MOQ')}</th><th><div className="pdp-bulk-modify"><input aria-label={t('Quantity for all loaded options')} type="text" inputMode="numeric" value={allQuantity} onChange={(event) => setAllQuantity(event.target.value)}/><button type="button" disabled={loading || !variants.some((variant) => variant.availableForSale) || variants.some((variant) => variant.availableForSale && !validBulkQuantity(allQuantity, variant.quantityRule))} onClick={() => setQuantities((previous) => ({...previous, ...Object.fromEntries(variants.filter((variant) => variant.availableForSale).map((variant) => [variant.id, allQuantity]))}))}>{t(pageInfo?.hasNextPage ? 'Modify loaded options' : 'Modify All')}</button></div></th><th>{t('Amount')}</th></tr></thead>
                 <tbody>{variants.map((variant) => {
                   const quantity = quantities[variant.id] ?? '0';
                   const limits = bulkQuantityLimits(variant.quantityRule);
                   const valid = validBulkQuantity(quantity, variant.quantityRule);
                   const purchasable = variant.availableForSale && Number(stepBulkQuantity(0, variant.quantityRule, 1)) > 0;
                   const price = bulkUnitPrice(variant, quantity);
-                  return <tr className={`pdp-bulk-row ${Number(quantity) > 0 ? 'is-selected' : ''}`} key={variant.id}>
+                  return <tr className={`pdp-bulk-row ${focused?.id === variant.id && previewedId ? 'is-selected' : ''}`} key={variant.id} onPointerEnter={(event) => {if (event.pointerType === 'mouse') focusVariant(variant);}}>
                     <td><button type="button" className="pdp-bulk-variant" aria-pressed={focused?.id === variant.id} onClick={() => focusVariant(variant)}>
                       {variant.image && <Image data={variant.image} alt="" width={32} height={32} sizes="32px" loading="lazy"/>}
-                      <span><strong>{t(variant.title)}</strong>{variant.sku && <small>SKU: {variant.sku}</small>}{!variant.availableForSale && <small>{t('Sold out')}</small>}</span>
+                      <span><strong>{t(variant.title)}</strong>{variant.sku && <small className="sr-only">SKU: {variant.sku}</small>}{!variant.availableForSale && <small>{t('Sold out')}</small>}</span>
                     </button></td>
                     <td><Money data={price}/></td>
                     <td>{limits.minimum}</td>
@@ -201,8 +210,8 @@ export function ProductBulkBuy({handle, title, disabled, triggerClassName = '', 
           <p className="pdp-bulk-note">{t('Current unit prices apply. Shipping, taxes and any discounts are confirmed in your cart and at checkout.')}</p>
             </div>
           <div className="pdp-bulk-footer">
-            <div aria-live="polite"><span>{t('Total quantity')}: <strong>{totalQuantity}</strong></span><span>{t('Total price')}: <strong>{currency && !invalid && sameCurrency ? <Money data={{amount: String(amount), currencyCode: currency}}/> : '—'}</strong></span></div>
-            <div className="pdp-bulk-actions">{mustCheckCart && <button type="button" className="pdp-bulk-secondary" onClick={viewCart}>{t('View cart')}</button>}<button className="pdp-bulk-add" type="submit" disabled={!canSubmit}>{t(busy ? 'Adding…' : 'Add to cart')}</button></div>
+            <div aria-live="polite"><span>{t('Qty')}: <strong>{totalQuantity}</strong></span><span>{t('Total price')}: <strong>{currency && !invalid && sameCurrency ? <Money data={{amount: String(amount), currencyCode: currency}}/> : '—'}</strong></span></div>
+            <div className="pdp-bulk-actions">{mustCheckCart && <button type="button" className="pdp-bulk-secondary" onClick={viewCart}>{t('View cart')}</button>}<button className="pdp-bulk-add" type="submit" disabled={!canSubmit}>{t(busy ? 'Adding…' : 'Add to Cart')}</button></div>
           </div>
         </cart.Form>
         </section>

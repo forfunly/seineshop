@@ -672,6 +672,7 @@ export type BulkPurchaseVariantsQueryVariables = StorefrontAPI.Exact<{
 export type BulkPurchaseVariantsQuery = {
   product?: StorefrontAPI.Maybe<
     Pick<StorefrontAPI.Product, 'id' | 'title' | 'handle'> & {
+      leadTime?: StorefrontAPI.Maybe<Pick<StorefrontAPI.Metafield, 'value'>>;
       images: {
         nodes: Array<
           Pick<StorefrontAPI.Image, 'url' | 'altText' | 'width' | 'height'>
@@ -2342,7 +2343,7 @@ interface GeneratedQueryTypes {
     return: OrderReviewSkuQuery;
     variables: OrderReviewSkuQueryVariables;
   };
-  '#graphql\n  query BulkPurchaseVariants($handle: String!, $after: String, $country: CountryCode, $language: LanguageCode)\n    @inContext(country: $country, language: $language) {\n    product(handle: $handle) {\n      id title handle\n      images(first: 100) { nodes { url altText width height } }\n      variants(first: 50, after: $after) {\n        nodes {\n          id title sku availableForSale\n          selectedOptions { name value }\n          quantityRule { minimum maximum increment }\n          quantityPriceBreaks(first: 100) { nodes { minimumQuantity price { amount currencyCode } } pageInfo { hasNextPage } }\n          image { url altText width height }\n          price { amount currencyCode }\n        }\n        pageInfo { hasNextPage endCursor }\n      }\n    }\n  }\n': {
+  '#graphql\n  query BulkPurchaseVariants($handle: String!, $after: String, $country: CountryCode, $language: LanguageCode)\n    @inContext(country: $country, language: $language) {\n    product(handle: $handle) {\n      id title handle\n      leadTime: metafield(namespace: "custom", key: "lead_time") { value }\n      images(first: 100) { nodes { url altText width height } }\n      variants(first: 50, after: $after) {\n        nodes {\n          id title sku availableForSale\n          selectedOptions { name value }\n          quantityRule { minimum maximum increment }\n          quantityPriceBreaks(first: 100) { nodes { minimumQuantity price { amount currencyCode } } pageInfo { hasNextPage } }\n          image { url altText width height }\n          price { amount currencyCode }\n        }\n        pageInfo { hasNextPage endCursor }\n      }\n    }\n  }\n': {
     return: BulkPurchaseVariantsQuery;
     variables: BulkPurchaseVariantsQueryVariables;
   };
