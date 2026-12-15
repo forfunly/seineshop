@@ -1,3 +1,9 @@
+# 公开智能体说明：本地候选（2026-12-15）
+
+- 已补agents.md与llms-full.txt，现有llms.txt增加发现链接；按美兰真实agents结构及本站实际能力编写，未发布。
+- 原始应用587/587及lint/codegen/build/来源审计通过，构建产物本机HTTP／UTF-8浏览器显示已核。开发模式存在Vite同名AGENTS静态文件冲突及共享依赖路径限制，未称修复；生产需独立部署后复验。
+- 隔离副本`/Users/a1234/.codex/worktrees/agent-guides/seineshop`保留（codex/agent-guides，e7cae5f基线）；主目录既有成果未动。详情并入[SEO QA](qa/2026-11-12-inventory-seo.md)。下一步为本次范围推送授权，Production另行授权。
+
 # 项目连接状态与授权记录
 
 ## 当前本地：Bulk Buy 布局二次对照与规格换行（2026-12-14，北京时间）

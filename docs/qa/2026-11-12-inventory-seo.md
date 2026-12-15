@@ -42,3 +42,17 @@
 被忽略目录 `.cache/catalog/iphone-duo-2026-11-12/` 保存库存前后读回、写入结果、`inventory-audit-summary.json`、`seo-http-audit.json`、集合元数据结果和前台截图。
 
 Git：上轮采集成果已保存为本地提交 313ce64；已合并远程 a07e30e 的规则更新。推送候选将包含上轮采集工具/记录和本轮 SEO 改动，目标 origin/main。仓库要求每一次 push 单独批准；Production 部署也需针对本次候选确认。
+
+
+## 2026-12-15 公开智能体说明资源（本地候选）
+
+- 用户要求按美兰网站格式补齐agents.md与llms-full.txt。现场读取参考站agents.md为200／text/markdown;charset=utf-8；llms-full.txt为404。因此前者按真实章节结构适配，后者在同一事实基础上扩展商品核对、语言和政策说明；没有声称复制一个不存在的参考文件。
+- 原llms.txt新增两条发现链接，三资源共用site-guide.js。新根资源路由不本地化，预览noindex；agents为Markdown，其余为纯文本，均UTF-8。只描述真实浏览／购物车／Shopify托管结账／报价流程，不复制制造商身份、接口、MOQ、交期、认证或内部信息。
+- 工作副本：`/Users/a1234/.codex/worktrees/agent-guides/seineshop`，分支`codex/agent-guides`，从本次fetch成功的origin/main e7cae5f创建并关联聊天；用途仅本轮实施与验证。主目录其他未提交成果保持。对应变更推送、部署并核验且所有资料有去向后按现行收尾规则清理；当前未发布，保留副本。复用同锁node_modules及独立应用依赖软链接，未复制／修改.env或凭据。
+- 新鲜587/587回归、lint零错误／2旧warning、独立codegen与build、分类筛选、构建来源审计通过。Shopify官方Toolkit查询明确2026-04；验证器返回No components found，不将其当作应用功能验证。版本参考：https://shopify.dev/docs/storefronts/headless/legacy/hydrogen/deployments/oxygen-runtime 。
+- `npm run dev -- --port 3098`只监听IPv6本机回环；遇共享依赖路径被Vite拒绝。另确认不区分大小写文件系统下Vite静态中间件把小写agents.md解析为根AGENTS.md，开发响应不是新路由且没有charset。因此停止该开发进程，未对外暴露，不能用该响应交付。未修改Vite配置，本轮不宣称开发模式同名冲突已修复。
+- 使用本轮dist产物与已有MiniOxygen，在127.0.0.1:3098运行独立HTTP预览，所有配置仅从既有本地配置读入内存、不落盘／回显。真实GET三资源均200、正确Content-Type含charset=utf-8、noindex，公开内容以Seine Shop开头且不含项目规范；/jp/agents.md与/de/llms-full.txt均404。浏览器分别读取新两资源并实际截图目视日本語／Deutsch／破折号正常，无替换字符，内容类型与UTF-8正确。
+- 本机sitemap.xml为200／UTF-8且预览门控为空，不能代替正式子地图验证。生成源继续排除机器说明，不变更网页URL／lastmod；现有pages测试补英日德排除断言。上线后仍须检查实际生产三资源、地图与pages子图，以及浏览器多语言显示。
+- 所列既有站内公开链接全部HTTP200；/api/catalog现有单商品公开lookup亦只读取验证200，没有新增／修改API，也未宣传未实现的数据feed。
+- 主目录忽略的.cache/tooling保留agent-guides-{shopify-docs,toolkit-validation,links,catalog-probe,focused-initial,tests,all-tests,lint,codegen,build,dev-help,local-http}-20261215.*证据；.cache/agent-guides-preview-20261215.mjs为本机临时验证工具，不进前台构建。首次dev失败原文保留会话，未伪称其通过。
+- 没有push或Production部署；正式新资源仍待上线后验收。没有商品写入、商店设置、凭据或CI变更。

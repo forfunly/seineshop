@@ -204,6 +204,10 @@ This batch uses the user's explicit ×1 ordinary USD price instruction. Wholesal
 
 ## Public crawler discovery
 
+`/agents.md` provides public agent browsing and inquiry instructions; `/llms-full.txt` extends them with product, language and policy guidance. All three guides share `app/lib/site-guide.js`, stay at root URLs, and retain preview noindex. Markdown uses `text/markdown; charset=utf-8`; text guides use `text/plain; charset=utf-8`. These discovery resources are excluded from page sitemaps and never serve repository instructions. See the [SEO QA record](docs/qa/2026-11-12-inventory-seo.md).
+
+On case-insensitive macOS, Vite's development static middleware can resolve `/agents.md` to repository `AGENTS.md` before the app route. Validate this resource using the built Oxygen runtime, and never expose the development server. The production resource loader was verified separately; deployment still requires live HTTP-header and multilingual-display checks.
+
 `/llms.txt` is an optional plain-text guide to public shopping, support and sitemap URLs. It is not a Google requirement, an inventory feed, or a guarantee of AI inclusion. Its loader uses the same production-origin gate as SEO resources and returns UTF-8 with noindex on previews. Do not publish repository AGENTS.md, source snapshots, procurement data or credentials in this resource.
 
 Collection JSON-LD describes the products rendered on the current page, with localized links and a self-canonical pagination URL. Product breadcrumbs match the visible navigation. Validate these with `node --test tests/seo.test.mjs tests/site-guide.test.mjs`, then build and inspect the actual HTML, sitemap and crawler responses before deployment.
