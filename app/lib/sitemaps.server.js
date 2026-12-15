@@ -23,7 +23,7 @@ const REMOTE_TYPES = {
   pages: 'PAGE',
 };
 export const PRODUCTS_PER_SITEMAP = 250;
-// Private /order-review and machine guides (/agents.md, /llms*.txt) are not search landing pages.
+// Private /order-review and machine guides (/agents.md, /llms.txt) are not search landing pages.
 const STATIC_PAGES = ['/', '/collections', '/support', '/page/order-tracking', '/wholesale', '/labeling-and-packaging-service', '/discover/b20a', ...indexableHelpPaths];
 // Substantive source-content edits verified in this task; never a build/request clock.
 const STATIC_PAGE_MODIFIED = {

@@ -56,3 +56,10 @@ Git：上轮采集成果已保存为本地提交 313ce64；已合并远程 a07e3
 - 所列既有站内公开链接全部HTTP200；/api/catalog现有单商品公开lookup亦只读取验证200，没有新增／修改API，也未宣传未实现的数据feed。
 - 主目录忽略的.cache/tooling保留agent-guides-{shopify-docs,toolkit-validation,links,catalog-probe,focused-initial,tests,all-tests,lint,codegen,build,dev-help,local-http}-20261215.*证据；.cache/agent-guides-preview-20261215.mjs为本机临时验证工具，不进前台构建。首次dev失败原文保留会话，未伪称其通过。
 - 没有push或Production部署；正式新资源仍待上线后验收。没有商品写入、商店设置、凭据或CI变更。
+
+### 同日修订：取消未发布的 llms-full.txt（当前候选）
+
+- 用户确认取消可选详细版；上文三资源记录保留为历史，以本修订为当前交付范围。删除该路由、详细版生成函数与响应分支，以及两保留资源中的发现链接；撤销其根路径匹配，更新现行规范、README、发布说明和测试。保留 llms.txt 与按美兰结构编写的 agents.md，没有迁入冗长的扩展内容。
+- 本轮重新通过585/585全量测试、lint（0错误、2项既有warning）、独立codegen、build、分类筛选和构建来源暴露审计。build仍提示缺少可选bundle分析metafile及React Router未来行为提醒，未造成构建失败。测试覆盖保留资源无取消链接及英日德地图排除；没有新增可索引页面，不改sitemap日期。
+- 使用重新构建产物的本机HTTP预览确认：/llms-full.txt为404；/llms.txt与/agents.md均200、Content-Type含charset=utf-8、预览noindex，且无取消资源链接。保留资源正文编码显示沿用此前浏览器验收，本轮未重复浏览器及无关交易检查。开发模式同名AGENTS冲突仍未修复。
+- 本轮日志及HTTP结果保存在主目录忽略的.cache/tooling/agent-guides-cancel-full-20261215-*。本轮fetch成功，origin/main仍为e7cae5f；主目录其他任务未动。仅准备本地提交，未推送、未部署；生产实际响应与地图仍待获准上线后核验。

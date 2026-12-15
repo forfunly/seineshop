@@ -204,7 +204,7 @@ This batch uses the user's explicit ×1 ordinary USD price instruction. Wholesal
 
 ## Public crawler discovery
 
-`/agents.md` provides public agent browsing and inquiry instructions; `/llms-full.txt` extends them with product, language and policy guidance. All three guides share `app/lib/site-guide.js`, stay at root URLs, and retain preview noindex. Markdown uses `text/markdown; charset=utf-8`; text guides use `text/plain; charset=utf-8`. These discovery resources are excluded from page sitemaps and never serve repository instructions. See the [SEO QA record](docs/qa/2026-11-12-inventory-seo.md).
+`/agents.md` provides public agent browsing and inquiry instructions alongside the short `/llms.txt` discovery guide. Both guides share `app/lib/site-guide.js`, stay at root URLs, and retain preview noindex. Markdown uses `text/markdown; charset=utf-8`; text guides use `text/plain; charset=utf-8`. These discovery resources are excluded from page sitemaps and never serve repository instructions. See the [SEO QA record](docs/qa/2026-11-12-inventory-seo.md).
 
 On case-insensitive macOS, Vite's development static middleware can resolve `/agents.md` to repository `AGENTS.md` before the app route. Validate this resource using the built Oxygen runtime, and never expose the development server. The production resource loader was verified separately; deployment still requires live HTTP-header and multilingual-display checks.
 

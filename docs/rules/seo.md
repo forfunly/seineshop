@@ -6,7 +6,7 @@
 
 ### 公开智能体说明资源
 
-- `/llms.txt` 保留简要发现入口；`/agents.md` 按公开 Agent Instructions、业务范围、目录浏览、询价流程、交互边界、关键页面、联系和平台说明组织；`/llms-full.txt` 提供相同事实基础上的详细选购、语言和政策导览。三者共用 `app/lib/site-guide.js`，不发布仓库 AGENTS.md，不导出全库商品、来源资料或管理接口。
+- `/llms.txt` 保留简要发现入口；`/agents.md` 按公开 Agent Instructions、业务范围、目录浏览、询价流程、交互边界、关键页面、联系和平台说明组织。两者共用 `app/lib/site-guide.js`，不发布仓库 AGENTS.md，不导出全库商品、来源资料或管理接口。
 - 资源为稳定根路径，不生成语言前缀；真实页面链接按本站实际路由维护。使用 UTF-8，agents.md 为 `text/markdown; charset=utf-8`，其余为 `text/plain; charset=utf-8`，预览保留 noindex。它们是机器阅读说明，不作为搜索落地页加入 sitemap；页面 URL／可索引正文未变时不改地图日期。上线后实测响应头、浏览器多语言显示及地图排除。
 - 只说明已实现的浏览、购物车、Shopify 托管结账和询价能力；商业条款以商品、报价和正式政策为准，不复制参考站的制造商身份、MOQ、交期、接口或承诺。
 

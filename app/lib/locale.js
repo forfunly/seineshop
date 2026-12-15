@@ -23,7 +23,7 @@ export function localizePath(path, locale) {
     path.startsWith('//')
   )
     return path;
-  if (/^\/(images|assets|sitemaps)(\/|$)|^\/sitemap|^\/(?:robots|llms(?:-full)?)\.txt|^\/agents\.md(?:[?#]|$)/.test(path))
+  if (/^\/(images|assets|sitemaps)(\/|$)|^\/sitemap|^\/(?:robots|llms)\.txt|^\/agents\.md(?:[?#]|$)/.test(path))
     return path;
   const clean = stripLocale(path);
   return `${locale.prefix}${clean === '/' ? '/' : clean}`;

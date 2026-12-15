@@ -23,7 +23,6 @@ Product pages provide descriptions, specifications, variant options, images and 
 ## Discovery
 
 - [Agent instructions](${link('/agents.md')}): Browsing, inquiries and interaction guidance.
-- [Full site guide](${link('/llms-full.txt')}): Detailed product, language and customer-information guide.
 
 - [XML sitemap](${link('/sitemap.xml')}): Canonical public page URLs.
 - [Crawler rules](${link('/robots.txt')}): Crawling directives.
@@ -107,65 +106,14 @@ This storefront uses Shopify Hydrogen with Shopify-hosted checkout. Default Engl
 - [Deutsch — German storefront](${link('/de/')})
 - [Crawl policy](${link('/robots.txt')})
 - [Short site guide](${link('/llms.txt')})
-- [Full site guide](${link('/llms-full.txt')})
 
 Agent discovery: the public agent-facing guide is at ${link('/agents.md')}. This is storefront guidance, not an inventory feed or a substitute for current product pages, policies, quotations or checkout.
 `;
 }
 
-export function fullSiteGuide(origin) {
-  const link = (path) => new URL(path, origin).href;
-  return `${agentGuide(origin)}
-## Detailed product selection
-
-### Identity and compatibility
-
-Record the canonical product URL, product name and selected SKU. Check the exact device generation and size: a shared family name is not sufficient evidence of fit. Read camera, port, charging and accessory limitations from the actual product description. Ask for clarification if a required parameter is absent.
-
-### Variants, price and quantity
-
-Check the selected color, material, size or other available option. A product's initial price may describe only its selected variant. Recheck currency, quantity rules and availability in the current shopping context. A request for a bulk quotation does not activate a discount; use only the price or quantity breaks actually shown for the current order.
-
-### Specifications and package contents
-
-Distinguish the product from devices shown for illustration. Confirm dimensions, power input and output, connector, material and included items where published. Do not infer that a power adapter, device or accessory is included. Compare technical claims and documents only within their stated model and scope.
-
-## Customer information and policies
-
-- [Support center](${link('/support')}): Compatibility, orders, delivery and links to published policies.
-- [FAQs](${link('/help/faq')}): Published shopping and support answers.
-- [Payment methods](${link('/help/payment-methods')}): Payment guidance; actual methods are shown at checkout.
-- [Store policies](${link('/policies')}): Read the applicable shipping, returns, refunds and privacy terms before making a promise.
-- [Order tracking](${link('/page/order-tracking')}): Use only for a buyer-authorized tracking request; do not collect private tracking data as catalog content.
-- [Contact](${link('/help/contact')}): Ask about missing information or an order through the published contact flow.
-
-Shipping eligibility, options, charges and taxes depend on the destination and current checkout. Do not promise a delivery date or an exemption from tax. For returns or refunds, consult the actual policy and order circumstances rather than assuming an unconditional entitlement.
-
-## Language and source-of-truth guidance
-
-English: ${link('/')}
-日本語: ${link('/jp/')}
-Deutsch: ${link('/de/')}
-
-Use the buyer's chosen language and the actual language-alternate links for a page. Some product fields may still appear in English; do not present an untranslated field as verified local-language content. A translation does not change the product, price agreement or applicable policy.
-
-Use current product pages for product facts, checkout for the final order context, the confirmed quotation for agreed business terms and the published policies for customer terms. If these conflict or are incomplete, ask Seine Shop for clarification instead of inventing an answer.
-
-## Discovery resources
-
-- [Agent instructions](${link('/agents.md')})
-- [Short guide](${link('/llms.txt')})
-- [Full guide](${link('/llms-full.txt')})
-- [Canonical URL sitemap](${link('/sitemap.xml')})
-- [Crawler rules](${link('/robots.txt')})
-
-These resources describe public shopping information. They do not export the complete product catalog, private customer information or internal business records, and do not guarantee search inclusion or AI recommendations.
-`;
-}
-
 export function siteGuideResponse(settings, format = 'summary') {
   const body = format === 'agents' ? agentGuide(settings.origin)
-    : format === 'full' ? fullSiteGuide(settings.origin) : siteGuide(settings.origin);
+    : siteGuide(settings.origin);
   return new Response(body, {
     headers: {
       'Content-Type': `${format === 'agents' ? 'text/markdown' : 'text/plain'}; charset=utf-8`,
