@@ -3,7 +3,7 @@
 .overlay--cart aside>header {padding:22px 26px;min-height:78px;border-bottom:1px solid var(--brand-border);flex-shrink:0}
 .overlay--cart aside>header h3 {font-size:24px;font-weight:600;letter-spacing:-.6px;text-transform:none}
 .overlay--cart aside>header .close {display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--brand-soft);font-size:26px;color:var(--brand-ink)}
-.overlay--cart aside>main {margin:0;padding:0;flex:1;min-height:0;overflow:auto}
+.overlay--cart aside>:where(.drawer-content) {margin:0;padding:0;flex:1;min-height:0;overflow:auto}
 .cart-main,.cart-main.with-discount {height:auto;max-height:none;overflow:visible;padding:0}
 .cart-main [hidden] {display:none!important}
 .cart-assurance {padding:16px 26px;background:var(--brand-mint);font-size:13px;font-weight:600;line-height:1.5}

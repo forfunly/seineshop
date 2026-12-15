@@ -61,7 +61,7 @@ img {
   font-weight: bold;
   opacity: 0.8;
   text-decoration: none;
-  transition: all 200ms;
+  transition: opacity 200ms;
   width: 20px;
 }
 
@@ -74,7 +74,7 @@ img {
   margin-top: 0;
 }
 
-.overlay > aside main {
+.overlay > aside :where(.drawer-content) {
   margin: 1rem;
 }
 

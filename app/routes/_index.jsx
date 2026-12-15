@@ -60,13 +60,13 @@ export default function Homepage() {
           <div>
             <p className="eyebrow">{t('THE EVERYDAY TECH EDIT')}</p>
             <h1>
-              {t('Small upgrades.')}
+              {t('Phone cases &')}{' '}
               <br />
-              <em>{t('Better every day.')}</em>
+              <em>{t('chargers')}</em>
             </h1>
             <p>
               {t(
-                'Explore phone accessories, useful hardware and a simpler way to charge.',
+                'Find screen protectors and mobile accessories for individual or wholesale orders.',
               )}
             </p>
             <Link

@@ -11,8 +11,8 @@ test('indexing requires an explicitly configured production origin', () => {
 
 const {pageTitle} = await import('../app/lib/seo.js');
 test('imported SEO titles do not duplicate the store name', () => {
-  assert.equal(pageTitle('Phone Case | SeineShop'), 'Phone Case | SeineShop');
-  assert.equal(pageTitle('Accessories | SeineShop', '2'), 'Accessories — Page 2 | SeineShop');
+  assert.equal(pageTitle('Phone Case | SeineShop'), 'Phone Case | Seine Shop');
+  assert.equal(pageTitle('Accessories | SeineShop', '2'), 'Accessories — Page 2 | Seine Shop');
 });
 
 const {collectionSchema} = await import('../app/lib/seo.js');
@@ -28,4 +28,16 @@ test('collection data describes the rendered page and localized product links', 
 
 test('cursor pagination retains both cursor and direction in canonical URL', () => {
   assert.equal(canonicalUrl('https://www.seineshop.com', '/collections/phone', '?cursor=abc&direction=next&utm_source=mail'), 'https://www.seineshop.com/collections/phone?cursor=abc&direction=next');
+});
+
+const {commerceMetadata, searchSnippet} = await import('../app/lib/seo.js');
+test('catalog imports recover clipped words while keeping edited titles and summaries', () => {
+  const title = 'HOCO G13 25Pcs for iPhone 18 Pro Max Camera Lens Protector';
+  const product = {title, seo: {title: title.slice(0, -1), description: title + '. Compare features and check exact devic'}};
+  assert.equal(commerceMetadata(product, 'product').title, title);
+  assert.doesNotMatch(commerceMetadata(product, 'product').description, /devic$/);
+  const seo = {title: 'HOCO G13 lens protection', description: 'A set of 25 lens protectors.'};
+  assert.deepEqual(commerceMetadata({...product, seo}, 'product'), seo);
+  assert.equal(searchSnippet('A case for demanding conditions. Check your model.', 36), 'A case for demanding conditions.');
+  assert.equal(searchSnippet('ケースは軽量です。機種を選んでください。', 14), 'ケースは軽量です。');
 });

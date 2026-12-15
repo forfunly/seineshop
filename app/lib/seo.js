@@ -50,9 +50,9 @@ export function jsonLd(value) {
 }
 
 export function pageTitle(value, page) {
-  const base = value.replace(/\s*\|\s*SeineShop$/i, '');
+  const base = value.replace(/\s*\|\s*Seine\s*Shop$/i, '');
   const suffix = page && page !== '1' ? ` — Page ${page}` : '';
-  return `${base}${suffix}${base === 'SeineShop' ? '' : ' | SeineShop'}`;
+  return `${base}${suffix}${/^Seine\s*Shop$/i.test(base) ? '' : ' | Seine Shop'}`;
 }
 
 export function isJournalPath(pathname) {
@@ -64,35 +64,66 @@ export function isJournalPath(pathname) {
   return !!category && (!match[2] || !!category.children?.some((child) => child.handle === match[2]));
 }
 
-/** Shorten at a word boundary, keeping readable search snippets. */
+/** Keep complete words, including long model numbers, in generated snippets. */
 export function searchSnippet(value, limit = 160) {
   const text = plainText(value);
   if (text.length <= limit) return text;
-  const candidate = text.slice(0, limit - 1);
-  const boundary = candidate.lastIndexOf(' ');
-  return `${candidate.slice(0, boundary > limit * 0.65 ? boundary : candidate.length).replace(/[.,;:\s-]+$/, '')}…`;
+  // Prefer complete sentences over a fragment of the next feature.
+  const sample = text.slice(0, limit);
+  const sentence = [...sample.matchAll(/[。！？]|[.!?](?=\s)/gu)].pop();
+  if (sentence && sentence.index >= limit * 0.45) return sample.slice(0, sentence.index + 1);
+  let end = 0;
+  for (const {segment, index, isWordLike} of snippetWords.segment(text)) {
+    if (index + segment.length >= limit) break;
+    if (isWordLike) end = index + segment.length;
+  }
+  return end ? text.slice(0, end) + '…' : text;
 }
 
-export function commerceMetadata(content, kind) {
+const snippetWords = new Intl.Segmenter('ja', {granularity: 'word'});
+
+function productTitle(custom, name, handle, code) {
+  // The source SEO field may stop midway through a word, even after translation.
+  if (!name) return custom;
+  const last = custom.match(/[a-z]+$/i)?.[0]?.toLowerCase();
+  const slug = (handle || '').split('-');
+  const partial = last && !slug.includes(last) && slug.some(word => word.startsWith(last));
+  const prefix = name.toLowerCase().startsWith(custom.toLowerCase());
+  const clipped = (prefix && /[\p{L}\p{N}]/u.test(name.charAt(custom.length))) ||
+    /(?:\s(?:with|for|and|mit|für|und)|[+&/|–-]|…|\.{3})$/i.test(custom) ||
+    (partial && (custom.length >= 50 || last.length === 1) && !name.toLowerCase().split(/\s+/).includes(last));
+  if (custom && !clipped && custom !== name &&
+      !(code === 'ja' && /[ぁ-んァ-ヿ一-龯]/u.test(name) && !/[ぁ-んァ-ヿ一-龯]/u.test(custom))) return custom;
+  // Prefer a complete clause over an arbitrary character cutoff.
+  if (name.length <= 80) return name;
+  const clauses = name.split(/,\s+|\s+(?:[-–—]|with|mit|Built-in|Compatible with|Full Coverage|Skin-Friendly|Sensitive Touch)\s+/i);
+  if (clauses[0].length >= 44) return clauses[0];
+  return name;
+}
+
+export function commerceMetadata(content, kind, code = 'en') {
   const name = plainText(content.title || '');
-  const customTitle = plainText(content.seo?.title || '');
-  const customDescription = plainText(content.seo?.description || '');
-  const title = searchSnippet(customTitle || name, 85);
-  if (kind === 'product') {
-    const shortName = searchSnippet(name, 95);
-    return {
-      title,
-      description: customDescription && customDescription.length <= 165
-        ? customDescription
-        : `${shortName} Shop online at SeineShop. View specifications or ask about bulk orders.`,
-    };
-  }
-  return {
-    title: customTitle || `${name} - Shop & Bulk Orders`,
-    description: customDescription && customDescription.length <= 165
-      ? customDescription
-      : `Shop ${searchSnippet(name, 65)} at SeineShop. Compare prices, materials and compatibility. Order online or contact us for wholesale and customization inquiries.`,
+  const custom = plainText(content.seo?.title || '').replace(/\s*\|\s*Seine\s*Shop$/i, '');
+  const summary = plainText(content.seo?.description || '');
+  const body = plainText(content.description || '')
+    .replace(/\.(?=Check your|Bitte überprüfen|Prüfen Sie|Überprüfen Sie)/g, '. ')
+    .split(/\s+【/u)[0];
+  const product = kind === 'product';
+  const title = product ? productTitle(custom, name, content.handle, code) : custom || name;
+  const fallback = {
+    ja: product ? `${name}の仕様と対応機種をご確認ください。` : `${name}の商品一覧。素材や機能、対応機種を比較できます。`,
+    de: product ? `${name} – Details und Kompatibilität prüfen.` : `${name} – Materialien, Funktionen und Kompatibilität vergleichen.`,
+    en: product ? `${name} — specifications and compatibility.` : `${name} — compare materials, features and compatibility.`,
   };
+  // Imported SEO fields sometimes stop at the field limit mid-sentence.
+  const clipped = summary.length >= 145 && !/[.!?。！？]$/u.test(summary) &&
+    (body.startsWith(summary) || /【|Compare features/i.test(summary));
+  const description = [clipped ? '' : summary, body].find(text =>
+    text && text !== name &&
+    !/Shop online at Seine\s*Shop|Compare features and check exact|Brand N\/A|Case Feature |\bN\/A Color\b/i.test(text) &&
+    !(code === 'ja' && /[ぁ-んァ-ヿ一-龯]/u.test(name) && !/[ぁ-んァ-ヿ一-龯]/u.test(text)),
+  );
+  return {title, description: description || fallback[code] || fallback.en};
 }
 
 /** Describe only the products actually rendered on this collection page. */

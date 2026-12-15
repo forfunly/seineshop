@@ -44,7 +44,7 @@ test('root and child loader errors retain 404/noindex without canonical or conte
   for (const options of [{rootError: true}, {childError: true}]) {
     const {html, status} = await renderHead('/ja', options);
     assert.equal(status, 404);
-    assert.match(html, /404 \| SeineShop/);
+    assert.match(html, /404 \| Seine Shop/);
     assert.match(html, /noindex, follow/);
     assert.doesNotMatch(html, /canonical|alternate|og:url|application\/ld\+json|localhost/);
   }
@@ -68,14 +68,14 @@ test('healthy localized pages retain production canonical and language alternate
 
 test('merchandise navigation titles translate and release filters remain noindex', async () => {
   const {html} = await renderHead('/de/collections/new-arrivals?release=recent', {childData: {collection: {title: 'New Arrivals', catalogSection: true, handle: 'new-arrivals', products: {nodes: [{handle: 'real-product', title: 'Real product'}]}}}});
-  assert.match(html, /<title>Neuheiten \| SeineShop<\/title>/);
+  assert.match(html, /<title>Neuheiten \| Seine Shop<\/title>/);
   assert.match(html, /noindex, follow/);
   assert.match(html, /rel="canonical" href="https:\/\/www.seineshop.com\/de\/collections\/new-arrivals"/);
 });
 
 test('personal image tools stay noindex without product structured data', async () => {
   const {html} = await renderHead('/downloads?handle=real-product', {childData: {downloadProduct: {handle: 'real-product', title: 'Real product'}, handle: 'real-product'}});
-  assert.match(html, /<title>Images Download List \| SeineShop<\/title>/);
+  assert.match(html, /<title>Images Download List \| Seine Shop<\/title>/);
   assert.match(html, /noindex, follow/);
   assert.doesNotMatch(html, /"@type":"Product"/);
 });
@@ -94,4 +94,35 @@ test('FAQ question deep links are noindex with one localized FAQ canonical', asy
   }
   const {html} = await renderHead('/collections/all?question=example');
   assert.match(html, /content="index, follow, max-image-preview:large"/);
+});
+
+test('localized homepages describe one storefront and publisher, with local canonicals', async () => {
+  for (const path of ['/', '/jp/', '/de/']) {
+    const {html} = await renderHead(path);
+    const graph = JSON.parse(html.match(/<script[^>]+application\/ld\+json[^>]*>(.*?)<\/script>/s)[1]);
+    const org = graph.find(node => node['@type'] === 'Organization');
+    const site = graph.find(node => node['@type'] === 'WebSite');
+    assert.equal(org.name, 'Seine Shop');
+    assert.equal(org['@id'], 'https://www.seineshop.com/#organization');
+    assert.equal(site.publisher['@id'], org['@id']);
+    assert.equal(site.url, 'https://www.seineshop.com/');
+    assert.ok(html.includes(`rel="canonical" href="https://www.seineshop.com${path}"`));
+  }
+});
+
+test('product snippets use localized copy and keep the selected offer intact', async () => {
+  for (const [prefix, title, description] of [
+    ['/jp', '折りたたみ式充電器', '折りたたんで持ち運べます。'],
+    ['/de', 'Faltbares Ladegerät', 'Zum Transport lässt sich das Ladegerät zusammenklappen.'],
+  ]) {
+    const {html} = await renderHead(prefix + '/products/charger', {childData: {product: {
+      title, description, seo: {description: 'Shop online at SeineShop.'},
+      selectedOrFirstAvailableVariant: {sku: 'QA-1', price: {amount: '34.00', currencyCode: 'EUR'}, availableForSale: true},
+    }}});
+    assert.ok(html.includes(`name="description" content="${description}"`));
+    assert.ok(html.includes(`property="og:description" content="${description}"`));
+    assert.ok(html.includes(`"description":"${description}"`));
+    assert.match(html, /"@type":"Offer"/);
+    assert.doesNotMatch(html, /Shop online/);
+  }
 });

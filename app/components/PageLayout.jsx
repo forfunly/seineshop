@@ -26,9 +26,6 @@ export function PageLayout({
   const compactSearch = useMatches().some(({handle}) => handle && typeof handle === 'object' && 'compactSearchInput' in handle && handle.compactSearchInput === true);
   const content = (
     <>
-      <CartAside cart={cart} />
-      <SearchAside />
-      <MobileMenuAside header={header} publicStoreDomain={publicStoreDomain} />
       {header && (
         <Header
           header={header}
@@ -43,6 +40,9 @@ export function PageLayout({
         header={header}
         publicStoreDomain={publicStoreDomain}
       />
+      <CartAside cart={cart} />
+      <SearchAside />
+      <MobileMenuAside header={header} publicStoreDomain={publicStoreDomain} />
     </>
   );
   return (

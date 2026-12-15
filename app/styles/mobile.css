@@ -23,7 +23,7 @@
 .overlay aside header {
   flex-shrink: 0;
 }
-.overlay aside main {
+.overlay aside :where(.drawer-content) {
   flex: 1;
   min-height: 0;
   overflow-y: auto;

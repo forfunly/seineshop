@@ -27,6 +27,7 @@ export const PRODUCTS_PER_SITEMAP = 250;
 const STATIC_PAGES = ['/', '/collections', '/support', '/page/order-tracking', '/wholesale', '/labeling-and-packaging-service', '/discover/b20a', ...indexableHelpPaths];
 // Substantive source-content edits verified in this task; never a build/request clock.
 const STATIC_PAGE_MODIFIED = {
+  '/': '2026-12-15',
   '/collections/all': '2026-12-09',
   '/help/about-us': '2026-12-03',
   '/help/intellectual-property': '2026-12-03',

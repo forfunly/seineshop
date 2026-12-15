@@ -34,7 +34,7 @@ export function CollectionTemplate({
     return `?${p}`;
   };
   return (
-    <main className="catalog-page">
+    <div className="catalog-page">
       <nav aria-label={t('Breadcrumb')} className="catalog-breadcrumb">
         <Link to={localize('/')}>{t('Home')}</Link>
         <span>/</span>
@@ -271,6 +271,6 @@ export function CollectionTemplate({
           </article>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

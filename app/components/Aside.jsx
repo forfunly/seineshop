@@ -35,7 +35,7 @@ export function Aside({children, heading, type}) {
     const abortController = new AbortController();
     const previousFocus = document.activeElement;
     if (expanded) {
-      dialogRef.current?.querySelector('button[aria-label="Close"]')?.focus();
+      dialogRef.current?.querySelector('header button.close')?.focus();
       document.addEventListener(
         'keydown',
         function handler(event) {
@@ -98,7 +98,7 @@ export function Aside({children, heading, type}) {
             &times;
           </button>
         </header>
-        <main>{t(children)}</main>
+        <div className="drawer-content">{t(children)}</div>
       </aside>
     </div>
   );

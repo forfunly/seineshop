@@ -51,7 +51,7 @@ for (const locale of LOCALES) {
     const html = await render(`${prefix}/help/payment-methods`);
     const headings = {EN: 'Payment Methods', JA: 'お支払い方法', DE: 'Zahlungsmethoden'};
     assert.ok(html.includes(`<h1>${headings[language]}</h1>`));
-    assert.ok(html.includes(`<title>${headings[language]} | SeineShop</title>`));
+    assert.ok(html.includes(`<title>${headings[language]} | Seine Shop</title>`));
     assert.ok(html.includes(`rel="canonical" href="${origin}${prefix}/help/payment-methods"`));
     assert.match(html, /content="index, follow, max-image-preview:large"/);
     for (const other of LOCALES) assert.ok(html.includes(`href="${origin}${other.prefix}/help/payment-methods"`));
@@ -126,7 +126,7 @@ for (const locale of LOCALES) {
     }
     const headings = {EN: 'Wholesale Mobile Accessories', JA: 'モバイルアクセサリーの卸売', DE: 'Großhandel für Mobilzubehör'};
     assert.ok(landing.includes(`<h1>${headings[language]}</h1>`));
-    assert.ok(landing.includes(`<title>${headings[language]} | SeineShop</title>`));
+    assert.ok(landing.includes(`<title>${headings[language]} | Seine Shop</title>`));
     assert.ok(landing.includes(`rel="canonical" href="${origin}${prefix}/wholesale"`));
     assert.match(landing, /content="index, follow, max-image-preview:large"/);
     const wholesale = await render(`${prefix}/help/contact?topic=wholesale#contact-form`);

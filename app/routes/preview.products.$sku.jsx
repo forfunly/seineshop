@@ -25,7 +25,7 @@ export default function PreviewProduct() {
   const {t, localize} = useLocale();
   const {item} = useLoaderData();
   return (
-    <main className="seine-detail">
+    <div className="seine-detail">
       <Link
         to={localize(
           `/collections/${item.collectionHandle || 'iphone-18-pro-max'}`,
@@ -64,6 +64,6 @@ export default function PreviewProduct() {
           </Link>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

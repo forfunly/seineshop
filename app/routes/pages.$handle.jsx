@@ -76,7 +76,7 @@ export default function Page() {
       <header>
         <h1>{t(page.title)}</h1>
       </header>
-      <main
+      <div
         dangerouslySetInnerHTML={{
           __html: page.body,
         }}

@@ -63,3 +63,37 @@ Git：上轮采集成果已保存为本地提交 313ce64；已合并远程 a07e3
 - 本轮重新通过585/585全量测试、lint（0错误、2项既有warning）、独立codegen、build、分类筛选和构建来源暴露审计。build仍提示缺少可选bundle分析metafile及React Router未来行为提醒，未造成构建失败。测试覆盖保留资源无取消链接及英日德地图排除；没有新增可索引页面，不改sitemap日期。
 - 使用重新构建产物的本机HTTP预览确认：/llms-full.txt为404；/llms.txt与/agents.md均200、Content-Type含charset=utf-8、预览noindex，且无取消资源链接。保留资源正文编码显示沿用此前浏览器验收，本轮未重复浏览器及无关交易检查。开发模式同名AGENTS冲突仍未修复。
 - 本轮日志及HTTP结果保存在主目录忽略的.cache/tooling/agent-guides-cancel-full-20261215-*。本轮fetch成功，origin/main仍为e7cae5f；主目录其他任务未动。仅准备本地提交，未推送、未部署；生产实际响应与地图仍待获准上线后核验。
+
+<a id="seo-infra-20261215"></a>
+## 2026-12-15 技术 SEO 模板复验（北京时间，本地候选）
+
+因主目录有并行改动且落后10笔，开工核对远程 edc8622 后使用 ~/.codex/worktrees/seo-infra/seineshop（codex/seo-infra），只作本轮修改、测试和发布候选，复用主目录锁文件对应的依赖软链接。发布且核验后按现行规则清理，未推送前保留。前一轮智能体说明 edc8622 已上线，上一节的待发布状态仅作历史。
+
+### 评分方法与来源
+
+依据 [Google 搜索技术要求](https://developers.google.com/search/docs/essentials/technical)、[标题](https://developers.google.com/search/docs/appearance/title-link)、[摘要](https://developers.google.cn/search/docs/appearance/snippet?hl=en)、[多语言可见内容](https://developers.google.cn/search/docs/specialty/international/managing-multi-regional-sites?hl=en)、[商家标识](https://developers.google.com/search/docs/appearance/structured-data/organization)、[HTML main 规范](https://html.spec.whatwg.org/multipage/grouping-content.html#the-main-element)、[web.dev 用户体验](https://web.dev/articles/vitals) 制定项目自评。每项通过计1，未通过或缺证据计0，未测单列。Google 没有这套总分。首页主题、组织关联是质量建议，单 main 是 HTML 语义要求。60字符、前100KB均非索引门槛。
+
+沿用同日生产132页（英日德各44，含各30商品），另核10条GSC已抓取未收录样本。上线前后比较需复用同一URL集合。本轮对本地构建在 MiniOxygen 内存中模拟正式域名与索引配置，未调整实际环境。前五项原抽样通过，后五项原有明确问题，当前模板检查 **5/10 → 10/10**。再加下表末三项，完整验收 **10/13**，其中两项未通过、一项未取到。未复刻 AI TDK、排名、外链或收录评分。
+
+| 检查及达标条件 | 实测结果 | 分 |
+|---|---|---:|
+| 抓取状态与索引指令正确 | 142/142 返回200且允许索引，购物车、搜索noindex，随机缺页及已取消详细版404。robots、llms、agents均200且声明UTF-8 | 1 |
+| 规范地址自指 | 142/142 与请求的正式规范地址相符 | 1 |
+| 语言链接 | 142/142 的 en、ja、de、x-default 全部与预期绝对地址相符 | 1 |
+| 地图与页面一致 | 索引156子图，三语pages各19条，首页分别唯一且日期2026-12-15，排除机器说明。英文首张商品图250条。抽验四张子图200、UTF-8、XML可解析，未重查全库 | 1 |
+| 商品结构化数据服务端可读 | 100/100出现Product和Offer，日语B20A浏览器显示Product与面包屑。未验证全部富结果资格 | 1 |
+| 商品标题修复已知截词且同语言样本无重复 | 原132页中以Protecto、Shockpro、Tempe、Rotatabl、孤立R或T结尾的12例降至0。商品标题各语言30/30唯一。超过60字符从88变为90，保留完整信息，精简仍可继续 | 1 |
+| 商品摘要不拼接英文销售后缀 | 原90商品中45降至0，三语各30/30摘要唯一，B20A日德正文摘要正常。长文案用句界或词界，导入异常识别为启发式，无法保证全库无残词 | 1 |
+| 单一主体和H1 | 原抽查首页与商品4个main，当前142页各1个main及1个H1。抽屉移至页脚后，首个H1在前100000源码字符内从0/132到129/132 | 1 |
+| 首页可见主题 | 英日德H1明确手机壳与充电器，正文说明保护膜及批发，保留原导航 | 1 |
+| 主页商家实体 | 原WebSite单独出现，现有统一Organization、公开邮箱和WebSite.publisher引用，三语共用根实体ID | 1 |
+| 商品正文与目标语言一致 | 未通过。日语30商品中仍有23标题不含日文字符，另10个GSC样本仍缺对应日德商品文案。需原生翻译、母语复核与发布，不靠标题模拟 | 0 |
+| 已测会话无React接管错误 | 未通过。独立访客正常，普通已有会话出现418/423。只在本机额外记录组件栈和根节点顺序，见下文 | 0 |
+| 真实用户核心体验 | 缺数据。移动和桌面各自第75百分位要求LCP≤2.5秒、INP≤200毫秒、CLS≤0.1，未取得可判定的CrUX数据 | 0 |
+
+### 验证与限制
+
+- 588/588，lint零错误两条已有脚本warning，codegen、build、分类筛选、构建来源审计通过。既有构建分析器缺metafile提示仍在。商品地图继续使用真实Product.updatedAt。没有改变URL、后台商品、价格、库存、密钥或CI。
+- 专用浏览器本机1440/390首页、320德语首页和390日语商品无横向溢出。德语菜单此前Close英文选择器和visibility过渡妨碍聚焦，改用关闭按钮类名并只过渡opacity，实测聚焦Schließen，Escape关闭后焦点归还。首页和日语商品抽测无非交互位移事件，不能替代实地数据。
+- 普通会话观察到一次React执行前出现DIV#immersive-translate-popup，报错栈在html，React重建后出现PLASMO-CSUI#aitdk-sidebar。独立访客未复现。提示扩展干扰，未证明唯一原因。没有改扩展、关闭CSP或忽略报错。对标站本次公开访问403，浏览器超时，未依据该站新增业务宣称。
+- 主目录忽略的 .cache/tooling/ 下同日 seo-geo-diagnostic、seo-geo-gsc-samples 保存历史样本，seo-infra-1215-links.json 保存复验字段，seo-infra-1215-*.log 保存工程检查。样本结果来自生产构建本地运行，线上响应、真实收录与AI推荐仍须另验。复核时以同一URL抓取初始HTML，逐一核对表内字段，再用独立浏览器比较渲染结果。

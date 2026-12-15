@@ -202,6 +202,12 @@ node --test tests/tvcmall-import.test.mjs
 
 This batch uses the user's explicit ×1 ordinary USD price instruction. Wholesale intervals, MOQ, source URLs and complete raw parameter records remain private. Large snapshots are split below 120,000 UTF-8 bytes into `custom.source_snapshot_part_01` onward, with a manifest in `custom.source_snapshot`; define every part as Product/json with Storefront NONE before writing. Never truncate source records to fit a field. Reconcile successful API results before preparing another batch, retain existing handles, and verify images/prices before publication. Generated data and credentials remain ignored under `.cache/` and existing local CLI configuration.
 
+## Storefront SEO checks
+
+PageLayout owns the main landmark. Keep drawers after the footer and use their drawer-content class for layout. Product search copy comes from the localized Storefront response. Preserve valid editorial SEO fields, use full product names to recover truncated imports and never infer a missing translation from the route prefix. The localized homepages share one Organization and WebSite identity.
+
+Run `node --test tests/seo.test.mjs tests/site-seo-render.test.mjs tests/sitemaps.test.mjs` for head and sitemap changes. Check the mobile menu and its keyboard focus, compare server HTML with a clean browser session, and verify the production origin separately. See the [sample and scoring criteria](docs/qa/2026-11-12-inventory-seo.md#seo-infra-20261215).
+
 ## Public crawler discovery
 
 `/agents.md` provides public agent browsing and inquiry instructions alongside the short `/llms.txt` discovery guide. Both guides share `app/lib/site-guide.js`, stay at root URLs, and retain preview noindex. Markdown uses `text/markdown; charset=utf-8`; text guides use `text/plain; charset=utf-8`. These discovery resources are excluded from page sitemaps and never serve repository instructions. See the [SEO QA record](docs/qa/2026-11-12-inventory-seo.md).

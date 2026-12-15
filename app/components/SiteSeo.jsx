@@ -79,12 +79,16 @@ export function SiteSeo() {
     '/discover/b20a':
       'Explore the B-20A foldable 3-in-1 charging station for compatible phones, wireless earbuds and Samsung Galaxy Watch models.',
   };
-  const commerce = data.product ? commerceMetadata(data.product, 'product') : data.collection ? commerceMetadata(data.collection, 'collection') : null;
+  const commerce = data.product
+    ? commerceMetadata(data.product, 'product', locale.code)
+    : data.collection
+      ? commerceMetadata(data.collection, 'collection', locale.code)
+      : null;
   const baseTitle =
     (data.collection?.catalogSection ? data.collection.title : commerce?.title) || content?.seo?.title || content?.title || labels[pathname] || 'SeineShop';
   const pageNumber = new URLSearchParams(location.search).get('page');
   const title = error
-    ? `${isRouteErrorResponse(error) ? error.status : 'Error'} | SeineShop`
+    ? `${isRouteErrorResponse(error) ? error.status : 'Error'} | Seine Shop`
     : pageTitle(t(baseTitle), pageNumber);
   // A failed root loader has no trusted site settings. Error pages must not
   // advertise a guessed canonical, alternates or content structured data.
@@ -106,7 +110,7 @@ export function SiteSeo() {
         descriptions[pathname] ||
         'Discover phone cases, screen protection, wireless charging and everyday smart essentials at SeineShop.',
     ),
-  );
+  ).replace(/SeineShop/g, 'Seine Shop');
   const canonical = canonicalUrl(
     settings.origin,
     localizePath(pathname, locale),
@@ -147,11 +151,21 @@ export function SiteSeo() {
     data.product?.selectedOrFirstAvailableVariant?.image?.url;
   const structured = [];
   if (!error && pathname === '/') {
+    const organization = `${settings.origin}/#organization`;
     structured.push({
       '@context': 'https://schema.org',
+      '@type': 'Organization',
+      '@id': organization,
+      name: 'Seine Shop',
+      url: `${settings.origin}/`,
+      email: 'hello@seineshop.com',
+    }, {
+      '@context': 'https://schema.org',
       '@type': 'WebSite',
-      name: 'SeineShop',
-      url: settings.origin,
+      '@id': `${settings.origin}/#website`,
+      name: 'Seine Shop',
+      url: `${settings.origin}/`,
+      publisher: {'@id': organization},
     });
   }
   if (!error && data.collection && !data.preview) {
@@ -290,7 +304,7 @@ export function SiteSeo() {
       },
       publisher: {
         '@type': 'Organization',
-        name: 'SeineShop',
+        name: 'Seine Shop',
         url: settings.origin,
       },
     });
@@ -337,7 +351,7 @@ export function SiteSeo() {
           noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'
         }
       />
-      <meta property="og:site_name" content="SeineShop" />
+      <meta property="og:site_name" content="Seine Shop" />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={canonical} />
@@ -381,6 +395,8 @@ export function SiteSeo() {
             JSON.parse(
               JSON.stringify(structured, (key, value) => {
                 if (typeof value !== 'string') return value;
+                // The storefront and its publisher have one identity across languages.
+                if (pathname === '/') return value;
                 if (
                   ['url', 'item', '@id'].includes(key) &&
                   value.startsWith(settings.origin)
