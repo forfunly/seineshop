@@ -5490,5 +5490,353 @@
   "MOQ": {
     "ja": "最小数",
     "de": "Min."
+  },
+  "A place for every device.": {
+    "ja": "デバイスごとに、充電の定位置を。",
+    "de": "Ein Platz für jedes Gerät."
+  },
+  "About & Partnerships": {
+    "ja": "会社情報・パートナーシップ",
+    "de": "Über uns & Partnerschaften"
+  },
+  "Action Cameras": {
+    "ja": "アクションカメラ",
+    "de": "Actionkameras"
+  },
+  "Auto CarPlay Adapter": {
+    "ja": "車載CarPlayアダプター",
+    "de": "CarPlay-Adapter"
+  },
+  "Branded packaging and customer-specified labels.": {
+    "ja": "ブランドパッケージと指定ラベルのご相談。",
+    "de": "Markenverpackungen und kundenspezifische Etiketten."
+  },
+  "Browse Seine Shop in your mobile browser. No app download required.": {
+    "ja": "アプリのダウンロード不要。スマートフォンのブラウザーでSeine Shopをご利用いただけます。",
+    "de": "Besuchen Sie Seine Shop im mobilen Browser. Ein App-Download ist nicht erforderlich."
+  },
+  "Browse all products": {
+    "ja": "すべての商品を見る",
+    "de": "Alle Produkte ansehen"
+  },
+  "Browse categories": {
+    "ja": "カテゴリーを見る",
+    "de": "Kategorien durchsuchen"
+  },
+  "Browse our best-seller collection and ask about your order requirements.": {
+    "ja": "人気商品コレクションをご覧いただき、ご注文条件をご相談ください。",
+    "de": "Entdecken Sie unsere Bestseller-Kollektion und besprechen Sie Ihre Bestellanforderungen."
+  },
+  "Browse products": {
+    "ja": "商品を見る",
+    "de": "Produkte ansehen"
+  },
+  "Browse products and ask for a quote for your order.": {
+    "ja": "商品を選び、ご注文のお見積もりをご相談ください。",
+    "de": "Produkte entdecken und ein Angebot für Ihre Bestellung anfragen."
+  },
+  "Build your next product selection.": {
+    "ja": "次の商品選びを、ここから。",
+    "de": "Stellen Sie Ihre nächste Produktauswahl zusammen."
+  },
+  "Cables & Adapters": {
+    "ja": "ケーブル・アダプター",
+    "de": "Kabel & Adapter"
+  },
+  "Check your parcel with a tracking number.": {
+    "ja": "追跡番号で配送状況を確認。",
+    "de": "Sendung mit der Sendungsnummer verfolgen."
+  },
+  "Choose a slide": {
+    "ja": "スライドを選択",
+    "de": "Folie auswählen"
+  },
+  "Choose your destination and currency.": {
+    "ja": "配送先と通貨を選択してください。",
+    "de": "Wählen Sie Lieferziel und Währung."
+  },
+  "Christmas Supplies": {
+    "ja": "クリスマス用品",
+    "de": "Weihnachtsartikel"
+  },
+  "Compare specifications and compatibility.": {
+    "ja": "仕様と対応機種を比較。",
+    "de": "Spezifikationen und Kompatibilität vergleichen."
+  },
+  "Contact us about products and orders.": {
+    "ja": "商品やご注文についてお問い合わせください。",
+    "de": "Kontaktieren Sie uns zu Produkten und Bestellungen."
+  },
+  "Continue to Shopify-hosted checkout to complete your order.": {
+    "ja": "Shopifyのチェックアウトでご注文手続きに進めます。",
+    "de": "Schließen Sie Ihre Bestellung im von Shopify gehosteten Checkout ab."
+  },
+  "Customer reviews for Seine Shop": {
+    "ja": "Seine Shopのショップレビュー",
+    "de": "Kundenbewertungen für Seine Shop"
+  },
+  "Cycling Accessories": {
+    "ja": "サイクリング用品",
+    "de": "Fahrradzubehör"
+  },
+  "Desktop Chargers": {
+    "ja": "卓上充電器",
+    "de": "Tischladegeräte"
+  },
+  "Digital Cameras": {
+    "ja": "デジタルカメラ",
+    "de": "Digitalkameras"
+  },
+  "Digital Endoscopes": {
+    "ja": "デジタル内視鏡",
+    "de": "Digitale Endoskope"
+  },
+  "Discover useful products and compare their details before you choose.": {
+    "ja": "便利な商品を見つけ、詳細を比較してお選びください。",
+    "de": "Entdecken Sie praktische Produkte und vergleichen Sie die Details vor Ihrer Auswahl."
+  },
+  "Discuss branded packaging samples, production and customer-specified labels.": {
+    "ja": "ブランドパッケージのサンプル、製作、指定ラベルについてご相談ください。",
+    "de": "Besprechen Sie Muster, Produktion und kundenspezifische Etiketten für Ihre Markenverpackung."
+  },
+  "Discuss samples, production and labels.": {
+    "ja": "サンプル、製作、ラベルをご相談。",
+    "de": "Muster, Produktion und Etiketten besprechen."
+  },
+  "Discuss the product and order support you need.": {
+    "ja": "商品やご注文に必要なサポートをご相談ください。",
+    "de": "Besprechen Sie Ihre Anforderungen an Produkt- und Bestellunterstützung."
+  },
+  "Discuss your branding and product requirements.": {
+    "ja": "ブランドや商品のご要望をご相談ください。",
+    "de": "Besprechen Sie Ihre Marken- und Produktanforderungen."
+  },
+  "Everyday accessories": {
+    "ja": "毎日のアクセサリー",
+    "de": "Zubehör für jeden Tag"
+  },
+  "Explore Now": {
+    "ja": "詳しく見る",
+    "de": "Jetzt entdecken"
+  },
+  "Explore charging accessories and check the compatibility that matters.": {
+    "ja": "充電アクセサリーの詳細と対応機種をご確認ください。",
+    "de": "Entdecken Sie Ladezubehör und prüfen Sie die passende Kompatibilität."
+  },
+  "Explore the service": {
+    "ja": "サービスを見る",
+    "de": "Service entdecken"
+  },
+  "Featured Categories": {
+    "ja": "注目のカテゴリー",
+    "de": "Ausgewählte Kategorien"
+  },
+  "Featured selections": {
+    "ja": "おすすめ商品",
+    "de": "Ausgewählte Angebote"
+  },
+  "Find accessories for your devices, desk and everyday routine.": {
+    "ja": "デバイスやデスク、毎日のためのアクセサリーを探しましょう。",
+    "de": "Finden Sie Zubehör für Ihre Geräte, Ihren Schreibtisch und Ihren Alltag."
+  },
+  "Find brands for your next product selection.": {
+    "ja": "次の商品選びに役立つブランドを探す。",
+    "de": "Entdecken Sie Marken für Ihre nächste Produktauswahl."
+  },
+  "Game Controllers": {
+    "ja": "ゲームコントローラー",
+    "de": "Gamecontroller"
+  },
+  "Indoor Lights": {
+    "ja": "室内照明",
+    "de": "Innenbeleuchtung"
+  },
+  "Laptop Bags": {
+    "ja": "ノートパソコンバッグ",
+    "de": "Laptoptaschen"
+  },
+  "Make your packaging your own.": {
+    "ja": "あなたのブランドを、パッケージに。",
+    "de": "Gestalten Sie Ihre eigene Verpackung."
+  },
+  "Manage subscription": {
+    "ja": "配信設定を管理",
+    "de": "Abonnement verwalten"
+  },
+  "Mobile accessories for your business.": {
+    "ja": "ビジネスのためのモバイルアクセサリー。",
+    "de": "Mobilzubehör für Ihr Unternehmen."
+  },
+  "Next items": {
+    "ja": "次の商品",
+    "de": "Nächste Artikel"
+  },
+  "Next slide": {
+    "ja": "次のスライド",
+    "de": "Nächste Folie"
+  },
+  "No store reviews are available here yet.": {
+    "ja": "現在、掲載できるショップレビューはありません。",
+    "de": "Hier sind noch keine Shopbewertungen verfügbar."
+  },
+  "One-Stop Wholesale Service": {
+    "ja": "卸売のご相談窓口",
+    "de": "Großhandelsservice aus einer Hand"
+  },
+  "Pause slideshow": {
+    "ja": "スライドショーを一時停止",
+    "de": "Diashow pausieren"
+  },
+  "Phone cases, screen protectors and everyday accessories. Find your next product selection.": {
+    "ja": "スマホケース、画面保護、毎日のアクセサリー。次の商品をお探しください。",
+    "de": "Handyhüllen, Displayschutz und Zubehör für den Alltag. Entdecken Sie Ihre nächste Produktauswahl."
+  },
+  "Play slideshow": {
+    "ja": "スライドショーを再生",
+    "de": "Diashow starten"
+  },
+  "Previous items": {
+    "ja": "前の商品",
+    "de": "Vorherige Artikel"
+  },
+  "Previous slide": {
+    "ja": "前のスライド",
+    "de": "Vorherige Folie"
+  },
+  "Printer & Supplies": {
+    "ja": "プリンター・関連用品",
+    "de": "Drucker & Zubehör"
+  },
+  "Product selection": {
+    "ja": "商品選び",
+    "de": "Produktauswahl"
+  },
+  "Product selections": {
+    "ja": "商品セレクション",
+    "de": "Produktauswahl"
+  },
+  "Products are temporarily unavailable. Please try again later.": {
+    "ja": "現在、商品を読み込めません。時間をおいて再度お試しください。",
+    "de": "Produkte sind vorübergehend nicht verfügbar. Bitte versuchen Sie es später erneut."
+  },
+  "Remote Controls": {
+    "ja": "リモコン",
+    "de": "Fernbedienungen"
+  },
+  "Request a quote for your chosen products.": {
+    "ja": "選んだ商品のお見積もりをご相談。",
+    "de": "Angebot für Ihre ausgewählten Produkte anfragen."
+  },
+  "Seine Shop": {
+    "ja": "Seine Shop",
+    "de": "Seine Shop"
+  },
+  "Seine Shop — Mobile accessories and wholesale": {
+    "ja": "Seine Shop — モバイルアクセサリーと卸売",
+    "de": "Seine Shop — Mobilzubehör und Großhandel"
+  },
+  "Seine Shop. All rights reserved.": {
+    "ja": "Seine Shop. All rights reserved.",
+    "de": "Seine Shop. Alle Rechte vorbehalten."
+  },
+  "Send your requirements for an individual sourcing review.": {
+    "ja": "ご要望をお送りください。商品調達について個別に確認します。",
+    "de": "Senden Sie Ihre Anforderungen für eine individuelle Beschaffungsprüfung."
+  },
+  "Share your experience": {
+    "ja": "ご意見をお寄せください",
+    "de": "Teilen Sie Ihre Erfahrung"
+  },
+  "Shop Best Sellers": {
+    "ja": "人気商品を見る",
+    "de": "Bestseller entdecken"
+  },
+  "Shop charging accessories": {
+    "ja": "充電アクセサリーを見る",
+    "de": "Ladezubehör entdecken"
+  },
+  "Shop on your mobile": {
+    "ja": "スマートフォンでお買い物",
+    "de": "Mobil einkaufen"
+  },
+  "Shop phone cases, screen protectors, charging accessories and everyday products at Seine Shop. Compare product details, request a wholesale quote, or contact us to discuss sourcing, packaging and labelling requirements.": {
+    "ja": "Seine Shopでスマホケース、画面保護、充電アクセサリー、日用品をお探しください。商品の詳細比較、卸売見積もり、商品調達、パッケージやラベルのご相談に対応します。",
+    "de": "Entdecken Sie Handyhüllen, Displayschutz, Ladezubehör und Alltagsprodukte bei Seine Shop. Vergleichen Sie Produktdetails, fragen Sie ein Großhandelsangebot an oder kontaktieren Sie uns zu Beschaffung, Verpackung und Etikettierung."
+  },
+  "Shopping shortcuts": {
+    "ja": "お買い物メニュー",
+    "de": "Schnellzugriff"
+  },
+  "Shopping with Seine Shop": {
+    "ja": "Seine Shopでのお買い物",
+    "de": "Einkaufen bei Seine Shop"
+  },
+  "Show slide": {
+    "ja": "スライドを表示",
+    "de": "Folie anzeigen"
+  },
+  "Sign in to manage your email subscription.": {
+    "ja": "ログインしてメール配信設定を管理できます。",
+    "de": "Melden Sie sich an, um Ihr E-Mail-Abonnement zu verwalten."
+  },
+  "Small details. More possibilities.": {
+    "ja": "小さな工夫で、広がる可能性。",
+    "de": "Kleine Details. Mehr Möglichkeiten."
+  },
+  "Smart Watches": {
+    "ja": "スマートウォッチ",
+    "de": "Smartwatches"
+  },
+  "Stylus": {
+    "ja": "タッチペン",
+    "de": "Eingabestifte"
+  },
+  "Support & Protection": {
+    "ja": "サポート・保護",
+    "de": "Support & Schutz"
+  },
+  "Tailored Service": {
+    "ja": "個別サポート",
+    "de": "Individueller Service"
+  },
+  "There are no best sellers to show yet.": {
+    "ja": "現在、表示できる人気商品はありません。",
+    "de": "Derzeit sind keine Bestseller verfügbar."
+  },
+  "Top Brands": {
+    "ja": "注目ブランド",
+    "de": "Top-Marken"
+  },
+  "Video Game Consoles": {
+    "ja": "ゲーム機",
+    "de": "Spielkonsolen"
+  },
+  "View All": {
+    "ja": "すべて見る",
+    "de": "Alle ansehen"
+  },
+  "Wholesale Made Simple": {
+    "ja": "卸売を、もっとシンプルに",
+    "de": "Großhandel leicht gemacht"
+  },
+  "Wholesale with Seine Shop": {
+    "ja": "Seine Shopの卸売",
+    "de": "Großhandel mit Seine Shop"
+  },
+  "Work, create and connect": {
+    "ja": "仕事も、創作も、つながりも",
+    "de": "Arbeiten, gestalten und verbinden"
+  },
+  "carousel": {
+    "ja": "カルーセル",
+    "de": "Karussell"
+  },
+  "There are no categories to show yet.": {
+    "ja": "現在、表示できるカテゴリーはありません。",
+    "de": "Derzeit sind keine Kategorien verfügbar."
+  },
+  "View All Brands": {
+    "ja": "すべてのブランドを見る",
+    "de": "Alle Marken ansehen"
   }
 }

@@ -23,7 +23,7 @@ function request(values, {headers = {}, method = 'POST', url = `${origin}/api/co
 const accepted = async () => Response.json({id: 'internal-qa-message'});
 
 test('all storefront contact entry points use the confirmed current shop inbox', async () => {
-  const paths = ['components/Header.jsx', 'components/Footer.jsx', 'components/ProductBuyingGuide.jsx', 'components/JournalArticle.jsx', 'lib/contact.server.js', 'lib/wholesale.js', 'routes/products.$handle.jsx', 'routes/_index.jsx', 'routes/policies._index.jsx', 'routes/help.$handle.jsx', 'routes/support.jsx'];
+  const paths = ['components/Header.jsx', 'components/Footer.jsx', 'components/ProductBuyingGuide.jsx', 'components/JournalArticle.jsx', 'lib/contact.server.js', 'lib/wholesale.js', 'routes/products.$handle.jsx', 'routes/policies._index.jsx', 'routes/help.$handle.jsx', 'routes/support.jsx'];
   const obsolete = ['steven', 'seineshop.com'].join('@');
   for (const path of paths) {
     const source = await readFile(new URL(`../app/${path}`, import.meta.url), 'utf8');

@@ -23,6 +23,7 @@ import cartStyles from '~/styles/cart.css?url';
 import headerStyles from '~/styles/header.css?url';
 import searchStyles from '~/styles/search.css?url';
 import navigationPageStyles from '~/styles/navigation-pages.css?url';
+import footerStyles from '~/styles/footer.css?url';
 import {PageLayout} from './components/PageLayout';
 import {CommerceAnalytics} from './components/CommerceAnalytics';
 import {ClarityAnalytics} from './components/ClarityAnalytics';
@@ -201,6 +202,7 @@ export function Layout({children}) {
         <link rel="stylesheet" href={headerStyles} />
         <link rel="stylesheet" href={searchStyles} />
         <link rel="stylesheet" href={navigationPageStyles} />
+        <link rel="stylesheet" href={footerStyles} />
         <SiteSeo />
         <Links />
       </head>

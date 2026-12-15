@@ -1,4 +1,5 @@
 import {fileURLToPath} from 'node:url';
+import {realpathSync} from 'node:fs';
 import {defineConfig} from 'vite';
 import {hydrogen} from '@shopify/hydrogen/vite';
 import {oxygen} from '@shopify/mini-oxygen/vite';
@@ -39,6 +40,8 @@ export default defineConfig({
     },
   },
   server: {
+    // Worktrees may reuse the main checkout's dependencies through a symlink.
+    fs: {allow: [fileURLToPath(new URL('.', import.meta.url)), realpathSync(fileURLToPath(new URL('./node_modules', import.meta.url)))]},
     // Shopify's official preview forwards through Cloudflare before rebranding its URL.
     allowedHosts: ['.tryhydrogen.dev', '.trycloudflare.com'],
   },
