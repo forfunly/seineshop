@@ -51,6 +51,9 @@ export const HOME_SLIDES = [
 ];
 
 // Add approved links as {url, title}; an empty list keeps the honest preview state.
+// Ordered portrait videos: {url, title, poster?, product?: {handle, title, image?}}. Posters use local paths or cdn.shopify.com.
+// Product handles link to existing store products; product images follow the same poster allowlist.
+// Keep empty until the merchant supplies approved clips; never substitute third-party footage.
 export const HOME_VIDEOS = [];
 
 // Selected from the public Certificate attribute, checked 2026-12-15.

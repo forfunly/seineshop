@@ -26,6 +26,7 @@ export default async function handleRequest(
       'https://www.googletagmanager.com',
       'https://*.clarity.ms',
       'https://www.17track.net',
+      'https://www.youtube.com',
     ],
     // Required on all documents so client-side navigation can open the widget.
     frameSrc: ["'self'", 'https://cdn.shopify.com', 'https://shopify.com', 'https://extcall.17track.net', 'https://www.youtube-nocookie.com'],

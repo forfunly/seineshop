@@ -2,6 +2,16 @@
 
 ## 首页追加认证、评价填写、Blog 与YouTube（2026-12-16，本地）
 
+### 同日修订：竖屏顺序播放与关联商品（2026-12-16，本地候选）
+
+- 本模块替代下方旧16:9验收结论；沿用同日首页日期，不新增URL。实看ESR首页Seen on TikTok：横排封面、多张卡片及下方商品区域，初始无iframe/video；实看Mous为横屏，只借鉴其preload=none／按需加载，不把它称为竖屏模板或性能基准。
+- 视频改9:16，1440桌面4卡328×583.11、900平板3卡273.3宽、390手机285.48×507.52并露下一卡。单卡下方商品图／名称／站内详情链接采用可选product配置；图片仅本站或Shopify CDN，商品路径按handle生成并跟随语言。未配置时明确显示待补商品，不做假链接／价格。
+- 官方YouTube IFrame API首次点击才加载；当前只有一个隐私增强iframe，ended按数组顺序接播，最后停止，开关关闭后不接播；取消／切卡销毁旧播放器，加载失败可显式重试，自动播放受阻显示提示，恢复播放清除提示，页面隐藏暂停。HOME_VIDEOS保持空，四张占位无第三方视频、初始YouTube请求0／iframe0。
+- dev本机3088临时React测试容器加载官方文档样例M7lc1UVf-VE：官方SDK及单个youtube-nocookie iframe成功ready，未把样例写入正式配置。随后仅在隔离测试容器mock官方播放器事件，实际组件完成1→2→3→停止、重复ended不跳号、关闭接播、blocked→playing恢复及切换旧player销毁；德语商品链接为/de/products/internal-qa。该内部路径只作渲染验证，不声称存在真实商品绑定／正式片段连续播放验收。
+- 独立候选3090：1440英、390日德、900平板均无整页横溢；英日德一个H1、canonical符合本地预览地址，日德商品空态翻译正确。平板Enter操作Next videos后scrollLeft从0到289.5，reduced-motion下正常。构建日语控制台未见error/warn；dev既有nonce提示仍在，不扩大称全站已修。
+- 独立候选全量608/608；lint0error／2既有console warning，单独codegen及最终build、集合筛选、构建来源暴露审计通过。Toolkit UI rev6 VALID但仍提示非目录组件未获完整TypeScript验证。没有新增Shopify数据操作／依赖／凭据；正式视频、对应商品及真实视频自然播完接播待资料到齐后验收，未push／部署。页面22／25已关闭，原有标签保留。
+- 本轮新文件为app/lib/youtube-player.client.js及tests/youtube-player.test.mjs；加上下方原29文件，当前完整首页候选相对origin/main共31文件。独立验证缓存继续复用.cache/homepage-release-check-20261216，保留已有并行工作及必要配置。
+
 - **同日追加：评价表单默认展示。** 按用户截图反馈，移除展开／收起按钮及open状态，初始SSR即包含可见星级、姓名、可选邮箱／标题和正文；移除折叠态专用样式。桌面1440两列，英／日／德390手机各单列358px、字段齐全且无横溢／展开开关。独立候选63项相关测试、lint（0error／2旧warning）、codegen/build、筛选及构建来源审计通过；Toolkit提示VALID但仍非完整组件类型检查。本轮不新增测试或重复真实评价写入，原审核／保存待验保持。首页仍为同日2026-12-16，无URL变化，sitemap相关回归通过。预览3090已刷新；任务自建page21已关闭，原有标签保留。
 
 本节更新H06／H07／H12的旧空态结论；不回写历史验收。用户已确认实施，并明确跳过MFA、首页改为评价征集。

@@ -5902,5 +5902,45 @@
   "Guides for your everyday tech": {
     "ja": "毎日のテクノロジーを選ぶガイド",
     "de": "Ratgeber für Ihre Alltagstechnik"
+  },
+  "Loading video…": {
+    "ja": "動画を読み込み中…",
+    "de": "Video wird geladen…"
+  },
+  "Press play in the player to continue.": {
+    "ja": "プレーヤーの再生ボタンを押してください。",
+    "de": "Drücken Sie im Player auf Wiedergabe, um fortzufahren."
+  },
+  "This video could not be loaded.": {
+    "ja": "動画を読み込めませんでした。",
+    "de": "Dieses Video konnte nicht geladen werden."
+  },
+  "Previous videos": {
+    "ja": "前の動画",
+    "de": "Vorherige Videos"
+  },
+  "Next videos": {
+    "ja": "次の動画",
+    "de": "Nächste Videos"
+  },
+  "Video playlist": {
+    "ja": "動画プレイリスト",
+    "de": "Video-Playlist"
+  },
+  "Play videos in order": {
+    "ja": "動画を順番に再生",
+    "de": "Videos der Reihe nach abspielen"
+  },
+  "Featured product": {
+    "ja": "関連商品",
+    "de": "Passendes Produkt"
+  },
+  "View product": {
+    "ja": "商品を見る",
+    "de": "Produkt ansehen"
+  },
+  "Product details coming soon": {
+    "ja": "商品情報は近日公開予定です",
+    "de": "Produktdetails folgen in Kürze"
   }
 }

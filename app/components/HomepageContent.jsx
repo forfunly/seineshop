@@ -1,9 +1,9 @@
-import {useRef, useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import {Link} from 'react-router';
 import {Image} from '@shopify/hydrogen';
 import {useLocale} from '~/lib/i18n';
 import {HOME_VIDEOS} from '~/data/homepage';
-import {homepageBlogGroups, youtubeVideo} from '~/lib/homepage-content';
+import {homepageBlogGroups, homepageVideos, nextHomepageVideo} from '~/lib/homepage-content';
 import {BUSINESS_ERRORS} from '~/lib/business-tools';
 
 export function HomeBlog({data}) {
@@ -24,17 +24,67 @@ export function HomeBlog({data}) {
   </section>;
 }
 
+function HomeVideoPlayer({video: {id, embed, title}, onEnded}) {
+  const {t} = useLocale();
+  const host = useRef(null);
+  const ended = useRef(onEnded);
+  ended.current = onEnded;
+  const [status, setStatus] = useState('loading');
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    const controller = new AbortController();
+    setStatus('loading');
+    import('~/lib/youtube-player.client').then(({mountYouTubePlayer}) => mountYouTubePlayer(host.current, {id, embed, title}, {
+      onReady: () => setStatus('ready'), onPlaying: () => setStatus('ready'), onEnded: () => ended.current(),
+      onError: () => setStatus('error'), onBlocked: () => setStatus('blocked'),
+    }, controller.signal)).catch(() => {if (!controller.signal.aborted) setStatus('error');});
+    return () => controller.abort();
+  }, [id, embed, title, attempt]);
+  return <><div ref={host} className="home-video-player"/>
+    {status === 'loading' && <span className="home-video-loading" role="status">{t('Loading video…')}</span>}
+    {status === 'blocked' && <span className="home-video-blocked" role="status">{t('Press play in the player to continue.')}</span>}
+    {status === 'error' && <div className="home-video-error" role="alert"><p>{t('This video could not be loaded.')}</p><button type="button" onClick={() => setAttempt((value) => value + 1)}>{t('Try again')}</button></div>}
+  </>;
+}
+
+function HomeVideoProduct({product}) {
+  const {t, localize} = useLocale();
+  const content = <>{product?.image ? <img src={product.image} alt="" loading="lazy" decoding="async" width="64" height="64"/> : <span className="home-video-product-image" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25"><path d="M5 7h14l1 14H4L5 7Z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg></span>}<span className="home-video-product-copy"><strong>{product?.title || t('Featured product')}</strong><span>{t(product ? 'View product' : 'Product details coming soon')}</span></span>{product && <span aria-hidden="true">›</span>}</>;
+  return product ? <Link className="home-video-product" to={localize(product.href)} aria-label={`${t('View product')}: ${product.title}`}>{content}</Link> : <div className="home-video-product home-video-product-placeholder">{content}</div>;
+}
+
 export function HomeVideos({videos = HOME_VIDEOS}) {
   const {t} = useLocale();
-  const available = videos.map(youtubeVideo).filter(Boolean);
-  const [selected, setSelected] = useState(0);
-  const [playing, setPlaying] = useState(false);
-  const video = available[selected] || available[0];
+  const available = homepageVideos(videos);
+  const [playing, setPlaying] = useState(null);
+  const [continuous, setContinuous] = useState(true);
+  const rail = useRef(null);
+  const cards = useRef(new Map());
+  const start = (id, moveFocus = false) => {
+    setPlaying(id);
+    const card = cards.current.get(id);
+    // Only the horizontal rail moves; playback never pulls the page vertically.
+    if (card && rail.current) rail.current.scrollTo({left: rail.current.scrollLeft + card.getBoundingClientRect().left - rail.current.getBoundingClientRect().left, behavior: 'auto'});
+    if (moveFocus) card?.focus({preventScroll: true});
+  };
+  const finish = (id) => {
+    const next = nextHomepageVideo(available, id, continuous);
+    const focused = cards.current.get(id)?.contains(document.activeElement);
+    if (next) start(next, focused);
+    else {if (focused) cards.current.get(id)?.focus({preventScroll: true}); setPlaying(null);}
+  };
+  const browse = (direction) => rail.current?.scrollBy({left: direction * rail.current.clientWidth * 0.8, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
   return <section className="home-section home-videos" aria-labelledby="home-video-title">
-    <div className="home-content-heading"><h2 id="home-video-title">{t('Seine Shop on YouTube')}</h2><span>YouTube</span></div>
-    <div className="home-video-window">{video ? playing ? <iframe key={video.id} src={video.embed} title={t(video.title)} allow="encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/> : <button type="button" className="home-video-poster" onClick={() => setPlaying(true)} aria-label={`${t('Play video')}: ${t(video.title)}`}><span className="home-video-play" aria-hidden="true">▶</span><strong>{t(video.title)}</strong><span>{t('Play video')}</span></button> : <div className="home-video-poster home-video-placeholder"><span className="home-video-play" aria-hidden="true">▶</span><strong>Seine Shop</strong><p>{t('Everyday technology. A way of life.')}</p><span>{t('Videos coming soon')}</span></div>}</div>
-    {video && <div className="home-video-caption"><p>{t('Playing a video connects to YouTube.')}</p><a href={video.href} target="_blank" rel="noopener noreferrer">{t('Watch on YouTube')} ↗</a></div>}
-    {available.length > 1 && <div className="home-video-list">{available.map((item, index) => <button type="button" key={item.id} aria-pressed={video.id === item.id} onClick={() => {setSelected(index); setPlaying(false);}}>{t(item.title)}</button>)}</div>}
+    <div className="home-content-heading"><div><h2 id="home-video-title">{t('Seine Shop on YouTube')}</h2><p className="home-video-intro">{t('Everyday technology. A way of life.')}</p></div>
+      <div className="home-video-arrows"><button type="button" aria-label={t('Previous videos')} aria-controls="home-video-rail" onClick={() => browse(-1)}>‹</button><button type="button" aria-label={t('Next videos')} aria-controls="home-video-rail" onClick={() => browse(1)}>›</button></div></div>
+    <div className="home-video-rail" id="home-video-rail" ref={rail} role="region" aria-label={t('Video playlist')}>
+      {available.length ? available.map((video, index) => <article className={`home-video-card${playing === video.id ? ' is-playing' : ''}`} key={video.id} ref={(node) => {if (node) cards.current.set(video.id, node); else cards.current.delete(video.id);}} tabIndex={-1} aria-label={video.title}>
+        <div className="home-video-window">{playing === video.id ? <HomeVideoPlayer video={video} onEnded={() => finish(video.id)}/> : <button type="button" className="home-video-poster" onClick={() => start(video.id)} aria-label={`${t('Play video')}: ${video.title}`}>
+          {video.poster && <img src={video.poster} alt="" loading="lazy" decoding="async" width="360" height="640"/>}<span className="home-video-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><span className="home-video-play" aria-hidden="true">▶</span><strong>{video.title}</strong><span>{t('Play video')}</span></button>}</div>
+        <HomeVideoProduct product={video.product}/><div className="home-video-card-caption"><h3>{video.title}</h3><a href={video.href} target="_blank" rel="noopener noreferrer" aria-label={`${t('Watch on YouTube')}: ${video.title}`}>{t('Watch on YouTube')} ↗</a></div>
+      </article>) : Array.from({length: 4}, (_, index) => <div className="home-video-card" key={index}><div className="home-video-window"><div className="home-video-poster home-video-placeholder"><span className="home-video-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><span className="home-video-placeholder-mark" aria-hidden="true">▶</span><strong>Seine Shop</strong><span>{t('Videos coming soon')}</span></div></div><HomeVideoProduct product={null}/></div>)}
+    </div>
+    <div className="home-video-caption">{available.length ? <><label className="home-video-continuous"><input type="checkbox" checked={continuous} onChange={(event) => setContinuous(event.target.checked)}/>{t('Play videos in order')}</label><p>{t('Playing a video connects to YouTube.')}</p></> : <p>{t('Videos coming soon')}</p>}</div>
   </section>;
 }
 
