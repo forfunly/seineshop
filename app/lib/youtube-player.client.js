@@ -38,7 +38,8 @@ export async function mountYouTubePlayer(host, video, callbacks, signal) {
   url.searchParams.set('enablejsapi', '1');
   url.searchParams.set('autoplay', '1');
   url.searchParams.set('playsinline', '1');
-  url.searchParams.set('loop', '0');
+  url.searchParams.set('loop', video.preview ? '1' : '0');
+  if (video.preview) {url.searchParams.set('mute', '1'); url.searchParams.set('playlist', video.id); url.searchParams.set('controls', '0');}
   url.searchParams.set('iv_load_policy', '3');
   url.searchParams.set('origin', window.location.origin);
   iframe.src = url.href;
@@ -59,7 +60,7 @@ export async function mountYouTubePlayer(host, video, callbacks, signal) {
     if (document.hidden || destroyed || signal.aborted || player?.getPlayerState?.() !== 1) return;
     const current = player.getCurrentTime();
     const duration = player.getDuration();
-    if (duration > 2 && previousTime >= duration - 1 && current < 1) finish();
+    if (!video.preview && duration > 2 && previousTime >= duration - 1 && current < 1) finish();
     previousTime = current;
   };
   const visible = (callback) => (...args) => {if (!destroyed && !signal.aborted) callback?.(...args);};
@@ -78,10 +79,10 @@ export async function mountYouTubePlayer(host, video, callbacks, signal) {
   try {
     readyTimer = setTimeout(() => {visible(callbacks.onError)(); destroy();}, 15000);
     player = new api.Player(iframe, {events: {
-      onReady: visible((event) => {clearTimeout(readyTimer); progressTimer = setInterval(checkProgress, 250); callbacks.onReady?.(); event.target.playVideo();}),
+      onReady: visible((event) => {clearTimeout(readyTimer); progressTimer = setInterval(checkProgress, 250); callbacks.onReady?.(); if (video.preview) event.target.mute(); else event.target.unMute?.(); event.target.playVideo();}),
       onStateChange: visible((event) => {
         if (event.data === 1) callbacks.onPlaying?.();
-        if (event.data === 0) finish();
+        if (event.data === 0) {if (video.preview) event.target.playVideo(); else finish();}
       }),
       onAutoplayBlocked: visible(callbacks.onBlocked),
       onError: visible(() => {callbacks.onError?.(); destroy();}),

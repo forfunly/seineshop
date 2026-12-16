@@ -1,5 +1,15 @@
 # 首页导航与落地页本机验收（2026-11-25，北京时间）
 
+<a id="homepage-media-polish-20261216"></a>
+## 视频悬停与Blog视觉返修（2026-12-16，北京时间；本地候选）
+
+- 实看ESR首页Seen on TikTok及ESR Blog：竖屏卡＋下方紧凑商品条、博客标题／分类／全部文章同排和主文章＋侧栏。本站视频标题See it in action，卡宽桌面216／平板200／手机160–180px，实际媒体214×380／198×352／158×281或178×316；去编号、所有YouTube外链、重复长标题、空商品框，未绑定时仅短名称。保留真实商品handle/title/image接口，今后绑定显示40px图＋名称＋站内箭头，不伪造商品或价格。
+- 真实Chrome鼠标hover触发一个静音播放器：isMuted=true、state=1；移到标题后iframe=0、两张封面恢复。点击后preview=0、isMuted=false、state=1；第一条仍真实接第二条，末条停止。手机hover媒体条件false、首次iframe=0，实际点击后一个有声播放器。新单测覆盖先mute再play、preview循环不推进下一条及离开清理；保留原Shorts循环兼容和官方结束事件。
+- 博客首页最多4篇：桌面只有2篇时等宽双卡避免空侧栏，3–4篇改主文章＋紧凑侧栏；手机主文章＋后续图文列表。无封面使用本站自绘清单插画，不借用ESR素材。完整文章库3／2／1列、16:9封面、12篇分页／分类／搜索和规范URL保留，仅统一轻量卡片视觉。现有2篇实读；4篇首页／8篇列表只用临时DOM样本验布局，未保存或发布测试文章。
+- 1440英文、900日语平板、390英文／320德语／430日语首页无页面横溢；完整列表1440封面437×246，320下288×162。实际文字／封面、表单控件及点击播放可见。普通profile出现immersive-translate属性和AITDK的PLASMO-CSUI注入伴随html接管错误；隔离会话html仅lang、无React／资源错误，不加忽略标记、不修改用户扩展。
+- 固定候选622/622全测、lint零错误／2既有warning、codegen／build、筛选／构建来源审计通过；最后双卡适配后26项相关回归、lint／codegen／build和来源审计复验。Toolkit非目录UI校验仅部分类型覆盖。真实Storefront正式域名模拟总图＋三语pages共4响应200／UTF-8，首页唯一、真实日期同日2026-12-16；首次网络ECONNRESET重试后通过。URL／正文／发布时间未改。
+- 本轮涉及README、RELEASE-NOTES、HomepageContent、homepage数据、homepage-content、youtube-player、messages、homepage.css、journal.css、两测试及原plan／state／本QA；前轮CSP及封面白名单提交一并属于尚未推送候选。未推送、未生产部署；保留其他任务的发布补记、规范脏文件及独有副本，不沿用前轮Production授权。
+
 <a id="page-release-20261216"></a>
 ## 分批发布候选收口与验收（2026-12-16，北京时间；本地未发布）
 

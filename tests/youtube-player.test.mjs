@@ -113,3 +113,26 @@ test('Shorts that silently loop advance once and release the progress watcher on
     assert.equal(ended, 1);
   } finally {controller.abort();}
 }));
+
+test('hover previews mute before playing, loop without advancing, and clean up when left', async () => environment(async ({module, window, instances, Player}) => {
+  window.YT = {Player};
+  const controller = new AbortController(); let ended = 0;
+  const host = {children: [], replaceChildren(...children) {this.children = children;}};
+  await module.mountYouTubePlayer(host, {...youtubeVideo(values[0]), preview: true}, {onEnded: () => ended++}, controller.signal);
+  const player = instances[0]; const calls = [];
+  player.mute = () => calls.push('mute');
+  player.playVideo = () => calls.push('play');
+  const url = new URL(player.iframe.src);
+  assert.equal(url.searchParams.get('mute'), '1');
+  assert.equal(url.searchParams.get('controls'), '0');
+  assert.equal(url.searchParams.get('playlist'), 'abcdefghijk');
+  assert.equal(url.searchParams.get('loop'), '1');
+  player.emit('onReady');
+  assert.deepEqual(calls, ['mute', 'play']);
+  player.emit('onStateChange', 0);
+  assert.equal(ended, 0);
+  assert.deepEqual(calls, ['mute', 'play', 'play']);
+  controller.abort();
+  assert.equal(player.destroyed, 1);
+  assert.equal(host.children.length, 0);
+}));

@@ -2,7 +2,7 @@ import {useEffect, useRef, useState} from 'react';
 import {Link} from 'react-router';
 import {Image} from '@shopify/hydrogen';
 import {useLocale} from '~/lib/i18n';
-import {HOME_VIDEOS, HOME_VIDEO_CHANNEL_URL} from '~/data/homepage';
+import {HOME_VIDEOS} from '~/data/homepage';
 import {homepageBlogGroups, homepageVideos, nextHomepageVideo, STORE_REVIEW_SUBMISSIONS_ENABLED} from '~/lib/homepage-content';
 import {BUSINESS_ERRORS} from '~/lib/business-tools';
 
@@ -11,18 +11,18 @@ export function HomeBlog({data}) {
   const groups = homepageBlogGroups(data?.value);
   const [selected, setSelected] = useState('latest');
   const active = groups.find((group) => group.key === selected) || groups[0];
+  const articleCard = (article, lead = false) => <article className={`home-blog-card${lead ? ' home-blog-lead' : ' home-blog-compact'}`} key={article.href}>
+    <Link to={localize(article.href)}><span className={`home-blog-image${article.image?.url ? '' : ' home-blog-art'}`}>
+      {article.image?.url ? <Image data={article.image} alt={t(article.image.altText || article.title)} loading="lazy" sizes={lead ? '(max-width:760px) 92vw, 46vw' : '(max-width:760px) 100px, 160px'}/> : <><svg viewBox="0 0 640 360" fill="none" aria-hidden="true"><rect x="350" y="20" width="155" height="270" rx="24" fill="#fff" stroke="#729c80" strokeWidth="3" transform="rotate(12 350 20)"/><rect x="372" y="45" width="110" height="190" rx="10" fill="#d9e9de" transform="rotate(12 372 45)"/><rect x="135" y="70" width="228" height="270" rx="14" fill="#fff" stroke="#c0d4c5" strokeWidth="2" transform="rotate(-8 135 70)"/><path d="m168 132 8 8 18-22m-20 65 8 8 18-22m-20 65 8 8 18-22" stroke="#447957" strokeWidth="5" strokeLinecap="round"/><path d="m216 124 102-14m-96 65 102-14m-96 65 102-14" stroke="#b3cbbb" strokeWidth="7" strokeLinecap="round"/></svg><span>Seine Shop</span></>}
+    </span><div className="home-blog-card-copy"><time dateTime={article.publishedAt}>{new Intl.DateTimeFormat(locale.code, {year: 'numeric', month: 'short', day: 'numeric', timeZone: 'Asia/Shanghai'}).format(new Date(article.publishedAt))}</time><h3>{t(article.title)}</h3><p>{t(article.excerpt || '')}</p></div></Link>
+  </article>;
   return <section className="home-section home-blog" aria-labelledby="home-blog-title">
-    <div className="home-content-heading"><h2 id="home-blog-title">{t('Seine Shop Blog')}</h2><Link to={localize('/blog/')}>{t('View All')} <span aria-hidden="true">›</span></Link></div>
-    {active ? <><div className="home-blog-categories" aria-label={t('Blog categories')}>{groups.map((group) => <button type="button" key={group.key} aria-pressed={active.key === group.key} onClick={() => setSelected(group.key)}>{t(group.title)}</button>)}</div>
-      <div className="home-blog-layout" data-columns={Math.min(3, active.articles.length)}>{active.articles.map((article) => <article className="home-blog-card" key={article.href}>
-        <Link to={localize(article.href)}><span className={`home-blog-image${article.image?.url ? '' : ' home-blog-art'}`}>
-          {article.image?.url ? <Image data={article.image} alt={t(article.image.altText || article.title)} loading="lazy" sizes="(max-width:760px) 94vw, (max-width:1100px) 46vw, 30vw"/> : <><svg viewBox="0 0 480 300" fill="none" aria-hidden="true"><circle cx="340" cy="60" r="130" fill="currentColor" opacity=".06"/><rect x="90" y="66" width="140" height="180" rx="12" stroke="currentColor" strokeWidth="2" transform="rotate(-12 90 66)"/><rect x="185" y="86" width="174" height="122" rx="10" fill="#fff" stroke="currentColor" strokeWidth="2"/><path d="M211 117h90m-90 20h120m-120 20h72m-72 20h104" stroke="currentColor" strokeWidth="3" opacity=".45"/></svg><span>Seine Shop</span></>}
-        </span><div className="home-blog-card-copy"><time dateTime={article.publishedAt}>{new Intl.DateTimeFormat(locale.code, {year: 'numeric', month: 'short', day: 'numeric', timeZone: 'Asia/Shanghai'}).format(new Date(article.publishedAt))}</time><h3>{t(article.title)}</h3><p>{t(article.excerpt || '')}</p><span className="home-blog-read">{t('Read more')} <span aria-hidden="true">↗</span></span></div></Link>
-      </article>)}</div></> : <p>{t(data?.status === 'unavailable' ? 'Articles are temporarily unavailable. Please try again later.' : 'No articles are available yet.')}</p>}
+    <div className="home-blog-heading"><h2 id="home-blog-title">{t('Seine Shop Blog')}</h2>{active && <div className="home-blog-categories" aria-label={t('Blog categories')}>{groups.map((group) => <button type="button" key={group.key} aria-pressed={active.key === group.key} onClick={() => setSelected(group.key)}>{t(group.title)}</button>)}</div>}<Link className="home-blog-all" to={localize('/blog/')}>{t('All articles')} <span aria-hidden="true">&#8250;</span></Link></div>
+    {active ? <div className="home-blog-layout" data-count={active.articles.length} data-columns={active.articles.length > 1 ? 2 : 1}>{articleCard(active.articles[0], true)}{active.articles.length > 1 && <div className="home-blog-list">{active.articles.slice(1).map((article) => articleCard(article))}</div>}</div> : <p>{t(data?.status === 'unavailable' ? 'Articles are temporarily unavailable. Please try again later.' : 'No articles are available yet.')}</p>}
   </section>;
 }
 
-function HomeVideoPlayer({video: {id, embed, title}, onEnded}) {
+function HomeVideoPlayer({video: {id, embed, title}, preview = false, onEnded}) {
   const {t} = useLocale();
   const host = useRef(null);
   const ended = useRef(onEnded);
@@ -32,12 +32,12 @@ function HomeVideoPlayer({video: {id, embed, title}, onEnded}) {
   useEffect(() => {
     const controller = new AbortController();
     setStatus('loading');
-    import('~/lib/youtube-player.client').then(({mountYouTubePlayer}) => mountYouTubePlayer(host.current, {id, embed, title}, {
+    import('~/lib/youtube-player.client').then(({mountYouTubePlayer}) => mountYouTubePlayer(host.current, {id, embed, title, preview}, {
       onReady: () => setStatus('ready'), onPlaying: () => setStatus('ready'), onEnded: () => ended.current(),
       onError: () => setStatus('error'), onBlocked: () => setStatus('blocked'),
     }, controller.signal)).catch(() => {if (!controller.signal.aborted) setStatus('error');});
     return () => controller.abort();
-  }, [id, embed, title, attempt]);
+  }, [id, embed, title, preview, attempt]);
   return <><div ref={host} className="home-video-player"/>
     {status === 'loading' && <span className="home-video-loading" role="status">{t('Loading video…')}</span>}
     {status === 'blocked' && <span className="home-video-blocked" role="status">{t('Press play in the player to continue.')}</span>}
@@ -45,44 +45,63 @@ function HomeVideoPlayer({video: {id, embed, title}, onEnded}) {
   </>;
 }
 
-function HomeVideoProduct({product}) {
+function HomeVideoProduct({product, caption}) {
   const {t, localize} = useLocale();
-  const content = <>{product?.image ? <img src={product.image} alt="" loading="lazy" decoding="async" width="64" height="64"/> : <span className="home-video-product-image" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25"><path d="M5 7h14l1 14H4L5 7Z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg></span>}<span className="home-video-product-copy"><strong>{product?.title || t('Featured product')}</strong><span>{t(product ? 'View product' : 'Product details coming soon')}</span></span>{product && <span aria-hidden="true">›</span>}</>;
-  return product ? <Link className="home-video-product" to={localize(product.href)} aria-label={`${t('View product')}: ${product.title}`}>{content}</Link> : <div className="home-video-product home-video-product-placeholder">{content}</div>;
+  if (!product) return <div className="home-video-card-caption"><h3>{t(caption)}</h3></div>;
+  return <Link className="home-video-product" to={localize(product.href)} aria-label={`${t('View product')}: ${product.title}`}>
+    {product.image && <img src={product.image} alt="" loading="lazy" decoding="async" width="44" height="44"/>}
+    <span className="home-video-product-copy"><strong>{product.title}</strong></span><span className="home-video-product-arrow" aria-hidden="true">&#8599;</span>
+  </Link>;
 }
 
 export function HomeVideos({videos = HOME_VIDEOS}) {
   const {t} = useLocale();
   const available = homepageVideos(videos);
   const [playing, setPlaying] = useState(null);
+  const [preview, setPreview] = useState(false);
   const [continuous, setContinuous] = useState(true);
   const rail = useRef(null);
   const cards = useRef(new Map());
-  const start = (id, moveFocus = false) => {
+  const hoverTimer = useRef(null);
+  useEffect(() => () => clearTimeout(hoverTimer.current), []);
+  const start = (id, isPreview = false, moveFocus = false) => {
+    clearTimeout(hoverTimer.current);
+    setPreview(isPreview);
     setPlaying(id);
     const card = cards.current.get(id);
-    // Only the horizontal rail moves; playback never pulls the page vertically.
-    if (card && rail.current) rail.current.scrollTo({left: rail.current.scrollLeft + card.getBoundingClientRect().left - rail.current.getBoundingClientRect().left, behavior: 'auto'});
+    if (!isPreview && card && rail.current) rail.current.scrollTo({left: rail.current.scrollLeft + card.getBoundingClientRect().left - rail.current.getBoundingClientRect().left, behavior: 'auto'});
     if (moveFocus) card?.focus({preventScroll: true});
+  };
+  const hover = (event, id) => {
+    if (event.pointerType !== 'mouse' || !window.matchMedia('(hover: hover) and (pointer: fine)').matches || playing && !preview) return;
+    clearTimeout(hoverTimer.current);
+    hoverTimer.current = setTimeout(() => start(id, true), 160);
+  };
+  const leave = (id) => {
+    clearTimeout(hoverTimer.current);
+    if (preview && playing === id) setPlaying(null);
   };
   const finish = (id) => {
     const next = nextHomepageVideo(available, id, continuous);
     const focused = cards.current.get(id)?.contains(document.activeElement);
-    if (next) start(next, focused);
+    if (next) start(next, false, focused);
     else {if (focused) cards.current.get(id)?.focus({preventScroll: true}); setPlaying(null);}
   };
   const browse = (direction) => rail.current?.scrollBy({left: direction * rail.current.clientWidth * 0.8, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  const playIcon = <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 10 7-10 7V5Z" fill="currentColor"/></svg>;
   return <section className="home-section home-videos" aria-labelledby="home-video-title">
-    <div className="home-content-heading"><div><h2 id="home-video-title">{t('Seine Shop on YouTube')}</h2><p className="home-video-intro">{t('Everyday technology. A way of life.')}</p></div>
-      <div className="home-video-arrows"><a href={HOME_VIDEO_CHANNEL_URL} target="_blank" rel="noopener noreferrer">{t('Watch on YouTube')} ↗</a><button type="button" aria-label={t('Previous videos')} aria-controls="home-video-rail" onClick={() => browse(-1)}>‹</button><button type="button" aria-label={t('Next videos')} aria-controls="home-video-rail" onClick={() => browse(1)}>›</button></div></div>
+    <div className="home-video-heading"><h2 id="home-video-title">{t('See it in action')}</h2></div>
     <div className="home-video-rail" id="home-video-rail" data-count={available.length || 4} ref={rail} role="region" aria-label={t('Video playlist')}>
-      {available.length ? available.map((video, index) => <article className={`home-video-card${playing === video.id ? ' is-playing' : ''}`} key={video.id} ref={(node) => {if (node) cards.current.set(video.id, node); else cards.current.delete(video.id);}} tabIndex={-1} aria-label={video.title}>
-        <div className="home-video-window">{playing === video.id ? <HomeVideoPlayer video={video} onEnded={() => finish(video.id)}/> : <button type="button" className="home-video-poster" onClick={() => start(video.id)} aria-label={`${t('Play video')}: ${video.title}`}>
-          {video.poster && <img src={video.poster} alt="" loading="lazy" decoding="async" width="360" height="640"/>}<span className="home-video-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><span className="home-video-play" aria-hidden="true">▶</span>{!video.poster && <strong>{video.title}</strong>}</button>}</div>
-        <HomeVideoProduct product={video.product}/><div className="home-video-card-caption"><h3>{video.title}</h3><a href={video.href} target="_blank" rel="noopener noreferrer" aria-label={`${t('Watch on YouTube')}: ${video.title}`}>{t('Watch on YouTube')} ↗</a></div>
-      </article>) : Array.from({length: 4}, (_, index) => <div className="home-video-card" key={index}><div className="home-video-window"><div className="home-video-poster home-video-placeholder"><span className="home-video-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><span className="home-video-placeholder-mark" aria-hidden="true">▶</span><strong>Seine Shop</strong><span>{t('Videos coming soon')}</span></div></div><HomeVideoProduct product={null}/></div>)}
+      {available.length ? available.map((video) => <article className={`home-video-card${playing === video.id ? ' is-playing' : ''}${playing === video.id && preview ? ' is-preview' : ''}`} key={video.id} ref={(node) => {if (node) cards.current.set(video.id, node); else cards.current.delete(video.id);}} tabIndex={-1} aria-label={video.title}>
+        <div className="home-video-window" onPointerEnter={(event) => hover(event, video.id)} onPointerLeave={() => leave(video.id)}>
+          {playing === video.id ? <><HomeVideoPlayer video={video} preview={preview} onEnded={() => finish(video.id)}/>{preview && <button type="button" className="home-video-preview-open" onClick={() => start(video.id)} aria-label={`${t('Play with sound')}: ${video.title}`}><span className="home-video-sound">{t('Sound on')} {playIcon}</span></button>}</> : <button type="button" className="home-video-poster" onClick={() => start(video.id)} aria-label={`${t('Play video')}: ${video.title}`}>
+            {video.poster && <img src={video.poster} alt="" loading="lazy" decoding="async" width="216" height="384"/>}<span className="home-video-play">{playIcon}</span>{!video.poster && <strong>{t(video.caption || video.title)}</strong>}
+          </button>}
+        </div>
+        <HomeVideoProduct product={video.product} caption={video.caption || video.title}/>
+      </article>) : Array.from({length: 4}, (_, index) => <div className="home-video-card" key={index}><div className="home-video-window"><div className="home-video-poster home-video-placeholder"><span className="home-video-play">{playIcon}</span><strong>{t('Videos coming soon')}</strong></div></div></div>)}
     </div>
-    <div className="home-video-caption">{available.length ? <><label className="home-video-continuous"><input type="checkbox" checked={continuous} onChange={(event) => setContinuous(event.target.checked)}/>{t('Play videos in order')}</label><p>{t('Playing a video connects to YouTube.')}</p></> : <p>{t('Videos coming soon')}</p>}</div>
+    {available.length > 0 && <div className="home-video-caption"><label className="home-video-continuous"><input type="checkbox" checked={continuous} onChange={(event) => setContinuous(event.target.checked)}/>{t('Play videos in order')}</label>{available.length > 2 && <div className="home-video-arrows"><button type="button" aria-label={t('Previous videos')} aria-controls="home-video-rail" onClick={() => browse(-1)}>&#8249;</button><button type="button" aria-label={t('Next videos')} aria-controls="home-video-rail" onClick={() => browse(1)}>&#8250;</button></div>}</div>}
   </section>;
 }
 

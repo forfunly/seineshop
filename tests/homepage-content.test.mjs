@@ -45,7 +45,7 @@ test('homepage previews stay bounded as more articles are published', () => {
   const articles = Array.from({length: 8}, (_, index) => ({title: `Published ${index}`, handle: `guide-${index}`, blog: {handle: 'journal'}, publishedAt: '2026-12-01T00:00:00Z'}));
   const latest = homepageBlogGroups(articles)[0];
   assert.equal(latest.key, 'latest');
-  assert.deepEqual(latest.articles.map((article) => article.title), ['Published 0', 'Published 1', 'Published 2']);
+  assert.deepEqual(latest.articles.map((article) => article.title), ['Published 0', 'Published 1', 'Published 2', 'Published 3']);
   assert.equal(articles.length, 8);
 });
 

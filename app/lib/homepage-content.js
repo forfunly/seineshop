@@ -11,7 +11,7 @@ export function homepageBlogGroups(articles = []) {
   return blogNavigation.flatMap((category) => {
     const entries = category.handle === 'latest' ? cards : cards.filter((article) => blogArticleAssignments.some((assignment) =>
       assignment.category === category.handle && assignment.blog === article.blog.handle && assignment.article === article.handle));
-    return entries.length ? [{key: category.handle, title: category.title, articles: entries.slice(0, 3)}] : [];
+    return entries.length ? [{key: category.handle, title: category.title, articles: entries.slice(0, 4)}] : [];
   });
 }
 
@@ -27,7 +27,7 @@ export function youtubeVideo(value) {
     }
     if (!/^[a-zA-Z0-9_-]{11}$/.test(id || '')) return null;
     const poster = videoPoster(value.poster, id);
-    return {id, title: value.title.trim().slice(0, 200), poster, product: videoProduct(value.product), embed: `https://www.youtube-nocookie.com/embed/${id}?rel=0`, href: `https://www.youtube.com/watch?v=${id}`};
+    return {id, title: value.title.trim().slice(0, 200), caption: typeof value.caption === 'string' ? value.caption.trim().slice(0, 80) : null, poster, product: videoProduct(value.product), embed: `https://www.youtube-nocookie.com/embed/${id}?rel=0`, href: `https://www.youtube.com/watch?v=${id}`};
   } catch { return null; }
 }
 

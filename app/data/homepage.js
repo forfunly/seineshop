@@ -52,10 +52,9 @@ export const HOME_SLIDES = [
 
 // Approved channel clips in playback order; additions are maintained here, not auto-synced.
 // Optional product: {handle, title, image?} must identify a verified store product.
-export const HOME_VIDEO_CHANNEL_URL = 'https://www.youtube.com/@SeineShop/shorts';
 export const HOME_VIDEOS = [
-  {url: 'https://www.youtube.com/shorts/gRttqXTVlhE', title: 'iPhone 18 Pro Max / 17 Pro Max Case | Magnetic Kickstand + Sliding Camera Cover', poster: 'https://i.ytimg.com/vi/gRttqXTVlhE/frame0.jpg'},
-  {url: 'https://www.youtube.com/shorts/vmogFvW0pBE', title: '3-in-1 Foldable Magnetic Wireless Charger for iPhone, AirPods & Watch | Wholesale', poster: 'https://i.ytimg.com/vi/vmogFvW0pBE/frame0.jpg'},
+  {url: 'https://www.youtube.com/shorts/gRttqXTVlhE', title: 'iPhone 18 Pro Max / 17 Pro Max Case | Magnetic Kickstand + Sliding Camera Cover', caption: 'Magnetic kickstand case', poster: 'https://i.ytimg.com/vi/gRttqXTVlhE/frame0.jpg'},
+  {url: 'https://www.youtube.com/shorts/vmogFvW0pBE', title: '3-in-1 Foldable Magnetic Wireless Charger for iPhone, AirPods & Watch | Wholesale', caption: 'Foldable 3-in-1 charging', poster: 'https://i.ytimg.com/vi/vmogFvW0pBE/frame0.jpg'},
 ];
 
 // Selected from the public Certificate attribute, checked 2026-12-15.
