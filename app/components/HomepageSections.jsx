@@ -186,14 +186,14 @@ export function HomeCertified({data, compact = false}) {
   </section>;
 }
 
-export function HomeMobileTrends({merchandising, certified}) {
+export function HomeMobileCharging({merchandising, certified}) {
   const {t, localize} = useLocale();
-  const products = merchandising.value?.trending || [];
-  return <section className="home-mobile-trends home-section"><HomeHeading title="Trending Products"/>
+  const products = (merchandising.value?.charging || []).slice(0, 3);
+  return <section className="home-mobile-trends home-section"><HomeHeading title="Charging Essentials"/>
     <div className={`home-trend-columns${products.length ? '' : ' home-trend-columns--empty'}`}>
-      <div>{products.length ? products.filter((_, index) => index % 2 === 0).map((product) => <CollectionProductCard key={product.id} product={product} loading="lazy"/>) : <HomeEmpty unavailable={merchandising.status !== 'ready'} message="No verified trends are available yet."/>}</div>
-      <div><HomeCertified data={certified} compact/>{products.filter((_, index) => index % 2 === 1).map((product) => <CollectionProductCard key={product.id} product={product} loading="lazy"/>)}</div>
-    </div><Link className="home-view-more" to={localize('/collections/trending-products')}>{t('View All')} <span aria-hidden="true">›</span></Link>
+      <div>{products.length ? products.map((product) => <CollectionProductCard key={product.id} product={product} loading="lazy"/>) : <HomeEmpty unavailable={merchandising.status !== 'ready'} message="There are no charging accessories to show yet."/>}</div>
+      <div><HomeCertified data={certified} compact/></div>
+    </div><Link className="home-view-more" to={localize('/collections/charging-essentials')}>{t('View All')} <span aria-hidden="true">›</span></Link>
   </section>;
 }
 

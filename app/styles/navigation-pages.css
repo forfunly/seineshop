@@ -154,3 +154,11 @@
   .help-entry-grid { grid-template-columns: minmax(0, 1fr); }
   .help-entry-content > section { padding: 18px; }
 }
+.browse-page--section-selection .browse-sort-tabs { align-items: center; }
+.browse-page--section-selection .browse-sort-tabs strong { flex: none; white-space: nowrap; font-size: 13px; }
+@media (max-width: 760px) {
+  .browse-page--section-selection .collection-product-card-buy-row { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 6px; }
+  .browse-page--section-selection .collection-product-card-buy-row input { width: 100%; min-width: 0; height: 44px; }
+  .browse-page--section-selection .collection-product-card-buy-row > button { width: 44px; height: 44px; }
+  .browse-page--section-selection .collection-product-card-buy-row .collection-product-card-bulk { grid-column: 1 / -1; width: 100%; min-height: 44px; padding: 6px; line-height: 1.3; overflow-wrap: normal; }
+}

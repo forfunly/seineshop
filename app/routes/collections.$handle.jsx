@@ -3,7 +3,7 @@ import {IphoneProCollection} from '~/components/IphoneProCollection';
 import {isPhoneCollection} from '~/lib/iphone-pro-collection';
 import {loadPhoneCollection} from '~/lib/iphone-pro-collection.server';
 import {parseCollectionFilters, collectionSearchQuery, paginateCategoryProducts, paginateReleaseProducts} from '~/lib/collection-filters';
-import {useLoaderData} from 'react-router';
+import {redirect, useLoaderData} from 'react-router';
 import {getPaginationVariables, Analytics} from '@shopify/hydrogen';
 import {CollectionTemplate} from '~/components/CollectionTemplate';
 import {
@@ -11,10 +11,31 @@ import {
   previewCollection,
   collectionNodes,
 } from '~/lib/catalog.server';
-import {catalogSection, usesCatalogResults} from '~/data/catalog-sections';
+import {catalogSection, catalogSelections, retiredCatalogSelections, selectionSearchQuery, catalogPresentation, usesCatalogResults} from '~/data/catalog-sections';
 import {paginateScopedProducts} from '~/lib/collection-filters';
 import {redirectIfHandleIsLocalized} from '~/lib/redirect';
 export async function loader({context, params, request}) {
+  const destination = retiredCatalogSelections[params.handle];
+  if (destination) {
+    const url = new URL(request.url);
+    url.pathname = url.pathname.replace(/\/collections\/[^/]+\/?$/, `/collections/${destination}`);
+    throw redirect(url.pathname + url.search, 301);
+  }
+  if (catalogSelections[params.handle]) {
+    const search = new URL(request.url).searchParams;
+    const browse = parseCollectionFilters(search);
+    if (!['featured', 'price-asc', 'price-desc'].includes(browse.sort)) browse.sort = 'featured';
+    const {search: results} = await context.storefront.query(COLLECTION_SEARCH_QUERY, {variables: {
+      query: selectionSearchQuery(params.handle, browse.q), filters: browse.filters,
+      sortKey: browse.sort.startsWith('price-') ? 'PRICE' : 'RELEVANCE', reverse: browse.sort === 'price-desc',
+      ...getPaginationVariables(request, {pageBy: browse.size}),
+    }});
+    if (!results) throw new Response('Products temporarily unavailable', {status: 503});
+    return {collection: {handle: params.handle, title: catalogSection(params.handle)[0],
+      description: catalogPresentation[params.handle].description,
+      catalogSection: true, usesSearch: true, searchTotal: results.totalCount,
+      products: {...results, filters: results.productFilters}}, preview: false, browse, types: []};
+  }
   if (
     (params.handle === 'iphone-18-pro-max' ||
       collectionNodes.some((c) => c.handle === params.handle)) &&

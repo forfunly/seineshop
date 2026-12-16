@@ -1,4 +1,5 @@
-import {Link, useLoaderData} from 'react-router';
+import {Link, redirect, useLoaderData} from 'react-router';
+import {catalogSelections, retiredCatalogSelections} from '~/data/catalog-sections';
 import {getPaginationVariables} from '@shopify/hydrogen';
 import {useLocale} from '~/lib/i18n';
 import {DISCOVERY_SECTIONS} from '~/data/discovery-navigation';
@@ -6,6 +7,12 @@ import {CollectionCardsProvider, CollectionProductCard} from '~/components/BestS
 import {PaginatedResourceSection} from '~/components/PaginatedResourceSection';
 
 export async function loader({context, params, request}) {
+  const handle = retiredCatalogSelections[params.section] || (catalogSelections[params.section] && params.section);
+  if (handle) {
+    const url = new URL(request.url);
+    url.pathname = url.pathname.replace(/\/discover\/[^/]+\/?$/, `/collections/${handle}`);
+    throw redirect(url.pathname + url.search, 301);
+  }
   const section = DISCOVERY_SECTIONS.find(({handle}) => handle === params.section);
   if (!section) throw new Response('Section not found', {status: 404});
   const {products} = section.handle === 'new-arrivals'

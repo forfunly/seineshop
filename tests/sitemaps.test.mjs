@@ -412,3 +412,19 @@ test('complete catalog homepage enters each page sitemap only with public produc
   assert.ok(!empty.includes('/collections/all</loc>'));
  }
 });
+
+
+test('curated selection maps include only populated canonical listings and exclude retired ranking URLs',async()=>{
+ const a=args('collections-1');
+ a.context={...a.context,storefront:{query:async(query,options)=>{
+  const result=await storefront.query(query,options);
+  if(query.includes('SeineSitemapCollections'))return {...result,everyday:{nodes:[{id:'published'}]},charging:{nodes:[]},collections:{...result.collections,nodes:[...result.collections.nodes,{handle:'eu-top-rankings',products:{nodes:[{id:'legacy'}]}},{handle:'trending-products',products:{nodes:[{id:'legacy-2'}]}}]}};
+  return result;
+ }}};
+ for(const [language,prefix]of [['en',''],['ja','/jp'],['de','/de']]){
+  a.params.language=language;const xml=await(await resourceLoader(a)).text();
+  assert.ok(xml.includes(`<loc>${env.PUBLIC_SITE_URL}${prefix}/collections/everyday-carry</loc>`));
+  assert.ok(xml.includes('<lastmod>2026-12-16</lastmod>'));
+  for(const handle of ['charging-essentials','eu-top-rankings','trending-products'])assert.ok(!xml.includes(`/collections/${handle}</loc>`));
+ }
+});

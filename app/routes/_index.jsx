@@ -5,7 +5,7 @@ import {HomeBlog, HomeVideos, HomeReviewForm} from '~/components/HomepageContent
 import {
   HomeCategoryNavigation, HomeHero, HomeServicePanel, HomeBenefits,
   HomeShortcuts, HomeProductSections, HomeFeaturedCategories, HomeBrands,
-  HomeCertified, HomeMobileTrends, HomeMobileNavigation,
+  HomeCertified, HomeMobileCharging, HomeMobileNavigation,
 } from '~/components/HomepageSections';
 import homepageStyles from '~/styles/homepage.css?url';
 
@@ -27,7 +27,7 @@ export default function Homepage() {
         <HomeFeaturedCategories data={data.categories}/>
         <HomeBrands data={data.brands}/>
         <HomeCertified data={data.certified}/>
-        <HomeMobileTrends merchandising={data.merchandising} certified={data.certified}/>
+        <HomeMobileCharging merchandising={data.merchandising} certified={data.certified}/>
         <HomeBlog data={data.articles}/>
         <HomeVideos/>
       </div>

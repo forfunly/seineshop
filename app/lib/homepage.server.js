@@ -9,9 +9,22 @@ export function publicProducts(connection) {
 
 export function homepageMerchandising(data) {
   if (!data || data.errors?.length || !data.newest) throw new Error('Homepage merchandising unavailable');
-  const result = {newest: publicProducts(data.newest)};
-  for (const key of ['best', 'europe', 'trending', 'certified']) {
-    result[key] = data[key] === null ? [] : publicProducts(data[key]?.products);
+  const result = Object.fromEntries([
+    ['newest', publicProducts(data.newest)],
+    ...['best', 'certified'].map((key) => [key, data[key] === null ? [] : publicProducts(data[key]?.products)]),
+  ]);
+  const excluded = new Set([...result.newest, ...result.best].map(({id}) => id));
+  for (const [key, groups] of Object.entries({everyday: ['straps', 'bands', 'holders'], charging: ['wireless', 'cables', 'banks']})) {
+    const lists = groups.map((name) => publicProducts(data[name]));
+    const selected = [];
+    for (let index = 0; index < Math.max(...lists.map((list) => list.length)); index++) {
+      for (const list of lists) {
+        const product = list[index];
+        if (!product || product.availableForSale === false || excluded.has(product.id) || selected.length === 18) continue;
+        selected.push(product); excluded.add(product.id);
+      }
+    }
+    result[key] = selected;
   }
   return result;
 }
@@ -95,8 +108,12 @@ export const HOME_MERCHANDISING_QUERY = `#graphql
   query HomeMerchandising($country: CountryCode, $language: LanguageCode) @inContext(country: $country, language: $language) {
     newest: products(first: 18, sortKey: CREATED_AT, reverse: true) { nodes { ...HomeProduct } }
     best: collection(handle: "best-sellers") { products(first: 18) { nodes { ...HomeProduct } } }
-    europe: collection(handle: "eu-top-rankings") { products(first: 18) { nodes { ...HomeProduct } } }
-    trending: collection(handle: "trending-products") { products(first: 18) { nodes { ...HomeProduct } } }
+    straps: products(first: 12, sortKey: RELEVANCE, query: "title:phone AND title:lanyard -title:case -title:cases -title:cover -title:covers") { nodes { ...HomeProduct } }
+    bands: products(first: 12, sortKey: RELEVANCE, query: "title:watch AND (title:band OR title:strap) -title:case -title:cases -title:cover -title:covers -title:tool -title:tools -title:remover -title:repair -title:fastener -title:keeper -title:loop -title:connector -title:connectors -title:ring -title:rings -title:links -title:pin -title:pins") { nodes { ...HomeProduct } }
+    holders: products(first: 12, sortKey: RELEVANCE, query: "title:phone AND (title:holder OR title:stand) -title:charger -title:charging -title:case -title:cases -title:cover -title:covers") { nodes { ...HomeProduct } }
+    wireless: products(first: 12, sortKey: RELEVANCE, query: "title:wireless AND (title:charger OR title:charging) -title:case -title:cases -title:cover -title:covers") { nodes { ...HomeProduct } }
+    cables: products(first: 12, sortKey: RELEVANCE, query: "title:cable AND (title:charging OR title:usb) -title:adapter -title:dustproof") { nodes { ...HomeProduct } }
+    banks: products(first: 12, sortKey: RELEVANCE, query: "title:power AND title:bank -title:case -title:cases -title:cover -title:covers -title:inflator -title:pump -title:starter -title:compressor -title:radio -title:speaker") { nodes { ...HomeProduct } }
     certified: collection(handle: "certified-products") { products(first: 12) { nodes { ...HomeProduct } } }
   }
   fragment HomeProduct on Product { id title handle vendor availableForSale

@@ -1,5 +1,10 @@
 # 近期 URL 的生产 sitemap 核对（2026-11-12）
 
+## 2026-12-16 用途选品列表替代旧榜单（本地候选）
+
+- 新规范地址为`/collections/everyday-carry`、`/collections/charging-essentials`及日德对应版本。首页／导航内链同步，旧eu-top-rankings／trending-products的collections／discover三语12入口实测直接301并保留query；旧址不入地图。仅真实非空用途查询进入collections分片，lastmod为本日实际内容变更2026-12-16，不推移其他内容日期。
+- 最新隔离源码＋真实只读Storefront＋正式域名Request内存模拟：总图156子图、三语pages及collections共7响应200／application/xml; charset=utf-8；新两区各语言各唯一，旧两榜单为0，首页唯一且日期正确，API排除。本机9页面与12跳转共21HTTP响应通过；未改.env或本机索引门控，生产读回仍待部署后执行。详细范围与限制归原导航QA最新更正模块。
+
 ## 2026-12-16 首页内容追加（本地候选）
 
 - 认证商品／评价填写入口／Blog／YouTube框架为首页实质内容更新，三语首页唯一规范URL不变，真实lastmod同步为2026-12-16；已有文章地址和正文不改，不因检查伪造文章日期。

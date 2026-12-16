@@ -600,52 +600,132 @@ export type HomeMerchandisingQuery = {
       >;
     };
   }>;
-  europe?: StorefrontAPI.Maybe<{
-    products: {
-      nodes: Array<
-        Pick<
-          StorefrontAPI.Product,
-          'id' | 'title' | 'handle' | 'vendor' | 'availableForSale'
-        > & {
-          featuredImage?: StorefrontAPI.Maybe<
-            Pick<
-              StorefrontAPI.Image,
-              'id' | 'url' | 'altText' | 'width' | 'height'
-            >
+  straps: {
+    nodes: Array<
+      Pick<
+        StorefrontAPI.Product,
+        'id' | 'title' | 'handle' | 'vendor' | 'availableForSale'
+      > & {
+        featuredImage?: StorefrontAPI.Maybe<
+          Pick<
+            StorefrontAPI.Image,
+            'id' | 'url' | 'altText' | 'width' | 'height'
+          >
+        >;
+        priceRange: {
+          minVariantPrice: Pick<
+            StorefrontAPI.MoneyV2,
+            'amount' | 'currencyCode'
           >;
-          priceRange: {
-            minVariantPrice: Pick<
-              StorefrontAPI.MoneyV2,
-              'amount' | 'currencyCode'
-            >;
-          };
-        }
-      >;
-    };
-  }>;
-  trending?: StorefrontAPI.Maybe<{
-    products: {
-      nodes: Array<
-        Pick<
-          StorefrontAPI.Product,
-          'id' | 'title' | 'handle' | 'vendor' | 'availableForSale'
-        > & {
-          featuredImage?: StorefrontAPI.Maybe<
-            Pick<
-              StorefrontAPI.Image,
-              'id' | 'url' | 'altText' | 'width' | 'height'
-            >
+        };
+      }
+    >;
+  };
+  bands: {
+    nodes: Array<
+      Pick<
+        StorefrontAPI.Product,
+        'id' | 'title' | 'handle' | 'vendor' | 'availableForSale'
+      > & {
+        featuredImage?: StorefrontAPI.Maybe<
+          Pick<
+            StorefrontAPI.Image,
+            'id' | 'url' | 'altText' | 'width' | 'height'
+          >
+        >;
+        priceRange: {
+          minVariantPrice: Pick<
+            StorefrontAPI.MoneyV2,
+            'amount' | 'currencyCode'
           >;
-          priceRange: {
-            minVariantPrice: Pick<
-              StorefrontAPI.MoneyV2,
-              'amount' | 'currencyCode'
-            >;
-          };
-        }
-      >;
-    };
-  }>;
+        };
+      }
+    >;
+  };
+  holders: {
+    nodes: Array<
+      Pick<
+        StorefrontAPI.Product,
+        'id' | 'title' | 'handle' | 'vendor' | 'availableForSale'
+      > & {
+        featuredImage?: StorefrontAPI.Maybe<
+          Pick<
+            StorefrontAPI.Image,
+            'id' | 'url' | 'altText' | 'width' | 'height'
+          >
+        >;
+        priceRange: {
+          minVariantPrice: Pick<
+            StorefrontAPI.MoneyV2,
+            'amount' | 'currencyCode'
+          >;
+        };
+      }
+    >;
+  };
+  wireless: {
+    nodes: Array<
+      Pick<
+        StorefrontAPI.Product,
+        'id' | 'title' | 'handle' | 'vendor' | 'availableForSale'
+      > & {
+        featuredImage?: StorefrontAPI.Maybe<
+          Pick<
+            StorefrontAPI.Image,
+            'id' | 'url' | 'altText' | 'width' | 'height'
+          >
+        >;
+        priceRange: {
+          minVariantPrice: Pick<
+            StorefrontAPI.MoneyV2,
+            'amount' | 'currencyCode'
+          >;
+        };
+      }
+    >;
+  };
+  cables: {
+    nodes: Array<
+      Pick<
+        StorefrontAPI.Product,
+        'id' | 'title' | 'handle' | 'vendor' | 'availableForSale'
+      > & {
+        featuredImage?: StorefrontAPI.Maybe<
+          Pick<
+            StorefrontAPI.Image,
+            'id' | 'url' | 'altText' | 'width' | 'height'
+          >
+        >;
+        priceRange: {
+          minVariantPrice: Pick<
+            StorefrontAPI.MoneyV2,
+            'amount' | 'currencyCode'
+          >;
+        };
+      }
+    >;
+  };
+  banks: {
+    nodes: Array<
+      Pick<
+        StorefrontAPI.Product,
+        'id' | 'title' | 'handle' | 'vendor' | 'availableForSale'
+      > & {
+        featuredImage?: StorefrontAPI.Maybe<
+          Pick<
+            StorefrontAPI.Image,
+            'id' | 'url' | 'altText' | 'width' | 'height'
+          >
+        >;
+        priceRange: {
+          minVariantPrice: Pick<
+            StorefrontAPI.MoneyV2,
+            'amount' | 'currencyCode'
+          >;
+        };
+      }
+    >;
+  };
   certified?: StorefrontAPI.Maybe<{
     products: {
       nodes: Array<
@@ -1566,9 +1646,17 @@ export type SeineSitemapPoliciesQuery = {
 
 export type SeineSitemapCollectionsQueryVariables = StorefrontAPI.Exact<{
   after?: StorefrontAPI.InputMaybe<StorefrontAPI.Scalars['String']['input']>;
+  everydayQuery?: StorefrontAPI.InputMaybe<
+    StorefrontAPI.Scalars['String']['input']
+  >;
+  chargingQuery?: StorefrontAPI.InputMaybe<
+    StorefrontAPI.Scalars['String']['input']
+  >;
 }>;
 
 export type SeineSitemapCollectionsQuery = {
+  everyday: {nodes: Array<Pick<StorefrontAPI.Product, 'id'>>};
+  charging: {nodes: Array<Pick<StorefrontAPI.Product, 'id'>>};
   collections: {
     nodes: Array<
       Pick<StorefrontAPI.Collection, 'handle' | 'updatedAt'> & {
@@ -2960,7 +3048,7 @@ interface GeneratedQueryTypes {
     return: HomeCertificationProductsQuery;
     variables: HomeCertificationProductsQueryVariables;
   };
-  '#graphql\n  query HomeMerchandising($country: CountryCode, $language: LanguageCode) @inContext(country: $country, language: $language) {\n    newest: products(first: 18, sortKey: CREATED_AT, reverse: true) { nodes { ...HomeProduct } }\n    best: collection(handle: "best-sellers") { products(first: 18) { nodes { ...HomeProduct } } }\n    europe: collection(handle: "eu-top-rankings") { products(first: 18) { nodes { ...HomeProduct } } }\n    trending: collection(handle: "trending-products") { products(first: 18) { nodes { ...HomeProduct } } }\n    certified: collection(handle: "certified-products") { products(first: 12) { nodes { ...HomeProduct } } }\n  }\n  fragment HomeProduct on Product { id title handle vendor availableForSale\n      featuredImage { id url altText width height }\n      priceRange { minVariantPrice { amount currencyCode } } }\n': {
+  '#graphql\n  query HomeMerchandising($country: CountryCode, $language: LanguageCode) @inContext(country: $country, language: $language) {\n    newest: products(first: 18, sortKey: CREATED_AT, reverse: true) { nodes { ...HomeProduct } }\n    best: collection(handle: "best-sellers") { products(first: 18) { nodes { ...HomeProduct } } }\n    straps: products(first: 12, sortKey: RELEVANCE, query: "title:phone AND title:lanyard -title:case -title:cases -title:cover -title:covers") { nodes { ...HomeProduct } }\n    bands: products(first: 12, sortKey: RELEVANCE, query: "title:watch AND (title:band OR title:strap) -title:case -title:cases -title:cover -title:covers -title:tool -title:tools -title:remover -title:repair -title:fastener -title:keeper -title:loop -title:connector -title:connectors -title:ring -title:rings -title:links -title:pin -title:pins") { nodes { ...HomeProduct } }\n    holders: products(first: 12, sortKey: RELEVANCE, query: "title:phone AND (title:holder OR title:stand) -title:charger -title:charging -title:case -title:cases -title:cover -title:covers") { nodes { ...HomeProduct } }\n    wireless: products(first: 12, sortKey: RELEVANCE, query: "title:wireless AND (title:charger OR title:charging) -title:case -title:cases -title:cover -title:covers") { nodes { ...HomeProduct } }\n    cables: products(first: 12, sortKey: RELEVANCE, query: "title:cable AND (title:charging OR title:usb) -title:adapter -title:dustproof") { nodes { ...HomeProduct } }\n    banks: products(first: 12, sortKey: RELEVANCE, query: "title:power AND title:bank -title:case -title:cases -title:cover -title:covers -title:inflator -title:pump -title:starter -title:compressor -title:radio -title:speaker") { nodes { ...HomeProduct } }\n    certified: collection(handle: "certified-products") { products(first: 12) { nodes { ...HomeProduct } } }\n  }\n  fragment HomeProduct on Product { id title handle vendor availableForSale\n      featuredImage { id url altText width height }\n      priceRange { minVariantPrice { amount currencyCode } } }\n': {
     return: HomeMerchandisingQuery;
     variables: HomeMerchandisingQueryVariables;
   };
@@ -3028,7 +3116,7 @@ interface GeneratedQueryTypes {
     return: SeineSitemapPoliciesQuery;
     variables: SeineSitemapPoliciesQueryVariables;
   };
-  '#graphql\n  query SeineSitemapCollections($after: String) {\n    collections(first: 250, after: $after) {\n      nodes { handle updatedAt products(first: 1) { nodes { id } } }\n      pageInfo { hasNextPage endCursor }\n    }\n  }\n': {
+  '#graphql\n  query SeineSitemapCollections($after: String, $everydayQuery: String, $chargingQuery: String) {\n    everyday: products(first: 1, query: $everydayQuery) { nodes { id } }\n    charging: products(first: 1, query: $chargingQuery) { nodes { id } }\n    collections(first: 250, after: $after) {\n      nodes { handle updatedAt products(first: 1) { nodes { id } } }\n      pageInfo { hasNextPage endCursor }\n    }\n  }\n': {
     return: SeineSitemapCollectionsQuery;
     variables: SeineSitemapCollectionsQueryVariables;
   };

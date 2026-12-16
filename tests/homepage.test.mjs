@@ -9,17 +9,17 @@ import {HOME_CATEGORIES} from '../app/data/homepage.js';
 import {homepageMerchandising, homepageCategories, homepageBrands, loadHomepage, HOME_MERCHANDISING_QUERY, HOME_CATEGORIES_QUERY, HOME_BRANDS_QUERY} from '../app/lib/homepage.server.js';
 
 const product = {id:'gid://shopify/Product/1', title:'Example accessory', handle:'example-accessory', vendor:'Example Brand', featuredImage:{url:'https://cdn.shopify.com/example.jpg',width:600,height:600},priceRange:{minVariantPrice:{amount:'2.27',currencyCode:'USD'}}};
-const merchandising = {newest:{nodes:[product]},best:{products:{nodes:[product]}},europe:null,trending:null,certified:null};
+const merchandising = {newest:{nodes:[product]},best:{products:{nodes:[product]}},certified:null,...Object.fromEntries(['straps','bands','holders','wireless','cables','banks'].map(key=>[key,{nodes:[]}]))};
 const categoryData = Object.fromEntries(HOME_CATEGORIES.map(([key])=>[key,{nodes:[product]}]));
 const brands = Object.fromEntries(['ycaden','hatPrince','dux','nillkin','enkay','rock','baseus','hoco','sanag','usams','imak','mcdodo'].map(key=>[key,{nodes:[]} ]));
 brands.ycaden.nodes = [product,product,{...product,id:'2',vendor:'Seine Shop'}];
 
-test('missing ranking and certification collections stay empty; ordinary products are never relabelled as evidence',()=>{
+test('unpopulated curated selections and certification stay empty without inventing evidence',()=>{
  const result=homepageMerchandising(merchandising);
  assert.equal(result.newest[0].priceRange.minVariantPrice.amount,'2.27');
  assert.equal(result.best.length,1);
- for(const key of ['europe','trending','certified']) assert.deepEqual(result[key],[]);
- assert.throws(()=>homepageMerchandising({...merchandising,trending:undefined}));
+ for(const key of ['everyday','charging','certified']) assert.deepEqual(result[key],[]);
+ assert.throws(()=>homepageMerchandising({...merchandising,straps:undefined}));
  assert.throws(()=>homepageMerchandising({...merchandising,errors:[{message:'partial'}]}));
 });
 test('featured categories use real images and encoded searchable destinations, including empty and incomplete responses',()=>{
@@ -54,7 +54,7 @@ test('one unavailable homepage source does not erase the other independently loa
 const output=new URL('../.cache/homepage-test.mjs',import.meta.url);
 await build({stdin:{contents:`export {default as Homepage} from './app/routes/_index.jsx'; export {Footer} from './app/components/Footer.jsx';`,resolveDir:fileURLToPath(new URL('..',import.meta.url))},outfile:fileURLToPath(output),bundle:true,platform:'node',format:'esm',packages:'external',jsx:'automatic',alias:{'~':fileURLToPath(new URL('../app',import.meta.url))},loader:{'.css':'text'}});
 const {Homepage,Footer}=await import(output.href);
-for(const [prefix,title,empty] of [['','Featured Categories','No European market rankings are available yet.'],['/jp','注目のカテゴリー','現在、欧州市場のランキングはありません。'],['/de','Ausgewählte Kategorien','Für den europäischen Markt sind noch keine Ranglisten verfügbar.']]) {
+for(const [prefix,title,empty] of [['','Featured Categories','There are no everyday accessories to show yet.'],['/jp','注目のカテゴリー','現在、持ち歩き用アクセサリーはありません。'],['/de','Ausgewählte Kategorien','Derzeit sind keine Accessoires für unterwegs verfügbar.']]) {
  test(`${prefix||'English'}: homepage renders discoverable product/service links and truthful localized empty sections`,async()=>{
   const country={isoCode:'US',name:'United States',currency:{isoCode:'USD',symbol:'$'}};
   const handler=createStaticHandler([{id:'root',path:'/',loader:()=>({localization:{country,availableCountries:[country]}}),element:createElement(Fragment,null,createElement(Outlet),createElement(Footer)),children:[{path:':locale?',loader:()=>({merchandising:{status:'ready',value:homepageMerchandising(merchandising)},categories:{status:'ready',value:homepageCategories(categoryData)},brands:{status:'ready',value:homepageBrands(brands)}}),element:createElement(Homepage)}]}]);
@@ -63,9 +63,19 @@ for(const [prefix,title,empty] of [['','Featured Categories','No European market
   const html=renderToStaticMarkup(createElement(StaticRouterProvider,{router:createStaticRouter(handler.dataRoutes,context),context,hydrate:false}));
   assert.ok(html.includes(title));assert.ok(html.includes(empty));
   assert.equal((html.match(/<h1\b/g)||[]).length,1);
-  for(const href of ['/products/example-accessory','/wholesale','/labeling-and-packaging-service','/help/payment-methods','/account/profile'])assert.ok(html.includes(`href="${prefix}${href}"`),href);
+  for(const href of ['/products/example-accessory','/wholesale','/labeling-and-packaging-service','/help/payment-methods','/account/profile','/collections/everyday-carry','/collections/charging-essentials'])assert.ok(html.includes(`href="${prefix}${href}"`),href);
   assert.ok(html.includes('mailto:hello@seineshop.com'));
   assert.ok(html.includes('role="tablist"'));assert.ok(html.includes('aria-controls='));
   assert.doesNotMatch(html,/trustpilot|5\.0 stars|certified badge/i);
  });
 }
+
+test('curated selections balance groups, omit unavailable and repeated products and preserve real money',()=>{
+ const p=(id,extra={})=>({...product,id,availableForSale:true,...extra});
+ const data={...merchandising,straps:{nodes:[p('s1'),product,p('sold',{availableForSale:false}),p('s2')]},bands:{nodes:[p('b1'),p('s1')]},holders:{nodes:[p('h1')]},wireless:{nodes:[p('w1'),p('s1')]},cables:{nodes:[p('c1')]},banks:{nodes:[p('w1'),p('p1')]}};
+ const value=homepageMerchandising(data);
+ assert.deepEqual(value.everyday.map(p=>p.id),['s1','b1','h1','s2']);
+ assert.deepEqual(value.charging.map(p=>p.id),['w1','c1','p1']);
+ assert.equal(value.charging[0].priceRange.minVariantPrice.amount,'2.27');
+ assert.equal(value.newest.length,1);assert.equal(value.best.length,1);
+});

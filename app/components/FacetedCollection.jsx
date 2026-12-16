@@ -68,7 +68,7 @@ export function FacetedCollection(props) {
 function FacetedCollectionContent({collection, browse, searchMode = false, sectionKind, sectionNavigation}) {
   const {t, localize} = useLocale();
   const bestSellers = !searchMode && collection.handle === 'best-sellers';
-  const featureResults = ['ranking', 'trending'].includes(sectionKind);
+  const featureResults = ['ranking', 'trending', 'selection'].includes(sectionKind);
   const releaseResults = sectionKind === 'newest';
   const sectionResults = Boolean(sectionKind) && sectionKind !== 'directory';
   const compactResults = bestSellers || sectionResults;
@@ -187,7 +187,7 @@ function FacetedCollectionContent({collection, browse, searchMode = false, secti
     ],
     ['price-asc', bestSellers || sectionKind ? 'Price Low to High' : 'Price: low to high'],
     ['price-desc', bestSellers || sectionKind ? 'Price High to Low' : 'Price: high to low'],
-    ...(featureResults || !(browse.q || collection.usesSearch)
+    ...(sectionKind !== 'selection' && (featureResults || !(browse.q || collection.usesSearch))
       ? [
           ['newest', 'Newest'],
           ['best-selling', compactResults ? 'Best Sellers' : 'Best selling'],

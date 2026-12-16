@@ -2,6 +2,7 @@ import {articlePath, journalBlogPath, tagPath} from './blog-paths.js';
 import {loadCategoryArticles, populatedCategoryPaths} from './blog-categories.js';
 import {shopifyBlogArticleEntries} from './shopify-blog.js';
 import {NEW_ARRIVALS_PATH} from '../data/discovery-navigation.js';
+import {catalogSelections, retiredCatalogSelections} from '../data/catalog-sections.js';
 import {PHONE_COLLECTIONS, PHONE_CATEGORIES, phoneProductKinds} from './iphone-pro-collection.js';
 import {LOCALES, localizePath} from './locale.js';
 import journal from '../data/journal.json' with {type: 'json'};
@@ -265,7 +266,9 @@ export const POLICIES_QUERY = `#graphql
   }
 `;
 export const COLLECTIONS_QUERY = `#graphql
-  query SeineSitemapCollections($after: String) {
+  query SeineSitemapCollections($after: String, $everydayQuery: String, $chargingQuery: String) {
+    everyday: products(first: 1, query: $everydayQuery) { nodes { id } }
+    charging: products(first: 1, query: $chargingQuery) { nodes { id } }
     collections(first: 250, after: $after) {
       nodes { handle updatedAt products(first: 1) { nodes { id } } }
       pageInfo { hasNextPage endCursor }
@@ -304,17 +307,20 @@ async function collectionEntries(storefront) {
   do {
     /** @type {{collections: {nodes: Array<{handle: string, updatedAt: string, products: {nodes: Array<{id: string}>}}>, pageInfo: {hasNextPage: boolean, endCursor: string|null}}}} */
     const result = await storefront.query(COLLECTIONS_QUERY, {
-      variables: {after: after || null},
+      variables: {after: after || null, everydayQuery: catalogSelections['everyday-carry'].query, chargingQuery: catalogSelections['charging-essentials'].query},
     });
     const collections = result.collections;
     entries.push(
       ...collections.nodes
-        .filter((c) => c.products.nodes.length)
+        .filter((c) => c.products.nodes.length && !retiredCatalogSelections[c.handle] && !catalogSelections[c.handle])
         .map((c) => ({
           path: `/collections/${c.handle}`,
           updatedAt: c.updatedAt,
         })),
     );
+    if (!after) for (const [key, handle] of [['everyday', 'everyday-carry'], ['charging', 'charging-essentials']]) {
+      if (result[key]?.nodes?.length) entries.push({path: `/collections/${handle}`, updatedAt: '2026-12-16'});
+    }
     after = collections.pageInfo.hasNextPage
       ? collections.pageInfo.endCursor
       : '';

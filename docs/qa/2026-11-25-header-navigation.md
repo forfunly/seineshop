@@ -2,6 +2,60 @@
 
 ## 首页追加认证、评价填写、Blog 与YouTube（2026-12-16，本地）
 
+### 最新更正：日常随行与充电专区（2026-12-16，本地候选）
+
+- **最终范围**：用户取消Top Rankings／Trending Products，保留New Arrivals／Best Sellers；后两栏为Everyday Carry（日常随行）／Charging Essentials（充电专区）。下方市场研究与“未擅改推荐”仅为前一阶段历史，不再是当前待执行方案。统一公开商品库，未创建或复制Shopify商品／集合、未改字段定义或市场配置。
+- **真实取数**：新品18、Best Sellers18、新两区各18；日常按挂绳／表带／支架，充电按无线充／线材／充电宝三组均衡选取，跳过不可售项，排除与前两区及彼此重复。剔除维修工具／表带针件、手机壳、打气泵／收音机等混入项。真实金额与图片沿用Storefront，不将用途推荐称为市场销量排名。仅本轮读取结果，后续随公开商品变化。
+- **完整浏览**：新增规范入口`/collections/everyday-carry`、`/collections/charging-essentials`及`/jp`、`/de`版本；搜索保持用途范围，原生facet／价格筛选／相关度与价格排序／cursor翻页沿用共用集合组件，不暴露未实现的销量或日期排序。首页、导航、发现页同步；旧eu-top-rankings／trending-products的collections和discover入口三语共12条直接301，保留query。
+- **本机HTTP／SEO**：首页与新区三语共9页面实读200、UTF-8、唯一main／H1、自指canonical、预览noindex，JSON-LD可解析，无来源品牌泄露；加12重定向共21响应通过。正式域名Request与内存索引开关模拟、真实Storefront只读：总图156子图＋三语pages及collections共7响应200／XML UTF-8，首页与新两区各唯一、日期2026-12-16，旧址／私有API排除；不等于线上地图已更新。
+- **浏览器**：1440英文首页4标签／新两区各18与键盘ArrowRight；390英文和320德语首页无横溢；本次恢复后390日语首页3行各18、充电与认证各3、图片正常，900日语4标签切充电及View All通过。德语320新列表两列、数量输入与加购44px、排序标签不逐字折行，213件实际结果（当前只读快照）；英文桌面充电198件。实际德语价格升序、下一页换40件、搜索strap清cursor并保留范围，以及最终降序首件USD108.88已验；未加购／下单／向插件写评价。最终加载后控制台无error／warn。构建过程中旧预览曾请求旧哈希资源404，重启新构建并重新导航后复验，未以该中间状态交付。
+- **工程**：精确候选全量614/614、lint0error／2既有console warning、单独codegen、build、集合筛选、构建来源审计均exit0。日志`.cache/everyday-charging-resumed-{tests,lint,codegen,build,filters,source}.log`；真实数据HTTP及地图报告在候选缓存`.cache/everyday-charging-final-http.json`、`.cache/everyday-charging-sitemap.json`。Toolkit首页／loader／facet／重定向VALID；全sitemap验证的旧implicit-any已用HEAD基线对照确认，本轮查询／条目片段VALID，codegen并非全项目类型检查。
+- **边界**：日德商品正文缺译、独立黑盒／真实CWV、全站内容对齐仍未完成。评价成功保存／审核公开及正式视频链接与商品绑定沿用待验，不以本次浏览回归宣称通过；此次只收口用户更正的商品栏目。已普通merge远程34ea221及调研归档，保留并行脏文件与冲突前stash，未rebase／push／部署。隔离候选本机3090供审核；专用任务页已关闭，用户及其他任务页面保留，副本仍有独有成果不清理。
+
+本次完整首页候选相对`origin/main`共41文件（含此前认证／评价／Blog／视频／页尾；下方34文件是前一阶段历史清单）：
+
+- `README.md`
+- `RELEASE-NOTES.md`
+- `app/components/FacetedCollection.jsx`
+- `app/components/Footer.jsx`
+- `app/components/HomepageContent.jsx`
+- `app/components/HomepageSections.jsx`
+- `app/components/JournalIndex.jsx`
+- `app/data/catalog-sections.js`
+- `app/data/discovery-navigation.js`
+- `app/data/homepage.js`
+- `app/entry.server.jsx`
+- `app/lib/business-tools.server.js`
+- `app/lib/homepage-content.js`
+- `app/lib/homepage.server.js`
+- `app/lib/sitemaps.server.js`
+- `app/lib/youtube-player.client.js`
+- `app/locales/messages.json`
+- `app/root.jsx`
+- `app/routes/_index.jsx`
+- `app/routes/api.store-reviews.jsx`
+- `app/routes/collections.$handle.jsx`
+- `app/routes/discover.$section.jsx`
+- `app/styles/footer.css`
+- `app/styles/homepage.css`
+- `app/styles/journal.css`
+- `app/styles/navigation-pages.css`
+- `docs/plans/2026-11-25-collection-navigation.md`
+- `docs/project-state.md`
+- `docs/qa/2026-11-12-recent-sitemap.md`
+- `docs/qa/2026-11-13-reviews-b2b-integration.md`
+- `docs/qa/2026-11-25-header-navigation.md`
+- `scripts/audit-homepage-data.mjs`
+- `storefrontapi.generated.d.ts`
+- `tests/catalog-sections.test.mjs`
+- `tests/contact.test.mjs`
+- `tests/homepage-content.test.mjs`
+- `tests/homepage.test.mjs`
+- `tests/packaging-service.test.mjs`
+- `tests/sitemaps.test.mjs`
+- `tests/youtube-player.test.mjs`
+- `vite.config.js`
+
 ### 同日追加：紧凑评价与批发商选品资料核验（2026-12-16，本地候选）
 
 - **评价区精简**：取消双卡与重复说明，保留一句感谢／反馈用途；星级、姓名、可选邮箱、正文默认可见。姓名／邮箱同排，正文3行；省略官方可选title输入，既有提交仍发送title空字符串，不改服务端或插件契约。

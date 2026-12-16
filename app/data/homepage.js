@@ -17,8 +17,8 @@ export const HOME_FEATURES = [
 export const HOME_SECTIONS = [
   {key: 'newest', title: 'New Arrivals', href: '/discover/new-arrivals', empty: 'There are no new arrivals to show yet.'},
   {key: 'best', title: 'Best Sellers', href: '/collections/best-sellers', empty: 'There are no best sellers to show yet.'},
-  {key: 'europe', title: 'EU Top Rankings', href: '/collections/eu-top-rankings', empty: 'No European market rankings are available yet.'},
-  {key: 'trending', title: 'Trending Products', href: '/collections/trending-products', empty: 'No verified trends are available yet.'},
+  {key: 'everyday', title: 'Everyday Carry', href: '/collections/everyday-carry', empty: 'There are no everyday accessories to show yet.'},
+  {key: 'charging', title: 'Charging Essentials', href: '/collections/charging-essentials', empty: 'There are no charging accessories to show yet.'},
 ];
 // Search terms describe actual products, rather than inventing collection handles.
 export const HOME_CATEGORIES = [
