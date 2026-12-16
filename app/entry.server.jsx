@@ -39,6 +39,7 @@ export default async function handleRequest(
       'https://*.analytics.google.com',
     ],
     imgSrc: [
+      'https://i.ytimg.com',
       'https://www.googletagmanager.com',
       'https://*.clarity.ms',
       'https://*.google-analytics.com',

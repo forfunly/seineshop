@@ -94,3 +94,22 @@ test('a cancelled pending start creates no stale player; a playback error destro
   instances[0].emit('onError'); assert.equal(errors, 1); assert.equal(instances[0].destroyed, 1);
   next.abort(); assert.equal(instances[0].destroyed, 1);
 }));
+
+test('Shorts that silently loop advance once and release the progress watcher on abort', async () => environment(async ({module, window, instances, Player}) => {
+  window.YT = {Player};
+  const controller = new AbortController(); let ended = 0;
+  await module.mountYouTubePlayer({replaceChildren() {}}, youtubeVideo(values[0]), {onEnded: () => ended++}, controller.signal);
+  const player = instances[0]; let time = 33.6;
+  player.getPlayerState = () => 1;
+  player.getDuration = () => 34;
+  player.getCurrentTime = () => time;
+  try {
+    player.emit('onReady');
+    await new Promise(resolve => setTimeout(resolve, 300));
+    time = 0.1;
+    await new Promise(resolve => setTimeout(resolve, 300));
+    assert.equal(ended, 1);
+    player.emit('onStateChange', 0);
+    assert.equal(ended, 1);
+  } finally {controller.abort();}
+}));

@@ -1599,3 +1599,11 @@ tests/sitemaps.test.mjs
 - 正式sitemap.xml仍156子图；三语collections及blog-collections六分片200／application/xml; charset=utf-8、XML无解析错误，各语言iphone-duo唯一；无URL／索引内容更改，不修改生成源或lastmod。本轮未实际加购、下单或付款，沿用此前未受影响交易证据。
 - 开工fetch已成功且origin/main=5758e31；收尾fetch HTTP2失败，命令级HTTP1.1／固定地址重试低速超时，未改持久Git配置。当前不能把旧引用冒充收尾实时远程状态，推送前须重新获取。完整候选仍13文件，包含上方清单，不含.cache、凭据、CI/CD或商品数据。
 - 本轮重新读取Sectionly官方Headless指南：其现成组件负责询价，不会自动接管自建商品价格或结账权限，不能将现有安装视为阶梯结算支持。参考／正式任务标签7／8已关闭，审核9与原有1–6保留；专用浏览器仍有其他任务页面，不退出。
+
+<a id="homepage-shorts-20261216"></a>
+## 正式 Shorts 接入（2026-12-16，北京时间；本地候选）
+
+- 用户提供频道 `https://www.youtube.com/@SeineShop/shorts`，公开频道及播放页确认2条视频属于Seine Shop、可嵌入，按频道顺序接入 `gRttqXTVlhE`（手机壳，34秒）、`vmogFvW0pBE`（三合一充电器，48秒）。使用官方对应ID的竖屏封面；白名单只扩展匹配该ID的frame0.jpg，商品图仍限本站／Shopify，CSP仅增加i.ytimg.com图片域。
+- 桌面当前2卡各320×569居中，手机390下285×508、横滑露下一卡；首次无iframe、点击只加载一个隐私增强播放器；第一条真实自然播放结束已接第二条，持续仅1个iframe；第二条播完恢复2张封面，iframe与播放卡均为0，未循环回首条。1440桌面／390英文与320英德日手机无横溢，手机箭头44px，播放圆按钮54px。修复真实封面导致播放按钮被last-child样式拉宽的问题，手机标题／频道入口分行，箭头44px。官方Shorts实测会无ENDED直接循环，因此保留官方结束事件并补自然播放尾部回绕检测；离开页面清理监听／定时器。
+- 全量621/621、lint零错误／2既有warning、codegen／build／集合筛选／构建来源审计通过；Toolkit CSP校验通过，非目录UI未获完整TypeScript检查。真实Storefront正式域名模拟总地图与英日德pages子图共4响应200／UTF-8，首页唯一、lastmod仍为同日2026-12-16。视频只维护显式配置，不宣称自动同步频道。
+- 两条公开描述没有可精确核对的商品SKU或站内链接，商品区保留待绑定；不猜款。播放后的YouTube官方品牌／控件不能保证隐藏。本轮代码尚未push或部署，不沿用前一批发布授权。

@@ -23,6 +23,16 @@ test('YouTube links are normalized to fixed privacy-enhanced embeds; unrelated h
   for (const url of [`https://youtube.com.example.test/watch?v=${id}`, `javascript:alert(1)`, `https://evil@youtube.com/watch?v=${id}`, 'https://youtu.be/invalid', 'http://youtu.be/abcdefghijk']) assert.equal(youtubeVideo({url, title: 'Title'}), null);
 });
 
+test('official video covers are bound to the clip ID and cannot become product images', () => {
+  const url = 'https://www.youtube.com/shorts/gRttqXTVlhE';
+  const poster = 'https://i.ytimg.com/vi/gRttqXTVlhE/frame0.jpg';
+  assert.equal(youtubeVideo({url, title: 'Clip', poster}).poster, poster);
+  for (const invalid of [poster.replace('gRttqXTVlhE', 'vmogFvW0pBE'), poster + '?external=1', poster.replace('i.ytimg.com', 'i.ytimg.com.example.test'), poster.replace('frame0.jpg', 'other.jpg')]) {
+    assert.equal(youtubeVideo({url, title: 'Clip', poster: invalid}).poster, null);
+  }
+  assert.equal(youtubeVideo({url, title: 'Clip', product: {handle: 'real-product', title: 'Product', image: poster}}).product.image, null);
+});
+
 test('blog categories contain only published articles with reviewed canonical paths', () => {
   const article = {title: 'Existing guide', handle: 'iphone-18-pro-max-case-review', blog: {handle: 'journal'}, publishedAt: '2026-10-30T00:00:00Z'};
   const groups = homepageBlogGroups([article, {...article, handle: 'future', publishedAt: '2099-01-01T00:00:00Z'}]);

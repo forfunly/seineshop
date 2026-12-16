@@ -2,7 +2,7 @@ import {useEffect, useRef, useState} from 'react';
 import {Link} from 'react-router';
 import {Image} from '@shopify/hydrogen';
 import {useLocale} from '~/lib/i18n';
-import {HOME_VIDEOS} from '~/data/homepage';
+import {HOME_VIDEOS, HOME_VIDEO_CHANNEL_URL} from '~/data/homepage';
 import {homepageBlogGroups, homepageVideos, nextHomepageVideo, STORE_REVIEW_SUBMISSIONS_ENABLED} from '~/lib/homepage-content';
 import {BUSINESS_ERRORS} from '~/lib/business-tools';
 
@@ -74,8 +74,8 @@ export function HomeVideos({videos = HOME_VIDEOS}) {
   const browse = (direction) => rail.current?.scrollBy({left: direction * rail.current.clientWidth * 0.8, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
   return <section className="home-section home-videos" aria-labelledby="home-video-title">
     <div className="home-content-heading"><div><h2 id="home-video-title">{t('Seine Shop on YouTube')}</h2><p className="home-video-intro">{t('Everyday technology. A way of life.')}</p></div>
-      <div className="home-video-arrows"><button type="button" aria-label={t('Previous videos')} aria-controls="home-video-rail" onClick={() => browse(-1)}>‹</button><button type="button" aria-label={t('Next videos')} aria-controls="home-video-rail" onClick={() => browse(1)}>›</button></div></div>
-    <div className="home-video-rail" id="home-video-rail" ref={rail} role="region" aria-label={t('Video playlist')}>
+      <div className="home-video-arrows"><a href={HOME_VIDEO_CHANNEL_URL} target="_blank" rel="noopener noreferrer">{t('Watch on YouTube')} ↗</a><button type="button" aria-label={t('Previous videos')} aria-controls="home-video-rail" onClick={() => browse(-1)}>‹</button><button type="button" aria-label={t('Next videos')} aria-controls="home-video-rail" onClick={() => browse(1)}>›</button></div></div>
+    <div className="home-video-rail" id="home-video-rail" data-count={available.length || 4} ref={rail} role="region" aria-label={t('Video playlist')}>
       {available.length ? available.map((video, index) => <article className={`home-video-card${playing === video.id ? ' is-playing' : ''}`} key={video.id} ref={(node) => {if (node) cards.current.set(video.id, node); else cards.current.delete(video.id);}} tabIndex={-1} aria-label={video.title}>
         <div className="home-video-window">{playing === video.id ? <HomeVideoPlayer video={video} onEnded={() => finish(video.id)}/> : <button type="button" className="home-video-poster" onClick={() => start(video.id)} aria-label={`${t('Play video')}: ${video.title}`}>
           {video.poster && <img src={video.poster} alt="" loading="lazy" decoding="async" width="360" height="640"/>}<span className="home-video-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><span className="home-video-play" aria-hidden="true">▶</span>{!video.poster && <strong>{video.title}</strong>}</button>}</div>
