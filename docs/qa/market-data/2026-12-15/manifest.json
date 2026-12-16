@@ -1,0 +1,232 @@
+{
+  "date": "2026-12-15",
+  "encoding": "UTF-8",
+  "originals": [
+    {
+      "file": "seine-market-20261215.xlsx",
+      "sha256": "4aa44a55fb4c932ec355579538558794ce860877cd379517efb96622e95440fa",
+      "tabs": [
+        "全球英文",
+        "日本市场",
+        "热销榜",
+        "本站覆盖",
+        "搜索趋势"
+      ]
+    },
+    {
+      "file": "seine-kd-tvcmall-20261215.xlsx",
+      "sha256": "9f63985b12b3229b4e2dcd6f68f4a0465e827aa312d9dc712a83b37e886f90d1",
+      "tabs": [
+        "全球英文",
+        "日本市场",
+        "热销榜",
+        "本站覆盖",
+        "搜索趋势",
+        "流量来源",
+        "美国自然词",
+        "自然落地页",
+        "关键词布局",
+        "美国排名样本",
+        "流量分布",
+        "Bing 补查"
+      ]
+    }
+  ],
+  "sheets": [
+    {
+      "sheet": "全球英文",
+      "file": "01-global-keywords.csv",
+      "range": "B6:K58",
+      "title": "Seine Shop 英文选品关键词补测    2026-12-15",
+      "note": "原版 KD 仅保留 Keywords Everywhere 的 5 项。词面估分来自 Word Spinner，依据词长和修饰词。平均 DA 是美国 Google 自然结果的 Moz 域名权威度均值，越小表示样本网站权威度越低。三项不能直接比较。",
+      "rows": 52,
+      "sources": [
+        {
+          "cell": "B5",
+          "label": "月搜量来源",
+          "url": "https://keywordseverywhere.com/tools/search-volume-checker/"
+        },
+        {
+          "cell": "E5",
+          "label": "原版来源",
+          "url": "https://keywordseverywhere.com/tools/keyword-difficulty-checker/"
+        },
+        {
+          "cell": "H5",
+          "label": "估分来源",
+          "url": "https://tools.word-spinner.com/tool/keyword-difficulty-checker-bulk-kd-scoring-tool"
+        },
+        {
+          "cell": "J5",
+          "label": "DA 来源",
+          "url": "https://keywordseverywhere.com/tools/domain-authority-checker/"
+        }
+      ],
+      "sha256": "5566af9348433a18b444951c8e55b5c6a9c496849403781e15ab0e03c29ed05c"
+    },
+    {
+      "sheet": "日本市场",
+      "file": "02-japan-keywords.csv",
+      "range": "B6:F11",
+      "title": "日本优先试手机挂绳和表带    2026-12-15",
+      "note": "日本区 Semrush 估算。KD 低于 30 的词只有玻璃膜，搜索结果混有建筑用膜。各词需求不能相加。",
+      "rows": 5,
+      "sources": [],
+      "sha256": "d0cab0014f58756e5efcd2df5c1691d8946aebd1a3e004b6bd16415d1b685846"
+    },
+    {
+      "sheet": "热销榜",
+      "file": "03-bestsellers.csv",
+      "range": "B6:D25",
+      "title": "TVCMALL 热销榜共 1,648 组商品    2026-12-15",
+      "note": "2026-12-15 榜单筛选项合计超过榜单总数。无法推断各品类成交量或销售额。",
+      "rows": 19,
+      "sources": [
+        {
+          "cell": "B5",
+          "label": "查看原始榜单",
+          "url": "https://www.tvcmall.com/bestselling"
+        }
+      ],
+      "sha256": "f6883fa6c48702db01095ac9fc6988fc32b114da5d9529ce8fa3335b97f99ab0"
+    },
+    {
+      "sheet": "本站覆盖",
+      "file": "04-store-coverage.csv",
+      "range": "B6:D20",
+      "title": "Seine Shop 的 11,265 个商品网址    2026-12-15",
+      "note": "仅统计英文商品主网址，已排除图片。匹配有重叠，可能包括带挂绳的手机壳，不能当作准确库存。",
+      "rows": 14,
+      "sources": [
+        {
+          "cell": "B5",
+          "label": "查看商品地图",
+          "url": "https://www.seineshop.com/sitemap.xml"
+        }
+      ],
+      "sha256": "b2c98ca24c3d68cb78403ca5d26705f5960cbe1fd93a050ba0d0bd6d4ef3743e"
+    },
+    {
+      "sheet": "搜索趋势",
+      "file": "05-search-trends.csv",
+      "range": "B6:G41",
+      "title": "Google Trends 的完整周均值    2026-12-15",
+      "note": "2025-12-14 至 2026-12-12。指数只在同组比较，日语泛购各组以手机壳为共同参照。零值可表示样本不足。",
+      "rows": 35,
+      "sources": [],
+      "sha256": "eb093eee6d6d0324bb147eaef652aa4c80b2d697ae60d1c01d4dcfc8997f26e7"
+    },
+    {
+      "sheet": "流量来源",
+      "file": "06-traffic-sources.csv",
+      "range": "B6:E19",
+      "title": "TVCMALL 流量来源与市场分布    2026-12-15",
+      "note": "Similarweb 全站访问量来自第三方模型。关键词和页面样本使用其他数据库，不能与全站访问数直接相除。",
+      "rows": 13,
+      "sources": [
+        {
+          "cell": "B5",
+          "label": "Similarweb",
+          "url": "https://www.similarweb.com/website/tvcmall.com/"
+        }
+      ],
+      "sha256": "5b15c2f65f3e59d09abc9773124bc298020dff901da840b263f679be24321ac2"
+    },
+    {
+      "sheet": "美国自然词",
+      "file": "07-us-keywords.csv",
+      "range": "B6:F506",
+      "title": "美国 Google 自然搜索前 500 个词    2026-12-15",
+      "note": "Keywords Everywhere 美国库，www.tvcmall.com，2026-12-15 查询。按词面分组，有重叠。批发修饰词包含 wholesale、bulk、supplier、distributor。",
+      "rows": 500,
+      "sources": [
+        {
+          "cell": "B5",
+          "label": "美国词源",
+          "url": "https://keywordseverywhere.com/tools/organic-ranking-checker/"
+        }
+      ],
+      "sha256": "3907e0ebbacd6d35ee8ff1bc6ac7b4cf5ccbe69e2925d22dd45d036981681a67"
+    },
+    {
+      "sheet": "自然落地页",
+      "file": "08-landing-pages.csv",
+      "range": "B6:F106",
+      "title": "TVCMALL 自然搜索前 100 个页面    2026-12-15",
+      "note": "Top Pages Finder 未明示国家。只比较该工具展示的前 100 页。月访问估计与美国关键词表分别计算，不能直接配对。",
+      "rows": 100,
+      "sources": [
+        {
+          "cell": "B5",
+          "label": "页面数据",
+          "url": "https://keywordseverywhere.com/tools/top-pages-finder/"
+        }
+      ],
+      "sha256": "729910f72254780456a786ac30a2f32397f3755b649a0f8c7f1be14035aef7c0"
+    },
+    {
+      "sheet": "关键词布局",
+      "file": "09-page-strategy.csv",
+      "range": "B6:E13",
+      "title": "从搜索词到落地页的七个实例    2026-12-15",
+      "note": "实查标题、描述或可见正文。目标词体现页面主题，不能据此推断每个词实际点击的 URL。",
+      "rows": 7,
+      "sources": [
+        {
+          "cell": "B5",
+          "label": "样本分类",
+          "url": "https://www.tvcmall.com/c/code-readers-scan-tools-c123024"
+        }
+      ],
+      "sha256": "c8cfa4c7fea1da91b7e89e7eeb1a46a4f66f3741c539d3516b42bdf5171e0c2e"
+    },
+    {
+      "sheet": "美国排名样本",
+      "file": "10-us-results.csv",
+      "range": "B6:G337",
+      "title": "美国 Google 自然搜索结果与 Moz 域名权威度    2026-12-15",
+      "note": "2026-12-15 美国英语桌面结果。仅计有标题的自然链接，序号为样本内顺序。缺失权威度不按零处理。部分长标题仅保留开头。",
+      "rows": 331,
+      "sources": [
+        {
+          "cell": "B5",
+          "label": "域名权威度来源",
+          "url": "https://keywordseverywhere.com/tools/domain-authority-checker/"
+        }
+      ],
+      "sha256": "5408d5a9b84b2876c0d12dd38f35a258c86868ea0504ca37ac88369a4b7f9b94"
+    },
+    {
+      "sheet": "流量分布",
+      "file": "11-traffic-breakdown.csv",
+      "range": "B6:F18",
+      "title": "自然搜索样本的访问量分布    2026-12-15",
+      "note": "页面类型按 100 页汇总，排名区间及批发意图分别以 500 词为分母。排名与意图是两种分组，不能相加。",
+      "rows": 12,
+      "sources": [
+        {
+          "cell": "B5",
+          "label": "页面来源",
+          "url": "https://keywordseverywhere.com/tools/top-pages-finder/"
+        },
+        {
+          "cell": "C5",
+          "label": "关键词来源",
+          "url": "https://keywordseverywhere.com/tools/organic-ranking-checker/"
+        }
+      ],
+      "sha256": "a8bef582899e02488308145b2b30587882ee691a44da16cd5bf35d8e0b18973a"
+    },
+    {
+      "sheet": "Bing 补查",
+      "file": "12-bing-results.csv",
+      "range": "B6:G38",
+      "title": "Google 未完成的四个英文词，Bing 搜索结果另列    2026-12-15",
+      "note": "Bing 返回 cn.bing.com，仅作补充。每词取前 8 条，四平台为 Alibaba、Made-in-China、DHgate、Global Sources。",
+      "rows": 32,
+      "sources": [],
+      "sha256": "f7cad7ec91883d848f2e5277ea88aabb874e6271cb90635de5ac3045054bd0ca"
+    }
+  ],
+  "csv_source": "seine-kd-tvcmall-20261215.xlsx"
+}

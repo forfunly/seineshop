@@ -12,6 +12,14 @@ Seine Shop 围绕日常生活中的 3C 消费电子及周边，将实用科技�
 
 Slogan 用于适合的品牌展示与叙事场景；产品介绍以真实用途和具体信息为基础。完整定位与文案使用规则见 [AGENTS.md · 品牌定位与 Slogan](AGENTS.md#品牌定位与-slogan)。
 
+## 全球选品与商品运营
+
+全站共用一个 Shopify 商品库。例如，日本市场发现的表带需求可以推动全站补款；同款只建一次，其他可售市场复用商品和库存，按当地语言组织搜索词和推荐内容。
+
+[项目原则](AGENTS.md#全球统一商品库) · [采集去重与市场验收](docs/rules/catalog.md#全球选品与本地化) · [本站覆盖、竞品与日本需求](docs/qa/2026-11-12-inventory-seo.md#选品调研与优先级)
+
+[调研数据索引](docs/qa/2026-11-12-inventory-seo.md#调研数据索引)提供历次 Excel 原件、逐表 CSV 的定位方式及核验方法。
+
 ## Run locally
 
 Requirements: Node.js 24, npm, access to the SeineShop Shopify storefront.
