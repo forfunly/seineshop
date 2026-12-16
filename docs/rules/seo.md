@@ -4,6 +4,8 @@
 
 ## 全站 SEO 规范
 
+- 品牌定位与 Slogan 遵循 [AGENTS.md · 品牌定位与 Slogan](../../AGENTS.md#品牌定位与-slogan)。品牌表达围绕生活场景中的 3C 消费电子及周边；首页与关于等品牌展示场景可自然使用 Slogan，商品、集合及指南仍以本页具体意图与真实信息为主，不将口号批量重复到 title、description、H1 或图片 alt。
+
 ### 共享模板与技术验收（2026-12-15）
 
 - 由 PageLayout 提供唯一 main，抽屉和内页使用普通容器。首页可见主标题明确品类，WebSite 与 Organization 使用全站一致的实体标识和已公开的联系方式。

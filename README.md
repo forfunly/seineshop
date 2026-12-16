@@ -4,6 +4,14 @@ Production storefront: https://www.seineshop.com
 
 A React Router / Shopify Hydrogen storefront hosted on Oxygen. This repository contains the complete application source, public assets, dependency lockfile, generated Storefront types, release checks and tests. Product, inventory, pricing, market and checkout data are managed in Shopify, not embedded database exports.
 
+## 品牌理念
+
+**Seine，就是一种生活方式。**
+
+Seine Shop 围绕日常生活中的 3C 消费电子及周边，将实用科技融入生活，传达“用 Seine Shop，让生活更美好”的品牌主张。
+
+Slogan 用于适合的品牌展示与叙事场景；产品介绍以真实用途和具体信息为基础。完整定位与文案使用规则见 [AGENTS.md · 品牌定位与 Slogan](AGENTS.md#品牌定位与-slogan)。
+
 ## Run locally
 
 Requirements: Node.js 24, npm, access to the SeineShop Shopify storefront.
