@@ -40,7 +40,6 @@ export function HomeVideos({videos = HOME_VIDEOS}) {
 
 export function HomeReviewForm() {
   const {t, localize} = useLocale();
-  const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState('');
@@ -70,9 +69,8 @@ export function HomeReviewForm() {
     finally {pending.current = false; setBusy(false);}
   };
   return <section className="home-reviews home-review-invitation" aria-labelledby="home-review-title">
-    <div><span className="home-review-eyebrow">Seine Shop</span><h2 id="home-review-title">{t('Share your Seine Shop experience')}</h2><p>{t('How was your experience? Leave a store review to help us improve.')}</p>
-      <button className="home-review-button" type="button" aria-expanded={open} aria-controls="home-store-review-form" onClick={() => setOpen((value) => !value)}>{t(open ? 'Close' : 'Write a store review')} <span aria-hidden="true">↗</span></button></div>
-    <div id="home-store-review-form" hidden={!open}>{success ? <div role="status"><h3>{t('Thank you for your review.')}</h3><p>{t('Your review has been received. It will appear according to our review approval settings.')}</p></div> : <form onSubmit={submit}>
+    <div><span className="home-review-eyebrow">Seine Shop</span><h2 id="home-review-title">{t('Share your Seine Shop experience')}</h2><p>{t('How was your experience? Leave a store review to help us improve.')}</p></div>
+    <div id="home-store-review-form">{success ? <div role="status"><h3>{t('Thank you for your review.')}</h3><p>{t('Your review has been received. It will appear according to our review approval settings.')}</p></div> : <form onSubmit={submit}>
       <fieldset disabled={busy || uncertain}><legend>{t('Your rating')}</legend><div className="home-review-ratings">{[1,2,3,4,5].map((rating) => <label key={rating}><input type="radio" name="rating" value={rating} required/><span>{rating} ★</span></label>)}</div>
         <div className="home-review-fields"><label>{t('Your name')}<input name="user_name" autoComplete="nickname" maxLength={150} required/></label><label>{t('Email (optional)')}<input name="user_email" type="email" autoComplete="email" maxLength={254}/></label></div>
         <p className="home-review-privacy">{t('Your email address will not be displayed publicly.')}</p><label>{t('Review title')}<input name="title" maxLength={200}/></label>
