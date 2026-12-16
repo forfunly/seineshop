@@ -8,7 +8,7 @@ export function homepageBlogGroups(articles = []) {
   return blogNavigation.flatMap((category) => {
     const entries = category.handle === 'latest' ? cards : cards.filter((article) => blogArticleAssignments.some((assignment) =>
       assignment.category === category.handle && assignment.blog === article.blog.handle && assignment.article === article.handle));
-    return entries.length ? [{key: category.handle, title: category.title, articles: entries.slice(0, 4)}] : [];
+    return entries.length ? [{key: category.handle, title: category.title, articles: entries.slice(0, 3)}] : [];
   });
 }
 

@@ -30,6 +30,14 @@ test('blog categories contain only published articles with reviewed canonical pa
   assert.ok(groups.every((group) => group.articles.length === 1));
 });
 
+test('homepage previews stay bounded as more articles are published', () => {
+  const articles = Array.from({length: 8}, (_, index) => ({title: `Published ${index}`, handle: `guide-${index}`, blog: {handle: 'journal'}, publishedAt: '2026-12-01T00:00:00Z'}));
+  const latest = homepageBlogGroups(articles)[0];
+  assert.equal(latest.key, 'latest');
+  assert.deepEqual(latest.articles.map((article) => article.title), ['Published 0', 'Published 1', 'Published 2']);
+  assert.equal(articles.length, 8);
+});
+
 function context() {
   const values = new Map([['businessCsrf', 'csrf-test'], ['businessVisitor', crypto.randomUUID()]]);
   return {env: {CUSTOMERSSAY_SECRET_KEY: 'sk_live_test'}, session: {get: (key) => values.get(key), set: (key, value) => values.set(key, value)}};

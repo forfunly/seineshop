@@ -2,6 +2,56 @@
 
 ## 首页追加认证、评价填写、Blog 与YouTube（2026-12-16，本地）
 
+### 同日修订：页尾、评价邀请与持续发文布局（2026-12-16，本地候选）
+
+- **页尾重组**：浅绿brand-mint（实测rgb(232,248,237)）与白色评价区区分；购物／关于服务／支持／资料四组＋品牌/邮箱，第五列不再堆服务长列表。原30个链接及包装新标签行为保留。1440高度731→459px（约37%），390高度1735→1049px（约40%）；900为587px，320德语1085px。手机两列，保留底部导航安全间距，不以缩小旧字号压缩。
+- **Blog首页**：最多最新3篇，桌面3列（只有2篇则均分），761–1100px两列，≤760px单列；图片有统一框、商品图contain不裁主体，缺图用品牌图形。标题／摘要各两行，整卡可点。正式2卡1440各668×487、390各366×431；日语390两卡各366×436；320两卡各296×387。
+- **未来文章与列表**：沿用分类／搜索／每页12篇分页，`JournalIndex`改3／2／1列及统一16:10封面、两行标题／三行摘要。仅本机DOM注入8篇明确Internal layout样本，首页严格只3卡：1440各448×487／900各417×477／390各342×416；列表8卡各448×530／416×510／342×450，同视口尺寸一致、无横溢。未写正式文章或配置；导航已清除样本。实际点击日语首页分类只剩对应1篇，View All到/jp/blog/，真实列表2卡各358×464，标题／main唯一、canonical正确、无error/warn；已保留原始英文文章正文，未宣称完成翻译。
+- **评价吸引力与可用性**：感谢文字、反馈帮助他人及改进服务、品牌理念与表单双卡呈现；无奖励或默认5星。表单从首次SSR完整可见，姓名／正文必填、邮箱／标题可选；手机输入16px、48px高、textarea126px；星级44×44。构建390真实点击3星、ArrowRight到4星，4颗亮且aria提示同步。英390／320、日390、德320及桌面／900代表无横溢。
+- **视频简洁预览**：有poster时仅播放图标／序号，不叠重复标题，标题和商品入口在卡下；使用官方iv_load_policy=3。初始YouTube请求0。YouTube播放后品牌及部分UI无法保证移除，不用无效参数或遮挡官方控件。正式视频／商品链接仍空，真实自然播完接播须配置后验。
+- **插件契约实查**：最新官方店铺POST字段为rating（整数1–5）、content、user_name必填，user_email/title可选；与商品评价nickname/email不同，现有端到端映射与官方一致。widget配置requireName=false不覆盖此API强制user_name。真实拒绝验证：空content请求返回400 invalid，前后公开店铺评价均0；未写成功评价，不当作保存成功。widget未给出自动公开控制，因此成功保存、审核、公开仍待验，不猜造pending字段。
+- **最终工程**：独立候选609/609、lint零错误／两旧console警告、单独codegen、build、集合筛选、构建来源审计通过。首次失败是旧包装测试依赖Footer字面源码；改为三语真实SSR链接target／rel断言后通过，没有删行为要求。Toolkit HomeContent rev8、Footer rev1、JournalIndex rev1 VALID，仍提示无完整非目录组件TypeScript验证。保留CLI envFile／future／bundle analyzer既有提示。
+- **SEO与购物浏览**：真实Storefront只读＋正式域名Request内存模拟，总图156子图及三语pages共4响应200／UTF-8，首页唯一且lastmod=2026-12-16，API排除；本机受保护地图继续空索引，不等于生产。未新增URL／改文章正文日期。390商品B-20A共用页尾无横溢、30链接保留、包装target=_blank，地区偏好对话框358×499可打开／Escape关闭；未重复加购、下单或提交真实评价。
+- **交付范围**：本轮新增候选为JournalIndex.jsx、journal.css、packaging-service.test.mjs，加原31文件，共34文件相对origin/main。仅本轮文档段落、messages新增键及homepage专用样式纳入；其他Duo／数量／导航／工程规范脏文件保留不夹带。远程重新fetch仍7459ab7，无新远程提交；未push／部署。独有副本及必要配置保留。页26／27在验收结束关闭，其余标签保留。
+
+
+本次34文件完整清单（含前轮首页提交；不是并行脏文件全量）：
+
+- `README.md`
+- `RELEASE-NOTES.md`
+- `app/components/Footer.jsx`
+- `app/components/HomepageContent.jsx`
+- `app/components/HomepageSections.jsx`
+- `app/components/JournalIndex.jsx`
+- `app/data/homepage.js`
+- `app/entry.server.jsx`
+- `app/lib/business-tools.server.js`
+- `app/lib/homepage-content.js`
+- `app/lib/homepage.server.js`
+- `app/lib/sitemaps.server.js`
+- `app/lib/youtube-player.client.js`
+- `app/locales/messages.json`
+- `app/root.jsx`
+- `app/routes/_index.jsx`
+- `app/routes/api.store-reviews.jsx`
+- `app/styles/footer.css`
+- `app/styles/homepage.css`
+- `app/styles/journal.css`
+- `docs/plans/2026-11-25-collection-navigation.md`
+- `docs/project-state.md`
+- `docs/qa/2026-11-12-recent-sitemap.md`
+- `docs/qa/2026-11-13-reviews-b2b-integration.md`
+- `docs/qa/2026-11-25-header-navigation.md`
+- `scripts/audit-homepage-data.mjs`
+- `storefrontapi.generated.d.ts`
+- `tests/contact.test.mjs`
+- `tests/homepage-content.test.mjs`
+- `tests/homepage.test.mjs`
+- `tests/packaging-service.test.mjs`
+- `tests/sitemaps.test.mjs`
+- `tests/youtube-player.test.mjs`
+- `vite.config.js`
+
 ### 同日修订：竖屏顺序播放与关联商品（2026-12-16，本地候选）
 
 - 本模块替代下方旧16:9验收结论；沿用同日首页日期，不新增URL。实看ESR首页Seen on TikTok：横排封面、多张卡片及下方商品区域，初始无iframe/video；实看Mous为横屏，只借鉴其preload=none／按需加载，不把它称为竖屏模板或性能基准。

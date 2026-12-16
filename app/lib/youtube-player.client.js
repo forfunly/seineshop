@@ -38,6 +38,7 @@ export async function mountYouTubePlayer(host, video, callbacks, signal) {
   url.searchParams.set('enablejsapi', '1');
   url.searchParams.set('autoplay', '1');
   url.searchParams.set('playsinline', '1');
+  url.searchParams.set('iv_load_policy', '3');
   url.searchParams.set('origin', window.location.origin);
   iframe.src = url.href;
   iframe.title = video.title;

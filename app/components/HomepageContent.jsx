@@ -11,16 +11,14 @@ export function HomeBlog({data}) {
   const groups = homepageBlogGroups(data?.value);
   const [selected, setSelected] = useState('latest');
   const active = groups.find((group) => group.key === selected) || groups[0];
-  const card = (article, featured = false) => <article key={article.href} className={featured ? 'home-blog-feature' : 'home-blog-story'}>
-    <Link to={localize(article.href)}>{article.image?.url ? <span className="home-blog-image"><Image data={article.image} alt={t(article.image.altText || article.title)} loading="lazy" sizes={featured ? '(max-width:760px) 90vw, 650px' : '(max-width:760px) 28vw, 190px'}/></span> : featured ? <span className="home-blog-fallback" aria-hidden="true"><span>Seine Shop</span><strong>{t('Guides for your everyday tech')}</strong></span> : null}
-      <div><time dateTime={article.publishedAt}>{new Intl.DateTimeFormat(locale.code, {year: 'numeric', month: 'short', day: 'numeric', timeZone: 'Asia/Shanghai'}).format(new Date(article.publishedAt))}</time>
-        <h3>{t(article.title)}</h3>{article.excerpt && <p>{t(article.excerpt)}</p>}<span className="home-blog-read">{t('Read more')} <span aria-hidden="true">↗</span></span></div>
-    </Link>
-  </article>;
   return <section className="home-section home-blog" aria-labelledby="home-blog-title">
     <div className="home-content-heading"><h2 id="home-blog-title">{t('Seine Shop Blog')}</h2><Link to={localize('/blog/')}>{t('View All')} <span aria-hidden="true">›</span></Link></div>
     {active ? <><div className="home-blog-categories" aria-label={t('Blog categories')}>{groups.map((group) => <button type="button" key={group.key} aria-pressed={active.key === group.key} onClick={() => setSelected(group.key)}>{t(group.title)}</button>)}</div>
-      <div className="home-blog-layout">{card(active.articles[0], true)}<div className="home-blog-stories">{active.articles.slice(1).map((article) => card(article))}</div></div></> : <p>{t(data?.status === 'unavailable' ? 'Articles are temporarily unavailable. Please try again later.' : 'No articles are available yet.')}</p>}
+      <div className="home-blog-layout" data-columns={Math.min(3, active.articles.length)}>{active.articles.map((article) => <article className="home-blog-card" key={article.href}>
+        <Link to={localize(article.href)}><span className={`home-blog-image${article.image?.url ? '' : ' home-blog-art'}`}>
+          {article.image?.url ? <Image data={article.image} alt={t(article.image.altText || article.title)} loading="lazy" sizes="(max-width:760px) 94vw, (max-width:1100px) 46vw, 30vw"/> : <><svg viewBox="0 0 480 300" fill="none" aria-hidden="true"><circle cx="340" cy="60" r="130" fill="currentColor" opacity=".06"/><rect x="90" y="66" width="140" height="180" rx="12" stroke="currentColor" strokeWidth="2" transform="rotate(-12 90 66)"/><rect x="185" y="86" width="174" height="122" rx="10" fill="#fff" stroke="currentColor" strokeWidth="2"/><path d="M211 117h90m-90 20h120m-120 20h72m-72 20h104" stroke="currentColor" strokeWidth="3" opacity=".45"/></svg><span>Seine Shop</span></>}
+        </span><div className="home-blog-card-copy"><time dateTime={article.publishedAt}>{new Intl.DateTimeFormat(locale.code, {year: 'numeric', month: 'short', day: 'numeric', timeZone: 'Asia/Shanghai'}).format(new Date(article.publishedAt))}</time><h3>{t(article.title)}</h3><p>{t(article.excerpt || '')}</p><span className="home-blog-read">{t('Read more')} <span aria-hidden="true">↗</span></span></div></Link>
+      </article>)}</div></> : <p>{t(data?.status === 'unavailable' ? 'Articles are temporarily unavailable. Please try again later.' : 'No articles are available yet.')}</p>}
   </section>;
 }
 
@@ -80,7 +78,7 @@ export function HomeVideos({videos = HOME_VIDEOS}) {
     <div className="home-video-rail" id="home-video-rail" ref={rail} role="region" aria-label={t('Video playlist')}>
       {available.length ? available.map((video, index) => <article className={`home-video-card${playing === video.id ? ' is-playing' : ''}`} key={video.id} ref={(node) => {if (node) cards.current.set(video.id, node); else cards.current.delete(video.id);}} tabIndex={-1} aria-label={video.title}>
         <div className="home-video-window">{playing === video.id ? <HomeVideoPlayer video={video} onEnded={() => finish(video.id)}/> : <button type="button" className="home-video-poster" onClick={() => start(video.id)} aria-label={`${t('Play video')}: ${video.title}`}>
-          {video.poster && <img src={video.poster} alt="" loading="lazy" decoding="async" width="360" height="640"/>}<span className="home-video-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><span className="home-video-play" aria-hidden="true">▶</span><strong>{video.title}</strong><span>{t('Play video')}</span></button>}</div>
+          {video.poster && <img src={video.poster} alt="" loading="lazy" decoding="async" width="360" height="640"/>}<span className="home-video-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><span className="home-video-play" aria-hidden="true">▶</span>{!video.poster && <strong>{video.title}</strong>}</button>}</div>
         <HomeVideoProduct product={video.product}/><div className="home-video-card-caption"><h3>{video.title}</h3><a href={video.href} target="_blank" rel="noopener noreferrer" aria-label={`${t('Watch on YouTube')}: ${video.title}`}>{t('Watch on YouTube')} ↗</a></div>
       </article>) : Array.from({length: 4}, (_, index) => <div className="home-video-card" key={index}><div className="home-video-window"><div className="home-video-poster home-video-placeholder"><span className="home-video-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><span className="home-video-placeholder-mark" aria-hidden="true">▶</span><strong>Seine Shop</strong><span>{t('Videos coming soon')}</span></div></div><HomeVideoProduct product={null}/></div>)}
     </div>
@@ -90,6 +88,7 @@ export function HomeVideos({videos = HOME_VIDEOS}) {
 
 export function HomeReviewForm() {
   const {t, localize} = useLocale();
+  const [rating, setRating] = useState(0);
   const [busy, setBusy] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState('');
@@ -119,15 +118,17 @@ export function HomeReviewForm() {
     finally {pending.current = false; setBusy(false);}
   };
   return <section className="home-reviews home-review-invitation" aria-labelledby="home-review-title">
-    <div><span className="home-review-eyebrow">Seine Shop</span><h2 id="home-review-title">{t('Share your Seine Shop experience')}</h2><p>{t('How was your experience? Leave a store review to help us improve.')}</p></div>
-    <div id="home-store-review-form">{success ? <div role="status"><h3>{t('Thank you for your review.')}</h3><p>{t('Your review has been received. It will appear according to our review approval settings.')}</p></div> : <form onSubmit={submit}>
-      <fieldset disabled={busy || uncertain}><legend>{t('Your rating')}</legend><div className="home-review-ratings">{[1,2,3,4,5].map((rating) => <label key={rating}><input type="radio" name="rating" value={rating} required/><span>{rating} ★</span></label>)}</div>
-        <div className="home-review-fields"><label>{t('Your name')}<input name="user_name" autoComplete="nickname" maxLength={150} required/></label><label>{t('Email (optional)')}<input name="user_email" type="email" autoComplete="email" maxLength={254}/></label></div>
-        <p className="home-review-privacy">{t('Your email address will not be displayed publicly.')}</p><label>{t('Review title')}<input name="title" maxLength={200}/></label>
-        <label>{t('Your review')}<textarea name="content" rows={5} maxLength={4000} required/></label>
+    <div className="home-review-story"><span className="home-review-eyebrow">{t('A note from Seine Shop')}</span><h2 id="home-review-title">{t('Your everyday experience matters.')}</h2><p className="home-review-thanks">{t('Thank you for making Seine Shop part of your everyday life.')}</p><p>{t('What worked well? What could be better? Your honest feedback helps us improve the products we choose and the way we serve you.')}</p>
+      <ul className="home-review-reasons"><li><span aria-hidden="true">↗</span><div><strong>{t('Help someone choose with confidence.')}</strong><p>{t('Share the details you wish you knew before ordering.')}</p></div></li><li><span aria-hidden="true">♡</span><div><strong>{t('Help us make the next experience better.')}</strong><p>{t('Tell us what you loved and what needs more care.')}</p></div></li></ul><div className="home-review-brand"><strong>Seine Shop</strong><span>{t('Everyday technology. A way of life.')}</span></div>
+    </div>
+    <div id="home-store-review-form">{success ? <div role="status"><h3>{t('Thank you for your review.')}</h3><p>{t('Your review has been received. It will appear according to our review approval settings.')}</p></div> : <form onSubmit={submit}><h3>{t('Tell us how it went')}</h3><p className="home-review-form-intro">{t('A store review is about your shopping experience.')}</p>
+      <fieldset disabled={busy || uncertain}><legend>{t('Your rating')} <span aria-hidden="true">*</span></legend><div className="home-review-rating-row"><div className="home-review-ratings">{[1,2,3,4,5].map((value) => <label key={value}><input type="radio" name="rating" value={value} required checked={rating === value} onChange={() => setRating(value)} aria-label={`${t('Your rating')}: ${value} / 5`}/><span data-active={rating >= value} aria-hidden="true">★</span></label>)}</div><span className="home-review-rating-hint" aria-live="polite">{rating ? `${rating} / 5` : t('Choose a rating')}</span></div>
+        <div className="home-review-fields"><label>{t('Your name')} <span aria-hidden="true">*</span><input name="user_name" autoComplete="nickname" maxLength={150} required/></label><label>{t('Email (optional)')}<input name="user_email" type="email" autoComplete="email" maxLength={254}/></label></div>
+        <p className="home-review-privacy">{t('Your email address will not be displayed publicly.')}</p><label>{t('Review title (optional)')}<input name="title" maxLength={200}/></label>
+        <label>{t('Your review')} <span aria-hidden="true">*</span><textarea name="content" rows={4} maxLength={4000} placeholder={t('What would you like others to know about your experience?')} required/></label>
         <label className="home-review-honeypot" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off"/></label>
-        <button type="submit" className="home-review-button">{t(busy ? 'Submitting…' : 'Submit review')}</button>
+        <p className="home-review-required">{t('Fields marked * are required. Honest feedback of every rating is welcome.')}</p><button type="submit" className="home-review-button">{t(busy ? 'Submitting…' : 'Submit review')}</button>
       </fieldset>{error && <p role="alert">{t(BUSINESS_ERRORS[error] || BUSINESS_ERRORS.unavailable)}</p>}
-    </form>}</div>
+    </form>}<p className="home-review-help">{t('Need help with an order?')} <Link to={localize('/help/contact')}>{t('Contact us')}</Link></p></div>
   </section>;
 }

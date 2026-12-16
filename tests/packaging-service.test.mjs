@@ -27,7 +27,11 @@ for (const [prefix,title] of [['','Packaging &amp; Labelling'],['/jp','パッケ
   assert.ok(html.includes('aria-labelledby="packaging-dialog-title"'));
   assert.ok(html.includes(`action="${prefix}/api/contact"`));
   assert.ok(html.includes(`href="${prefix}/help/contact?topic=wholesale#contact-form"`));
-  assert.ok(html.includes(`href="${prefix}/labeling-and-packaging-service"`));
+  const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0];
+  const packagingLink = footer?.match(new RegExp(`<a\\b[^>]*href="${prefix}/labeling-and-packaging-service"[^>]*>`))?.[0];
+  assert.ok(packagingLink, 'packaging service remains discoverable in the footer');
+  assert.match(packagingLink, /target="_blank"/);
+  assert.match(packagingLink, /rel="noopener noreferrer"/);
   assert.match(html,/href="mailto:hello@seineshop.com"/);
   assert.doesNotMatch(html, /type="file"|1,000|19 packaging|automated label|free samples/i);
   const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
@@ -45,9 +49,7 @@ test('packaging explicitly links its SSR stylesheet and scopes mobile layout',as
  assert.match(source,/triggerRef\.current = event\.currentTarget/);
 });
 
-test('packaging footer preserves reference new-tab behavior and mobile process avoids fractured titles',async()=>{
- const footer=await readFile(`${root}/app/components/Footer.jsx`,'utf8');
- assert.match(footer, /<Link to=\{localize\('\/labeling-and-packaging-service'\)\} target="_blank" rel="noopener noreferrer"/);
+test('packaging mobile process avoids fractured titles',async()=>{
  const css=await readFile(`${root}/app/styles/packaging-service.css`,'utf8');
  assert.match(css,/#main-content:has\(> \.packaging-service\)/);
  assert.match(css,/\.packaging-mode button\s*\{[^}]*flex:\s*1[^}]*min-width:\s*0/s);

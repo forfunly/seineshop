@@ -74,6 +74,7 @@ test('player events advance once, unblock after playing, pause on hidden and rel
   const player = instances[0]; const url = new URL(player.iframe.src);
   assert.equal(url.origin, 'https://www.youtube-nocookie.com');
   assert.equal(url.searchParams.get('origin'), window.location.origin); assert.equal(url.searchParams.get('playsinline'), '1');
+  assert.equal(url.searchParams.get('iv_load_policy'), '3');
   player.emit('onReady'); assert.equal(ready, 1); assert.equal(player.played, 1);
   player.emit('onAutoplayBlocked'); player.emit('onStateChange', 1); assert.equal(blocked, 1); assert.equal(playing, 1);
   player.emit('onStateChange', 0); player.emit('onStateChange', 0); assert.equal(ended, 1);

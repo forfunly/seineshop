@@ -68,15 +68,15 @@ export function JournalIndex({
         {articles.map((a) => (
           <article key={a.href || a.handle}>
             <Link to={localize(a.href || articlePath(a.blog?.handle || 'journal', a.handle))}>
-              {a.image && (
+              <span className={`journal-card-cover${a.image ? '' : ' journal-card-cover-empty'}`}>{a.image ? (
                 <Image
                   data={a.image}
                   alt={a.image.altText || ''}
-                  sizes="(min-width: 760px) 400px, 90vw"
-                  loading="eager"
+                  sizes="(max-width: 760px) 94vw, (max-width: 1100px) 46vw, 30vw"
+                  loading="lazy"
                 />
-              )}
-              <div>
+              ) : <svg viewBox="0 0 480 300" fill="none" aria-hidden="true"><circle cx="340" cy="60" r="130" fill="currentColor" opacity=".06"/><rect x="90" y="66" width="140" height="180" rx="12" stroke="currentColor" strokeWidth="2" transform="rotate(-12 90 66)"/><rect x="185" y="86" width="174" height="122" rx="10" fill="#fff" stroke="currentColor" strokeWidth="2"/><path d="M211 117h90m-90 20h120m-120 20h72m-72 20h104" stroke="currentColor" strokeWidth="3" opacity=".45"/></svg>}</span>
+              <div className="journal-card-copy">
                 <p className="eyebrow">
                   {a.shopify ? t(a.blog.title) : <>{t('CASE COMPARISON \xB7')}{t(a.readTime)}</>}
                 </p>

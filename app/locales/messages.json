@@ -5942,5 +5942,73 @@
   "Product details coming soon": {
     "ja": "商品情報は近日公開予定です",
     "de": "Produktdetails folgen in Kürze"
+  },
+  "About & Services": {
+    "ja": "Seine Shop・サービス",
+    "de": "Über uns & Services"
+  },
+  "Information & resources": {
+    "ja": "情報・ガイド",
+    "de": "Informationen & Ratgeber"
+  },
+  "A note from Seine Shop": {
+    "ja": "Seine Shopからのメッセージ",
+    "de": "Eine Nachricht von Seine Shop"
+  },
+  "Your everyday experience matters.": {
+    "ja": "あなたの日常の体験を、聞かせてください。",
+    "de": "Ihre Alltagserfahrung zählt."
+  },
+  "Thank you for making Seine Shop part of your everyday life.": {
+    "ja": "Seine Shopを日々の暮らしに選んでいただき、ありがとうございます。",
+    "de": "Danke, dass Sie Seine Shop zu einem Teil Ihres Alltags machen."
+  },
+  "What worked well? What could be better? Your honest feedback helps us improve the products we choose and the way we serve you.": {
+    "ja": "良かった点も、改善してほしい点も。率直なご意見が、より良い商品選びとサービスにつながります。",
+    "de": "Was lief gut? Was könnte besser sein? Ihr ehrliches Feedback hilft uns, unsere Produktauswahl und unseren Service zu verbessern."
+  },
+  "Help someone choose with confidence.": {
+    "ja": "次に選ぶ人の参考に。",
+    "de": "Helfen Sie anderen bei ihrer Entscheidung."
+  },
+  "Share the details you wish you knew before ordering.": {
+    "ja": "注文前に知りたかったことを教えてください。",
+    "de": "Teilen Sie die Details, die Sie vor der Bestellung gern gewusst hätten."
+  },
+  "Help us make the next experience better.": {
+    "ja": "次の体験を、もっと良く。",
+    "de": "Helfen Sie uns, die nächste Erfahrung zu verbessern."
+  },
+  "Tell us what you loved and what needs more care.": {
+    "ja": "気に入った点や、改善が必要な点をお聞かせください。",
+    "de": "Sagen Sie uns, was Ihnen gefallen hat und was mehr Aufmerksamkeit braucht."
+  },
+  "Tell us how it went": {
+    "ja": "ご利用の感想をお聞かせください",
+    "de": "Wie war Ihre Erfahrung?"
+  },
+  "A store review is about your shopping experience.": {
+    "ja": "ショップレビューでは、お買い物全体の体験をお聞かせください。",
+    "de": "Bewerten Sie hier Ihre Einkaufserfahrung mit unserem Shop."
+  },
+  "Choose a rating": {
+    "ja": "評価を選んでください",
+    "de": "Bewertung wählen"
+  },
+  "Review title (optional)": {
+    "ja": "レビューのタイトル（任意）",
+    "de": "Titel der Bewertung (optional)"
+  },
+  "What would you like others to know about your experience?": {
+    "ja": "あなたの体験で、他の方に伝えたいことはありますか？",
+    "de": "Was sollten andere über Ihre Erfahrung wissen?"
+  },
+  "Fields marked * are required. Honest feedback of every rating is welcome.": {
+    "ja": "＊は必須項目です。どの評価でも、率直なご意見を歓迎します。",
+    "de": "Mit * markierte Felder sind Pflichtfelder. Ehrliches Feedback jeder Bewertung ist willkommen."
+  },
+  "Need help with an order?": {
+    "ja": "ご注文についてお困りですか？",
+    "de": "Brauchen Sie Hilfe mit einer Bestellung?"
   }
 }

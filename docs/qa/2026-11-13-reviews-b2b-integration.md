@@ -2,6 +2,7 @@
 
 ## 2026-12-16：首页店铺评价征集（本地候选）
 
+- 同日复核官方店铺POST：rating/content/user_name必填，user_email/title可选；现有映射一致。widget通用requireName=false不覆盖店铺API契约。真实空content拒绝请求400 invalid，前后读取均0；不把此拒绝测试或mock当成功保存。自动公开设置仍无法确认，真实成功创建／保存／审核／公开未验。评价区感谢与品牌邀请、默认完整表单及无预选星级已改；390键盘3→4星、16px手机输入及44px星级通过，详见导航QA本轮。
 - 已核实Customerssay商品页生产接入：B-20A评价资源200／ready／0条，SSR有Write a review；插件不是仅安装未接前台。官方/store-reviews与featured只读均0条。
 - 按用户最新要求，首页提供店铺评价表单，不展示现有评价。官方契约参考[Headless文档](https://app-next.customerssay.ai/headless/docs)：POST /store-reviews使用rating、user_name、user_email、title、content；复用既有服务端私钥代理，浏览器只请求本站/api/store-reviews。setup真实200且CSRF可用；新增接口private/no-store/noindex，不进地图，不回传供应商用户数据。
 - 最小字段投影／1–5整数／必填与长度／Origin／CSRF／体积限制／蜜罐及既有限流已测。未知网络结果只提交一次，UI保留填写并锁重试，不误报成功。浏览器本地mock POST的uncertain验收已通过并由导航清除，没有向插件新增评价或通知客户。
