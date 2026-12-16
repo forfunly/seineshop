@@ -5838,5 +5838,69 @@
   "View All Brands": {
     "ja": "すべてのブランドを見る",
     "de": "Alle Marken ansehen"
+  },
+  "Seine Shop Blog": {
+    "ja": "Seine Shop ブログ",
+    "de": "Seine Shop Blog"
+  },
+  "Read more": {
+    "ja": "続きを読む",
+    "de": "Weiterlesen"
+  },
+  "No articles are available yet.": {
+    "ja": "現在、記事はありません。",
+    "de": "Es sind noch keine Artikel verfügbar."
+  },
+  "Seine Shop on YouTube": {
+    "ja": "YouTubeでSeine Shop",
+    "de": "Seine Shop auf YouTube"
+  },
+  "Play video": {
+    "ja": "動画を再生",
+    "de": "Video abspielen"
+  },
+  "Videos coming soon": {
+    "ja": "動画は近日公開予定です",
+    "de": "Videos folgen in Kürze"
+  },
+  "Everyday technology. A way of life.": {
+    "ja": "毎日のテクノロジー。Seineというライフスタイル。",
+    "de": "Technik für jeden Tag. Ein Lebensgefühl."
+  },
+  "Playing a video connects to YouTube.": {
+    "ja": "動画を再生するとYouTubeに接続します。",
+    "de": "Beim Abspielen wird eine Verbindung zu YouTube hergestellt."
+  },
+  "Watch on YouTube": {
+    "ja": "YouTubeで見る",
+    "de": "Auf YouTube ansehen"
+  },
+  "Certification labels are listed in the product specifications. Contact us for documentation.": {
+    "ja": "認証の表記は商品仕様に記載されています。書類についてはお問い合わせください。",
+    "de": "Zertifizierungsangaben stehen in den Produktspezifikationen. Für Unterlagen kontaktieren Sie uns."
+  },
+  "No products with certification details are available yet.": {
+    "ja": "現在、認証情報のある商品はありません。",
+    "de": "Derzeit sind keine Produkte mit Zertifizierungsangaben verfügbar."
+  },
+  "Share your Seine Shop experience": {
+    "ja": "Seine Shopでの体験をお聞かせください",
+    "de": "Teilen Sie Ihre Erfahrung mit Seine Shop"
+  },
+  "How was your experience? Leave a store review to help us improve.": {
+    "ja": "お店のご利用はいかがでしたか？より良いサービスのため、ショップレビューをお寄せください。",
+    "de": "Wie war Ihre Erfahrung? Helfen Sie uns mit einer Shop-Bewertung, besser zu werden."
+  },
+  "Write a store review": {
+    "ja": "ショップレビューを書く",
+    "de": "Shop bewerten"
+  },
+  "Email (optional)": {
+    "ja": "メールアドレス（任意）",
+    "de": "E-Mail (optional)"
+  },
+  "Guides for your everyday tech": {
+    "ja": "毎日のテクノロジーを選ぶガイド",
+    "de": "Ratgeber für Ihre Alltagstechnik"
   }
 }

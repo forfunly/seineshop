@@ -1,5 +1,12 @@
 # 商品评价与在线询价：本地接入验收
 
+## 2026-12-16：首页店铺评价征集（本地候选）
+
+- 已核实Customerssay商品页生产接入：B-20A评价资源200／ready／0条，SSR有Write a review；插件不是仅安装未接前台。官方/store-reviews与featured只读均0条。
+- 按用户最新要求，首页提供店铺评价表单，不展示现有评价。官方契约参考[Headless文档](https://app-next.customerssay.ai/headless/docs)：POST /store-reviews使用rating、user_name、user_email、title、content；复用既有服务端私钥代理，浏览器只请求本站/api/store-reviews。setup真实200且CSRF可用；新增接口private/no-store/noindex，不进地图，不回传供应商用户数据。
+- 最小字段投影／1–5整数／必填与长度／Origin／CSRF／体积限制／蜜罐及既有限流已测。未知网络结果只提交一次，UI保留填写并锁重试，不误报成功。浏览器本地mock POST的uncertain验收已通过并由导航清除，没有向插件新增评价或通知客户。
+- 只读widget-settings未返回可确认的审核／自动发布设置；因此未执行可能直接公开的店铺测试评价。真实创建／保存、审核与公开尚待核实，不把mock或商品页历史写入证据当本轮店铺写入成功。没有改凭据、应用配置或生产代码，未push／部署。
+
 日期：2026-11-13，北京时间。范围：本机 main 与专用 Chrome for Testing；开发服务 localhost:3000，构建预览 localhost:3001，仅本机访问。未公开发布。
 
 ## 实现与页面位置

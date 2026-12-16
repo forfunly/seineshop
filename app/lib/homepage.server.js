@@ -1,4 +1,6 @@
-import {HOME_CATEGORIES} from '../data/homepage.js';
+import {HOME_CATEGORIES, HOME_CERTIFIED_PRODUCT_IDS} from '../data/homepage.js';
+import {loadCategoryArticles} from './blog-categories.js';
+import {localeFromPath} from './locale.js';
 
 export function publicProducts(connection) {
   if (!Array.isArray(connection?.nodes)) throw new Error('Incomplete homepage product connection');
@@ -40,22 +42,54 @@ export function homepageBrands(data) {
   return [...brands.values()];
 }
 
-export async function loadHomepage(context) {
-  const read = async (query, adapt) => {
+export function certificationLabels(metafield) {
+  try {
+    const value = JSON.parse(metafield?.value || 'null')?.attributes?.Certificate;
+    if (typeof value !== 'string') return [];
+    return [...new Set(value.split(/[,;，]/).map((label) => label.trim()).filter((label) =>
+      /^(?:CE(?:-(?:RED|RoHS|EMC|LVD))?|FCC(?:-(?:ID|SDoC))?|RoHS|UKCA|UL|ETL|PSE|RCM|CB|KC|BIS|BQB|MSDS|UN38\.3)$/i.test(label),
+    ))];
+  } catch { return []; }
+}
+
+export function homepageCertified(data) {
+  if (!Array.isArray(data?.nodes) || data.errors?.length) throw new Error('Certification products unavailable');
+  return publicProducts({nodes: data.nodes}).flatMap(({specifications, ...product}) => {
+    const certifications = certificationLabels(specifications);
+    return certifications.length ? [{...product, certifications}] : [];
+  });
+}
+
+export async function loadHomepage(context, request = new Request('https://www.seineshop.com/')) {
+  const read = async (query, adapt, variables = {}) => {
     try {
-      const data = await context.storefront.query(query, {cache: context.storefront.CacheShort()});
+      const data = await context.storefront.query(query, {variables, cache: context.storefront.CacheShort()});
       return {status: 'ready', value: adapt(data)};
     } catch {
       return {status: 'unavailable', value: null};
     }
   };
-  const [merchandising, categories, brands] = await Promise.all([
+  const [merchandising, categories, brands, certified, articles] = await Promise.all([
     read(HOME_MERCHANDISING_QUERY, homepageMerchandising),
     read(HOME_CATEGORIES_QUERY, homepageCategories),
     read(HOME_BRANDS_QUERY, homepageBrands),
+    read(HOME_CERTIFIED_QUERY, homepageCertified, {ids: HOME_CERTIFIED_PRODUCT_IDS}),
+    loadCategoryArticles(context.storefront, localeFromPath(new URL(request.url).pathname).language)
+      .then((value) => ({status: 'ready', value}))
+      .catch(() => ({status: 'unavailable', value: null})),
   ]);
-  return {merchandising, categories, brands};
+  return {merchandising, categories, brands, certified, articles};
 }
+
+export const HOME_CERTIFIED_QUERY = `#graphql
+  query HomeCertificationProducts($ids: [ID!]!, $country: CountryCode, $language: LanguageCode) @inContext(country: $country, language: $language) {
+    nodes(ids: $ids) { ... on Product { id title handle vendor availableForSale
+      featuredImage { id url altText width height }
+      priceRange { minVariantPrice { amount currencyCode } }
+      specifications: metafield(namespace: "custom", key: "technical_specifications") { value }
+    } }
+  }
+`;
 
 export const HOME_MERCHANDISING_QUERY = `#graphql
   query HomeMerchandising($country: CountryCode, $language: LanguageCode) @inContext(country: $country, language: $language) {

@@ -523,6 +523,66 @@ export async function readProductReviews(
   }
 }
 
+// Store-review v1 returns escaped text. Decode once; React still renders text safely.
+export function storeReviewText(value, limit = 4000) {
+  const entities = {lt: '<', gt: '>', quot: '"', amp: '&', apos: "'"};
+  return typeof value === 'string' ? value.replace(/&(#x[0-9a-f]+|#\d+|lt|gt|quot|amp|apos);/gi, (match, key) => {
+    if (key[0] !== '#') return entities[key.toLowerCase()] || match;
+    const code = key[1].toLowerCase() === 'x' ? parseInt(key.slice(2), 16) : Number(key.slice(1));
+    return code > 0 && code <= 0x10ffff && !(code >= 0xd800 && code <= 0xdfff) ? String.fromCodePoint(code) : match;
+  }).slice(0, limit) : '';
+}
+
+export async function readStoreReviews(context, request) {
+  try {
+    const {data} = await callBusinessApi(context, request, 'reviews', '/store-reviews?page=1&limit=6&sortBy=recent', {timeout: 3000});
+    const summary = validSummary({total_reviews: data.summary?.total, average_rating: data.summary?.average});
+    if (data.success !== true || !summary || !Array.isArray(data.reviews?.data)) throw new ServiceError();
+    const reviews = data.reviews.data.slice(0, 6).map((review) => ({
+      id: String(review.id), rating: Number(review.rating),
+      nickname: storeReviewText(review.user?.nickname, 150),
+      title: storeReviewText(review.title, 300), content: storeReviewText(review.content),
+      date: reviewDate(review.created_at || review.createdAt),
+    }));
+    if (reviews.some((review) => !Number.isInteger(review.rating) || review.rating < 1 || review.rating > 5) ||
+      (summary.total_reviews === 0 && reviews.length) || (summary.total_reviews > 0 && !reviews.length)) throw new ServiceError();
+    return {status: 'ready', reviews, summary};
+  } catch (error) {
+    return {status: error instanceof ServiceError && error.code === 'unconfigured' ? 'unconfigured' : 'unavailable', reviews: [], summary: null};
+  }
+}
+
+export async function storeReviewsLoader({request, context}) {
+  return businessResponse(async () => {
+    await reviewSettings(context, request);
+    return result({csrf: sessionValues(context).csrf});
+  });
+}
+
+export async function storeReviewsAction({request, context}) {
+  return businessResponse(async () => {
+    if (request.method !== 'POST') return result({success: false, code: 'invalid'}, 405);
+    guard(request, context);
+    if (!request.headers.get('content-type')?.startsWith('application/json')) throw new ServiceError('invalid', 415);
+    let input;
+    try { input = JSON.parse(await (await limitedBody(request, 20000)).text()); }
+    catch (error) { if (error instanceof ServiceError) throw error; throw new ServiceError('invalid', 400); }
+    if (!input || !Number.isInteger(input.rating) || input.rating < 1 || input.rating > 5 ||
+      typeof input.user_name !== 'string' || !input.user_name.trim() || input.user_name.length > 150 ||
+      typeof input.content !== 'string' || !input.content.trim() || input.content.length > 4000 ||
+      typeof input.title !== 'string' || input.title.length > 200 ||
+      typeof input.user_email !== 'string' || input.user_email.length > 254 ||
+      (input.user_email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.user_email)) || input.website) throw new ServiceError('invalid', 400);
+    const {data} = await callBusinessApi(context, request, 'reviews', '/store-reviews', {
+      body: JSON.stringify({rating: input.rating, user_name: input.user_name.trim(),
+        user_email: input.user_email.trim(), title: input.title.trim(), content: input.content.trim()}), timeout: 10000,
+    });
+    if (data.success !== true || !data.review?.id) throw new ServiceError('uncertain');
+    // Never return the vendor payload, email, customer identity, or moderation assumptions.
+    return result({success: true});
+  });
+}
+
 function reviewDate(value) {
   if (
     typeof value !== 'string' ||

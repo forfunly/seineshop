@@ -515,6 +515,41 @@ export type FooterQuery = {
   >;
 };
 
+export type HomeCertificationProductsQueryVariables = StorefrontAPI.Exact<{
+  ids:
+    | Array<StorefrontAPI.Scalars['ID']['input']>
+    | StorefrontAPI.Scalars['ID']['input'];
+  country?: StorefrontAPI.InputMaybe<StorefrontAPI.CountryCode>;
+  language?: StorefrontAPI.InputMaybe<StorefrontAPI.LanguageCode>;
+}>;
+
+export type HomeCertificationProductsQuery = {
+  nodes: Array<
+    StorefrontAPI.Maybe<
+      Pick<
+        StorefrontAPI.Product,
+        'id' | 'title' | 'handle' | 'vendor' | 'availableForSale'
+      > & {
+        featuredImage?: StorefrontAPI.Maybe<
+          Pick<
+            StorefrontAPI.Image,
+            'id' | 'url' | 'altText' | 'width' | 'height'
+          >
+        >;
+        priceRange: {
+          minVariantPrice: Pick<
+            StorefrontAPI.MoneyV2,
+            'amount' | 'currencyCode'
+          >;
+        };
+        specifications?: StorefrontAPI.Maybe<
+          Pick<StorefrontAPI.Metafield, 'value'>
+        >;
+      }
+    >
+  >;
+};
+
 export type HomeMerchandisingQueryVariables = StorefrontAPI.Exact<{
   country?: StorefrontAPI.InputMaybe<StorefrontAPI.CountryCode>;
   language?: StorefrontAPI.InputMaybe<StorefrontAPI.LanguageCode>;
@@ -2920,6 +2955,10 @@ interface GeneratedQueryTypes {
   '#graphql\n  query Footer(\n    $country: CountryCode\n    $footerMenuHandle: String!\n    $language: LanguageCode\n  ) @inContext(language: $language, country: $country) {\n    menu(handle: $footerMenuHandle) {\n      ...Menu\n    }\n  }\n  #graphql\n  fragment MenuItem on MenuItem {\n    id\n    resourceId\n    tags\n    title\n    type\n    url\n  }\n  fragment ChildMenuItem on MenuItem {\n    ...MenuItem\n  }\n  fragment ParentMenuItem on MenuItem {\n    ...MenuItem\n    items {\n      ...ChildMenuItem\n    }\n  }\n  fragment Menu on Menu {\n    id\n    items {\n      ...ParentMenuItem\n    }\n  }\n\n': {
     return: FooterQuery;
     variables: FooterQueryVariables;
+  };
+  '#graphql\n  query HomeCertificationProducts($ids: [ID!]!, $country: CountryCode, $language: LanguageCode) @inContext(country: $country, language: $language) {\n    nodes(ids: $ids) { ... on Product { id title handle vendor availableForSale\n      featuredImage { id url altText width height }\n      priceRange { minVariantPrice { amount currencyCode } }\n      specifications: metafield(namespace: "custom", key: "technical_specifications") { value }\n    } }\n  }\n': {
+    return: HomeCertificationProductsQuery;
+    variables: HomeCertificationProductsQueryVariables;
   };
   '#graphql\n  query HomeMerchandising($country: CountryCode, $language: LanguageCode) @inContext(country: $country, language: $language) {\n    newest: products(first: 18, sortKey: CREATED_AT, reverse: true) { nodes { ...HomeProduct } }\n    best: collection(handle: "best-sellers") { products(first: 18) { nodes { ...HomeProduct } } }\n    europe: collection(handle: "eu-top-rankings") { products(first: 18) { nodes { ...HomeProduct } } }\n    trending: collection(handle: "trending-products") { products(first: 18) { nodes { ...HomeProduct } } }\n    certified: collection(handle: "certified-products") { products(first: 12) { nodes { ...HomeProduct } } }\n  }\n  fragment HomeProduct on Product { id title handle vendor availableForSale\n      featuredImage { id url altText width height }\n      priceRange { minVariantPrice { amount currencyCode } } }\n': {
     return: HomeMerchandisingQuery;

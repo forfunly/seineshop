@@ -49,3 +49,23 @@ export const HOME_SLIDES = [
   {key: 'best', eyebrow: 'Wholesale with Seine Shop', title: 'Build your next product selection.', description: 'Browse our best-seller collection and ask about your order requirements.', action: 'Shop Best Sellers', href: '/collections/best-sellers', tone: 'mint'},
   {key: 'packaging', eyebrow: 'Packaging & Labelling', title: 'Make your packaging your own.', description: 'Discuss branded packaging samples, production and customer-specified labels.', action: 'Explore the service', href: '/labeling-and-packaging-service', tone: 'sage'},
 ];
+
+// Add approved links as {url, title}; an empty list keeps the honest preview state.
+export const HOME_VIDEOS = [];
+
+// Selected from the public Certificate attribute, checked 2026-12-15.
+// The loader rechecks current fields and publication on every Storefront read.
+export const HOME_CERTIFIED_PRODUCT_IDS = [
+  "gid://shopify/Product/9764421861635",
+  "gid://shopify/Product/9770793206019",
+  "gid://shopify/Product/9770793533699",
+  "gid://shopify/Product/9770794811651",
+  "gid://shopify/Product/9770795532547",
+  "gid://shopify/Product/9770795958531",
+  "gid://shopify/Product/9770796155139",
+  "gid://shopify/Product/9770796712195",
+  "gid://shopify/Product/9770796810499",
+  "gid://shopify/Product/9770797695235",
+  "gid://shopify/Product/9770798547203",
+  "gid://shopify/Product/9770798645507"
+];

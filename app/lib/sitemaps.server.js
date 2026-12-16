@@ -28,7 +28,7 @@ const STATIC_PAGES = ['/', '/collections', '/support', '/page/order-tracking', '
 // Substantive source-content edits verified in this task; never a build/request clock.
 const STATIC_PAGE_MODIFIED = {
   // Homepage merchandising and service layout revised on this content date.
-  '/': '2026-12-15',
+  '/': '2026-12-16',
   '/collections/all': '2026-12-09',
   '/help/about-us': '2026-12-03',
   '/help/intellectual-property': '2026-12-03',

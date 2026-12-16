@@ -1,17 +1,18 @@
 import {useLoaderData} from 'react-router';
 import {loadHomepage} from '~/lib/homepage.server';
 import {CollectionCardsProvider} from '~/components/BestSellerQuickView';
+import {HomeBlog, HomeVideos, HomeReviewForm} from '~/components/HomepageContent';
 import {
   HomeCategoryNavigation, HomeHero, HomeServicePanel, HomeBenefits,
   HomeShortcuts, HomeProductSections, HomeFeaturedCategories, HomeBrands,
-  HomeCertified, HomeMobileTrends, HomeReviews, HomeMobileNavigation,
+  HomeCertified, HomeMobileTrends, HomeMobileNavigation,
 } from '~/components/HomepageSections';
 import homepageStyles from '~/styles/homepage.css?url';
 
 export const links = () => [{rel: 'stylesheet', href: homepageStyles}];
 
-export async function loader({context}) {
-  return loadHomepage(context);
+export async function loader({context, request}) {
+  return loadHomepage(context, request);
 }
 
 export default function Homepage() {
@@ -25,10 +26,12 @@ export default function Homepage() {
         <HomeProductSections merchandising={data.merchandising}/>
         <HomeFeaturedCategories data={data.categories}/>
         <HomeBrands data={data.brands}/>
-        <HomeCertified merchandising={data.merchandising}/>
-        <HomeMobileTrends merchandising={data.merchandising}/>
+        <HomeCertified data={data.certified}/>
+        <HomeMobileTrends merchandising={data.merchandising} certified={data.certified}/>
+        <HomeBlog data={data.articles}/>
+        <HomeVideos/>
       </div>
-      <HomeReviews/>
+      <HomeReviewForm/>
       <HomeMobileNavigation/>
     </CollectionCardsProvider>
   </div>;

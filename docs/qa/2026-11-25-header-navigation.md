@@ -1,5 +1,54 @@
 # 首页导航与落地页本机验收（2026-11-25，北京时间）
 
+## 首页追加认证、评价填写、Blog 与YouTube（2026-12-16，本地）
+
+本节更新H06／H07／H12的旧空态结论；不回写历史验收。用户已确认实施，并明确跳过MFA、首页改为评价征集。
+
+- **认证**：CLI只读查全量Product／Variant定义，custom.technical_specifications为json、Storefront PUBLIC_READ；公开目录11265件，332件有attributes.Certificate。首页12件运行时只取允许的认证标注，省略raw规格，无值／未公开商品不展示。桌面12卡rail、手机趋势右列3卡，说明为商品规格标注，不宣称审查过证书文件。真实数据审计certified=12 ready；没有修改后台定义／权限或创建集合。
+- **评价**：生产B-20A商品评价API200 ready、total_reviews=0且商品页有Write a review；Customerssay店铺读取真实0条。首页改为Write a store review展开星级、姓名、可选邮箱／标题和正文，不展示评分或评价列表。setup真实200且CSRF可用，private/no-store/noindex；POST官方契约、防跨站、长度、脱敏、蜜罐与未知结果防重试均回归通过。浏览器只本地拦截一次503 uncertain，输入保留且再次提交锁定；导航已清除拦截。**没有向插件写入店铺测试评价，真实保存／审核／公开未验。**
+- **Blog**：查看ESR当前公开首页，按分类pill、主文章＋右侧列表适配；本站仅2篇真实已发布文章，不伪造侧栏数量。1440两列无挤压，390单列；英／日／德规范链接、标题可读，部分商品／文章正文仍沿用原语言，不称母语内容已完成。
+- **YouTube**：底部16:9窗口、合法HTTPS链接校验、点击后youtube-nocookie iframe、多视频切换及站外备用链接；当前HOME_VIDEOS为空，0 iframe／无预加载。1440窗口1360×765，390手机比例亦准确。正式链接与真实播放尚待用户提供。
+- **工程**：最新606/606测试、lint0error／2旧warning、build含codegen通过。Toolkit认证GraphQL VALID；UI及loader修正后VALID，但“No components found to validate by TypeScript”不等于完整类型验证。真实认证数据审计12 ready、18新品／18畅销／18分类／10品牌；EU／趋势仍0，不用认证数据填充榜单。
+- **范围**：仅英／日／德首页实质更新，无新公开页面；sitemap首页日期2026-12-16，API排除。dev既有nonce告警保留，构建隔离德语390没有新增接管错误；独立黑盒、全部页面与CWV未验。远程7459ab7已合并，主目录及并行成果未覆盖，未push／生产发布；不把本轮4项局部候选称为首页全量1:1完成。
+
+### 最终隔离候选核验与推送范围
+
+- 为核对本轮候选而非依赖并行工作区，从暂存树导出到忽略的`.cache/homepage-release-check-20261216/`，只共享既有根／代发应用依赖。用途为候选源码／构建／浏览器验收，不作第二开发目录；待本次发布收尾按既有缓存／删除规则处理，不自动删除。首次全量因导出不含被忽略的代发依赖而失败，补回既有依赖软链后602/602通过，没有跳过测试或修改实现绕过。
+- 独立候选lint0error／2旧warning、build含codegen、筛选检查及构建来源暴露审计通过；评价展开按钮保留键盘焦点／支持收起后，29项相关测试及build、lint／构建审计再次通过。混合工作区此前606/606只是包含并行任务时的证据，与独立602分别记录。
+- 独立构建本机3090：1440英语、390日／德各一个main／H1、页面零横溢，桌面12件及手机3件认证、2篇Blog、视频16:9／0 iframe；所读控制台无error／warn。实际Enter展开→Tab到原生rating→ArrowRight选2星，未提交。两篇Blog规范链接本机200；分类实点只显示对应文章。任务自建page20已关闭，原有11–19保留给用户／其他任务。
+- 实际源loader配正式域名Request、仅内存索引标志和真实只读Storefront数据：总图156子图，英／日／德pages三分片均200／application/xml; charset=utf-8；首页各唯一，lastmod=2026-12-16，无/api/。报告在忽略`.cache/homepage-final-sitemap.json`，不等于生产已更新。
+- 本次push候选包括既有首页9b52732、安全合并远程品牌规则的merge以及本轮认证／评价／Blog／视频提交，目标origin/main。共29个相对远程变更文件，下列为完整清单；其他数量／Duo／导航任务脏文件及其文档段落不纳入。没有push或生产部署授权，待用户本次确认。
+
+- `README.md`
+- `RELEASE-NOTES.md`
+- `app/components/Footer.jsx`
+- `app/components/HomepageContent.jsx`
+- `app/components/HomepageSections.jsx`
+- `app/data/homepage.js`
+- `app/entry.server.jsx`
+- `app/lib/business-tools.server.js`
+- `app/lib/homepage-content.js`
+- `app/lib/homepage.server.js`
+- `app/lib/sitemaps.server.js`
+- `app/locales/messages.json`
+- `app/root.jsx`
+- `app/routes/_index.jsx`
+- `app/routes/api.store-reviews.jsx`
+- `app/styles/footer.css`
+- `app/styles/homepage.css`
+- `docs/plans/2026-11-25-collection-navigation.md`
+- `docs/project-state.md`
+- `docs/qa/2026-11-12-recent-sitemap.md`
+- `docs/qa/2026-11-13-reviews-b2b-integration.md`
+- `docs/qa/2026-11-25-header-navigation.md`
+- `scripts/audit-homepage-data.mjs`
+- `storefrontapi.generated.d.ts`
+- `tests/contact.test.mjs`
+- `tests/homepage-content.test.mjs`
+- `tests/homepage.test.mjs`
+- `tests/sitemaps.test.mjs`
+- `vite.config.js`
+
 ## 当前首页候选（2026-12-15，北京时间；本地，未推送／部署）
 
 用户确认首页H01–H12方案后，在 `codex/homepage-alignment`（基线16ab8d4）隔离实施。下表是主线程实际双站检查及本站交互的范围记录，**不是独立黑盒通过报告**。2仅表示该维度已测，1为部分，0为真实内容缺失；无真实数据时不以静态布局代替内容验收。

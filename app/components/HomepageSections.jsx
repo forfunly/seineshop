@@ -175,27 +175,26 @@ export function HomeBrands({data}) {
   </>;
 }
 
-export function HomeCertified({merchandising, compact = false}) {
-  const {t, localize} = useLocale();
-  const products = merchandising.value?.certified || [];
-  if (compact) return <section className="home-certified-inset"><Link to={localize('/collections/certified-products')}><h2>{t('Certified Products')}</h2><span aria-hidden="true">›</span></Link>{products.length ? products.slice(0, 3).map((product) => <CollectionProductCard key={product.id} product={product} loading="lazy"/>) : <p>{t(merchandising.status === 'ready' ? 'No products with verified certification information are listed here yet.' : 'Products are temporarily unavailable. Please try again later.')}</p>}</section>;
-  return <section className="home-section home-desktop-certified"><HomeHeading title="Certified Products" href="/collections/certified-products"/>{products.length ? <HomeProductRail products={products} label={t('Certified Products')}/> : <HomeEmpty unavailable={merchandising.status !== 'ready'} message="No products with verified certification information are listed here yet."/>}</section>;
+export function HomeCertified({data, compact = false}) {
+  const {t} = useLocale();
+  const products = data?.value || [];
+  const cards = (compact ? products.slice(0, 3) : products).map((product) => <div key={product.id} className="home-certified-card"><CollectionProductCard product={product} loading="lazy"/><p className="home-certification-label">{product.certifications.join(' · ')}</p></div>);
+  return <section className={compact ? 'home-certified-inset' : 'home-section home-desktop-certified'}>
+    <HomeHeading title="Certified Products"/>
+    <p className="home-certification-note">{t('Certification labels are listed in the product specifications. Contact us for documentation.')}</p>
+    {products.length ? compact ? cards : <HorizontalRail className="home-product-rail" label={t('Certified Products')}>{cards}</HorizontalRail> : <HomeEmpty unavailable={data?.status !== 'ready'} message="No products with certification details are available yet."/>}
+  </section>;
 }
 
-export function HomeMobileTrends({merchandising}) {
+export function HomeMobileTrends({merchandising, certified}) {
   const {t, localize} = useLocale();
   const products = merchandising.value?.trending || [];
   return <section className="home-mobile-trends home-section"><HomeHeading title="Trending Products"/>
     <div className={`home-trend-columns${products.length ? '' : ' home-trend-columns--empty'}`}>
       <div>{products.length ? products.filter((_, index) => index % 2 === 0).map((product) => <CollectionProductCard key={product.id} product={product} loading="lazy"/>) : <HomeEmpty unavailable={merchandising.status !== 'ready'} message="No verified trends are available yet."/>}</div>
-      <div><HomeCertified merchandising={merchandising} compact/>{products.filter((_, index) => index % 2 === 1).map((product) => <CollectionProductCard key={product.id} product={product} loading="lazy"/>)}</div>
+      <div><HomeCertified data={certified} compact/>{products.filter((_, index) => index % 2 === 1).map((product) => <CollectionProductCard key={product.id} product={product} loading="lazy"/>)}</div>
     </div><Link className="home-view-more" to={localize('/collections/trending-products')}>{t('View All')} <span aria-hidden="true">›</span></Link>
   </section>;
-}
-
-export function HomeReviews() {
-  const {t, localize} = useLocale();
-  return <section className="home-reviews"><h2>{t('Customer reviews for Seine Shop')}</h2><div><p>{t('No store reviews are available here yet.')}</p><Link to={localize('/help/feedback')}>{t('Share your experience')} <span aria-hidden="true">›</span></Link></div></section>;
 }
 
 export function HomeMobileNavigation() {
