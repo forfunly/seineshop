@@ -4,7 +4,8 @@ import {useFetchers, useNavigation} from 'react-router';
 import {ProductInquiryForm} from './ProductInquiryForm';
 import {useLocale} from '~/lib/i18n';
 import {useModalDialog} from '~/lib/use-modal-dialog';
-import {QUANTITY_TIERS, SALES_EMAIL} from '~/lib/wholesale';
+import {SALES_EMAIL} from '~/lib/wholesale';
+import {bulkPriceTiers} from '~/lib/bulk-buy';
 
 export function SalesContact() {
   const {t} = useLocale();
@@ -13,17 +14,18 @@ export function SalesContact() {
   </div>;
 }
 
-export function WholesaleTiers({quantity, setQuantity, price}) {
+export function WholesaleTiers({quantity, setQuantity, variant}) {
   const {t} = useLocale();
   const navigation = useNavigation();
   const fetchers = useFetchers();
   const busy = navigation.state !== 'idle' || fetchers.some((fetcher) => fetcher.state !== 'idle');
-  const active = [...QUANTITY_TIERS].reverse().find((n) => Number(quantity) >= n);
+  const tiers = bulkPriceTiers(variant);
+  const active = [...tiers].reverse().find((tier) => Number(quantity) >= tier.minimumQuantity);
   return <section className="pdp-wholesale" aria-label={t('Quantity options')}>
-    <div className="pdp-quantity-tiers">{QUANTITY_TIERS.map((minimum)=><button key={minimum} type="button" disabled={busy} aria-pressed={active === minimum} onClick={()=>setQuantity(String(minimum))}>
-      <span>{minimum}+ {t('pieces')}</span><strong>{minimum === 1 && price ? <Money data={price}/> : t('Request quote')}</strong>
+    <div className="pdp-quantity-tiers">{tiers.map((tier)=><button key={tier.minimumQuantity} type="button" disabled={busy} aria-pressed={active === tier} onClick={()=>setQuantity(String(tier.minimumQuantity))}>
+      <span>{tier.minimumQuantity}+ {t('pieces')}</span><strong><Money data={tier.price}/></strong>
     </button>)}</div>
-    <p>{t('Wholesale pricing is quoted individually. Online orders use the current unit price until a separate quote is agreed.')}</p>
+    <p>{t(tiers.length > 1 ? 'Unit price follows the quantity selected. Shipping and taxes are calculated at checkout.' : 'Online orders use the displayed unit price. Contact us for a separate bulk-order quote.')}</p>
   </section>;
 }
 

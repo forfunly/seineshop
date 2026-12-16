@@ -129,13 +129,13 @@ test('base and Pro collections contribute only their own nonempty child URLs', a
   a.params.language = 'de';
   const pageInfo = {hasNextPage: false, endCursor: null};
   a.context.storefront = {query: (query, options) => {
-    if (query.includes('SeineSitemapCollections')) return {collections:{nodes:['iphone-18','iphone-18-pro','iphone-17-pro-max'].map(handle=>({handle,products:{nodes:[{id:handle}]}})),pageInfo}};
+    if (query.includes('SeineSitemapCollections')) return {collections:{nodes:['iphone-18','iphone-18-pro','iphone-17-pro-max','iphone-duo'].map(handle=>({handle,products:{nodes:[{id:handle}]}})),pageInfo}};
     if (query.includes('IphoneProSitemapMembers')) return {collection:{products:{nodes:[{productType:options.variables.handle==='iphone-18'?'Phone Cases':'Screen Protectors'}],pageInfo}}};
     return storefront.query(query, options);
   }};
   const xml = await (await resourceLoader(a)).text();
-  for(const path of ['iphone-18','iphone-18-cases','iphone-18-pro','iphone-18-pro-screen-protectors','iphone-17-pro-max','iphone-17-pro-max-screen-protectors']) assert.ok(xml.includes(`<loc>https://www.seineshop.com/de/collections/${path}</loc>`),path);
-  for(const path of ['iphone-18-screen-protectors','iphone-18-pro-cases','iphone-17-pro-max-cases']) assert.ok(!xml.includes(`<loc>https://www.seineshop.com/de/collections/${path}</loc>`),path);
+  for(const path of ['iphone-18','iphone-18-cases','iphone-18-pro','iphone-18-pro-screen-protectors','iphone-17-pro-max','iphone-17-pro-max-screen-protectors','iphone-duo','iphone-duo-screen-protectors']) assert.ok(xml.includes(`<loc>https://www.seineshop.com/de/collections/${path}</loc>`),path);
+  for(const path of ['iphone-18-screen-protectors','iphone-18-pro-cases','iphone-17-pro-max-cases','iphone-duo-cases']) assert.ok(!xml.includes(`<loc>https://www.seineshop.com/de/collections/${path}</loc>`),path);
 });
 
 
@@ -410,6 +410,27 @@ test('complete catalog homepage enters each page sitemap only with public produc
    : storefront.query(query, options)}};
   const empty = await (await resourceLoader(a)).text();
   assert.ok(!empty.includes('/collections/all</loc>'));
+ }
+});
+
+
+test('phone editorial dates reach parent and real children without replacing newer native dates', async () => {
+ const a=args('collections-1');
+ const pageInfo={hasNextPage:false,endCursor:null};
+ a.context.storefront={query:(query,options)=> {
+  if(query.includes('SeineSitemapCollections')) return {collections:{nodes:[
+   {handle:'iphone-duo',updatedAt:'2026-11-12T00:00:00Z',products:{nodes:[{id:'1'}]}},
+   {handle:'iphone-18',updatedAt:'2026-12-16T12:00:00Z',products:{nodes:[{id:'2'}]}},
+   {handle:'unrelated',updatedAt:'2026-11-01T00:00:00Z',products:{nodes:[{id:'3'}]}},
+  ],pageInfo}};
+  if(query.includes('IphoneProSitemapMembers')) return {collection:{products:{nodes:[{productType:'Phone Cases'}],pageInfo}}};
+  return storefront.query(query,options);
+ }};
+ const xml=await (await resourceLoader(a)).text();
+ const entries=[...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(([,entry])=>entry);
+ for(const [handle,date] of [['iphone-duo','2026-12-15'],['iphone-duo-cases','2026-12-15'],['iphone-18','2026-12-16T12:00:00Z'],['iphone-18-cases','2026-12-16T12:00:00Z'],['unrelated','2026-11-01T00:00:00Z']]) {
+  const entry=entries.find(e=>e.includes(`/collections/${handle}</loc>`));
+  assert.ok(entry?.includes(`<lastmod>${date}</lastmod>`),handle);
  }
 });
 

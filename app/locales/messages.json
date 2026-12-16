@@ -5839,6 +5839,254 @@
     "ja": "すべてのブランドを見る",
     "de": "Alle Marken ansehen"
   },
+  "How do I check device compatibility?": {
+    "ja": "対応機種はどのように確認できますか？",
+    "de": "Wie prüfe ich die Gerätekompatibilität?"
+  },
+  "Unit price follows the quantity selected. Shipping and taxes are calculated at checkout.": {
+    "ja": "選択した数量に応じた単価が適用されます。送料と税金は購入手続き時に計算されます。",
+    "de": "Der Stückpreis richtet sich nach der gewählten Menge. Versand und Steuern werden im Checkout berechnet."
+  },
+  "Online orders use the displayed unit price. Contact us for a separate bulk-order quote.": {
+    "ja": "オンライン注文には表示単価が適用されます。個別の大量注文のお見積もりはお問い合わせください。",
+    "de": "Für Onlinebestellungen gilt der angezeigte Stückpreis. Für ein separates Großmengenangebot kontaktieren Sie uns."
+  },
+  "Choose a whole quantity that meets the minimum, step and maximum.": {
+    "ja": "最小数量、購入単位、最大数量を満たす整数を入力してください。",
+    "de": "Wählen Sie eine ganze Menge, die Mindestmenge, Mengenschritt und Höchstmenge erfüllt."
+  },
+  "Product Descriptions": {
+    "ja": "商品説明",
+    "de": "Produktbeschreibung"
+  },
+  "Welcome": {
+    "ja": "ようこそ",
+    "de": "Willkommen"
+  },
+  "iPhone Duo Cases": {
+    "ja": "iPhone Duo ケース",
+    "de": "iPhone Duo Hüllen"
+  },
+  "iPhone Duo Screen Protectors": {
+    "ja": "iPhone Duo 保護フィルム",
+    "de": "iPhone Duo Displayschutz"
+  },
+  "Wholesale iPhone Duo": {
+    "ja": "iPhone Duo アクセサリーの卸売",
+    "de": "iPhone Duo Zubehör im Großhandel"
+  },
+  "Wholesale iPhone Duo Cases": {
+    "ja": "iPhone Duo ケースの卸売",
+    "de": "iPhone Duo Hüllen im Großhandel"
+  },
+  "Wholesale iPhone Duo Screen Protectors": {
+    "ja": "iPhone Duo 保護フィルムの卸売",
+    "de": "iPhone Duo Displayschutz im Großhandel"
+  },
+  "Explore iPhone Duo cases and screen protectors. Compare materials, protection features and device compatibility.": {
+    "ja": "iPhone Duo 用ケースと保護フィルムをご覧いただけます。素材、保護機能、対応機種を比較してお選びください。",
+    "de": "Entdecken Sie Hüllen und Displayschutz für iPhone Duo. Vergleichen Sie Materialien, Schutzfunktionen und Gerätekompatibilität."
+  },
+  "Explore iPhone Duo cases and compare their materials, features and device compatibility.": {
+    "ja": "iPhone Duo 用ケースの素材、機能、対応機種を比較してお選びください。",
+    "de": "Entdecken Sie iPhone Duo Hüllen und vergleichen Sie Materialien, Funktionen und Gerätekompatibilität."
+  },
+  "Compare iPhone Duo screen and camera lens protectors by material, coverage and finish.": {
+    "ja": "iPhone Duo 用の画面・カメラレンズ保護フィルムを、素材、保護範囲、仕上げで比較できます。",
+    "de": "Vergleichen Sie Display- und Kameralinsenschutz für iPhone Duo nach Material, Abdeckung und Oberfläche."
+  },
+  "MagSafe Case": {
+    "ja": "MagSafe対応ケース",
+    "de": "MagSafe Hülle"
+  },
+  "Silicone Case": {
+    "ja": "シリコンケース",
+    "de": "Silikonhülle"
+  },
+  "Clear Case": {
+    "ja": "クリアケース",
+    "de": "Transparente Hülle"
+  },
+  "Leather Case": {
+    "ja": "レザーケース",
+    "de": "Lederhülle"
+  },
+  "Bumper Case": {
+    "ja": "バンパーケース",
+    "de": "Bumper Hülle"
+  },
+  "Metal Case": {
+    "ja": "メタルケース",
+    "de": "Metallhülle"
+  },
+  "Slim Case": {
+    "ja": "薄型ケース",
+    "de": "Schlanke Hülle"
+  },
+  "Wallet Case": {
+    "ja": "手帳型ケース",
+    "de": "Wallet Hülle"
+  },
+  "Case with Card Holder": {
+    "ja": "カードホルダー付きケース",
+    "de": "Hülle mit Kartenhalter"
+  },
+  "Case with Stand": {
+    "ja": "スタンド付きケース",
+    "de": "Hülle mit Ständer"
+  },
+  "Privacy Screen Protector": {
+    "ja": "覗き見防止保護フィルム",
+    "de": "Blickschutzfolie"
+  },
+  "Camera Cover": {
+    "ja": "カメラカバー",
+    "de": "Kameraabdeckung"
+  },
+  "Camera Lens Protector": {
+    "ja": "カメラレンズ保護",
+    "de": "Kameralinsenschutz"
+  },
+  "Matte Screen Protector": {
+    "ja": "マット保護フィルム",
+    "de": "Matte Schutzfolie"
+  },
+  "How do I compare materials and features?": {
+    "ja": "素材や機能はどのように比較できますか？",
+    "de": "Wie vergleiche ich Materialien und Funktionen?"
+  },
+  "Check the compatible models listed on the product page. Some accessories list both models; fit can vary by design.": {
+    "ja": "商品ページに記載された対応機種をご確認ください。複数の対応機種が記載されている商品もありますが、形状によって装着感が異なる場合があります。",
+    "de": "Prüfen Sie die auf der Produktseite aufgeführten kompatiblen Modelle. Manche Zubehörteile passen zu mehreren Modellen; die Passform kann je nach Design variieren."
+  },
+  "Use the material and feature filters, then check the individual product specifications for details.": {
+    "ja": "素材や機能で絞り込み、各商品の仕様で詳細をご確認ください。",
+    "de": "Nutzen Sie die Filter für Material und Funktionen und prüfen Sie anschließend die jeweiligen Produktspezifikationen."
+  },
+  "Page size": {
+    "ja": "1ページの表示件数",
+    "de": "Artikel pro Seite"
+  },
+  "Red": {
+    "ja": "レッド",
+    "de": "Rot"
+  },
+  "Grey": {
+    "ja": "グレー",
+    "de": "Grau"
+  },
+  "Silver": {
+    "ja": "シルバー",
+    "de": "Silber"
+  },
+  "Titanium Blue": {
+    "ja": "チタニウムブルー",
+    "de": "Titanblau"
+  },
+  "Product Tags": {
+    "ja": "商品タグ",
+    "de": "Produktmerkmale"
+  },
+  "Branded Products": {
+    "ja": "ブランド商品",
+    "de": "Markenprodukte"
+  },
+  "Seine Shop Recommends": {
+    "ja": "Seine Shop おすすめ",
+    "de": "Seine Shop Empfehlungen"
+  },
+  "Promotions": {
+    "ja": "キャンペーン",
+    "de": "Aktionen"
+  },
+  "Brand": {
+    "ja": "ブランド",
+    "de": "Marke"
+  },
+  "Manufacturer": {
+    "ja": "メーカー",
+    "de": "Hersteller"
+  },
+  "Clear all": {
+    "ja": "すべて解除",
+    "de": "Alle zurücksetzen"
+  },
+  "1 - 3 days": {
+    "ja": "1～3日",
+    "de": "1–3 Tage"
+  },
+  "4 - 7 days": {
+    "ja": "4～7日",
+    "de": "4–7 Tage"
+  },
+  "7 - 10 days": {
+    "ja": "7～10日",
+    "de": "7–10 Tage"
+  },
+  "Case Feature": {
+    "ja": "ケースの機能",
+    "de": "Hüllenfunktionen"
+  },
+  "Screen Protector Feature": {
+    "ja": "保護フィルムの機能",
+    "de": "Displayschutzfunktionen"
+  },
+  "Screen Protector Type": {
+    "ja": "保護フィルムの種類",
+    "de": "Displayschutztyp"
+  },
+  "Texture": {
+    "ja": "質感",
+    "de": "Textur"
+  },
+  "Surface Workmanship": {
+    "ja": "表面仕上げ",
+    "de": "Oberflächenverarbeitung"
+  },
+  "Packaging Type": {
+    "ja": "包装タイプ",
+    "de": "Verpackungsart"
+  },
+  "Edges": {
+    "ja": "エッジ",
+    "de": "Kanten"
+  },
+  "Screen Protector Material": {
+    "ja": "保護フィルムの素材",
+    "de": "Displayschutzmaterial"
+  },
+  "Screen Coverage": {
+    "ja": "保護範囲",
+    "de": "Schutzabdeckung"
+  },
+  "ColorStyle": {
+    "ja": "カラースタイル",
+    "de": "Farbstil"
+  },
+  "Pattern": {
+    "ja": "柄",
+    "de": "Muster"
+  },
+  "Acrylic": {
+    "ja": "アクリル",
+    "de": "Acryl"
+  },
+  "Aluminium Alloy": {
+    "ja": "アルミ合金",
+    "de": "Aluminiumlegierung"
+  },
+  "Aramid Fiber": {
+    "ja": "アラミド繊維",
+    "de": "Aramidfaser"
+  },
+  "Carbon Fiber": {
+    "ja": "カーボン繊維",
+    "de": "Kohlefaser"
+  },
+  "Cloth": {
+    "ja": "布",
+    "de": "Stoff"
+  },
   "Seine Shop Blog": {
     "ja": "Seine Shop ブログ",
     "de": "Seine Shop Blog"
@@ -5899,10 +6147,7 @@
     "ja": "メールアドレス（任意）",
     "de": "E-Mail (optional)"
   },
-  "Guides for your everyday tech": {
-    "ja": "毎日のテクノロジーを選ぶガイド",
-    "de": "Ratgeber für Ihre Alltagstechnik"
-  },
+  "Guides for your everyday tech": {"ja": "毎日のテクノロジーを選ぶガイド", "de": "Ratgeber für Ihre Alltagstechnik"},
   "Loading video…": {
     "ja": "動画を読み込み中…",
     "de": "Video wird geladen…"

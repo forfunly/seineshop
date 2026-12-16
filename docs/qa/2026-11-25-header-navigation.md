@@ -1,5 +1,85 @@
 # 首页导航与落地页本机验收（2026-11-25，北京时间）
 
+<a id="page-release-20261216"></a>
+## 分批发布候选收口与验收（2026-12-16，北京时间；本地未发布）
+
+- **用户决定与实际范围**：用户OK确认先整理已验收前端改动，未批准push或Production。包括首页／页尾／Blog卡片、导航、Duo分类及普通价数量操作、收藏／图片工具卡片定位、日常随行／充电专区及旧址301。原始来源阶梯自动优惠继续暂缓，不以询价替代最终需求，也不宣称本次启用。首页店铺评价真实保存／审核未验，本次保留代码并使用STORE_REVIEW_SUBMISSIONS_ENABLED=false同时关闭HomeReviewForm及/api/store-reviews的GET／POST；无表单可填，API503且private/no-store/noindex，不调用插件。原商品评价未关闭。无正式视频仍显示真实coming-soon，不伪造播放／商品绑定。
+- **固定版本**：复用homepage-alignment副本，不覆盖主目录。验收源码导出到忽略.cache/page-release-check-20261216，仅共享既有依赖、只读既有配置；非第二开发目录，不复制凭据。源码基线283e827，后续同副本d4fe51e提交的用途选品与候选代码逐文件一致；最终再次比对app／tests／scripts／依赖清单／Vite／生成类型，无可执行源码差异。五份并行规范AGENTS及rules下catalog／engineering／git-workflow／seo未纳入本次新增提交。
+- **运行时纠正与工程检查**：发现本机默认Node26超出package.json声明，官方HTTPS与SHA-256核验后仅在已有.cache/tooling中使用任务本地Node24.24.0，不改全局Node／系统配置或依赖锁。Node24下619测试全通过、skip0／fail0，lint0error／两旧console warning，单独codegen和build均exit0；代码生成前后源码hash一致。筛选与构建来源暴露审计通过，diff --check通过。保留CLI envFile／Router future和bundle analyzer缺metafile既有提示，不当作完整TypeScript检查通过。
+- **HTTP／SEO**：三语各13页面（首页、Duo父／壳／保护、日常、充电、B-20A、all、搜索、cart、wishlist、downloads、Blog），共39个HTML均200／UTF-8、main1／H1 1、title／description存在、JSON-LD可解析、无来源暴露；本机继续noindex。collections及discover两类旧榜单URL三语共12条301直达新区并保留query；三语评价API的GET／POST共6响应均503并禁缓存／索引。初次Node26批量脚本遇ECONNRESET，未记为页面失败或通过；切换支持版本、确认服务就绪并采用独立连接后完整57响应exit0，未对真实写入作自动重试。记录.cache/http-audit.json及http-audit.log。
+- **Sitemap**：仅内存索引开关＋正式域名Request、真实只读Storefront，重验总图156子图及三语pages／collections六子图，共7响应200且XML UTF-8；首页唯一、日期2026-12-16，日常／充电各唯一、旧榜单与私有API排除。Node24复验exit0，报告.cache/release-sitemap.json。受保护本机地图与生产地图不是同一验收，未称线上已更新／已收录。
+- **真实浏览器与最小交易**：独立Chrome for Testing仅本机公开页，无后台登录／MFA动作。1440首页实点Everyday Carry后tab／panel同步、宽1440无横溢；日语390、德语320首页截图已目视，无横溢，页尾30链接、首页表单不存在。英德390首页、日语390 Duo壳、德语390充电、390商品／购物车共6代表页main1／H1 1、横溢0，读取控制台无error／warn；768德语首页也无横溢。B-20A切白色SKU6630000794B，数量2显示USD38，再减至1仅实际加购一次；原生购物车为白色1／USD19，1440抽屉→Order info及Node24下320完整车→Order info都可达且同价、overlay0。未新增订单、付款、填地址、发通知或提交评价；未继续托管结账，不宣称支付端到端通过。
+- **明确保留的风险／范围**：第一次首页观察到既有Shopify metrics上报被CSP拦截两条，后续代表页未见同类；没有放宽CSP或屏蔽错误，不称全站控制台全净。普通持久化／生产React418/423、全站独立双站黑盒、CWV、真实MOQ>1样本、日德全库正文、图搜上传与完整按重运费未闭环。本次只能交付所列本地样本通过，不能说整站1:1完成或零风险。生产须另获授权并在部署后复验。
+- **收尾**：远程重取成功，origin/main仍34ea221且已包含于本地；无push／部署／凭据或CI变更。本轮唯一任务页16已关闭，原有及其他任务页面保留，专用浏览器仍有人使用不关闭；候选3091仅监听127.0.0.1／::1。主目录、并行规范、历史资料及有独有成果的副本全部保留。完整文件清单如下，供本次origin/main推送与Production分别审批。
+
+本次候选相对`origin/main`共65文件：
+
+- `README.md`
+- `RELEASE-NOTES.md`
+- `app/components/BestSellerQuickView.jsx`
+- `app/components/FacetedCollection.jsx`
+- `app/components/Footer.jsx`
+- `app/components/Header.jsx`
+- `app/components/HomepageContent.jsx`
+- `app/components/HomepageSections.jsx`
+- `app/components/IphoneProCollection.jsx`
+- `app/components/JournalIndex.jsx`
+- `app/components/MarketSelector.jsx`
+- `app/components/ProductBulkBuy.jsx`
+- `app/components/ProductBusiness.jsx`
+- `app/components/ProductForm.jsx`
+- `app/components/ProductStickyBar.jsx`
+- `app/data/catalog-sections.js`
+- `app/data/discovery-navigation.js`
+- `app/data/homepage.js`
+- `app/entry.client.jsx`
+- `app/entry.server.jsx`
+- `app/lib/bulk-buy.js`
+- `app/lib/business-tools.server.js`
+- `app/lib/homepage-content.js`
+- `app/lib/homepage.server.js`
+- `app/lib/iphone-pro-collection.js`
+- `app/lib/sitemaps.server.js`
+- `app/lib/wholesale.js`
+- `app/lib/youtube-player.client.js`
+- `app/locales/messages.json`
+- `app/root.jsx`
+- `app/routes/_index.jsx`
+- `app/routes/api.collection-preview.$handle.jsx`
+- `app/routes/api.store-reviews.jsx`
+- `app/routes/collections.$handle.jsx`
+- `app/routes/discover.$section.jsx`
+- `app/routes/image-search.jsx`
+- `app/routes/products.$handle.jsx`
+- `app/routes/wishlist.jsx`
+- `app/styles/app.css`
+- `app/styles/footer.css`
+- `app/styles/header.css`
+- `app/styles/homepage.css`
+- `app/styles/journal.css`
+- `app/styles/navigation-pages.css`
+- `docs/plans/2026-11-25-collection-navigation.md`
+- `docs/project-state.md`
+- `docs/qa/2026-11-12-product-details-collection.md`
+- `docs/qa/2026-11-12-recent-sitemap.md`
+- `docs/qa/2026-11-13-reviews-b2b-integration.md`
+- `docs/qa/2026-11-25-header-navigation.md`
+- `scripts/audit-homepage-data.mjs`
+- `storefrontapi.generated.d.ts`
+- `tests/bulk-buy.test.mjs`
+- `tests/catalog-sections.test.mjs`
+- `tests/collection-preview.test.mjs`
+- `tests/contact.test.mjs`
+- `tests/homepage-content.test.mjs`
+- `tests/homepage.test.mjs`
+- `tests/iphone-pro-collection.test.mjs`
+- `tests/packaging-service.test.mjs`
+- `tests/phone-collection-loading.test.mjs`
+- `tests/sitemaps.test.mjs`
+- `tests/wholesale.test.mjs`
+- `tests/youtube-player.test.mjs`
+- `vite.config.js`
+
 ## 首页追加认证、评价填写、Blog 与YouTube（2026-12-16，本地）
 
 ### 最新更正：日常随行与充电专区（2026-12-16，本地候选）
@@ -176,6 +256,42 @@
 - `tests/homepage.test.mjs`
 - `tests/sitemaps.test.mjs`
 - `vite.config.js`
+
+<a id="page-alignment-20261215"></a>
+## 逐页调整与返修复验（2026-12-15，北京时间；实施中）
+
+- **2026-12-16 暂缓补记：** 按用户要求，Chrome for Testing 登录／安全验证及确实依赖该步骤的动作先不做，不再要求反复验证；自动阶梯优惠接入与优惠购物车／结账一致性验收仍未完成，本轮暂缓。此说明覆盖下表“须用户亲自完成安全验证”的继续条件，不改写12月15日历史观察，不表示优惠验收通过。既有CLI只读恢复另见项目状态顶部；本轮未重试浏览器认证或后台优惠操作，仅核对记录并保留前端成果，未push／部署。
+
+本节覆盖用户已批准的逐页调整及“用已保存SKU阶梯启用自动数量优惠”的最新决定。保留原框架，复用既有首页候选9b52732及本副本；没有整体重做模板。下列结果为主线程本地检查，不能代替独立双站黑盒或Production验收。
+
+| 范围 | 实施与本轮证据 | 判定／剩余工作 |
+| --- | --- | --- |
+| G01 导航 | 1440英／德语显示语言币种、登录、收藏件数及购物车金额；认证与品牌目录直接展开，窄屏仍保留More。德语1440、768、320与日语390无页面横溢 | 本地代表布局通过；全站菜单分支未逐个重测 |
+| H01–H12 首页 | 沿用上述首页候选；修图片intrinsic min-size溢出、≤420px德语长句、平板图片／文案和箭头遮挡。1440三栏、768两栏及320手机独立编排实看；分类与服务栏沿参考限高滚动 | 布局修复通过；EU榜、趋势、认证、店铺评价及完整品牌目录缺真实资料，仍未完整通过 |
+| G05 分类 | Duo932父商品、745壳、174保护类；13未归类保留父页。默认40、可60／80；实点低价排序（首价USD0.21）、60件／第二页、ABEEL品牌筛选13款；日语子页父链、主题及FAQ可读 | 已测分支通过；不外推其他全部类别／全库正文 |
+| G07 商品详情 | B-20A编号放标题后，移除购买区长说明，说明／规格锚点提前且保留旧锚点；8锚点均存在。切黑白SKU保留合法数量3，非法0禁购并提示 | 本地代表页通过；真实MOQ>1商品浏览器样本未测 |
+| G08 数量／金额与批量购买 | PDP／Quick View／Bulk Buy共用原生quantityRule与quantityPriceBreaks；精确十进制合计。Quick View加至3件USD57，Escape回到触发按钮；Bulk Buy实际133黑+2白=135件USD2565，无横溢，未提交此批加购 | 金额算法及已测普通价通过；原生真实优惠样本和来源自动优惠未通过 |
+| 自动阶梯价 | 12月11历史全量8963商品／26423SKU来源档已存，但本轮没有完成Admin重新核实。来源JSON继续私有。后台停在账号安全验证，旧CLI管理访问只读返回401；官方Functions套餐限制已查 | **阻塞、未完成**。须用户亲自完成安全验证，再核套餐／应用，接保存数据及真实购物车／结账，每档q-1／q／q+1、减量回档、多SKU归并、币种和异常复验；询价不替代自动优惠 |
+| 购物车 | 隔离dev会话只为B-20A白款新增一次3件测试车，商品与原生line／subtotal均USD57；刷新带车状态仍可接管 | 普通价样本通过；未下单、未付款、未完整结账；优惠一致性未测 |
+| G09 收藏 | 商品页保存B-20A后列表与刷新保留。复验发现共用卡片容器漏样式，工具按钮绝对定位至页头而无法点击；收藏／图片搜索均补collection-card-grid，收藏页Quick View现可真实点击 | 收藏受影响链复验通过；图片搜索真实识图结果新样本未重跑，不外推账号／跨设备同步 |
+| G10 下载 | B-20A真实两图均加载800px；保存列表、刷新保持、点击单图返回“Image download started.” | 已测单图流程通过；不冒称系统下载文件已逐字节检查或批量下载 |
+| 评价／询价 | B-20A实际评价API ready、0条，显示真实空态及Write a review；已有询价仍独立可用 | 未新增评价／询价提交，不将旧成功当本轮提交证据 |
+| 运费 | 390手机Estimate shipping使用公共测试地址，独立估价车返回Standard USD12／Fast USD18；未改变测试购买车、未写地址簿 | 本轮估价样本通过；固定费率不等于已按内部重量报价上线，地区／重量／特货／结账仍保留既有缺口 |
+| 渲染与运行 | 普通持久化上下文发现PLASMO-CSUI扩展注入且有React418／423；隔离dev相同页无此整页接管错误，保留React18 nonce提示。客户端日志增加componentStack而非屏蔽错误 | 隔离构建代表复验见后续记录；不声称生产／所有扩展环境问题已修复，原metrics CSP告警未掩盖 |
+
+### SEO／GEO、范围与证据
+
+- 初始HTML实查30URL：三语（根、/jp、/de）×首页、Duo父／壳／保护子类、B-20A、all、搜索?q=case、cart、wishlist、downloads。均200／UTF-8、一个main／H1、有title与description、JSON-LD可解析、无来源字段／域名；本机强noindex符合预览策略。原始摘要为忽略.cache/alignment-ssr-audit.json。
+- 购买页／分类正文与规格在SSR可读；品牌、标题、价格及未有评论不伪造。日德UI主题／筛选／FAQ补译并真实查看；大量上游商品标题／正文仍英文，**目标语言正文质量不通过**。未做全库人工审稿、Rich Results外部工具或CrUX／RUM第75百分位实测，不能给全站SEO／GEO或CWV满分。
+- 本机sitemap空索引／子图404是既有预览门控。另使用构建Worker、正式域名Request及仅在内存中的索引测试配置，配真实只读Storefront数据，核总图156子图及三语各collections／pages，共7响应均200／application/xml; charset=utf-8；每语言15集合包含Duo父和两个非空子类，首页各唯一，未出现私有来源。此为本机模拟，**不是生产读回**。后续同步真实2026-12-15分类内容日期，保留较新原生日期，不因重建改日期。
+- 失败返修：早期全量9个断言因默认80改40未同步而失败，修正后全量通过；手机hero图片越界、德语长句、平板图文／箭头及收藏按钮错位均先发现再修复复验。审计脚本曾把JSON-LD数组当对象报错，已修诊断逻辑，不记页面缺陷。
+- **最终工程检查**：599／599测试、lint零错误／两条既有脚本console警告、codegen、build、集合筛选及源码／构建来源暴露审计全部通过，git diff --check通过。GraphQL经实际codegen；Toolkit商品路由校验VALID，表单校验VALID但提示No components found，不能当完整Hydrogen类型验证。保留既有CLI envFile弃用、React Router future及bundle analyzer缺metafile提示。
+- **最终构建浏览器复验**：重启本机3089构建Worker后，隔离会话390手机逐个打开英／日／德首页、日语Duo壳、B-20A及带3件车的/cart，共6页均一个main／H1、横溢0；各次读取console无error／warn，cart保留USD57。此观察未修复普通持久化扩展环境或替代Production检查，也不保证所有异步日志永远为空。
+- **最终地图复验**：7个本机正式域名模拟响应均200／UTF-8；Duo父与两子在三语各唯一、lastmod均真实2026-12-15；较新原生日期保留有专门回归覆盖。实际生产总图与子图需获部署批准后重新验。
+- 图片搜索上传受Chrome MCP文件路径保护拒绝（工作副本及主目录均被其当前配置拒绝），未绕过保护或伪造文件输入，故真实识图结果卡片本轮仍未验。证据仅保存忽略.cache，不上传凭据／内部原始资料；自动测试、构建、来源审计不能替代未完成的真实自动计价。
+
+**交付状态：整批未通过。** 后台验证、自动优惠实际接入、真实资料／翻译、独立黑盒与生产检查均未完成。未push／部署／改.env／权限／正式商品价或库存；保留副本及本机3088供后续继续，不将部分通过作为全任务交付。
+
 
 ## 当前首页候选（2026-12-15，北京时间；本地，未推送／部署）
 

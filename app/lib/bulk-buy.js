@@ -67,7 +67,28 @@ export function bulkPriceTiers(variant) {
 }
 
 export function bulkUnitPrice(variant, quantity) {
-  return bulkPriceTiers(variant).filter((tier) => tier.minimumQuantity <= Number(quantity)).at(-1)?.price || variant.price;
+  return bulkPriceTiers(variant).filter((tier) => tier.minimumQuantity <= Number(quantity)).at(-1)?.price || variant?.price;
+}
+
+/** Exact decimal arithmetic for estimates; the cart remains the price authority. */
+export function bulkPriceTotal(items) {
+  if (!items.length) return null;
+  let currencyCode;
+  const amounts = [];
+  for (const {variant, quantity} of items) {
+    const price = bulkUnitPrice(variant, quantity);
+    if (!price?.currencyCode || !validBulkQuantity(quantity, variant.quantityRule) ||
+      (currencyCode && currencyCode !== price.currencyCode)) return null;
+    const match = /^(\d{1,24})(?:\.(\d{1,12}))?$/.exec(String(price.amount));
+    if (!match) return null;
+    currencyCode = price.currencyCode;
+    const fraction = match[2] || '';
+    amounts.push({units: BigInt(match[1] + fraction) * BigInt(quantity), scale: fraction.length});
+  }
+  const scale = Math.max(...amounts.map((amount) => amount.scale));
+  const units = amounts.reduce((sum, amount) => sum + amount.units * 10n ** BigInt(scale - amount.scale), 0n);
+  const digits = String(units).padStart(scale + 1, '0');
+  return {currencyCode, amount: scale ? `${digits.slice(0, -scale)}.${digits.slice(-scale)}` : digits};
 }
 
 /** Increment buttons skip forbidden quantities and stop at the real purchase limit. */

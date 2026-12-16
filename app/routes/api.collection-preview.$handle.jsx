@@ -21,6 +21,7 @@ const PREVIEW_QUERY = `#graphql
     price { amount currencyCode }
     image { id url altText width height }
     quantityRule { minimum maximum increment }
+    quantityPriceBreaks(first: 100) { nodes { minimumQuantity price { amount currencyCode } } pageInfo { hasNextPage } }
   }
   query CollectionPreview($handle: String!, $country: CountryCode, $language: LanguageCode) @inContext(country: $country, language: $language) {
     product(handle: $handle) {

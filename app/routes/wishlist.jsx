@@ -51,7 +51,7 @@ export default function Wishlist() {
     {!keys.length ? <div className="navigation-empty"><h2>{t('Your wishlist is empty')}</h2><Link to={localize('/')} data-policy-return-focus="/" onClick={rememberPolicyFocus}>{t('GET INSPIRED')}</Link></div>
       : !fresh ? <p role="status">{t('Loading…')}</p>
         : fetcher.data?.error ? <p role="alert">{t('Something went wrong.')} <button type="button" onClick={() => setRetryKey((key) => key + 1)}>{t('Try again')}</button></p>
-          : <CollectionCardsProvider><div className="navigation-products">
+          : <CollectionCardsProvider><div className="navigation-products collection-card-grid">
             {keys.map((key) => products.has(key) ? <CollectionProductCard key={key} product={products.get(key)} />
               : <article key={key} className="navigation-empty"><p>{t('Product no longer available')}</p><button type="button" onClick={() => toggleFavorite(key)}>{t('Remove')}</button></article>)}
           </div></CollectionCardsProvider>}

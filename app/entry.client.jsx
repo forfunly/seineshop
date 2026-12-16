@@ -17,8 +17,8 @@ if (!window.location.origin.includes('webcache.googleusercontent.com')) {
           <HydratedRouter />
         </NonceProvider>
       </StrictMode>,
-      {onRecoverableError: (error) => {
-        console.error(error);
+      {onRecoverableError: (error, info) => {
+        console.error(error, info.componentStack);
         reportActiveCheckoutError('render_error', error);
       }},
     );

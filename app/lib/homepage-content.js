@@ -1,6 +1,9 @@
 import {blogNavigation, blogArticleAssignments} from '../data/blog-navigation.js';
 import {articlePath} from './blog-paths.js';
 
+// Enable only after real store-review persistence and moderation are verified.
+export const STORE_REVIEW_SUBMISSIONS_ENABLED = false;
+
 export function homepageBlogGroups(articles = []) {
   const available = articles.filter((article) => article?.title && article.handle && article.blog?.handle &&
     Number.isFinite(Date.parse(article.publishedAt)) && Date.parse(article.publishedAt) <= Date.now());

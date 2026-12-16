@@ -22,6 +22,8 @@ import {
 } from '@shopify/hydrogen';
 import {ProductSpecifications} from '~/components/ProductSpecifications';
 import {ProductPrice} from '~/components/ProductPrice';
+import {bulkUnitPrice, stepBulkQuantity} from '~/lib/bulk-buy';
+import {validPurchaseQuantity} from '~/lib/wholesale';
 import {ProductGallery} from '~/components/ProductGallery';
 import {ProductForm} from '~/components/ProductForm';
 import {ProductWishlistButton} from '~/components/ProductWishlistButton';
@@ -120,7 +122,7 @@ export default function Product() {
   const {t, localize} = useLocale();
   /** @type {LoaderReturnData} */
   const {product, reviews} = useLoaderData();
-  const [quantity, setQuantity] = useState('1');
+  const [quantity, setQuantity] = useState(() => stepBulkQuantity(0, product.selectedOrFirstAvailableVariant?.quantityRule, 1));
   const [purchaseMode, setPurchaseMode] = useState('Wholesale');
   const [inquiryRequest, setInquiryRequest] = useState(null);
   const navigation = useNavigation();
@@ -135,6 +137,13 @@ export default function Product() {
     product.selectedOrFirstAvailableVariant,
     getAdjacentAndFirstAvailableVariants(product),
   );
+  const unitPrice = bulkUnitPrice(selectedVariant, quantity);
+  const minimum = selectedVariant?.quantityRule?.minimum ?? 1;
+  const increment = selectedVariant?.quantityRule?.increment ?? 1;
+  const maximum = selectedVariant?.quantityRule?.maximum ?? 9999;
+  useEffect(() => {
+    setQuantity((previous) => validPurchaseQuantity(previous, {minimum, increment, maximum}) ? previous : String(Math.ceil(minimum / increment) * increment));
+  }, [selectedVariant?.id, minimum, increment, maximum]);
 
   // Sets the search param to the selected variant without navigation
   // only when no search params are set in the url
@@ -164,25 +173,17 @@ export default function Product() {
           <ProductPurchaseModes mode={purchaseMode} onChange={setPurchaseMode} disabled={busy}/>
           <p className="pdp-eyebrow">SEINESHOP / {t('Everyday essentials')}</p>
           <h1>{t(title)}</h1>
+          {selectedVariant?.sku && <p className="pdp-sku">{t('Item No.')}: {selectedVariant.sku}</p>}
           <ProductRating summary={reviews.status === 'ready' ? reviews.summary : reviews.status === 'unconfigured' ? productRating(product) : null}/>
           <div className="pdp-price-quote-row">
-            <ProductPrice price={selectedVariant?.price} compareAtPrice={selectedVariant?.compareAtPrice} />
+            <ProductPrice price={purchaseMode === 'Wholesale' ? unitPrice : selectedVariant?.price} compareAtPrice={selectedVariant?.compareAtPrice} />
             <button type="button" className="pdp-quote-entry" disabled={busy} onClick={(event) => requestInquiry(purchaseMode, event.currentTarget)}>{t('Request a quote')} <span aria-hidden="true">↗</span></button>
           </div>
-          {purchaseMode === 'Wholesale' && <WholesaleTiers quantity={quantity} setQuantity={setQuantity} price={selectedVariant?.price} />}
+          {purchaseMode === 'Wholesale' && <WholesaleTiers quantity={quantity} setQuantity={setQuantity} variant={selectedVariant} />}
           {purchaseMode === 'Customization' && <p className="pdp-mode-note">{t('Reference unit price. Customized products are quoted separately.')}</p>}
           <p className={`pdp-availability ${selectedVariant?.availableForSale ? 'is-available' : ''}`}>
             <span aria-hidden="true">●</span> {t(selectedVariant?.availableForSale ? 'Available to order' : 'Sold out')}
           </p>
-          {hasBuyingGuide && purchaseMode === 'Wholesale' && <>
-            <p className="pdp-intro">{t('One compact home for your daily charging routine. Fold it down, take it along, and keep your essentials together.')}</p>
-            <div className="pdp-highlights">
-              <span><b>3-in-1</b>{t('Phone · earbuds · watch')}</span>
-              <span><b>15W</b>{t('Max. phone output')}</span>
-              <span><b>USB-C</b>{t('Foldable design')}</span>
-            </div>
-            <p className="pdp-compatibility">{t('For Qi-compatible phones, wireless-charging earbuds and compatible Samsung Galaxy Watches. Check your device before ordering. Power adapter not included.')}</p>
-          </>}
           <div id="product-purchase" tabIndex={-1}>
             <ProductForm product={product} optionImages={Object.fromEntries(product.options.flatMap((option) => option.optionValues.map((value) => [`${option.name}:${value.name}`, value.firstSelectableVariant?.image])))} key={product.id} productOptions={productOptions} selectedVariant={selectedVariant} quantity={quantity} setQuantity={setQuantity} purchaseMode={purchaseMode} onRequest={requestInquiry} />
             <ProductWishlistButton handle={product.handle} />
@@ -200,7 +201,6 @@ export default function Product() {
             <Link to={localize('/support#returns')}>{t('Returns & refunds')} ↗</Link>
             <Link to={localize('/support#compatibility')}>{t('Product compatibility')} ↗</Link>
           </div>
-          {selectedVariant?.sku && <p className="pdp-sku">SKU: {selectedVariant.sku}</p>}
         </div>
       </div>
       <div className="pdp-service-strip">
@@ -210,20 +210,21 @@ export default function Product() {
         <div><span aria-hidden="true">?</span><div><strong>{t('Here to help')}</strong><a href="mailto:hello@seineshop.com">hello@seineshop.com</a></div></div>
       </div>
       <nav className="pdp-section-nav" aria-label={t('Explore this product')}>
-        {hasBuyingGuide && <><a href="#product-features">{t('Features')}</a><a href="#product-compatibility">{t('Compatibility')}</a></>}
+        <a href="#product-description">{t('Product Descriptions')}</a>
+        <a href="#product-specifications">{t('Specifications')}</a>
         <a href="#product-photos">{t('More images')}</a>
         <a href="#product-reviews">{t('Customer reviews')}</a>
         <a href="#business-inquiry">{t('Wholesale & customization')}</a>
-        <a href="#product-specs">{t('Details & specifications')}</a>
+        {hasBuyingGuide && <><a href="#product-features">{t('Features')}</a><a href="#product-compatibility">{t('Compatibility')}</a></>}
         {hasBuyingGuide && <a href="#product-faq">{t('Questions & answers')}</a>}
       </nav>
-      {hasBuyingGuide && <ProductBuyingGuide />}
       <section className="pdp-details" id="product-specs" aria-label={t('Product details')}>
-        <div><p className="pdp-eyebrow">{t('A closer look')}</p><h2>{t('Description')}</h2>
+        <div id="product-description"><h2>{t('Product Descriptions')}</h2>
           <div className="pdp-description" dangerouslySetInnerHTML={{__html: details.description}} />
         </div>
-        <ProductSpecifications metafield={selectedVariant?.technicalSpecifications || product.technicalSpecifications} extraRows={details.rows} />
+        <div id="product-specifications"><ProductSpecifications metafield={selectedVariant?.technicalSpecifications || product.technicalSpecifications} extraRows={details.rows} /></div>
       </section>
+      {hasBuyingGuide && <ProductBuyingGuide />}
       <section className="pdp-more-images" id="product-photos" aria-labelledby="product-photos-heading">
         <h2 id="product-photos-heading">{t('More images')}</h2>
         <p className="pdp-service-links"><Link to={downloadImagesUrl}>{t('Download Images')}</Link></p>
@@ -271,6 +272,11 @@ const PRODUCT_VARIANT_FRAGMENT = `#graphql
     price {
       amount
       currencyCode
+    }
+    quantityRule { minimum maximum increment }
+    quantityPriceBreaks(first: 100) {
+      nodes { minimumQuantity price { amount currencyCode } }
+      pageInfo { hasNextPage }
     }
     product {
       title

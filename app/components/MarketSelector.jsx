@@ -18,6 +18,7 @@ export function MarketSelector() {
   return <div className="market-selector">
     <button className="market-selector-trigger" type="button" aria-haspopup="dialog" aria-label={`${t('Shopping preferences')}: ${localization.country.name}, ${locale.label}, ${localization.country.currency.isoCode}`} onClick={() => {setCountry(localization.country.isoCode); dialog.current.showModal();}}>
       <HeaderIcon name="globe" />
+      <span className="header-action-label" aria-hidden="true"><span>{locale.label}</span><strong>{localization.country.currency.isoCode}</strong></span>
     </button>
     {/* Native dialog supports Escape; this handler only adds backdrop dismissal. */}
     {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions */}

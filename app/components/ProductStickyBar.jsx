@@ -1,3 +1,4 @@
+import {bulkUnitPrice} from '~/lib/bulk-buy';
 import {validPurchaseQuantity} from '~/lib/wholesale';
 import {useEffect, useState} from 'react';
 import {Money} from '@shopify/hydrogen';
@@ -32,11 +33,11 @@ export function ProductStickyBar({title, variant, quantity, purchaseMode = 'Whol
       window.removeEventListener('resize', schedule);
     };
   }, [purchaseMode, title]);
-  const validQuantity = validPurchaseQuantity(quantity);
+  const validQuantity = validPurchaseQuantity(quantity, variant?.quantityRule);
   const busy = navigation.state !== 'idle' || fetchers.some((fetcher) => fetcher.state !== 'idle');
   return <section className="pdp-sticky-bar" hidden={!visible || type !== 'closed'} aria-label={t('Quick purchase')}>
     <div className="pdp-sticky-product"><strong>{t(title)}</strong><span>{t(variant?.title)} · {t('Quantity')}: {quantity}</span></div>
-    <div className="pdp-sticky-price">{variant?.price && <Money data={variant.price} />}</div>
+    <div className="pdp-sticky-price">{variant?.price && <Money data={purchaseMode === 'Wholesale' ? bulkUnitPrice(variant, quantity) : variant.price} />}</div>
     <a href="#product-purchase">{t('Edit options')}</a>
     {purchaseMode === 'Wholesale' ? <AddToCartButton disabled={!variant?.availableForSale || !validQuantity || busy} onClick={() => open('cart')} lines={variant ? [{merchandiseId: variant.id, quantity: Number(quantity), selectedVariant: variant}] : []}>
       {t(variant?.availableForSale ? 'Add to cart' : 'Sold out')}

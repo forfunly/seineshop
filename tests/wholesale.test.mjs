@@ -9,7 +9,7 @@ test('bulk quantities reach Shopify without client pricing or an invented discou
   return {cart:{checkoutUrl:'https://example.myshopify.com/checkouts/test'}};
  }});
  assert.ok(result.checkoutUrl);
- for(const q of ['0','10000','1.1','Infinity','abc'])assert.equal(validPurchaseQuantity(q),false);
+ for(const q of ['0','10000','1.1','Infinity','abc','1e1',' 2 ','+2'])assert.equal(validPurchaseQuantity(q),false);
 });
 test('inquiry drafts encode user content and include product, variant and requirements',()=>{
  const url=inquiryMailto({product:{title:'Charger & cable',handle:'charger'},variant:{title:'Black',sku:'SKU-1'},quantity:500,type:'OEM',destination:'Germany',requirements:'Logo & packaging\nPlease quote.'});

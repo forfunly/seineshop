@@ -125,7 +125,7 @@ function ImageSearchSession({initial}) {
     {result?.error && <p role="alert">{t('This image could not be read. Try another file.')}</p>}
     {!pending && !error && !comparing && result && !result.error && !ranked.length && <div className="navigation-empty"><h2>{t(checkedTotal || !scannedBatch?.items.length ? 'No similar images found' : 'Product images are temporarily unavailable.')}</h2><Link to={localize('/search')}>{t('Search for Products')}</Link></div>}
     {file && scannedBatch && <p role="status">{t('Product photos compared')}: {checkedTotal}</p>}
-    {!!ranked.length && <CollectionCardsProvider><div className="navigation-products">{ranked.slice(0, 24).map(({item}) => <CollectionProductCard key={item.id} product={item} />)}</div></CollectionCardsProvider>}
+    {!!ranked.length && <CollectionCardsProvider><div className="navigation-products collection-card-grid">{ranked.slice(0, 24).map(({item}) => <CollectionProductCard key={item.id} product={item} />)}</div></CollectionCardsProvider>}
     {file && nextCursor != null && <button type="button" className="navigation-button" disabled={fetcher.state !== 'idle' || pending || comparing}
       onClick={() => requestBatch(nextCursor)}>{t(fetcher.state !== 'idle' || pending ? 'Loading…' : error ? 'Try again' : 'Search more product photos')}</button>}
   </div>;

@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
 import {homepageBlogGroups, youtubeVideo} from '../app/lib/homepage-content.js';
 import {certificationLabels, homepageCertified} from '../app/lib/homepage.server.js';
 import {storeReviewsAction, storeReviewsLoader, readStoreReviews} from '../app/lib/business-tools.server.js';
@@ -44,6 +45,26 @@ function context() {
 }
 const input = {rating: 4, user_name: 'Internal QA', user_email: '', title: '', content: 'Internal test only', website: ''};
 const request = (body, headers = {}) => new Request('http://localhost:3088/api/store-reviews', {method: 'POST', headers: {Origin: 'http://localhost:3088', 'X-Seine-CSRF': 'csrf-test', 'Content-Type': 'application/json', ...headers}, body: JSON.stringify(body)});
+
+test('paused public store-review route rejects setup and writes without contacting the plugin', async () => {
+  const source = (await readFile(new URL('../app/routes/api.store-reviews.jsx', import.meta.url), 'utf8'))
+    .replace('~/lib/business-tools.server', new URL('../app/lib/business-tools.server.js', import.meta.url).href)
+    .replace('~/lib/homepage-content', new URL('../app/lib/homepage-content.js', import.meta.url).href);
+  const route = await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`);
+  const original = globalThis.fetch;
+  let calls = 0;
+  globalThis.fetch = async () => {calls++; throw new Error('Paused route must not call the plugin');};
+  try {
+    for (const handler of [route.loader, route.action]) {
+      const response = await handler({context: context(), request: request(input)});
+      assert.equal(response.status, 503);
+      assert.deepEqual(await response.json(), {success: false, code: 'unavailable'});
+      assert.match(response.headers.get('Cache-Control'), /private, no-store/);
+      assert.match(response.headers.get('X-Robots-Tag'), /noindex/);
+    }
+    assert.equal(calls, 0);
+  } finally {globalThis.fetch = original;}
+});
 
 test('store review setup is private, sets a CSRF token and never returns the plugin secret', async () => {
   const original = globalThis.fetch;

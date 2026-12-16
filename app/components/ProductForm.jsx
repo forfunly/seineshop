@@ -1,6 +1,7 @@
 import {catalogColorLabel} from '~/lib/catalog-labels';
 import {Image, Money} from '@shopify/hydrogen';
-import {MAX_PURCHASE_QUANTITY, validPurchaseQuantity} from '~/lib/wholesale';
+import {validPurchaseQuantity} from '~/lib/wholesale';
+import {bulkPriceTotal, bulkQuantityLimits, stepBulkQuantity} from '~/lib/bulk-buy';
 import {useLocale} from '~/lib/i18n';
 import {Link, useNavigate, useFetcher, useFetchers, useNavigation} from 'react-router';
 import {useId} from 'react';
@@ -28,11 +29,16 @@ export function ProductForm({product, productOptions, selectedVariant, quantity,
   const navigate = useNavigate();
   const {open} = useAside();
   const checkout = useFetcher();
-  const checkoutErrors = [...new Set(checkout.data?.errors?.map(({message}) => message) || [])];
+  const checkoutErrors = [...new Set((checkout.data?.errors || []).map(({message}) => String(message)))];
   const fetchers = useFetchers();
   const navigation = useNavigation();
   const quantityId = useId();
-  const validQuantity = validPurchaseQuantity(quantity);
+  const rule = selectedVariant?.quantityRule;
+  const limits = bulkQuantityLimits(rule);
+  const firstQuantity = Math.ceil(limits.minimum / limits.increment) * limits.increment;
+  const lastQuantity = Math.floor(limits.maximum / limits.increment) * limits.increment;
+  const validQuantity = validPurchaseQuantity(quantity, rule);
+  const total = validQuantity && selectedVariant ? bulkPriceTotal([{variant: selectedVariant, quantity}]) : null;
   const busy = navigation.state !== 'idle' || fetchers.some((fetcher) => fetcher.state !== 'idle');
   const unavailable = !selectedVariant?.availableForSale || !validQuantity || busy;
   const bulkOption = productOptions.find((option) => option.optionValues.length > 1)?.name;
@@ -122,13 +128,14 @@ export function ProductForm({product, productOptions, selectedVariant, quantity,
       {purchaseMode === 'Wholesale' ? <><div className="pdp-quantity-row">
         <label htmlFor={quantityId}>{t('Quantity')}</label>
         <div className="pdp-quantity">
-          <button type="button" aria-label={t('Decrease quantity')} disabled={busy || Number(quantity) <= 1} onClick={() => setQuantity(String(Math.max(1, Number(quantity) - 1)))}>−</button>
-          <input id={quantityId} type="number" min="1" max={MAX_PURCHASE_QUANTITY} step="1" inputMode="numeric" value={quantity} disabled={busy} onChange={(event) => setQuantity(event.target.value)} />
-          <button type="button" aria-label={t('Increase quantity')} disabled={busy || Number(quantity) >= MAX_PURCHASE_QUANTITY} onClick={() => setQuantity(String(Math.min(MAX_PURCHASE_QUANTITY, Number(quantity) + 1)))}>+</button>
+          <button type="button" aria-label={t('Decrease quantity')} disabled={busy || Number(quantity) <= firstQuantity} onClick={() => setQuantity(String(Math.max(firstQuantity, Number(stepBulkQuantity(quantity, rule, -1)))))}>−</button>
+          <input id={quantityId} type="number" min={firstQuantity} max={lastQuantity} step={limits.increment} inputMode="numeric" value={quantity} disabled={busy} onChange={(event) => setQuantity(event.target.value)} />
+          <button type="button" aria-label={t('Increase quantity')} disabled={busy || Number(quantity) >= lastQuantity} onClick={() => setQuantity(stepBulkQuantity(quantity, rule, 1))}>+</button>
         </div>
       </div>
-      {!validQuantity && <p role="alert">{t('Choose a valid option and a quantity from 1 to 9999.')}</p>}
-      {validQuantity && selectedVariant?.price && <div className="pdp-order-total"><span>{t('Total at current unit price')}</span><strong><Money data={{...selectedVariant.price, amount: String(Number(selectedVariant.price.amount) * Number(quantity))}} /></strong></div>}
+      {(limits.minimum > 1 || limits.increment > 1 || limits.maximum < 9999) && <p>{t('Min / Step / Max')}: {limits.minimum} / {limits.increment} / {limits.maximum}</p>}
+      {!validQuantity && <p role="alert">{t('Choose a whole quantity that meets the minimum, step and maximum.')}</p>}
+      {total && <div className="pdp-order-total"><span>{t('Total at current unit price')}</span><strong><Money data={total} /></strong></div>}
       <div className="pdp-purchase-actions">
         <AddToCartButton
           disabled={unavailable}
@@ -143,7 +150,7 @@ export function ProductForm({product, productOptions, selectedVariant, quantity,
           <button className="pdp-buy-now" type="submit" disabled={unavailable}>
             {t(checkout.state !== 'idle' ? 'Opening checkout…' : 'Buy now')}
           </button>
-          {checkoutErrors.length > 0 && <div className="pdp-purchase-error" role="alert">{checkoutErrors.map((message) => <p key={message}>{t(message)}</p>)}</div>}
+          {checkoutErrors.length > 0 && <div className="pdp-purchase-error" role="alert">{checkoutErrors.map((message) => <p key={String(message)}>{t(message)}</p>)}</div>}
         </CheckoutForm>
       </div>
       <p className="pdp-checkout-note">{t('Secure checkout by Shopify. Shipping and taxes calculated at checkout.')}</p>

@@ -4,7 +4,7 @@ import {useFetcher, useRouteLoaderData} from 'react-router';
 import {CartForm, Image, Money} from '@shopify/hydrogen';
 import {useLocale} from '~/lib/i18n';
 import {useModalDialog} from '~/lib/use-modal-dialog';
-import {bulkGalleryImages, bulkPriceTiers, bulkUnitPrice, stepBulkQuantity, bulkQuantityLimits, MAX_CART_LINES, validBulkQuantity} from '~/lib/bulk-buy';
+import {bulkGalleryImages, bulkPriceTotal, bulkPriceTiers, bulkUnitPrice, stepBulkQuantity, bulkQuantityLimits, MAX_CART_LINES, validBulkQuantity} from '~/lib/bulk-buy';
 import {useAside} from './Aside';
 import {CartAnalyticsInput} from './CommerceAnalytics';
 
@@ -119,7 +119,7 @@ export function ProductBulkBuy({handle, title, disabled, triggerClassName = '', 
   const totalQuantity = lines.reduce((sum, line) => sum + line.quantity, 0);
   const currency = variants[0]?.price.currencyCode;
   const sameCurrency = selected.every((variant) => variant.price.currencyCode === currency);
-  const amount = selected.reduce((sum, variant) => sum + Number(bulkUnitPrice(variant, quantities[variant.id]).amount) * Number(quantities[variant.id]), 0);
+  const total = bulkPriceTotal(selected.map((variant) => ({variant, quantity: quantities[variant.id]})));
   const mustCheckCart = Boolean(outcome?.cart || outcome?.uncertain);
   const canSubmit = lines.length > 0 && lines.length <= MAX_CART_LINES && !invalid && sameCurrency && !busy && !loading && !mustCheckCart;
 
@@ -193,7 +193,7 @@ export function ProductBulkBuy({handle, title, disabled, triggerClassName = '', 
                       <input aria-label={`${t('Quantity')} — ${t(variant.title)}${variant.sku ? ` (${variant.sku})` : ''}`} aria-invalid={!valid} type="number" min="0" max={limits.maximum} step={limits.increment} inputMode="numeric" value={quantity} disabled={!purchasable} onFocus={() => focusVariant(variant)} onChange={(event) => setQuantities((previous) => ({...previous, [variant.id]: event.target.value}))}/>
                       <button type="button" aria-label={`${t('Increase quantity')} — ${t(variant.title)}`} disabled={!purchasable || Number(quantity) >= Math.floor(limits.maximum / limits.increment) * limits.increment} onClick={() => {focusVariant(variant); setQuantities((previous) => ({...previous, [variant.id]: stepBulkQuantity(previous[variant.id], variant.quantityRule, 1)}));}}>+</button>
                     </div>{cartCounts.has(variant.id) && <small className="pdp-bulk-cart-count">{t('In cart')}: {cartCounts.get(variant.id)}</small>}{(limits.minimum > 1 || limits.increment > 1 || limits.maximum < 9999) && <small className="pdp-bulk-rule">{t('Min / Step / Max')}: {limits.minimum} / {limits.increment} / {limits.maximum}</small>}</td>
-                    <td><Money data={{...price, amount: String(valid && variant.availableForSale ? Number(price.amount) * Number(quantity) : 0)}}/></td>
+                    <td><Money data={valid && variant.availableForSale ? bulkPriceTotal([{variant, quantity}]) : {...price, amount: '0'}}/></td>
                   </tr>;
                 })}</tbody>
               </table>
@@ -210,7 +210,7 @@ export function ProductBulkBuy({handle, title, disabled, triggerClassName = '', 
           <p className="pdp-bulk-note">{t('Current unit prices apply. Shipping, taxes and any discounts are confirmed in your cart and at checkout.')}</p>
             </div>
           <div className="pdp-bulk-footer">
-            <div aria-live="polite"><span>{t('Qty')}: <strong>{totalQuantity}</strong></span><span>{t('Total price')}: <strong>{currency && !invalid && sameCurrency ? <Money data={{amount: String(amount), currencyCode: currency}}/> : '—'}</strong></span></div>
+            <div aria-live="polite"><span>{t('Qty')}: <strong>{totalQuantity}</strong></span><span>{t('Total price')}: <strong>{currency && !invalid && sameCurrency && (total || !selected.length) ? <Money data={total || {amount: '0', currencyCode: currency}}/> : '—'}</strong></span></div>
             <div className="pdp-bulk-actions">{mustCheckCart && <button type="button" className="pdp-bulk-secondary" onClick={viewCart}>{t('View cart')}</button>}<button className="pdp-bulk-add" type="submit" disabled={!canSubmit}>{t(busy ? 'Adding…' : 'Add to Cart')}</button></div>
           </div>
         </cart.Form>

@@ -724,7 +724,7 @@ button.reset:hover:not(:has(> *)) {
 .pdp-checkout-note{font-size:11px;line-height:1.7;color:#6b7564;text-align:center;margin:12px 0 24px}
 .pdp-purchase-error{font-size:12px;color:#9f302b;background:#fff4ef;padding:10px 14px;border-radius:6px;margin-top:10px}
 .pdp-service-links{display:flex;flex-wrap:wrap;gap:12px 22px;border-top:1px solid #dfe5d8;padding-top:20px;font-size:11px}
-.pdp-sku{font-size:10px;color:#7b8474;margin-top:20px}
+.pdp-sku{font-size:12px;color:var(--brand-muted);margin:8px 0 12px}
 .pdp-details{margin-top:64px;border-top:1px solid #dbe1d2;padding-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:64px}
 .pdp-details h2{font-size:25px;font-weight:500;letter-spacing:-.5px;margin:0 0 24px}.pdp-description{font-size:14px;line-height:1.9;color:#55614e}.pdp-description ul{padding-left:20px}.pdp-description li{margin:12px 0}
 .pdp-details .product-specifications{margin-top:0}.pdp-details .product-specifications dl>div{font-size:12px;gap:16px}

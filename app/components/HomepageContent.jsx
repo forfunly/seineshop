@@ -3,7 +3,7 @@ import {Link} from 'react-router';
 import {Image} from '@shopify/hydrogen';
 import {useLocale} from '~/lib/i18n';
 import {HOME_VIDEOS} from '~/data/homepage';
-import {homepageBlogGroups, homepageVideos, nextHomepageVideo} from '~/lib/homepage-content';
+import {homepageBlogGroups, homepageVideos, nextHomepageVideo, STORE_REVIEW_SUBMISSIONS_ENABLED} from '~/lib/homepage-content';
 import {BUSINESS_ERRORS} from '~/lib/business-tools';
 
 export function HomeBlog({data}) {
@@ -87,6 +87,10 @@ export function HomeVideos({videos = HOME_VIDEOS}) {
 }
 
 export function HomeReviewForm() {
+  return STORE_REVIEW_SUBMISSIONS_ENABLED ? <StoreReviewForm/> : null;
+}
+
+function StoreReviewForm() {
   const {t, localize} = useLocale();
   const [rating, setRating] = useState(0);
   const [busy, setBusy] = useState(false);

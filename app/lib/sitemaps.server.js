@@ -3,7 +3,7 @@ import {loadCategoryArticles, populatedCategoryPaths} from './blog-categories.js
 import {shopifyBlogArticleEntries} from './shopify-blog.js';
 import {NEW_ARRIVALS_PATH} from '../data/discovery-navigation.js';
 import {catalogSelections, retiredCatalogSelections} from '../data/catalog-sections.js';
-import {PHONE_COLLECTIONS, PHONE_CATEGORIES, phoneProductKinds} from './iphone-pro-collection.js';
+import {PHONE_COLLECTIONS, PHONE_CATEGORIES, phoneCollection, phoneProductKinds} from './iphone-pro-collection.js';
 import {LOCALES, localizePath} from './locale.js';
 import journal from '../data/journal.json' with {type: 'json'};
 import {indexableHelpPaths} from '../data/header-destinations.js';
@@ -19,6 +19,8 @@ export const RESOURCE_TYPES = [
   'pages',
   'policies',
 ];
+// Real editorial update: shared phone category links, guidance and translations.
+const PHONE_CONTENT_MODIFIED = '2026-12-15';
 const REMOTE_TYPES = {
   collections: 'COLLECTION',
   pages: 'PAGE',
@@ -285,7 +287,7 @@ const PHONE_SITEMAP_MEMBERS = `#graphql
     }
   }
 `;
-async function phoneSitemapEntries(storefront, handle) {
+async function phoneSitemapEntries(storefront, handle, updatedAt) {
   const found = new Set();
   let after = null;
   const seen = new Set();
@@ -299,7 +301,7 @@ async function phoneSitemapEntries(storefront, handle) {
     after = products.pageInfo.endCursor;
     seen.add(after);
   }
-  return PHONE_CATEGORIES.filter(({key}) => found.has(key)).map(({key}) => ({path: `/collections/${handle}-${key}`}));
+  return PHONE_CATEGORIES.filter(({key}) => found.has(key)).map(({key}) => ({path: `/collections/${handle}-${key}`, updatedAt}));
 }
 async function collectionEntries(storefront) {
   let after = '';
@@ -315,7 +317,7 @@ async function collectionEntries(storefront) {
         .filter((c) => c.products.nodes.length && !retiredCatalogSelections[c.handle] && !catalogSelections[c.handle])
         .map((c) => ({
           path: `/collections/${c.handle}`,
-          updatedAt: c.updatedAt,
+          updatedAt: phoneCollection(c.handle) && !(Date.parse(c.updatedAt) > Date.parse(PHONE_CONTENT_MODIFIED)) ? PHONE_CONTENT_MODIFIED : c.updatedAt,
         })),
     );
     if (!after) for (const [key, handle] of [['everyday', 'everyday-carry'], ['charging', 'charging-essentials']]) {
@@ -327,7 +329,7 @@ async function collectionEntries(storefront) {
   } while (after);
   const existing = new Set(entries.map(({path}) => path));
   const families = PHONE_COLLECTIONS.filter(({handle}) => existing.has(`/collections/${handle}`));
-  const childEntries = await Promise.all(families.map(({handle}) => phoneSitemapEntries(storefront, handle)));
+  const childEntries = await Promise.all(families.map(({handle}) => phoneSitemapEntries(storefront, handle, entries.find(({path}) => path === `/collections/${handle}`).updatedAt)));
   entries.push(...childEntries.flat().filter(({path}) => !existing.has(path)));
   return entries;
 }

@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {addPurchaseLines, bulkGalleryImages, bulkPriceTiers, bulkUnitPrice, stepBulkQuantity, bulkQuantityLimits, canShowBulkBuy, purchaseLines, validBulkQuantity} from '../app/lib/bulk-buy.js';
+import {addPurchaseLines, bulkGalleryImages, bulkPriceTotal, bulkPriceTiers, bulkUnitPrice, stepBulkQuantity, bulkQuantityLimits, canShowBulkBuy, purchaseLines, validBulkQuantity} from '../app/lib/bulk-buy.js';
 import {productVariantsLoader} from '../app/lib/product-variants.server.js';
 import {fileURLToPath} from 'node:url';
 import {build} from 'esbuild';
@@ -205,4 +205,21 @@ test('SKU gallery keeps only actual images belonging to the focused option when 
   const gallery = [image('QA-A', 1), image('QA-A', 2), image('QA-B', 1), image('QA-B', 2)];
   assert.deepEqual(bulkGalleryImages(gallery[2], gallery, 'QA-B'), gallery.slice(2));
   assert.deepEqual(bulkGalleryImages(gallery[0], gallery, 'unknown'), gallery);
+});
+
+
+test('purchase totals retain decimal precision across currencies, options and tier boundaries', () => {
+  const variant = (amount, currencyCode = 'USD', extra = {}) => ({price: {amount, currencyCode}, ...extra});
+  assert.deepEqual(bulkPriceTotal([{variant: variant('0.10'), quantity: 3}]), {amount: '0.30', currencyCode: 'USD'});
+  assert.deepEqual(bulkPriceTotal([{variant: variant('99', 'JPY'), quantity: 3}]), {amount: '297', currencyCode: 'JPY'});
+  assert.deepEqual(bulkPriceTotal([{variant: variant('1.234', 'KWD'), quantity: 3}]), {amount: '3.702', currencyCode: 'KWD'});
+  const tiered = variant('3.19', 'USD', {quantityPriceBreaks: {nodes: [{minimumQuantity: 10, price: {amount: '2.87', currencyCode: 'USD'}}]}});
+  assert.equal(bulkPriceTotal([{variant: tiered, quantity: 9}]).amount, '28.71');
+  assert.equal(bulkPriceTotal([{variant: tiered, quantity: 10}]).amount, '28.70');
+  assert.equal(bulkPriceTotal([{variant: tiered, quantity: 10}, {variant: variant('0.1'), quantity: 3}]).amount, '29.00');
+  assert.equal(bulkPriceTotal([{variant: variant('1'), quantity: 2}, {variant: variant('1', 'EUR'), quantity: 2}]), null);
+  for (const quantity of ['1e1', 1.5, -1, 10000]) assert.equal(bulkPriceTotal([{variant: variant('2'), quantity}]), null);
+  assert.equal(bulkPriceTotal([{variant: variant('2', 'USD', {quantityRule: {minimum: 6, increment: 3, maximum: 18}}), quantity: 7}]), null);
+  assert.equal(bulkPriceTotal([{variant: variant('NaN'), quantity: 1}]), null);
+  assert.equal(bulkPriceTotal([]), null);
 });

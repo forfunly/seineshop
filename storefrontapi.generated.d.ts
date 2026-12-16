@@ -1723,6 +1723,14 @@ export type CollectionPreviewVariantFragment = Pick<
     StorefrontAPI.QuantityRule,
     'minimum' | 'maximum' | 'increment'
   >;
+  quantityPriceBreaks: {
+    nodes: Array<
+      Pick<StorefrontAPI.QuantityPriceBreak, 'minimumQuantity'> & {
+        price: Pick<StorefrontAPI.MoneyV2, 'amount' | 'currencyCode'>;
+      }
+    >;
+    pageInfo: Pick<StorefrontAPI.PageInfo, 'hasNextPage'>;
+  };
 };
 
 export type CollectionPreviewQueryVariables = StorefrontAPI.Exact<{
@@ -1762,6 +1770,14 @@ export type CollectionPreviewQuery = {
             StorefrontAPI.QuantityRule,
             'minimum' | 'maximum' | 'increment'
           >;
+          quantityPriceBreaks: {
+            nodes: Array<
+              Pick<StorefrontAPI.QuantityPriceBreak, 'minimumQuantity'> & {
+                price: Pick<StorefrontAPI.MoneyV2, 'amount' | 'currencyCode'>;
+              }
+            >;
+            pageInfo: Pick<StorefrontAPI.PageInfo, 'hasNextPage'>;
+          };
         }
       >;
       variants: {
@@ -1784,6 +1800,14 @@ export type CollectionPreviewQuery = {
               StorefrontAPI.QuantityRule,
               'minimum' | 'maximum' | 'increment'
             >;
+            quantityPriceBreaks: {
+              nodes: Array<
+                Pick<StorefrontAPI.QuantityPriceBreak, 'minimumQuantity'> & {
+                  price: Pick<StorefrontAPI.MoneyV2, 'amount' | 'currencyCode'>;
+                }
+              >;
+              pageInfo: Pick<StorefrontAPI.PageInfo, 'hasNextPage'>;
+            };
           }
         >;
         pageInfo: Pick<StorefrontAPI.PageInfo, 'hasNextPage'>;
@@ -2337,6 +2361,18 @@ export type ProductVariantFragment = Pick<
     >
   >;
   price: Pick<StorefrontAPI.MoneyV2, 'amount' | 'currencyCode'>;
+  quantityRule: Pick<
+    StorefrontAPI.QuantityRule,
+    'minimum' | 'maximum' | 'increment'
+  >;
+  quantityPriceBreaks: {
+    nodes: Array<
+      Pick<StorefrontAPI.QuantityPriceBreak, 'minimumQuantity'> & {
+        price: Pick<StorefrontAPI.MoneyV2, 'amount' | 'currencyCode'>;
+      }
+    >;
+    pageInfo: Pick<StorefrontAPI.PageInfo, 'hasNextPage'>;
+  };
   product: Pick<StorefrontAPI.Product, 'title' | 'handle'>;
   selectedOptions: Array<Pick<StorefrontAPI.SelectedOption, 'name' | 'value'>>;
   technicalSpecifications?: StorefrontAPI.Maybe<
@@ -2401,6 +2437,21 @@ export type ProductFragment = Pick<
                 >
               >;
               price: Pick<StorefrontAPI.MoneyV2, 'amount' | 'currencyCode'>;
+              quantityRule: Pick<
+                StorefrontAPI.QuantityRule,
+                'minimum' | 'maximum' | 'increment'
+              >;
+              quantityPriceBreaks: {
+                nodes: Array<
+                  Pick<StorefrontAPI.QuantityPriceBreak, 'minimumQuantity'> & {
+                    price: Pick<
+                      StorefrontAPI.MoneyV2,
+                      'amount' | 'currencyCode'
+                    >;
+                  }
+                >;
+                pageInfo: Pick<StorefrontAPI.PageInfo, 'hasNextPage'>;
+              };
               product: Pick<StorefrontAPI.Product, 'title' | 'handle'>;
               selectedOptions: Array<
                 Pick<StorefrontAPI.SelectedOption, 'name' | 'value'>
@@ -2453,6 +2504,18 @@ export type ProductFragment = Pick<
         >
       >;
       price: Pick<StorefrontAPI.MoneyV2, 'amount' | 'currencyCode'>;
+      quantityRule: Pick<
+        StorefrontAPI.QuantityRule,
+        'minimum' | 'maximum' | 'increment'
+      >;
+      quantityPriceBreaks: {
+        nodes: Array<
+          Pick<StorefrontAPI.QuantityPriceBreak, 'minimumQuantity'> & {
+            price: Pick<StorefrontAPI.MoneyV2, 'amount' | 'currencyCode'>;
+          }
+        >;
+        pageInfo: Pick<StorefrontAPI.PageInfo, 'hasNextPage'>;
+      };
       product: Pick<StorefrontAPI.Product, 'title' | 'handle'>;
       selectedOptions: Array<
         Pick<StorefrontAPI.SelectedOption, 'name' | 'value'>
@@ -2492,6 +2555,18 @@ export type ProductFragment = Pick<
         >
       >;
       price: Pick<StorefrontAPI.MoneyV2, 'amount' | 'currencyCode'>;
+      quantityRule: Pick<
+        StorefrontAPI.QuantityRule,
+        'minimum' | 'maximum' | 'increment'
+      >;
+      quantityPriceBreaks: {
+        nodes: Array<
+          Pick<StorefrontAPI.QuantityPriceBreak, 'minimumQuantity'> & {
+            price: Pick<StorefrontAPI.MoneyV2, 'amount' | 'currencyCode'>;
+          }
+        >;
+        pageInfo: Pick<StorefrontAPI.PageInfo, 'hasNextPage'>;
+      };
       product: Pick<StorefrontAPI.Product, 'title' | 'handle'>;
       selectedOptions: Array<
         Pick<StorefrontAPI.SelectedOption, 'name' | 'value'>
@@ -2577,6 +2652,24 @@ export type ProductQuery = {
                     >
                   >;
                   price: Pick<StorefrontAPI.MoneyV2, 'amount' | 'currencyCode'>;
+                  quantityRule: Pick<
+                    StorefrontAPI.QuantityRule,
+                    'minimum' | 'maximum' | 'increment'
+                  >;
+                  quantityPriceBreaks: {
+                    nodes: Array<
+                      Pick<
+                        StorefrontAPI.QuantityPriceBreak,
+                        'minimumQuantity'
+                      > & {
+                        price: Pick<
+                          StorefrontAPI.MoneyV2,
+                          'amount' | 'currencyCode'
+                        >;
+                      }
+                    >;
+                    pageInfo: Pick<StorefrontAPI.PageInfo, 'hasNextPage'>;
+                  };
                   product: Pick<StorefrontAPI.Product, 'title' | 'handle'>;
                   selectedOptions: Array<
                     Pick<StorefrontAPI.SelectedOption, 'name' | 'value'>
@@ -2629,6 +2722,18 @@ export type ProductQuery = {
             >
           >;
           price: Pick<StorefrontAPI.MoneyV2, 'amount' | 'currencyCode'>;
+          quantityRule: Pick<
+            StorefrontAPI.QuantityRule,
+            'minimum' | 'maximum' | 'increment'
+          >;
+          quantityPriceBreaks: {
+            nodes: Array<
+              Pick<StorefrontAPI.QuantityPriceBreak, 'minimumQuantity'> & {
+                price: Pick<StorefrontAPI.MoneyV2, 'amount' | 'currencyCode'>;
+              }
+            >;
+            pageInfo: Pick<StorefrontAPI.PageInfo, 'hasNextPage'>;
+          };
           product: Pick<StorefrontAPI.Product, 'title' | 'handle'>;
           selectedOptions: Array<
             Pick<StorefrontAPI.SelectedOption, 'name' | 'value'>
@@ -2668,6 +2773,18 @@ export type ProductQuery = {
             >
           >;
           price: Pick<StorefrontAPI.MoneyV2, 'amount' | 'currencyCode'>;
+          quantityRule: Pick<
+            StorefrontAPI.QuantityRule,
+            'minimum' | 'maximum' | 'increment'
+          >;
+          quantityPriceBreaks: {
+            nodes: Array<
+              Pick<StorefrontAPI.QuantityPriceBreak, 'minimumQuantity'> & {
+                price: Pick<StorefrontAPI.MoneyV2, 'amount' | 'currencyCode'>;
+              }
+            >;
+            pageInfo: Pick<StorefrontAPI.PageInfo, 'hasNextPage'>;
+          };
           product: Pick<StorefrontAPI.Product, 'title' | 'handle'>;
           selectedOptions: Array<
             Pick<StorefrontAPI.SelectedOption, 'name' | 'value'>
@@ -3128,7 +3245,7 @@ interface GeneratedQueryTypes {
     return: PublicCatalogItemQuery;
     variables: PublicCatalogItemQueryVariables;
   };
-  '#graphql\n  fragment CollectionPreviewVariant on ProductVariant {\n    id title sku availableForSale\n    selectedOptions { name value }\n    price { amount currencyCode }\n    image { id url altText width height }\n    quantityRule { minimum maximum increment }\n  }\n  query CollectionPreview($handle: String!, $country: CountryCode, $language: LanguageCode) @inContext(country: $country, language: $language) {\n    product(handle: $handle) {\n      handle title\n      leadTime: metafield(namespace: "custom", key: "lead_time") { value }\n      images(first: 12) { nodes { id url altText width height } }\n      selectedOrFirstAvailableVariant { ...CollectionPreviewVariant }\n      variants(first: 100) { nodes { ...CollectionPreviewVariant } pageInfo { hasNextPage } }\n    }\n  }\n': {
+  '#graphql\n  fragment CollectionPreviewVariant on ProductVariant {\n    id title sku availableForSale\n    selectedOptions { name value }\n    price { amount currencyCode }\n    image { id url altText width height }\n    quantityRule { minimum maximum increment }\n    quantityPriceBreaks(first: 100) { nodes { minimumQuantity price { amount currencyCode } } pageInfo { hasNextPage } }\n  }\n  query CollectionPreview($handle: String!, $country: CountryCode, $language: LanguageCode) @inContext(country: $country, language: $language) {\n    product(handle: $handle) {\n      handle title\n      leadTime: metafield(namespace: "custom", key: "lead_time") { value }\n      images(first: 12) { nodes { id url altText width height } }\n      selectedOrFirstAvailableVariant { ...CollectionPreviewVariant }\n      variants(first: 100) { nodes { ...CollectionPreviewVariant } pageInfo { hasNextPage } }\n    }\n  }\n': {
     return: CollectionPreviewQuery;
     variables: CollectionPreviewQueryVariables;
   };
@@ -3180,7 +3297,7 @@ interface GeneratedQueryTypes {
     return: PoliciesQuery;
     variables: PoliciesQueryVariables;
   };
-  '#graphql\n  query Product(\n    $country: CountryCode\n    $handle: String!\n    $language: LanguageCode\n    $selectedOptions: [SelectedOptionInput!]!\n  ) @inContext(country: $country, language: $language) {\n    product(handle: $handle) {\n      ...Product\n    }\n  }\n  #graphql\n  fragment Product on Product {\n    id\n    title\n    vendor\n    handle\n    descriptionHtml\n    rating: metafield(namespace: "reviews", key: "rating") { value }\n    ratingCount: metafield(namespace: "reviews", key: "rating_count") { value }\n    reviewsSummary: metafield(namespace: "customerssay", key: "reviews_summary") { value }\n    images(first: 250) {\n      nodes { id url altText width height }\n      pageInfo { hasNextPage endCursor }\n    }\n    technicalSpecifications: metafield(namespace: "custom", key: "technical_specifications") {\n      value\n    }\n    description\n    encodedVariantExistence\n    encodedVariantAvailability\n    options {\n      name\n      optionValues {\n        name\n        firstSelectableVariant {\n          ...ProductVariant\n        }\n        swatch {\n          color\n          image {\n            previewImage {\n              url\n            }\n          }\n        }\n      }\n    }\n    selectedOrFirstAvailableVariant(selectedOptions: $selectedOptions, ignoreUnknownOptions: true, caseInsensitiveMatch: true) {\n      ...ProductVariant\n    }\n    adjacentVariants (selectedOptions: $selectedOptions) {\n      ...ProductVariant\n    }\n    seo {\n      description\n      title\n    }\n  }\n  #graphql\n  fragment ProductVariant on ProductVariant {\n    availableForSale\n    compareAtPrice {\n      amount\n      currencyCode\n    }\n    id\n    image {\n      __typename\n      id\n      url\n      altText\n      width\n      height\n    }\n    price {\n      amount\n      currencyCode\n    }\n    product {\n      title\n      handle\n    }\n    selectedOptions {\n      name\n      value\n    }\n    technicalSpecifications: metafield(namespace: "custom", key: "technical_specifications") { value }\n    supplementalGallery: metafield(namespace: "custom", key: "supplemental_gallery") {\n      references(first: 25) { nodes { ... on MediaImage { image { id url altText width height } } } }\n    }\n    sku\n    title\n    unitPrice {\n      amount\n      currencyCode\n    }\n  }\n\n\n': {
+  '#graphql\n  query Product(\n    $country: CountryCode\n    $handle: String!\n    $language: LanguageCode\n    $selectedOptions: [SelectedOptionInput!]!\n  ) @inContext(country: $country, language: $language) {\n    product(handle: $handle) {\n      ...Product\n    }\n  }\n  #graphql\n  fragment Product on Product {\n    id\n    title\n    vendor\n    handle\n    descriptionHtml\n    rating: metafield(namespace: "reviews", key: "rating") { value }\n    ratingCount: metafield(namespace: "reviews", key: "rating_count") { value }\n    reviewsSummary: metafield(namespace: "customerssay", key: "reviews_summary") { value }\n    images(first: 250) {\n      nodes { id url altText width height }\n      pageInfo { hasNextPage endCursor }\n    }\n    technicalSpecifications: metafield(namespace: "custom", key: "technical_specifications") {\n      value\n    }\n    description\n    encodedVariantExistence\n    encodedVariantAvailability\n    options {\n      name\n      optionValues {\n        name\n        firstSelectableVariant {\n          ...ProductVariant\n        }\n        swatch {\n          color\n          image {\n            previewImage {\n              url\n            }\n          }\n        }\n      }\n    }\n    selectedOrFirstAvailableVariant(selectedOptions: $selectedOptions, ignoreUnknownOptions: true, caseInsensitiveMatch: true) {\n      ...ProductVariant\n    }\n    adjacentVariants (selectedOptions: $selectedOptions) {\n      ...ProductVariant\n    }\n    seo {\n      description\n      title\n    }\n  }\n  #graphql\n  fragment ProductVariant on ProductVariant {\n    availableForSale\n    compareAtPrice {\n      amount\n      currencyCode\n    }\n    id\n    image {\n      __typename\n      id\n      url\n      altText\n      width\n      height\n    }\n    price {\n      amount\n      currencyCode\n    }\n    quantityRule { minimum maximum increment }\n    quantityPriceBreaks(first: 100) {\n      nodes { minimumQuantity price { amount currencyCode } }\n      pageInfo { hasNextPage }\n    }\n    product {\n      title\n      handle\n    }\n    selectedOptions {\n      name\n      value\n    }\n    technicalSpecifications: metafield(namespace: "custom", key: "technical_specifications") { value }\n    supplementalGallery: metafield(namespace: "custom", key: "supplemental_gallery") {\n      references(first: 25) { nodes { ... on MediaImage { image { id url altText width height } } } }\n    }\n    sku\n    title\n    unitPrice {\n      amount\n      currencyCode\n    }\n  }\n\n\n': {
     return: ProductQuery;
     variables: ProductQueryVariables;
   };

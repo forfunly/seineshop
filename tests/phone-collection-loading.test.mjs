@@ -39,7 +39,7 @@ for (const count of [0, 1, 249, 250, 251, 499, 500, 501, 1000, 2274, 2500]) {
     const {products, calls, context} = fixture(count);
     const result = await loadPhoneCollection(context, 'iphone-18-pro', new URLSearchParams());
     assert.deepEqual(result.phone, browsePhone(products.map(indexPhoneProduct), undefined, new URLSearchParams()));
-    assert.deepEqual(result.collection.products.nodes.map((p) => p.id), products.slice(0, 80).map((p) => p.id));
+    assert.deepEqual(result.collection.products.nodes.map((p) => p.id), products.slice(0, 40).map((p) => p.id));
     const rounds = calls.filter(({name}) => name.endsWith('Index')).length / 2;
     assert.equal(rounds, Math.floor(count / 500) + 1);
     if (count === 2274) assert.equal(rounds, 5); // Was ten serial Storefront requests.

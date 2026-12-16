@@ -33,6 +33,7 @@ test('quick view queries a single handle with a valid Storefront operation', asy
       assert.deepEqual(variables, {handle: 'case-a'});
       assert.deepEqual(validate(storefront, parse(query)), []);
       assert.match(query, /selectedOptions \{ name value \}/);
+      assert.match(query, /quantityPriceBreaks\(first: 100\)/);
       return {product: expected};
     }),
   });
@@ -91,6 +92,11 @@ await build({
       return {path, namespace: 'preview-stub'};
     });
     builder.onLoad({filter: /.*/, namespace: 'preview-stub'}, async ({path}) => {
+      if (path === '~/lib/bulk-buy' || path === '~/lib/wholesale') return {
+        contents: await readFile(new URL(path === '~/lib/bulk-buy' ? '../app/lib/bulk-buy.js' : '../app/lib/wholesale.js', import.meta.url), 'utf8'), loader: 'js',
+        resolveDir: fileURLToPath(new URL('../app/lib', import.meta.url)),
+      };
+      if (path === './wholesale.js') return {contents: await readFile(new URL('../app/lib/wholesale.js', import.meta.url), 'utf8'), loader: 'js'};
       if (path === './AddToCartButton') return {
         contents: await readFile(new URL('../app/components/AddToCartButton.jsx', import.meta.url), 'utf8'), loader: 'jsx',
         resolveDir: fileURLToPath(new URL('..', import.meta.url)),
@@ -102,7 +108,6 @@ await build({
         '~/lib/i18n': `${shared} export const useLocale = () => ({t: (text) => text, localize: (path) => runtime.prefix + path});`,
         '~/lib/download-list': 'export const useDownloadList = () => []; export function addDownload() {}',
         '~/lib/wishlist': 'export const useWishlist = () => []; export function toggleFavorite() {}',
-        '~/lib/bulk-buy': 'export const canShowBulkBuy = () => false;',
         './Aside': `${shared} export const useAside = () => ({open: () => {runtime.opened = (runtime.opened || 0) + 1;}});`,
         './CommerceAnalytics': 'export function CartAnalyticsInput() {}',
       };
@@ -668,4 +673,18 @@ after(() => {
   globalThis.document = previousDocument;
   globalThis.window = previousWindow;
   globalThis.fetch = previousFetch;
+});
+
+
+test('quick view uses real tier prices and exact totals at the boundary, then returns to the base price', () => {
+  const tiered = {...variants[0], price: {amount: '0.10', currencyCode: 'USD'}, quantityRule: {minimum: 1, maximum: 100, increment: 1}, quantityPriceBreaks: {nodes: [{minimumQuantity: 10, price: {amount: '0.09', currencyCode: 'USD'}}]}};
+  const props = {product: {...product, variants: {nodes: [tiered], pageInfo: {hasNextPage: false}}}, variant: tiered, detailsUrl: '/products/qa-case', onVariantChange() {}, onClose() {}};
+  const purchase = harness(PreviewPurchase);
+  for (const [quantity, unit, total] of [['9', '0.10', '0.90'], ['10', '0.09', '0.90'], ['11', '0.09', '0.99'], ['3', '0.10', '0.30']]) {
+    let tree = purchase.render(props);
+    find(tree, (e) => e.type === 'input' && e.props.type === 'number').props.onChange({currentTarget: {value: quantity}});
+    tree = purchase.render(props);
+    assert.equal(find(tree, (e) => e.props?.className === 'collection-card-preview-price').props.children.props.data.amount, unit);
+    assert.equal(find(tree, (e) => e.props?.className === 'collection-card-preview-total').props.children.at(-1).props.children.props.data.amount, total);
+  }
 });

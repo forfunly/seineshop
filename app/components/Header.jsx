@@ -180,6 +180,7 @@ export function Header({cart, isLoggedIn}) {
         ), 'menu')}
         <nav className="header-primary-links" aria-label={t('Main navigation')}>
           {navLinks(collectionLinks(catalogNavGroups.featured))}
+          <span className="header-wide-links">{navLinks(collectionLinks(catalogNavGroups.overflow))}</span>
           {disclosure('more', 'More navigation', navLinks(collectionLinks(catalogNavGroups.overflow)))}
           {navLinks(collectionLinks(catalogNavGroups.brands))}
         </nav>
@@ -251,7 +252,7 @@ export function HeaderMenu({viewport}) {
 /**
  * @param {Pick<HeaderProps, 'isLoggedIn' | 'cart'>}
  */
-export function HeaderActionPopover({className = '', label, name, href, onClick = undefined, children, badge = 0}) {
+export function HeaderActionPopover({className = '', label, name, href, onClick = undefined, children, badge = 0, caption}) {
   const {t, localize} = useLocale();
   const wrapper = useRef(null);
   const trigger = useRef(null);
@@ -276,13 +277,14 @@ export function HeaderActionPopover({className = '', label, name, href, onClick 
     <Link ref={trigger} className={`header-action ${className}`} to={localize(href)} aria-label={t(label)} onClick={(event) => {setOpen(false); onClick?.(event);}}
       onKeyDown={(event) => {if (event.key === 'ArrowDown') {event.preventDefault(); setOpen(true); requestAnimationFrame(() => wrapper.current?.querySelector('.header-action-menu a')?.focus());}}}>
       <span className="header-action-icon"><HeaderIcon name={name} />{badge > 0 && <span className="header-cart-count" aria-hidden="true">{badge}</span>}</span>
+      {caption && <span className="header-action-label" aria-hidden="true">{caption}</span>}
     </Link>
     <div className="header-action-menu" hidden={!open}>{children}</div>
   </div>;
 }
 function AccountLink({loggedIn = false}) {
   const {t, localize} = useLocale();
-  return <HeaderActionPopover className="header-account" name="user" href={loggedIn ? '/account' : '/account/login'} label={loggedIn ? 'My account' : 'Sign in / Register'}>
+  return <HeaderActionPopover className="header-account" name="user" href={loggedIn ? '/account' : '/account/login'} label={loggedIn ? 'My account' : 'Sign in / Register'} caption={<><span>{t(loggedIn ? 'My account' : 'Welcome')}</span><strong>{t(loggedIn ? 'My Orders' : 'Sign in / Register')}</strong></>}>
     <div className="header-action-menu-title"><strong>{t(loggedIn ? 'My account' : 'Welcome')}</strong></div>
     {!loggedIn && <div className="header-account-signin"><a href={localize('/account/login')}>{t('Sign in')}</a><a href={localize('/account/register')}>{t('Register for Free')}</a></div>}
     {loggedIn && <Link to={localize('/account/profile')}>{t('My account')}</Link>}
@@ -295,7 +297,7 @@ function AccountLink({loggedIn = false}) {
 function WishlistLink() {
   const {t, localize} = useLocale();
   const count = useWishlist().length;
-  return <HeaderActionPopover name="heart" href="/wishlist" label={`${t('Wishlist')} (${count})`} badge={count}>
+  return <HeaderActionPopover name="heart" href="/wishlist" label={`${t('Wishlist')} (${count})`} badge={count} caption={<><span>{count} {t('Items')}</span><strong>{t('Wishlist')}</strong></>}>
     <div className="header-action-menu-title"><strong>{t('Wishlist')}</strong><span>{count} {t('Items')}</span></div>
     <Link to={localize('/wishlist')}>{t('View wishlist')}</Link>
   </HeaderActionPopover>;
@@ -337,7 +339,7 @@ export function CartBadge({count, summary = null}) {
   const {t, localize} = useLocale();
   const {pathname} = useLocation();
   const {publish, shop, cart, prevCart} = useAnalytics();
-  return <HeaderActionPopover name="trolley" className="header-cart" href="/cart" label={`${t('Cart')} (${count})`} badge={count}
+  return <HeaderActionPopover name="trolley" className="header-cart" href="/cart" label={`${t('Cart')} (${count})`} badge={count} caption={<><span>{count} {t('Items')}</span><strong>{summary?.cost?.subtotalAmount ? <Money data={summary.cost.subtotalAmount}/> : t('Cart')}</strong></>}
     onClick={(event) => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       publish('cart_viewed', {cart, prevCart, shop, url: window.location.href});

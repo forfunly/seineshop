@@ -61,3 +61,18 @@ test('17 Pro Max reuses parent, cases and protector browsing without guessing ot
   assert.deepEqual(run('iphone-17-pro-max-screen-protectors', '').ids, ['b', 'c']);
   assert.equal(phoneCollection('iphone-17-pro'), null);
 });
+
+test('Duo browsing preserves parent members, real brands, child subsets and topic filters', () => {
+  assert.equal(phoneCollection('iphone-duo').series.title, 'iPhone Duo');
+  assert.deepEqual(run('iphone-duo', '').ids, ['a', 'b', 'c', 'd']);
+  assert.deepEqual(run('iphone-duo-cases', 'topic=MagSafe+Case').ids, ['a']);
+  assert.deepEqual(run('iphone-duo-screen-protectors', '').ids, ['b', 'c']);
+  const indexed = product('brand', 'Phone Cases', 'Clear case', '2', {Brand: 'SULADA'}, {vendor: 'Seine Shop'});
+  assert.deepEqual(indexed.facets.Brand, ['SULADA']);
+  const many = Array.from({length: 81}, (_, i) => ({...indexed, id: String(i)}));
+  const first = browsePhone(many, undefined, new URLSearchParams());
+  const second = browsePhone(many, undefined, new URLSearchParams('page=2'));
+  assert.equal(first.size, 40); assert.equal(first.pages, 3);
+  assert.equal(second.ids[0], '40');
+  assert.equal(new Set([...first.ids, ...second.ids]).size, 80);
+});

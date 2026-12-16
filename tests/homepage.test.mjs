@@ -67,6 +67,7 @@ for(const [prefix,title,empty] of [['','Featured Categories','There are no every
   assert.ok(html.includes('mailto:hello@seineshop.com'));
   assert.ok(html.includes('role="tablist"'));assert.ok(html.includes('aria-controls='));
   assert.doesNotMatch(html,/trustpilot|5\.0 stars|certified badge/i);
+  assert.doesNotMatch(html,/id="home-store-review-form"|name="rating"|name="user_email"/);
  });
 }
 

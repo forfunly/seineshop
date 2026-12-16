@@ -1,6 +1,7 @@
 import {catalogColorLabel, catalogDisplayTitle} from './catalog-labels.js';
 
 export const PHONE_COLLECTIONS = [
+  {handle: 'iphone-duo', title: 'iPhone Duo'},
   {handle: 'iphone-17-pro-max', title: 'iPhone 17 Pro Max'},
   {handle: 'iphone-18-pro', title: 'iPhone 18 Pro'},
   {handle: 'iphone-18', title: 'iPhone 18', showTopics: false},
@@ -45,7 +46,7 @@ export function indexPhoneProduct(product) {
   const kinds = phoneProductKinds(product);
   const compatible = parts(attrs['Compatible with']);
   const facets = Object.fromEntries(PHONE_FACETS.map((key) => [key, parts(attrs[key])]));
-  facets.Brand = [...new Set([...facets.Brand, ...parts(product.vendor)].filter((x) => !/^seine\s?shop$/i.test(x)))];
+  facets.Brand = [...new Set([...facets.Brand, ...parts(attrs.Brand), ...parts(product.vendor)].filter((x) => !/^seine\s?shop$|^n\/a$/i.test(x)))];
   facets.Manufacturer = compatible.filter((x) => x === 'Apple');
   facets.Model = compatible.filter((x) => x !== 'Apple');
   facets.Color = [...new Set([...facets.Color, ...(product.options || []).filter((o) => /^(colou?r)$/i.test(o.name)).flatMap((o) => o.values)].map(catalogColorLabel).filter(Boolean))];
@@ -56,7 +57,7 @@ export function indexPhoneProduct(product) {
 }
 export function browsePhone(index, category, params, bestSellerIds = []) {
   const sort = ['featured', 'price-asc', 'price-desc', 'newest', 'best-selling'].includes(params.get('sort')) ? params.get('sort') : 'featured';
-  const size = [40, 60, 80].includes(Number(params.get('size'))) ? Number(params.get('size')) : 80;
+  const size = [40, 60, 80].includes(Number(params.get('size'))) ? Number(params.get('size')) : 40;
   const active = Object.fromEntries(PHONE_FACETS.map((key) => [key, [...new Set(params.getAll(`filter.${key}`).slice(0, 20).map((label) => key === 'Color' ? catalogColorLabel(label) : label))]]).filter(([, values]) => values.length));
   const q = clean(params.get('q')).slice(0, 120);
   const topic = category?.topics.includes(params.get('topic')) ? params.get('topic') : '';

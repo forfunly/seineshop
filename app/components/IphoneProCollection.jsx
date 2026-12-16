@@ -29,11 +29,12 @@ export function IphoneProCollection({collection, phone, series}) {
   };
   const preserve = (...keys) => [...new Map([...params].filter(([key]) => key !== 'page' && !keys.includes(key)).map(([key,value]) => [JSON.stringify([key,value]), [key,value]]))].map(([id,[key,value]]) => <input key={id} type="hidden" name={key} value={value} />);
   const catLinks = PHONE_CATEGORIES.map(({key,title}, i) => <Link key={key} to={localize(`${path}-${key}`)}>{t(`${series.title} ${title}`)} <small>[{phone.counts[i]}]</small></Link>);
+  const topicLinks = !category && series.showTopics !== false ? PHONE_CATEGORIES.flatMap(({key, topics}) => topics.map((topic) => <Link key={topic} to={`${localize(`${path}-${key}`)}?${new URLSearchParams({topic})}`}>{t(topic)}</Link>)) : [];
   const currency = collection.products.nodes[0]?.priceRange.minVariantPrice.currencyCode;
   return <div className="iphone-pro-catalog">
     <CollectionBreadcrumbs collection={collection} className="ipc-crumbs" separator={null} />
     {(!category || category.topics.length > 0) && <nav className="ipc-chips" aria-label={t('Product categories')}>
-      {category ? <>{category.topics.map((topic) => <Link key={topic} to={href({topic: phone.topic === topic ? '' : topic})} aria-current={phone.topic === topic ? 'true' : undefined}>{t(topic)}</Link>)}{PHONE_CATEGORIES.filter(({key}) => key !== category.key).map(({key,title}) => <Link key={key} to={localize(`${path}-${key}`)}>{t(title)}</Link>)}</> : catLinks}
+      {category ? <>{category.topics.map((topic) => <Link key={topic} to={href({topic: phone.topic === topic ? '' : topic})} aria-current={phone.topic === topic ? 'true' : undefined}>{t(topic)}</Link>)}{PHONE_CATEGORIES.filter(({key}) => key !== category.key).map(({key,title}) => <Link key={key} to={localize(`${path}-${key}`)}>{t(title)}</Link>)}</> : <>{catLinks}{topicLinks}</>}
     </nav>}
     <div className="ipc-layout">
       <button className="ipc-filter-toggle" type="button" aria-expanded={filtersOpen} aria-controls="ipc-facets" onClick={() => setFiltersOpen(!filtersOpen)}>{t('Filters')}</button>
@@ -107,7 +108,7 @@ export function IphoneProCollection({collection, phone, series}) {
           {phone.page < phone.pages && <Link to={href({page:phone.page + 1})}>{t('Next')}</Link>}
         </nav>}
         <section className="ipc-editorial"><h2>{t(`Wholesale ${collection.title}`)}</h2><p>{t(collection.description)}</p><h2>{t('FAQs')}</h2>
-          <details><summary>{t(series.handle === 'iphone-18' ? 'Will an iPhone 18 accessory fit an iPhone 17?' : 'Will an iPhone 18 Pro accessory fit an iPhone 17 Pro?')}</summary><p>{t('Check the compatible models listed on the product page. Some accessories list both models; fit can vary by design.')}</p></details>
+          <details><summary>{t('How do I check device compatibility?')}</summary><p>{t('Check the compatible models listed on the product page. Some accessories list both models; fit can vary by design.')}</p></details>
           <details><summary>{t('How do I compare materials and features?')}</summary><p>{t('Use the material and feature filters, then check the individual product specifications for details.')}</p></details>
         </section>
       </section>

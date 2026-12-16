@@ -5,7 +5,8 @@ import {CartForm, Image, Money} from '@shopify/hydrogen';
 import {addDownload, useDownloadList} from '~/lib/download-list';
 import {toggleFavorite, useWishlist} from '~/lib/wishlist';
 import {useLocale} from '~/lib/i18n';
-import {canShowBulkBuy} from '~/lib/bulk-buy';
+import {canShowBulkBuy, bulkPriceTotal, bulkUnitPrice, stepBulkQuantity} from '~/lib/bulk-buy';
+import {validPurchaseQuantity} from '~/lib/wholesale';
 import {useAside} from './Aside';
 import {AddToCartButton} from './AddToCartButton';
 import {CheckoutForm} from './CheckoutForm';
@@ -324,16 +325,12 @@ function HoverCart({variant, product, children}) {
   const fetcher = useFetcher();
   const formId = useId();
   const previous = useRef(null);
-  const min = variant.quantityRule?.minimum ?? 1;
+  const min = Math.ceil((variant.quantityRule?.minimum ?? 1) / (variant.quantityRule?.increment ?? 1)) * (variant.quantityRule?.increment ?? 1);
   const max = Math.min(9999, variant.quantityRule?.maximum ?? 9999);
   const step = variant.quantityRule?.increment ?? 1;
   const [quantity, setQuantity] = useState(min);
   const number = Number(quantity);
-  const valid =
-    Number.isInteger(number) &&
-    number >= min &&
-    number <= max &&
-    (number - min) % step === 0;
+  const valid = validPurchaseQuantity(quantity, variant.quantityRule);
   const busy = fetcher.state !== 'idle';
   useEffect(() => {
     if (busy || !fetcher.data || previous.current === fetcher.data) return;
@@ -614,15 +611,12 @@ function PreviewPurchase({product, variant, onVariantChange, detailsUrl, onClose
     purchaseActions.includes(new URL(fetcher.formAction || '/', 'https://www.seineshop.com').pathname),
   );
   const variants = product.variants.nodes;
-  const minimum = variant?.quantityRule?.minimum ?? 1;
+  const minimum = Number(stepBulkQuantity(0, variant?.quantityRule, 1));
   const maximum = Math.min(9999, variant?.quantityRule?.maximum ?? 9999);
   const increment = variant?.quantityRule?.increment ?? 1;
   const [quantity, setQuantity] = useState(minimum);
-  const valid =
-    Number.isInteger(Number(quantity)) &&
-    Number(quantity) >= minimum &&
-    Number(quantity) <= maximum &&
-    (Number(quantity) - minimum) % increment === 0;
+  const valid = validPurchaseQuantity(quantity, variant?.quantityRule);
+  const total = valid && variant ? bulkPriceTotal([{variant, quantity}]) : null;
   const disabled = !variant?.availableForSale || !valid || busy;
   return (
     <>
@@ -640,7 +634,7 @@ function PreviewPurchase({product, variant, onVariantChange, detailsUrl, onClose
       </div>
       {variant?.price && (
         <div className="collection-card-preview-price">
-          <Money data={variant.price} />
+          <Money data={bulkUnitPrice(variant, quantity)} />
         </div>
       )}
       {variants.length > 1 && (
@@ -654,7 +648,7 @@ function PreviewPurchase({product, variant, onVariantChange, detailsUrl, onClose
               onClick={() => {
                 if (busy) return;
                 onVariantChange(choice.id);
-                setQuantity(choice.quantityRule?.minimum ?? 1);
+                setQuantity(stepBulkQuantity(0, choice.quantityRule, 1));
               }}
             >
               {choice.image && (
@@ -679,7 +673,7 @@ function PreviewPurchase({product, variant, onVariantChange, detailsUrl, onClose
           type="button"
           aria-label={t('Decrease quantity')}
           disabled={busy || !valid || Number(quantity) - increment < minimum}
-          onClick={() => setQuantity(Number(quantity) - increment)}
+          onClick={() => setQuantity(stepBulkQuantity(quantity, variant.quantityRule, -1))}
         >
           −
         </button>
@@ -698,20 +692,17 @@ function PreviewPurchase({product, variant, onVariantChange, detailsUrl, onClose
           type="button"
           aria-label={t('Increase quantity')}
           disabled={busy || !valid || Number(quantity) + increment > maximum}
-          onClick={() => setQuantity(Number(quantity) + increment)}
+          onClick={() => setQuantity(stepBulkQuantity(quantity, variant.quantityRule, 1))}
         >
           +
         </button>
       </div>
-      {variant?.price && valid && (
+      {total && (
         <div className="collection-card-preview-total">
           {t('Total')}:{' '}
           <strong>
             <Money
-              data={{
-                ...variant.price,
-                amount: String(Number(variant.price.amount) * Number(quantity)),
-              }}
+              data={total}
             />
           </strong>
         </div>
