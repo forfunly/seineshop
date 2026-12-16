@@ -29,7 +29,28 @@
 - [美国自然词](https://keywordseverywhere.com/tools/organic-ranking-checker/)样本 500 词中，仅 13 词含 wholesale、bulk、supplier 或 distributor，占样本估算流量 1.37%。另取[自然落地页](https://keywordseverywhere.com/tools/top-pages-finder/)样本 100 页，33 个分类页贡献 58.0%，45 个详情页贡献 28.7%。两组样本及全球访问量分母不同。分类页覆盖普通品类、机型和采购需求，详情页写清型号与规格，文章解答兼容问题；同意图近义词共用入口。
 - 英文全球月搜量：`wholesale cell phone accessories` 9,900，`wholesale phone accessories` 590，建议共用批发入口。前者美国 Google 样本 9 条，平均域名权威度 DA 25，值得试验。52 个英文词仅 5 个有 Keywords Everywhere 原版 KD；其余 47 个中 43 个有美国 Google 样本，4 个仅补查 Bing。词面估分、DA 和广告竞争度均不能替代 KD。
 
-原始调研工作簿标识：`seine-kd-tvcmall-20261215.xlsx`（内部留存，未随仓库分发）。本节保留决策所需数据，不将来源信息导入前台。
+### 调研数据索引
+
+按调研日期倒序登记；每次新增资料先读[附件管理约定](../rules/engineering.md#目录与命名)。按下方相对本文件的路径查找；若未获附件，先从授权持有人取得对应版本并核验 SHA-256，不用当天的在线榜单替代历史样本。
+
+**2026-12-15 · 目录 `market-data/2026-12-15/`**。初版 `seine-market-20261215.xlsx`（5 表）与补测版 `seine-kd-tvcmall-20261215.xlsx`（12 表）分别保留。以补测版为分析入口，两个版本的相同记录不叠加。
+
+| 查询用途 | 对应 CSV | 记录数 |
+| --- | --- | ---: |
+| 英文月搜、原版 KD 与竞争参考 | `01-global-keywords.csv` | 52 |
+| 日本月搜与 KD | `02-japan-keywords.csv` | 5 |
+| 热销榜分类计数 | `03-bestsellers.csv` | 19 |
+| 本站网址匹配口径 | `04-store-coverage.csv` | 14 |
+| 同组趋势对比 | `05-search-trends.csv` | 35 |
+| 渠道、国家、全球自然词 | `06-traffic-sources.csv` | 13 |
+| 美国关键词样本 | `07-us-keywords.csv` | 500 |
+| 自然落地页样本 | `08-landing-pages.csv` | 100 |
+| 关键词布局实例 | `09-page-strategy.csv` | 7 |
+| 美国 Google 结果与 DA | `10-us-results.csv` | 331 |
+| 分样本汇总，不与明细相加 | `11-traffic-breakdown.csv` | 12 |
+| 缺失词的 Bing 旁证 | `12-bing-results.csv` | 32 |
+
+`manifest.json` 按表列出区域、说明、来源和文件 SHA-256。CSV 用 UTF-8、首行列名，按原表顺序保存计算结果；来源网址见附加 URL 列及清单。空值不补零，组内占比用小数。复核时按英文词关联 01 与 10，平均 DA 排除空值；用 07、08 各自的月访问估计核对 11。原表只保留汇总的项目（如趋势周均值）无法还原逐周原始观测。
 
 ## 本次授权和实际写入
 

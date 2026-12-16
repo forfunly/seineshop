@@ -18,6 +18,8 @@ Slogan 用于适合的品牌展示与叙事场景；产品介绍以真实用途�
 
 [项目原则](AGENTS.md#全球统一商品库) · [采集去重与市场验收](docs/rules/catalog.md#全球选品与本地化) · [本站覆盖、竞品与日本需求](docs/qa/2026-11-12-inventory-seo.md#选品调研与优先级)
 
+[调研数据索引](docs/qa/2026-11-12-inventory-seo.md#调研数据索引)提供历次 Excel 原件、逐表 CSV 的定位方式及核验方法。
+
 ## Run locally
 
 Requirements: Node.js 24, npm, access to the SeineShop Shopify storefront.
