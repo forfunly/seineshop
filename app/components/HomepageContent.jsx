@@ -1,4 +1,4 @@
-import {useEffect, useRef, useState} from 'react';
+import {useEffect, useMemo, useRef, useState} from 'react';
 import {Link} from 'react-router';
 import {Image} from '@shopify/hydrogen';
 import {useLocale} from '~/lib/i18n';
@@ -22,26 +22,35 @@ export function HomeBlog({data}) {
   </section>;
 }
 
-function HomeVideoPlayer({video: {id, embed, title}, preview = false, onEnded}) {
+function HomeVideoPlayer({video: {id, embed, title}, playback, onEnded, onPause, onStatus}) {
   const {t} = useLocale();
   const host = useRef(null);
-  const ended = useRef(onEnded);
-  ended.current = onEnded;
+  const controller = useRef(null);
+  const current = useRef({playback, onEnded, onPause, onStatus});
+  current.current = {playback, onEnded, onPause, onStatus};
   const [status, setStatus] = useState('loading');
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
-    const controller = new AbortController();
-    setStatus('loading');
-    import('~/lib/youtube-player.client').then(({mountYouTubePlayer}) => mountYouTubePlayer(host.current, {id, embed, title, preview}, {
-      onReady: () => setStatus('ready'), onPlaying: () => setStatus('ready'), onEnded: () => ended.current(),
-      onError: () => setStatus('error'), onBlocked: () => setStatus('blocked'),
-    }, controller.signal)).catch(() => {if (!controller.signal.aborted) setStatus('error');});
-    return () => controller.abort();
-  }, [id, embed, title, preview, attempt]);
-  return <><div ref={host} className="home-video-player"/>
-    {status === 'loading' && <span className="home-video-loading" role="status">{t('Loading video…')}</span>}
-    {status === 'blocked' && <span className="home-video-blocked" role="status">{t('Press play in the player to continue.')}</span>}
-    {status === 'error' && <div className="home-video-error" role="alert"><p>{t('This video could not be loaded.')}</p><button type="button" onClick={() => setAttempt((value) => value + 1)}>{t('Try again')}</button></div>}
+    const abort = new AbortController();
+    const update = (value) => {setStatus(value); current.current.onStatus(value);};
+    update('loading');
+    import('~/lib/youtube-player.client').then(({mountYouTubePlayer}) => mountYouTubePlayer(host.current, {id, embed, title, playback: current.current.playback, prebuffer: window.matchMedia('(any-hover: hover) and (prefers-reduced-motion: no-preference)').matches}, {
+      onReady: () => update('ready'), onPlaying: () => update('playing'), onEnded: () => current.current.onEnded(),
+      onPause: () => current.current.onPause(), onError: () => update('error'), onBlocked: () => update('blocked'),
+    }, abort.signal)).then((control) => {
+      if (abort.signal.aborted) return;
+      controller.current = control;
+      control?.setPlayback(current.current.playback);
+    }).catch(() => {if (!abort.signal.aborted) update('error');});
+    return () => {abort.abort(); controller.current = null;};
+  }, [id, embed, title, attempt]);
+  useEffect(() => {controller.current?.setPlayback(playback);}, [playback]);
+  return <><div ref={host} className="home-video-player" aria-hidden={playback !== 'full'}/>
+    {playback !== 'idle' && <>
+      {(status === 'loading' || status === 'ready') && <span className="home-video-loading" role="status">{t('Loading video…')}</span>}
+      {status === 'blocked' && <button type="button" className="home-video-retry" onClick={() => controller.current?.setPlayback(current.current.playback)}><span>{t('Play video')}</span></button>}
+      {status === 'error' && <div className="home-video-error" role="alert"><p>{t('This video could not be loaded.')}</p><button type="button" onClick={() => setAttempt((value) => value + 1)}>{t('Try again')}</button></div>}
+    </>}
   </>;
 }
 
@@ -56,16 +65,32 @@ function HomeVideoProduct({product, caption}) {
 
 export function HomeVideos({videos = HOME_VIDEOS}) {
   const {t} = useLocale();
-  const available = homepageVideos(videos);
+  const available = useMemo(() => homepageVideos(videos), [videos]);
   const [playing, setPlaying] = useState(null);
   const [preview, setPreview] = useState(false);
-  const [continuous, setContinuous] = useState(true);
   const rail = useRef(null);
   const cards = useRef(new Map());
-  const hoverTimer = useRef(null);
-  useEffect(() => () => clearTimeout(hoverTimer.current), []);
+  const [prepared, setPrepared] = useState([]);
+  const [statuses, setStatuses] = useState({});
+  const active = useRef(playing);
+  active.current = playing;
+  useEffect(() => {
+    const observer = new IntersectionObserver((entries) => {
+      const incoming = entries.filter((entry) => entry.isIntersecting).map((entry) => entry.target.dataset.videoId);
+      if (incoming.length) setPrepared((previous) => [...new Set([...(active.current ? [active.current] : []), ...incoming, ...previous])].slice(0, 2));
+    }, {rootMargin: '800px 0px'});
+    for (const card of cards.current.values()) observer.observe(card);
+    return () => observer.disconnect();
+  }, [available]);
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => {if (!entry.isIntersecting) setPlaying(null);});
+    if (rail.current) observer.observe(rail.current);
+    const pause = () => {if (document.hidden) setPlaying(null);};
+    document.addEventListener('visibilitychange', pause);
+    return () => {observer.disconnect(); document.removeEventListener('visibilitychange', pause);};
+  }, []);
   const start = (id, isPreview = false, moveFocus = false) => {
-    clearTimeout(hoverTimer.current);
+    setPrepared((previous) => [id, ...previous.filter((value) => value !== id)].slice(0, 2));
     setPreview(isPreview);
     setPlaying(id);
     const card = cards.current.get(id);
@@ -73,16 +98,14 @@ export function HomeVideos({videos = HOME_VIDEOS}) {
     if (moveFocus) card?.focus({preventScroll: true});
   };
   const hover = (event, id) => {
-    if (event.pointerType !== 'mouse' || !window.matchMedia('(hover: hover) and (pointer: fine)').matches || playing && !preview) return;
-    clearTimeout(hoverTimer.current);
-    hoverTimer.current = setTimeout(() => start(id, true), 160);
+    if (event.pointerType !== 'mouse' || !window.matchMedia('(any-hover: hover)').matches) return;
+    start(id, true);
   };
   const leave = (id) => {
-    clearTimeout(hoverTimer.current);
     if (preview && playing === id) setPlaying(null);
   };
   const finish = (id) => {
-    const next = nextHomepageVideo(available, id, continuous);
+    const next = nextHomepageVideo(available, id, true);
     const focused = cards.current.get(id)?.contains(document.activeElement);
     if (next) start(next, false, focused);
     else {if (focused) cards.current.get(id)?.focus({preventScroll: true}); setPlaying(null);}
@@ -92,16 +115,18 @@ export function HomeVideos({videos = HOME_VIDEOS}) {
   return <section className="home-section home-videos" aria-labelledby="home-video-title">
     <div className="home-video-heading"><h2 id="home-video-title">{t('See it in action')}</h2></div>
     <div className="home-video-rail" id="home-video-rail" data-count={available.length || 4} ref={rail} role="region" aria-label={t('Video playlist')}>
-      {available.length ? available.map((video) => <article className={`home-video-card${playing === video.id ? ' is-playing' : ''}${playing === video.id && preview ? ' is-preview' : ''}`} key={video.id} ref={(node) => {if (node) cards.current.set(video.id, node); else cards.current.delete(video.id);}} tabIndex={-1} aria-label={video.title}>
-        <div className="home-video-window" onPointerEnter={(event) => hover(event, video.id)} onPointerLeave={() => leave(video.id)}>
-          {playing === video.id ? <><HomeVideoPlayer video={video} preview={preview} onEnded={() => finish(video.id)}/>{preview && <button type="button" className="home-video-preview-open" onClick={() => start(video.id)} aria-label={`${t('Play with sound')}: ${video.title}`}><span className="home-video-sound">{t('Sound on')} {playIcon}</span></button>}</> : <button type="button" className="home-video-poster" onClick={() => start(video.id)} aria-label={`${t('Play video')}: ${video.title}`}>
-            {video.poster && <img src={video.poster} alt="" loading="lazy" decoding="async" width="216" height="384"/>}<span className="home-video-play">{playIcon}</span>{!video.poster && <strong>{t(video.caption || video.title)}</strong>}
-          </button>}
+      {available.length ? available.map((video) => <article className={`home-video-card${playing === video.id ? ' is-playing' : ''}${playing === video.id && preview ? ' is-preview' : ''}`} key={video.id} data-video-id={video.id} ref={(node) => {if (node) cards.current.set(video.id, node); else cards.current.delete(video.id);}} tabIndex={-1} aria-label={video.title}>
+        <div className="home-video-window" data-active={playing === video.id} data-status={statuses[video.id] || 'loading'} onPointerEnter={(event) => hover(event, video.id)} onPointerLeave={() => leave(video.id)}>
+          {prepared.includes(video.id) && <HomeVideoPlayer video={video} playback={playing === video.id ? preview ? 'preview' : 'full' : 'idle'} onStatus={(status) => setStatuses((previous) => ({...previous, [video.id]: status}))} onPause={() => setPlaying(null)} onEnded={() => finish(video.id)}/>}
+          <button type="button" className="home-video-poster" onClick={() => start(video.id)} aria-label={`${t('Play video')}: ${video.title}`} tabIndex={playing === video.id && statuses[video.id] === 'playing' ? -1 : 0} aria-hidden={playing === video.id && statuses[video.id] === 'playing'}>
+            {video.poster && <img src={video.poster} alt="" loading="lazy" decoding="async" width="300" height="533"/>}<span className="home-video-play">{playIcon}</span>{!video.poster && <strong>{t(video.caption || video.title)}</strong>}
+          </button>
+          {playing === video.id && preview && <button type="button" className="home-video-preview-open" onClick={() => start(video.id)} aria-label={`${t('Play with sound')}: ${video.title}`}><span className="home-video-sound">{t('Sound on')} {playIcon}</span></button>}
         </div>
         <HomeVideoProduct product={video.product} caption={video.caption || video.title}/>
       </article>) : Array.from({length: 4}, (_, index) => <div className="home-video-card" key={index}><div className="home-video-window"><div className="home-video-poster home-video-placeholder"><span className="home-video-play">{playIcon}</span><strong>{t('Videos coming soon')}</strong></div></div></div>)}
     </div>
-    {available.length > 0 && <div className="home-video-caption"><label className="home-video-continuous"><input type="checkbox" checked={continuous} onChange={(event) => setContinuous(event.target.checked)}/>{t('Play videos in order')}</label>{available.length > 2 && <div className="home-video-arrows"><button type="button" aria-label={t('Previous videos')} aria-controls="home-video-rail" onClick={() => browse(-1)}>&#8249;</button><button type="button" aria-label={t('Next videos')} aria-controls="home-video-rail" onClick={() => browse(1)}>&#8250;</button></div>}</div>}
+    {available.length > 2 && <div className="home-video-caption"><div className="home-video-arrows"><button type="button" aria-label={t('Previous videos')} aria-controls="home-video-rail" onClick={() => browse(-1)}>&#8249;</button><button type="button" aria-label={t('Next videos')} aria-controls="home-video-rail" onClick={() => browse(1)}>&#8250;</button></div></div>}
   </section>;
 }
 

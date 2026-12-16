@@ -3,6 +3,11 @@
 <a id="homepage-media-polish-20261216"></a>
 ## 视频悬停与Blog视觉返修（2026-12-16，北京时间；本地候选）
 
+- **追加：悬停速度返修与尺寸（同日）**：旧实现每次hover／离开及开启声音均重建；现改接近800px准备最多两个持久播放器，桌面静音首帧缓冲后立即暂停，触屏／减少动效不做首帧自动缓冲。悬停立即mute/play，移开pause保留，开启声音复用同iframe；滚离及切后台暂停，封面直到PLAYING才淡出。未公开或提取YouTube媒体源文件。保留工作区同期移除顺播复选框的改动，仍默认顺播且末条停止。
+- **真实速度与边界**：首版仅cue的首播3105ms／再次291ms，补首帧缓冲后两条分别293／273ms且同iframe，切片前一条state2／后一条state1，点击后同iframe、muted=false。缓冲在hover前完成；该本机样本不代表所有网络或CWV。ESR公开HTML使用Vidhash widget，公开脚本使用MP4/HLS源；本站仅有YouTube链接，第三方首播网络延迟未宣称消除。
+- **本轮验证**：1440英文300px、900日语260px、390德语238px、320德语210px、430日语240px，无页面横溢；手机无hover／预备状态5且time0，实点有声state1，横滑可达第二卡。623/623全量、55相关含sitemap、lint零错误两旧warning、codegen／build／筛选／构建来源审计通过。控制台无error，有YouTube初始化postMessage及allowfullscreen警告，不屏蔽。沿用同日首页lastmod，无URL／元数据变更；地图实际结果见后补。唯一成功创建任务页52已关；ESR新建超时页未保留，其余用户页保留。本机3090，未push／Production。
+- 本轮真实Storefront正式域名模拟总图与英日德pages均200／XML UTF-8，首页唯一且lastmod2026-12-16，私有API排除，证据.cache/video-speed-sitemap.log。
+
 - 实看ESR首页Seen on TikTok及ESR Blog：竖屏卡＋下方紧凑商品条、博客标题／分类／全部文章同排和主文章＋侧栏。本站视频标题See it in action，卡宽桌面216／平板200／手机160–180px，实际媒体214×380／198×352／158×281或178×316；去编号、所有YouTube外链、重复长标题、空商品框，未绑定时仅短名称。保留真实商品handle/title/image接口，今后绑定显示40px图＋名称＋站内箭头，不伪造商品或价格。
 - 真实Chrome鼠标hover触发一个静音播放器：isMuted=true、state=1；移到标题后iframe=0、两张封面恢复。点击后preview=0、isMuted=false、state=1；第一条仍真实接第二条，末条停止。手机hover媒体条件false、首次iframe=0，实际点击后一个有声播放器。新单测覆盖先mute再play、preview循环不推进下一条及离开清理；保留原Shorts循环兼容和官方结束事件。
 - 博客首页最多4篇：桌面只有2篇时等宽双卡避免空侧栏，3–4篇改主文章＋紧凑侧栏；手机主文章＋后续图文列表。无封面使用本站自绘清单插画，不借用ESR素材。完整文章库3／2／1列、16:9封面、12篇分页／分类／搜索和规范URL保留，仅统一轻量卡片视觉。现有2篇实读；4篇首页／8篇列表只用临时DOM样本验布局，未保存或发布测试文章。

@@ -114,7 +114,7 @@ test('Shorts that silently loop advance once and release the progress watcher on
   } finally {controller.abort();}
 }));
 
-test('hover previews mute before playing, loop without advancing, and clean up when left', async () => environment(async ({module, window, instances, Player}) => {
+test('hover previews mute before playing, loop without advancing, and clean up on unmount', async () => environment(async ({module, window, instances, Player}) => {
   window.YT = {Player};
   const controller = new AbortController(); let ended = 0;
   const host = {children: [], replaceChildren(...children) {this.children = children;}};
@@ -124,9 +124,9 @@ test('hover previews mute before playing, loop without advancing, and clean up w
   player.playVideo = () => calls.push('play');
   const url = new URL(player.iframe.src);
   assert.equal(url.searchParams.get('mute'), '1');
-  assert.equal(url.searchParams.get('controls'), '0');
-  assert.equal(url.searchParams.get('playlist'), 'abcdefghijk');
-  assert.equal(url.searchParams.get('loop'), '1');
+  assert.equal(url.searchParams.get('controls'), '1');
+  assert.equal(url.searchParams.get('playlist'), null);
+  assert.equal(url.searchParams.get('loop'), '0');
   player.emit('onReady');
   assert.deepEqual(calls, ['mute', 'play']);
   player.emit('onStateChange', 0);
@@ -135,4 +135,37 @@ test('hover previews mute before playing, loop without advancing, and clean up w
   controller.abort();
   assert.equal(player.destroyed, 1);
   assert.equal(host.children.length, 0);
+}));
+
+
+test('a prepared player buffers once silently, pauses until hover and promotes to sound without reloading', async () => environment(async ({module, window, instances, Player}) => {
+  window.YT = {Player};
+  const abort = new AbortController();
+  const host = {children: [], replaceChildren(...children) {this.children = children;}};
+  const control = await module.mountYouTubePlayer(host, {...youtubeVideo(values[0]), playback: 'idle', prebuffer: true}, {}, abort.signal);
+  const player = instances[0];
+  const iframe = host.children[0];
+  const calls = [];
+  player.mute = () => calls.push('mute');
+  player.unMute = () => calls.push('unmute');
+  player.playVideo = () => calls.push('play');
+  player.pauseVideo = () => calls.push('pause');
+  assert.equal(new URL(iframe.src).searchParams.get('autoplay'), '0');
+  player.emit('onReady');
+  assert.deepEqual(calls, ['mute', 'play']);
+  player.emit('onStateChange', 1);
+  assert.deepEqual(calls, ['mute', 'play', 'pause']);
+  control.setPlayback('preview');
+  control.setPlayback('idle');
+  control.setPlayback('preview');
+  control.setPlayback('full');
+  assert.deepEqual(calls, ['mute', 'play', 'pause', 'mute', 'play', 'pause', 'mute', 'play', 'unmute', 'play']);
+  assert.equal(instances.length, 1);
+  assert.equal(host.children[0], iframe);
+  assert.equal(player.destroyed, 0);
+  control.setPlayback('idle');
+  player.emit('onStateChange', 1);
+  assert.equal(calls.at(-1), 'pause');
+  abort.abort();
+  assert.equal(player.destroyed, 1);
 }));
