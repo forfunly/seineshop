@@ -1,5 +1,20 @@
 # 首页导航与落地页本机验收（2026-11-25，北京时间）
 
+<a id="homepage-media-polish-20261216"></a>
+## 视频悬停与Blog视觉返修（2026-12-16，北京时间；本地候选）
+
+- **追加：悬停速度返修与尺寸（同日）**：旧实现每次hover／离开及开启声音均重建；现改接近800px准备最多两个持久播放器，桌面静音首帧缓冲后立即暂停，触屏／减少动效不做首帧自动缓冲。悬停立即mute/play，移开pause保留，开启声音复用同iframe；滚离及切后台暂停，封面直到PLAYING才淡出。未公开或提取YouTube媒体源文件。保留工作区同期移除顺播复选框的改动，仍默认顺播且末条停止。
+- **真实速度与边界**：首版仅cue的首播3105ms／再次291ms，补首帧缓冲后两条分别293／273ms且同iframe，切片前一条state2／后一条state1，点击后同iframe、muted=false。缓冲在hover前完成；该本机样本不代表所有网络或CWV。ESR公开HTML使用Vidhash widget，公开脚本使用MP4/HLS源；本站仅有YouTube链接，第三方首播网络延迟未宣称消除。
+- **本轮验证**：1440英文300px、900日语260px、390德语238px、320德语210px、430日语240px，无页面横溢；手机无hover／预备状态5且time0，实点有声state1，横滑可达第二卡。623/623全量、55相关含sitemap、lint零错误两旧warning、codegen／build／筛选／构建来源审计通过。控制台无error，有YouTube初始化postMessage及allowfullscreen警告，不屏蔽。沿用同日首页lastmod，无URL／元数据变更；地图实际结果见后补。唯一成功创建任务页52已关；ESR新建超时页未保留，其余用户页保留。本机3090，未push／Production。
+- 本轮真实Storefront正式域名模拟总图与英日德pages均200／XML UTF-8，首页唯一且lastmod2026-12-16，私有API排除，证据.cache/video-speed-sitemap.log。
+
+- 实看ESR首页Seen on TikTok及ESR Blog：竖屏卡＋下方紧凑商品条、博客标题／分类／全部文章同排和主文章＋侧栏。本站视频标题See it in action，卡宽桌面216／平板200／手机160–180px，实际媒体214×380／198×352／158×281或178×316；去编号、所有YouTube外链、重复长标题、空商品框，未绑定时仅短名称。保留真实商品handle/title/image接口，今后绑定显示40px图＋名称＋站内箭头，不伪造商品或价格。
+- 真实Chrome鼠标hover触发一个静音播放器：isMuted=true、state=1；移到标题后iframe=0、两张封面恢复。点击后preview=0、isMuted=false、state=1；第一条仍真实接第二条，末条停止。手机hover媒体条件false、首次iframe=0，实际点击后一个有声播放器。新单测覆盖先mute再play、preview循环不推进下一条及离开清理；保留原Shorts循环兼容和官方结束事件。
+- 博客首页最多4篇：桌面只有2篇时等宽双卡避免空侧栏，3–4篇改主文章＋紧凑侧栏；手机主文章＋后续图文列表。无封面使用本站自绘清单插画，不借用ESR素材。完整文章库3／2／1列、16:9封面、12篇分页／分类／搜索和规范URL保留，仅统一轻量卡片视觉。现有2篇实读；4篇首页／8篇列表只用临时DOM样本验布局，未保存或发布测试文章。
+- 1440英文、900日语平板、390英文／320德语／430日语首页无页面横溢；完整列表1440封面437×246，320下288×162。实际文字／封面、表单控件及点击播放可见。普通profile出现immersive-translate属性和AITDK的PLASMO-CSUI注入伴随html接管错误；隔离会话html仅lang、无React／资源错误，不加忽略标记、不修改用户扩展。
+- 固定候选622/622全测、lint零错误／2既有warning、codegen／build、筛选／构建来源审计通过；最后双卡适配后26项相关回归、lint／codegen／build和来源审计复验。Toolkit非目录UI校验仅部分类型覆盖。真实Storefront正式域名模拟总图＋三语pages共4响应200／UTF-8，首页唯一、真实日期同日2026-12-16；首次网络ECONNRESET重试后通过。URL／正文／发布时间未改。
+- 本轮涉及README、RELEASE-NOTES、HomepageContent、homepage数据、homepage-content、youtube-player、messages、homepage.css、journal.css、两测试及原plan／state／本QA；前轮CSP及封面白名单提交一并属于尚未推送候选。未推送、未生产部署；保留其他任务的发布补记、规范脏文件及独有副本，不沿用前轮Production授权。
+
 <a id="page-release-20261216"></a>
 ## 分批发布候选收口与验收（2026-12-16，北京时间；本地未发布）
 
@@ -1599,3 +1614,11 @@ tests/sitemaps.test.mjs
 - 正式sitemap.xml仍156子图；三语collections及blog-collections六分片200／application/xml; charset=utf-8、XML无解析错误，各语言iphone-duo唯一；无URL／索引内容更改，不修改生成源或lastmod。本轮未实际加购、下单或付款，沿用此前未受影响交易证据。
 - 开工fetch已成功且origin/main=5758e31；收尾fetch HTTP2失败，命令级HTTP1.1／固定地址重试低速超时，未改持久Git配置。当前不能把旧引用冒充收尾实时远程状态，推送前须重新获取。完整候选仍13文件，包含上方清单，不含.cache、凭据、CI/CD或商品数据。
 - 本轮重新读取Sectionly官方Headless指南：其现成组件负责询价，不会自动接管自建商品价格或结账权限，不能将现有安装视为阶梯结算支持。参考／正式任务标签7／8已关闭，审核9与原有1–6保留；专用浏览器仍有其他任务页面，不退出。
+
+<a id="homepage-shorts-20261216"></a>
+## 正式 Shorts 接入（2026-12-16，北京时间；本地候选）
+
+- 用户提供频道 `https://www.youtube.com/@SeineShop/shorts`，公开频道及播放页确认2条视频属于Seine Shop、可嵌入，按频道顺序接入 `gRttqXTVlhE`（手机壳，34秒）、`vmogFvW0pBE`（三合一充电器，48秒）。使用官方对应ID的竖屏封面；白名单只扩展匹配该ID的frame0.jpg，商品图仍限本站／Shopify，CSP仅增加i.ytimg.com图片域。
+- 桌面当前2卡各320×569居中，手机390下285×508、横滑露下一卡；首次无iframe、点击只加载一个隐私增强播放器；第一条真实自然播放结束已接第二条，持续仅1个iframe；第二条播完恢复2张封面，iframe与播放卡均为0，未循环回首条。1440桌面／390英文与320英德日手机无横溢，手机箭头44px，播放圆按钮54px。修复真实封面导致播放按钮被last-child样式拉宽的问题，手机标题／频道入口分行，箭头44px。官方Shorts实测会无ENDED直接循环，因此保留官方结束事件并补自然播放尾部回绕检测；离开页面清理监听／定时器。
+- 全量621/621、lint零错误／2既有warning、codegen／build／集合筛选／构建来源审计通过；Toolkit CSP校验通过，非目录UI未获完整TypeScript检查。真实Storefront正式域名模拟总地图与英日德pages子图共4响应200／UTF-8，首页唯一、lastmod仍为同日2026-12-16。视频只维护显式配置，不宣称自动同步频道。
+- 两条公开描述没有可精确核对的商品SKU或站内链接，商品区保留待绑定；不猜款。播放后的YouTube官方品牌／控件不能保证隐藏。本轮代码尚未push或部署，不沿用前一批发布授权。

@@ -50,11 +50,12 @@ export const HOME_SLIDES = [
   {key: 'packaging', eyebrow: 'Packaging & Labelling', title: 'Make your packaging your own.', description: 'Discuss branded packaging samples, production and customer-specified labels.', action: 'Explore the service', href: '/labeling-and-packaging-service', tone: 'sage'},
 ];
 
-// Add approved links as {url, title}; an empty list keeps the honest preview state.
-// Ordered portrait videos: {url, title, poster?, product?: {handle, title, image?}}. Posters use local paths or cdn.shopify.com.
-// Product handles link to existing store products; product images follow the same poster allowlist.
-// Keep empty until the merchant supplies approved clips; never substitute third-party footage.
-export const HOME_VIDEOS = [];
+// Approved channel clips in playback order; additions are maintained here, not auto-synced.
+// Optional product: {handle, title, image?} must identify a verified store product.
+export const HOME_VIDEOS = [
+  {url: 'https://www.youtube.com/shorts/gRttqXTVlhE', title: 'iPhone 18 Pro Max / 17 Pro Max Case | Magnetic Kickstand + Sliding Camera Cover', caption: 'Magnetic kickstand case', poster: 'https://i.ytimg.com/vi/gRttqXTVlhE/frame0.jpg'},
+  {url: 'https://www.youtube.com/shorts/vmogFvW0pBE', title: '3-in-1 Foldable Magnetic Wireless Charger for iPhone, AirPods & Watch | Wholesale', caption: 'Foldable 3-in-1 charging', poster: 'https://i.ytimg.com/vi/vmogFvW0pBE/frame0.jpg'},
+];
 
 // Selected from the public Certificate attribute, checked 2026-12-15.
 // The loader rechecks current fields and publication on every Storefront read.

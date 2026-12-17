@@ -11,7 +11,7 @@ export function homepageBlogGroups(articles = []) {
   return blogNavigation.flatMap((category) => {
     const entries = category.handle === 'latest' ? cards : cards.filter((article) => blogArticleAssignments.some((assignment) =>
       assignment.category === category.handle && assignment.blog === article.blog.handle && assignment.article === article.handle));
-    return entries.length ? [{key: category.handle, title: category.title, articles: entries.slice(0, 3)}] : [];
+    return entries.length ? [{key: category.handle, title: category.title, articles: entries.slice(0, 4)}] : [];
   });
 }
 
@@ -26,8 +26,8 @@ export function youtubeVideo(value) {
       id = url.pathname === '/watch' ? url.searchParams.get('v') : url.pathname.match(/^\/(?:embed|shorts|live)\/([^/]+)\/?$/)?.[1];
     }
     if (!/^[a-zA-Z0-9_-]{11}$/.test(id || '')) return null;
-    const poster = videoPoster(value.poster);
-    return {id, title: value.title.trim().slice(0, 200), poster, product: videoProduct(value.product), embed: `https://www.youtube-nocookie.com/embed/${id}?rel=0`, href: `https://www.youtube.com/watch?v=${id}`};
+    const poster = videoPoster(value.poster, id);
+    return {id, title: value.title.trim().slice(0, 200), caption: typeof value.caption === 'string' ? value.caption.trim().slice(0, 80) : null, poster, product: videoProduct(value.product), embed: `https://www.youtube-nocookie.com/embed/${id}?rel=0`, href: `https://www.youtube.com/watch?v=${id}`};
   } catch { return null; }
 }
 
@@ -45,12 +45,13 @@ export function nextHomepageVideo(videos, currentId, continuous) {
   return continuous && index >= 0 ? videos[index + 1]?.id || null : null;
 }
 
-function videoPoster(value) {
+function videoPoster(value, videoId) {
   if (typeof value !== 'string' || !(value.startsWith('/') && !value.startsWith('//') || value.startsWith('https://'))) return null;
   try {
     const image = new URL(value, 'https://www.seineshop.com');
     if (image.protocol !== 'https:' || image.username || image.password || image.port) return null;
     if (image.origin === 'https://www.seineshop.com') return image.pathname + image.search;
+    if (videoId && image.hostname === 'i.ytimg.com' && image.pathname === `/vi/${videoId}/frame0.jpg` && !image.search && !image.hash) return image.href;
     return image.hostname === 'cdn.shopify.com' ? image.href : null;
   } catch {return null;}
 }
