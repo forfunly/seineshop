@@ -6,6 +6,8 @@ import {
 } from '~/lib/business-tools';
 import {INQUIRY_TYPES, SALES_EMAIL} from '~/lib/wholesale';
 import {useLocale} from '~/lib/i18n';
+import {productLeadType} from '~/lib/ga4-lead';
+import {sendLeadEvent} from '~/lib/ga4-client';
 
 export async function formRequest(url, options) {
   try {
@@ -186,6 +188,9 @@ export function ProductInquiryForm({
     pending.current = false;
     setBusy(false);
     if (response.ok) {
+      // The server returns an inquiry ID only after the business service created it.
+      const formType = productLeadType(serviceType);
+      if (formType) sendLeadEvent(formType, 'pdp-quote', response.data.inquiryId);
       setReceived(response.data.inquiryId);
       return;
     }

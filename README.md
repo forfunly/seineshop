@@ -190,6 +190,10 @@ Run `node --test tests/ga4-commerce.test.mjs tests/ga4-checkout-pixel.test.mjs t
 
 No production pixel activation, source push, production deployment, real payment or production GA4 revenue acceptance is included in this local candidate.
 
+## GA4 lead events (2026-12-17)
+
+`generate_lead` is sent by the browser only after the server confirms a submission: `/api/contact` returns `accepted`, or `/api/business-inquiry` returns an `inquiryId`. Parameters are limited to `form_type`, `form_id` and `page_path`; no contact details, message text, query string or inquiry ID is sent. Feedback and existing-order messages are not leads. Hosts other than `www.seineshop.com` / `seineshop.com` add `traffic_type=internal` and `debug_mode=true`. The same submission reference is counted once. `app/lib/ga4-lead.js` defines the vocabulary. Run `node --test tests/ga4-lead.test.mjs` and `node scripts/ga4-lead-mp-debug.mjs` (validation endpoint only, no ingestion). The purchase-path audit and morning-report metrics are in [GA4 orders and leads QA](docs/qa/2026-12-17-ga4-orders-leads.md).
+
 ## Analytics consent
 
 ### Clarity and server delivery candidate (2026-11-17)
