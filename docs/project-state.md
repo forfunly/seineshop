@@ -5,11 +5,12 @@
 ## 正式站
 
 - 官网：https://www.seineshop.com。店铺：ps83if-c4.myshopify.com。托管：Oxygen。
-- 最近一次 Production 部署：2026-12-17，main 提交 `84adb4b`，Oxygen 部署编号 5454385。上线内容：PR #9（YICH-740，速度优化第一批：商品页评价后加载、首页只等首屏、翻译按语言拆分、预览数据移出生产包、主图优先；GA 按地区征求同意，Consent Mode v2 默认 denied）。
-- 部署前在最新 main 上检查：644 项测试 643 通过，唯一失败是已知的代发子应用缺依赖；lint 0 错误；codegen、build、集合筛选、来源暴露审计通过；另做了独立代码审查，没有阻塞问题。部署方式：`CI=1` 加部署令牌环境变量，`--env-branch main`。首次上传 `index.js.map` 失败，重试后成功，可路由验证通过。
-- 部署后核对：首页引用的 48 个静态资源全部与本次构建一致；英/日/德首页、商品页、集合、搜索、联系、sitemap、robots 返回 200 且为 utf-8；日文页只加载日文词典，德文页只加载德文词典，英文页不加载；商品页评价区正常显示，Product 结构化数据只输出一次，爬虫请求也有。模拟德国访客：首次和拒绝后都不发 GA，同意后才发，撤回后停止；模拟美国访客照常发送。
+- 最近一次 Production 部署：2026-12-17，main 提交 `27dfcbb`，Oxygen 部署编号 5454994。上线内容：PR #15（YICH-756，YICH-740 审查遗留收尾）：站内跨语言跳转不再整页重挂载，Shopify `page_view` 只发一次；日文、德文页输出当前语言词典的 modulepreload；词典下载失败重试一次，仍失败时首屏保持服务端 HTML 不 hydrate，站内跳转改为整页加载；商品页评价区 Suspense 按商品 key，商品间跳转立即显示新商品；本机 loopback 预览不加载 GA，其他非正式域名带 `traffic_type: internal`。
+- 部署前在最新 main 上检查：654 项测试 653 通过，唯一失败是已知的代发子应用缺依赖；lint 0 错误；codegen、build、集合筛选、来源暴露审计通过；独立代码审查无阻塞问题，非阻塞项转 YICH-756 后续任务。
+- 部署后核对：页面引用的 48 个静态资源全部与本次构建一致（均来自 5454994）；`/jp/`、`/de/` 输出各自词典的 modulepreload，词典与入口 JS 同时开始下载，英文页不预加载；站内从英文商品页跳到 `/jp/` 时页头为同一节点、无英文闪现、Shopify page_view 1 次；商品间跳转新商品 418 毫秒显示，Product 结构化数据 1 份；正式站 GA page_view 不带内部标记。
+- 已知遗留（YICH-740 之前就有，未在本次修复）：CSP 拦截 Clarity 的 `c.bing.com/c.gif` 和 Shopify perf-kit 的 `otlp-http-production.shopifysvc.com`。
 - 统计口径变化：从 5454385 起，德国访客不同意就不进 GA。Shopify 后台「客户隐私」目前只有德国需要同意，其他欧盟国家、英国、瑞士不需要，是否扩大等 pia 决定。
-- 回滚点：上一次部署是 main `52c1e0c`（PR #5、#6：Clarity 遮挡调整、GA4 询价事件）。
+- 回滚点：上一次部署是 main `84adb4b`，Oxygen 5454385（PR #9，YICH-740）。
 - 待办：Clarity 后台遮挡模式未核实（Strict 会整页遮挡），需 pia 确认改为 Balanced 后看一条新回放。
 - 正式站开着店铺密码，没有指令时保持开启。
 
