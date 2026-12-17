@@ -404,6 +404,7 @@ export function AddressForm({addressId, address, defaultAddress, children}) {
         <input type="hidden" name="addressId" defaultValue={addressId} />
         <label htmlFor="firstName">{t('First name*')}</label>
         <input
+          data-clarity-mask="true"
           aria-label={t('First name')}
           autoComplete="given-name"
           defaultValue={address?.firstName ?? ''}
@@ -415,6 +416,7 @@ export function AddressForm({addressId, address, defaultAddress, children}) {
         />
         <label htmlFor="lastName">{t('Last name*')}</label>
         <input
+          data-clarity-mask="true"
           aria-label={t('Last name')}
           autoComplete="family-name"
           defaultValue={address?.lastName ?? ''}
@@ -426,6 +428,7 @@ export function AddressForm({addressId, address, defaultAddress, children}) {
         />
         <label htmlFor="company">{t('Company')}</label>
         <input
+          data-clarity-mask="true"
           aria-label={t('Company')}
           autoComplete="organization"
           defaultValue={address?.company ?? ''}
@@ -436,6 +439,7 @@ export function AddressForm({addressId, address, defaultAddress, children}) {
         />
         <label htmlFor="address1">{t('Address line*')}</label>
         <input
+          data-clarity-mask="true"
           aria-label={t('Address line 1')}
           autoComplete="address-line1"
           defaultValue={address?.address1 ?? ''}
@@ -447,6 +451,7 @@ export function AddressForm({addressId, address, defaultAddress, children}) {
         />
         <label htmlFor="address2">{t('Address line 2')}</label>
         <input
+          data-clarity-mask="true"
           aria-label={t('Address line 2')}
           autoComplete="address-line2"
           defaultValue={address?.address2 ?? ''}
@@ -457,6 +462,7 @@ export function AddressForm({addressId, address, defaultAddress, children}) {
         />
         <label htmlFor="city">{t('City*')}</label>
         <input
+          data-clarity-mask="true"
           aria-label={t('City')}
           autoComplete="address-level2"
           defaultValue={address?.city ?? ''}
@@ -468,6 +474,7 @@ export function AddressForm({addressId, address, defaultAddress, children}) {
         />
         <label htmlFor="zoneCode">{t('State / Province*')}</label>
         <input
+          data-clarity-mask="true"
           aria-label={t('State/Province')}
           autoComplete="address-level1"
           defaultValue={address?.zoneCode ?? ''}
@@ -479,6 +486,7 @@ export function AddressForm({addressId, address, defaultAddress, children}) {
         />
         <label htmlFor="zip">{t('Zip / Postal Code*')}</label>
         <input
+          data-clarity-mask="true"
           aria-label={t('Zip')}
           autoComplete="postal-code"
           defaultValue={address?.zip ?? ''}
@@ -490,6 +498,7 @@ export function AddressForm({addressId, address, defaultAddress, children}) {
         />
         <label htmlFor="territoryCode">{t('Country Code*')}</label>
         <input
+          data-clarity-mask="true"
           aria-label={t('Country code')}
           autoComplete="country"
           defaultValue={address?.territoryCode ?? ''}
@@ -502,6 +511,7 @@ export function AddressForm({addressId, address, defaultAddress, children}) {
         />
         <label htmlFor="phoneNumber">{t('Phone')}</label>
         <input
+          data-clarity-mask="true"
           aria-label={t('Phone Number')}
           autoComplete="tel"
           defaultValue={address?.phoneNumber ?? ''}
@@ -513,6 +523,7 @@ export function AddressForm({addressId, address, defaultAddress, children}) {
         />
         <div>
           <input
+            data-clarity-mask="true"
             defaultChecked={isDefaultAddress}
             id="defaultAddress"
             name="defaultAddress"

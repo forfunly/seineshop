@@ -28,13 +28,13 @@ export function MarketSelector() {
         <fetcher.Form method="post" action={localize('/localization')}>
           <input type="hidden" name="returnTo" value={location.pathname + location.search + location.hash}/>
           <label htmlFor={`${id}-market-country`}>{t('Ship to')}</label>
-          <select id={`${id}-market-country`} name="country" value={country} onChange={(e)=>setCountry(e.target.value)} disabled={busy}>
+          <select data-clarity-mask="true" id={`${id}-market-country`} name="country" value={country} onChange={(e)=>setCountry(e.target.value)} disabled={busy}>
             {localization.availableCountries.map((item)=><option key={item.isoCode} value={item.isoCode}>{flag(item.isoCode)}  {item.name}</option>)}
           </select>
           <label htmlFor={`${id}-market-language`}>{t('Language')}</label>
-          <select id={`${id}-market-language`} name="language" defaultValue={locale.code} disabled={busy}>{LOCALES.map((item)=><option key={item.code} value={item.code}>{item.label}</option>)}</select>
+          <select data-clarity-mask="true" id={`${id}-market-language`} name="language" defaultValue={locale.code} disabled={busy}>{LOCALES.map((item)=><option key={item.code} value={item.code}>{item.label}</option>)}</select>
           <label htmlFor={`${id}-market-currency`}>{t('Currency')}</label>
-          <select id={`${id}-market-currency`} name="currency" value={selected.currency.isoCode} onChange={()=>{}} aria-describedby={`${id}-market-currency-note`} disabled={busy}>
+          <select data-clarity-mask="true" id={`${id}-market-currency`} name="currency" value={selected.currency.isoCode} onChange={()=>{}} aria-describedby={`${id}-market-currency-note`} disabled={busy}>
             <option value={selected.currency.isoCode}>{selected.currency.symbol} · {selected.currency.isoCode}</option>
           </select>
           <p id={`${id}-market-currency-note`}>{t('Currency follows your shipping country. Final shipping and taxes are calculated at checkout.')}</p>

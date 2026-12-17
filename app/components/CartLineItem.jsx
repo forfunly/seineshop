@@ -222,7 +222,7 @@ export function CartLineQuantity({line, layout}) {
           <button type="button" aria-label={t('Decrease quantity')} name="decrease-quantity"
             disabled={disabled || quantity - increment < minimum}
             onClick={() => update(String(quantity - increment))}>−</button>
-          <input id={inputId} className="cart-quantity-input" type="number" inputMode="numeric"
+          <input data-clarity-mask="true" id={inputId} className="cart-quantity-input" type="number" inputMode="numeric"
             aria-label={t('Quantity')} min={minimum} max={maximum} step={increment}
             value={draft} disabled={disabled} aria-invalid={feedback === 'invalid' || undefined}
             aria-describedby={feedback ? `${inputId}-feedback` : undefined}

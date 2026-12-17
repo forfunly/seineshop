@@ -80,6 +80,7 @@ function SearchAside() {
           {({fetchResults, goToSearch, inputRef}) => (
             <>
               <input
+                data-clarity-mask="true"
                 name="q"
                 onChange={fetchResults}
                 onFocus={fetchResults}

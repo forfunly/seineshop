@@ -69,12 +69,12 @@ export function ProductShippingOptions({variant, quantity, disabled}) {
         <div className="pdp-inquiry-heading"><h2 id={`${id}-title`}>{t('Shipping estimate')}</h2><button ref={closeButtonRef} type="button" aria-label={t('Close')} onClick={closeDialog}>×</button></div>
         <p className="pdp-shipping-summary">{t(variant?.title)} · {quantity} {t('pieces')}</p>
         <p>{t('Estimate for this item only. Other cart items, taxes and checkout adjustments are not included. Final delivery options and charges are confirmed at checkout.')}</p>
-        {config && <form className="pdp-shipping-form" onSubmit={(event) => {event.preventDefault(); void readQuote({...address, merchandiseId: variant.id, quantity: Number(quantity)});}}>
-          <div><label htmlFor={`${id}-country`}>{t('Country / region')} <span aria-hidden="true">*</span></label><select id={`${id}-country`} required value={address.countryCode} onChange={(event) => change('countryCode', event.target.value)}>{config.countries.map(({isoCode, name}) => <option key={isoCode} value={isoCode}>{name}</option>)}</select></div>
-          {regions && <div><label htmlFor={`${id}-province`}>{t('State / province')} <span aria-hidden="true">*</span></label><select id={`${id}-province`} required value={address.provinceCode} onChange={(event) => change('provinceCode', event.target.value)}><option value="">{t('Select a state / province')}</option>{regions.map(({code, name}) => <option key={code} value={code}>{name}</option>)}</select></div>}
+        {config && <form className="pdp-shipping-form" data-clarity-mask="true" onSubmit={(event) => {event.preventDefault(); void readQuote({...address, merchandiseId: variant.id, quantity: Number(quantity)});}}>
+          <div><label htmlFor={`${id}-country`}>{t('Country / region')} <span aria-hidden="true">*</span></label><select data-clarity-mask="true" id={`${id}-country`} required value={address.countryCode} onChange={(event) => change('countryCode', event.target.value)}>{config.countries.map(({isoCode, name}) => <option key={isoCode} value={isoCode}>{name}</option>)}</select></div>
+          {regions && <div><label htmlFor={`${id}-province`}>{t('State / province')} <span aria-hidden="true">*</span></label><select data-clarity-mask="true" id={`${id}-province`} required value={address.provinceCode} onChange={(event) => change('provinceCode', event.target.value)}><option value="">{t('Select a state / province')}</option>{regions.map(({code, name}) => <option key={code} value={code}>{name}</option>)}</select></div>}
           {fields.map(([name, label, max]) => <div className={name === 'address1' ? 'pdp-shipping-wide' : undefined} key={name}>
             <label htmlFor={`${id}-${name}`}>{t(label)} <span aria-hidden="true">*</span></label>
-            <input id={`${id}-${name}`} value={address[name]} maxLength={Number(max)} required autoComplete="off" onChange={(event) => change(name, event.target.value)}/>
+            <input data-clarity-mask="true" id={`${id}-${name}`} value={address[name]} maxLength={Number(max)} required autoComplete="off" onChange={(event) => change(name, event.target.value)}/>
           </div>)}
           <button className="pdp-inquiry-button pdp-shipping-wide" type="submit" disabled={busy}>{t(busy ? 'Calculating…' : 'Calculate shipping')}</button>
         </form>}

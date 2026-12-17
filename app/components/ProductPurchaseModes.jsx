@@ -11,7 +11,7 @@ export function ProductPurchaseModes({mode, onChange, disabled}) {
   return <fieldset className="pdp-purchase-modes" disabled={disabled}>
     <legend className="sr-only">{t('Purchase mode')}</legend>
     {PURCHASE_MODES.map((value) => <label key={value}>
-      <input className="sr-only" type="radio" name={name} value={value} checked={mode === value} onChange={() => onChange(value)} aria-controls="product-purchase"/>
+      <input data-clarity-mask="true" className="sr-only" type="radio" name={name} value={value} checked={mode === value} onChange={() => onChange(value)} aria-controls="product-purchase"/>
       <span>{t(value)}</span>
     </label>)}
   </fieldset>;

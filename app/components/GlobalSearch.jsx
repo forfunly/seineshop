@@ -161,6 +161,7 @@ export function GlobalSearch({inputPage = false, mobileBack = null} = {}) {
           {t('Search products')}
         </label>
         <input
+          data-clarity-mask="true"
           id={inputId}
           role="combobox"
           aria-autocomplete="list"

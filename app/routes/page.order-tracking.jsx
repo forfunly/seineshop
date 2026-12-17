@@ -66,10 +66,10 @@ export default function OrderTracking() {
       </header>
       <section className="tracking-card" aria-labelledby="tracking-form-title">
         <h2 id="tracking-form-title">{t('Where is my package?')}</h2>
-        <form onSubmit={track}>
+        <form onSubmit={track} data-clarity-mask="true">
           <label htmlFor="shipment-number">{t('Tracking number')}</label>
           <div className="tracking-input-row">
-            <input id="shipment-number" value={value} onChange={(event) => {setValue(event.target.value); setInvalid(false);}} maxLength={50} autoComplete="off" autoCapitalize="off" spellCheck={false} aria-invalid={invalid} aria-describedby="tracking-help tracking-validation" placeholder={t('Enter your tracking number')} />
+            <input data-clarity-mask="true" id="shipment-number" value={value} onChange={(event) => {setValue(event.target.value); setInvalid(false);}} maxLength={50} autoComplete="off" autoCapitalize="off" spellCheck={false} aria-invalid={invalid} aria-describedby="tracking-help tracking-validation" placeholder={t('Enter your tracking number')} />
             <button type="submit" disabled={status === 'loading'}>{t(status === 'loading' ? 'Searching…' : 'Track package')}</button>
           </div>
           <p id="tracking-validation" role="alert">{invalid ? t('Enter one tracking number using letters, numbers or hyphens (up to 50 characters).') : ''}</p>
@@ -78,7 +78,7 @@ export default function OrderTracking() {
         <p className="tracking-privacy">{t('Tracking is provided by 17TRACK. Your tracking number is sent to 17TRACK when you select Track package.')}</p>
         <noscript><a href="https://www.17track.net/en" rel="noreferrer">{t('Open 17TRACK to track your package')}</a></noscript>
       </section>
-      <section className="tracking-results" hidden={!number} aria-label={t('Shipment tracking results')}>
+      <section className="tracking-results" data-clarity-mask="true" hidden={!number} aria-label={t('Shipment tracking results')}>
         <div role="status" aria-live="polite">
           {status === 'loading' && <p>{t('Connecting to the tracking service…')}</p>}
           {(status === 'error' || status === 'slow') && <p>{t('The tracking service is taking longer than expected. Try again or open 17TRACK below.')}</p>}
