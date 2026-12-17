@@ -63,7 +63,7 @@
 | 开始任何文件修改任务、同步源码、提交或上传 | [Git 工作流](docs/rules/git-workflow.md) |
 | 品牌定位、Slogan、品牌文案或营销表达 | 本文件[品牌定位与 Slogan](#品牌定位与-slogan)，内容与页面同时遵循[全站 SEO](docs/rules/seo.md) |
 | 工程结构、工具、框架、验证或交付 | [工程规范](docs/rules/engineering.md) |
-| 网站建设、内容、页面/组件、路由、商品展示、多语言或上线验收 | [全站 SEO](docs/rules/seo.md) |
+| 网站建设、内容、页面/组件、路由、商品展示、多语言或上线验收 | [全站 SEO](docs/rules/seo.md)，必须执行[每页基础、SEO 与 GEO 验收门槛](docs/rules/seo.md#每页基础seo-与-geo-验收门槛) |
 | 市场调研、跨市场选品、分类规划、多语言商品运营 | [全球选品与本地化](docs/rules/catalog.md#全球选品与本地化)及[选品调研与优先级](docs/qa/2026-11-12-inventory-seo.md#选品调研与优先级) |
 | 参考站适配、选品/采集、定价、SPU/SKU、商品写入或自定义数据 | [商品与数据规范](docs/rules/catalog.md) |
 | 店铺连接、App/凭据、部署发布或线上源码 | [项目状态与授权](docs/project-state.md)，并核对实际状态 |
