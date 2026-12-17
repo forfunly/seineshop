@@ -1,5 +1,15 @@
+import {internalHost} from './ga4-lead.js';
+
 export const GA_MEASUREMENT_ID = 'G-BKLZMJ9EP7';
 const STATE_KEY = '__seineshopGa4Consent';
+const LOOPBACK_HOSTS = ['localhost', '127.0.0.1', '[::1]', '::1'];
+
+/** Local machine previews never load GA; every other non-production host is tagged as internal. */
+export function analyticsHostMode(hostname) {
+  const host = String(hostname || '').toLowerCase();
+  if (LOOPBACK_HOSTS.includes(host) || host.endsWith('.localhost')) return 'off';
+  return internalHost(host) ? 'internal' : 'production';
+}
 
 /**
  * Basic consent mode: do not request GA until Shopify permits analytics.
@@ -31,8 +41,9 @@ export function syncGoogleAnalyticsConsent({
   });
   const previouslyAllowed = state.allowed;
   state.allowed = allowed === true;
+  const hostMode = analyticsHostMode(browser.location?.hostname);
   // Set the Google opt-out flag before queued commands or async script execution.
-  browser[`ga-disable-${GA_MEASUREMENT_ID}`] = !state.allowed;
+  browser[`ga-disable-${GA_MEASUREMENT_ID}`] = !state.allowed || hostMode === 'off';
   if (!state.defaultsSet) {
     browser.gtag('consent', 'default', consent(false));
     state.defaultsSet = true;
@@ -40,19 +51,20 @@ export function syncGoogleAnalyticsConsent({
   if (previouslyAllowed !== state.allowed) {
     browser.gtag('consent', 'update', consent(state.allowed));
   }
-  if (!state.allowed) return;
+  if (!state.allowed || hostMode === 'off') return;
+  const internal = hostMode === 'internal' ? {traffic_type: 'internal'} : {};
 
   const initialize = () => {
     // A visitor may revoke consent while the external script is still loading.
     if (!state.allowed || state.initialized) return;
     state.initialized = true;
     browser.gtag('js', new Date());
-    browser.gtag('config', GA_MEASUREMENT_ID);
+    browser.gtag('config', GA_MEASUREMENT_ID, internal);
   };
   if (state.loaded) {
     if (!state.initialized) initialize();
     else if (!previouslyAllowed) {
-      browser.gtag('event', 'page_view');
+      browser.gtag('event', 'page_view', internal);
     }
     return;
   }
