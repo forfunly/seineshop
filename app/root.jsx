@@ -30,7 +30,7 @@ import {ClarityAnalytics} from './components/ClarityAnalytics';
 import {ConsentAnalytics} from './components/ConsentAnalytics';
 import {useEffect, useState} from 'react';
 import {reportActiveCheckoutError} from '~/lib/checkout-diagnostics-client';
-import {loadLocaleMessages, useLocale} from '~/lib/i18n';
+import {LOCALE_DICTIONARIES_META, localeMessagesMiddleware, useLocale} from '~/lib/i18n';
 // Hashed URLs of the client dictionary chunks; empty in development and in the client bundle.
 import LOCALE_DICTIONARY_URLS from 'virtual:seine-locale-urls';
 
@@ -102,6 +102,8 @@ export async function loader(args) {
     ...criticalData,
     // Lets the browser download the language dictionary in parallel with the entry script.
     localeDictionaryUrl: LOCALE_DICTIONARY_URLS[localeCode] ?? null,
+    // Lets a failed dictionary download retry with a cache-busting URL (see app/lib/i18n.jsx).
+    localeDictionaryUrls: Object.keys(LOCALE_DICTIONARY_URLS).length ? LOCALE_DICTIONARY_URLS : null,
     seoSettings: siteSettings(env, args.request.url),
     localNavigationPreview: ['localhost', '127.0.0.1', '[::1]'].includes(new URL(args.request.url).hostname),
     publicStoreDomain: env.PUBLIC_STORE_DOMAIN,
@@ -124,18 +126,13 @@ export async function loader(args) {
 
 /**
  * Client-side navigations that change language (for example an in-app link into /jp/ or /de/)
- * wait for the new dictionary together with the root data, so the next page renders
- * translated on its first paint without remounting the tree.
- * @param {Route.ClientLoaderArgs} args
+ * wait for the new dictionary together with the route data, so the next page renders translated
+ * on its first paint without remounting the tree. This is middleware rather than a root
+ * clientLoader: a clientLoader would take root out of the batched single-fetch request and add a
+ * separate `_routes=root` request to every cart submission and revalidation.
+ * @type {Route.ClientMiddlewareFunction[]}
  */
-export async function clientLoader({request, serverLoader}) {
-  const code = localeFromPath(new URL(request.url).pathname).code;
-  const [data, ready] = await Promise.all([serverLoader(), loadLocaleMessages(code)]);
-  if (ready) return data;
-  // The dictionary failed twice. A full page load gets server-rendered text in the new language.
-  window.location.assign(request.url);
-  return new Promise(() => {});
-}
+export const clientMiddleware = [(args, next) => localeMessagesMiddleware(args, next)];
 
 /**
  * Load data necessary for rendering content above the fold. This is the critical data
@@ -193,7 +190,11 @@ function loadDeferredData({context}) {
 export function Layout({children}) {
   const nonce = useNonce();
   const locale = localeFromPath(useLocation().pathname);
-  const localeDictionaryUrl = useRouteLoaderData('root')?.localeDictionaryUrl;
+  const rootData = useRouteLoaderData('root');
+  // The preload hint only helps the first page load. Keep the server-rendered value: a hint
+  // rendered after a client navigation could re-download a URL that the retry already replaced.
+  const [localeDictionaryUrl] = useState(rootData?.localeDictionaryUrl);
+  const localeDictionaryUrls = rootData?.localeDictionaryUrls;
 
   return (
     <html lang={locale.code}>
@@ -211,6 +212,9 @@ export function Layout({children}) {
         <link rel="stylesheet" href={footerStyles} />
         {localeDictionaryUrl && (
           <link rel="modulepreload" href={localeDictionaryUrl} nonce={nonce} />
+        )}
+        {localeDictionaryUrls && (
+          <meta name={LOCALE_DICTIONARIES_META} content={JSON.stringify(localeDictionaryUrls)} />
         )}
         <SiteSeo />
         <Links />
