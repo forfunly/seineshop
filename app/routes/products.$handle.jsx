@@ -176,7 +176,8 @@ export default function Product() {
           <p className="pdp-eyebrow">SEINESHOP / {t('Everyday essentials')}</p>
           <h1>{t(title)}</h1>
           {selectedVariant?.sku && <p className="pdp-sku">{t('Item No.')}: {selectedVariant.sku}</p>}
-          <Suspense fallback={<ProductRating summary={null}/>}>
+          {/* A new key per product shows the next product at once while its reviews load. */}
+          <Suspense key={product.id} fallback={<ProductRating summary={null}/>}>
             <Await resolve={reviews} errorElement={<ProductRating summary={null}/>}>
               {(result) => <ProductRating summary={result.status === 'ready' ? result.summary : result.status === 'unconfigured' ? productRating(product) : null}/>}
             </Await>
@@ -237,7 +238,7 @@ export default function Product() {
         <p>{selectedVariant?.title === 'Default Title' ? t(title) : t(catalogColorLabel(selectedVariant?.title))}</p>
         <div>{detailImages.map((image) => <Image key={image.url} data={image} alt={image.altText || title} loading="lazy" sizes="(min-width: 900px) 700px, 100vw" />)}</div>
       </section>
-      <Suspense fallback={<ProductReviewsLoading/>}>
+      <Suspense key={product.id} fallback={<ProductReviewsLoading/>}>
         <Await resolve={reviews} errorElement={<SiteSeo part="product"/>}>
           {(result) => <><ProductReviews key={`reviews-${product.id}`} product={product} initialData={result}/><SiteSeo part="product" reviews={result}/></>}
         </Await>

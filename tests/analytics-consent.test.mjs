@@ -1,12 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  analyticsHostMode,
   GA_MEASUREMENT_ID,
   syncGoogleAnalyticsConsent,
 } from '../app/lib/google-analytics-consent.js';
 
-function setup() {
-  const browser = {};
+function setup(hostname = 'www.seineshop.com') {
+  const browser = {location: {hostname}};
   const scripts = [];
   const document = {
     createElement: () => ({remove() {}}),
@@ -87,7 +88,7 @@ test('revocation disables the loaded tag and regrant does not initialize it twic
   sync(true);
   sync(true);
   assert.equal(commands('config').length, 1);
-  assert.deepEqual(commands('event'), [['event', 'page_view']]);
+  assert.deepEqual(commands('event'), [['event', 'page_view', {}]]);
   assert.equal(scripts.length, 1);
 });
 
@@ -99,4 +100,40 @@ test('separate visits must each obtain their own consent state', () => {
   refreshed.sync(false);
   assert.equal(refreshed.scripts.length, 0);
   assert.equal(refreshed.commands('config').length, 0);
+});
+
+test('production config carries no internal traffic marker', () => {
+  const {scripts, sync, commands} = setup();
+  sync(true);
+  scripts[0].onload();
+  assert.deepEqual(commands('config')[0].slice(1), [GA_MEASUREMENT_ID, {}]);
+});
+
+test('local machine previews never request GA even with consent', () => {
+  for (const hostname of ['localhost', '127.0.0.1', '[::1]', 'shop.localhost']) {
+    const {browser, scripts, sync, commands} = setup(hostname);
+    sync(true);
+    assert.equal(scripts.length, 0, hostname);
+    assert.equal(commands('config').length, 0, hostname);
+    assert.equal(browser[`ga-disable-${GA_MEASUREMENT_ID}`], true, hostname);
+  }
+});
+
+test('other non-production hosts mark config and repeat page views as internal traffic', () => {
+  const {scripts, sync, commands} = setup('01abc-seineshop.o2.myshopify.dev');
+  sync(true);
+  scripts[0].onload();
+  assert.deepEqual(commands('config')[0].slice(1), [GA_MEASUREMENT_ID, {traffic_type: 'internal'}]);
+  sync(false);
+  sync(true);
+  assert.deepEqual(commands('event'), [['event', 'page_view', {traffic_type: 'internal'}]]);
+});
+
+test('host classification', () => {
+  assert.equal(analyticsHostMode('www.seineshop.com'), 'production');
+  assert.equal(analyticsHostMode('SeineShop.com'), 'production');
+  assert.equal(analyticsHostMode('127.0.0.1'), 'off');
+  assert.equal(analyticsHostMode('localhost'), 'off');
+  assert.equal(analyticsHostMode('preview.trycloudflare.com'), 'internal');
+  assert.equal(analyticsHostMode(undefined), 'internal');
 });

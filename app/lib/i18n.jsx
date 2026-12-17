@@ -1,4 +1,3 @@
-import {useEffect, useState} from 'react';
 import {useLocation} from 'react-router';
 import {localeFromPath, localizePath, LOCALES, stripLocale} from './locale';
 // Server builds and tests read the full table. Client builds replace this import with an
@@ -7,7 +6,7 @@ import messages from '../locales/messages.json';
 
 /** @type {Record<string, Record<string, string>>} */
 const dictionaries = {};
-/** @type {Record<string, Promise<void>>} */
+/** @type {Record<string, Promise<boolean>>} */
 const pending = {};
 /** @type {((code: string) => Promise<{default: Record<string, string>}>) | null} */
 let dictionaryLoader = null;
@@ -25,30 +24,28 @@ export function setLocaleMessages(code, dictionary) {
 export function setLocaleMessagesLoader(loader) {
   dictionaryLoader = loader;
 }
+/**
+ * Loads one language dictionary, retrying once after a failed download.
+ * Resolves true when the dictionary is available and false when both attempts failed;
+ * it never rejects, so callers decide how to keep the page in its server-rendered language.
+ * @returns {Promise<boolean>}
+ */
 export function loadLocaleMessages(code) {
-  if (hasLocaleMessages(code) || !dictionaryLoader) return Promise.resolve();
-  pending[code] ||= dictionaryLoader(code)
-    .then((module) => setLocaleMessages(code, module.default))
+  if (hasLocaleMessages(code)) return Promise.resolve(true);
+  if (!dictionaryLoader) return Promise.resolve(false);
+  const loader = dictionaryLoader;
+  pending[code] ||= loader(code)
+    .catch(() => loader(code))
+    .then((module) => {
+      setLocaleMessages(code, module.default);
+      return true;
+    })
     .catch(() => {
+      // Allow a later navigation to try again.
       delete pending[code];
+      return false;
     });
   return pending[code];
-}
-// A client-side language change (for example the market selector redirect) can reach a
-// language whose dictionary is not loaded yet. The root remounts its page once it arrives.
-export function useLocaleMessagesVersion(code) {
-  const [loaded, setLoaded] = useState(0);
-  useEffect(() => {
-    if (hasLocaleMessages(code)) return undefined;
-    let active = true;
-    void loadLocaleMessages(code).then(() => {
-      if (active) setLoaded((count) => count + 1);
-    });
-    return () => {
-      active = false;
-    };
-  }, [code]);
-  return loaded;
 }
 
 /** @type {Array<{pattern: RegExp, render: (match: RegExpMatchArray, ja: boolean, code: string) => string}>} */
