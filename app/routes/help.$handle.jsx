@@ -99,16 +99,16 @@ export function Contact({initialTopic, formOnly = false, formId = 'contact-form'
       <article><h2>{t('Feedback')}</h2><p>{t('Tell us about your shopping experience.')}</p><a href="#contact-form" onClick={() => {if (!busy) {setTopic('Feedback'); setFeedback(null);}}}>{t('Give Feedback')}</a></article>
       <article><h2>{t('Track package')}</h2><p>{t('Check an existing shipment using its tracking number.')}</p><Link to={localize('/page/order-tracking')}>{t('Track package')}</Link></article>
     </div>}
-    <section className="help-form" id={formId}>
+    <section className="help-form" id={formId} data-clarity-mask="true">
       <div><h2>{t('Get in Touch')}</h2><p>{t('Send your inquiry directly to our support team using this form.')}</p><a href={`mailto:${EMAIL}`}>{EMAIL}</a></div>
       <form method="post" action={endpoint} onChange={() => setFeedback(null)} onSubmit={submit} aria-busy={busy}>
         <fieldset disabled={busy}>
-          <label>{t('Inquiry type')}<select name="topic" value={topic} onChange={(event) => setTopic(event.target.value)} {...fieldProps('topic')}>{contactTopics.map((label) => <option key={label} value={label}>{t(label)}</option>)}</select>{errorFor('topic')}</label>
-          <label>{t('Name')}<input name="name" autoComplete="name" maxLength={100} required {...fieldProps('name')} />{errorFor('name')}</label>
-          <label>{t('Email')}<input name="email" autoComplete="email" type="email" maxLength={254} required {...fieldProps('email')} />{errorFor('email')}</label>
-          <label>{t('Order number or item number')}<input name="reference" maxLength={100} {...fieldProps('reference')} />{errorFor('reference')}</label>
-          <label>{t('Message')}<textarea name="message" rows={5} maxLength={1500} required {...fieldProps('message')} />{errorFor('message')}</label>
-          <label className="help-contact-honeypot" aria-hidden="true">{t('Leave this field empty')}<input name="website" autoComplete="off" tabIndex={-1} /></label>
+          <label>{t('Inquiry type')}<select data-clarity-mask="true" name="topic" value={topic} onChange={(event) => setTopic(event.target.value)} {...fieldProps('topic')}>{contactTopics.map((label) => <option key={label} value={label}>{t(label)}</option>)}</select>{errorFor('topic')}</label>
+          <label>{t('Name')}<input data-clarity-mask="true" name="name" autoComplete="name" maxLength={100} required {...fieldProps('name')} />{errorFor('name')}</label>
+          <label>{t('Email')}<input data-clarity-mask="true" name="email" autoComplete="email" type="email" maxLength={254} required {...fieldProps('email')} />{errorFor('email')}</label>
+          <label>{t('Order number or item number')}<input data-clarity-mask="true" name="reference" maxLength={100} {...fieldProps('reference')} />{errorFor('reference')}</label>
+          <label>{t('Message')}<textarea data-clarity-mask="true" name="message" rows={5} maxLength={1500} required {...fieldProps('message')} />{errorFor('message')}</label>
+          <label className="help-contact-honeypot" aria-hidden="true">{t('Leave this field empty')}<input data-clarity-mask="true" name="website" autoComplete="off" tabIndex={-1} /></label>
           <button type="submit" disabled={!setup || loading || feedback?.code === 'accepted'}>{t(busy ? 'Sending message…' : loading ? 'Loading form…' : 'Send message')}</button>
         </fieldset>
         {setupError && <div role="alert"><p>{t(contactFeedback[setupError])}</p><button type="button" disabled={loading} onClick={() => void loadSetup(undefined)}>{t('Reload form')}</button></div>}
@@ -209,7 +209,7 @@ export function FAQ() {
     }
   }, [selected]);
   return <>
-    <div className="help-faq-search"><h2>{t('Hi, how can we help you?')}</h2><label>{t('Search FAQs')}<input type="search" value={term} onChange={(event) => updateFilter('q', event.target.value)} /></label></div>
+    <div className="help-faq-search"><h2>{t('Hi, how can we help you?')}</h2><label>{t('Search FAQs')}<input data-clarity-mask="true" type="search" value={term} onChange={(event) => updateFilter('q', event.target.value)} /></label></div>
     <div className="help-faq-grid" ref={gridRef}>
       <section><h2>{t('Frequently Asked Questions')}</h2>
         {!visible.length && <p role="status">{t('No answers found. Try a different search.')}</p>}
@@ -244,7 +244,7 @@ function API() {
   return <div className="help-content">
     <h2>{t('Public product lookup')}</h2><p>{t('Read title, description, price range and availability for a published product. This API cannot access accounts, place orders or modify data.')}</p>
     <pre><code>{`GET ${path}?handle={product-handle}`}</code></pre>
-    <form method="get" action={path} className="help-api-test" target="_blank" rel="noopener"><label>{t('Product handle')}<input name="handle" pattern="[a-z0-9][a-z0-9\\-]*" maxLength={255} value={handle} onChange={(event) => setHandle(event.target.value)} required /></label><button type="submit">{t('Open JSON result')}</button></form>
+    <form method="get" action={path} className="help-api-test" target="_blank" rel="noopener"><label>{t('Product handle')}<input data-clarity-mask="true" name="handle" pattern="[a-z0-9][a-z0-9\\-]*" maxLength={255} value={handle} onChange={(event) => setHandle(event.target.value)} required /></label><button type="submit">{t('Open JSON result')}</button></form>
     <p>{t('The handle is the last part of a product page URL, after /products/.')}</p><Link to={localize('/collections')}>{t('Browse collections')}</Link>
   </div>;
 }

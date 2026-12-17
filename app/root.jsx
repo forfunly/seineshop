@@ -206,7 +206,7 @@ export function Layout({children}) {
         <SiteSeo />
         <Links />
       </head>
-      <body data-clarity-mask="true">
+      <body>
         {children}
         <ScrollRestoration nonce={nonce} />
         <Scripts nonce={nonce} />

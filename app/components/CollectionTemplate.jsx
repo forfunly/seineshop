@@ -105,7 +105,7 @@ export function CollectionTemplate({
           {
             <Form method="get" className="catalog-filter">
               <label htmlFor="category">{t('Category')}</label>
-              <select id="category" name="type" defaultValue={filters.type}>
+              <select data-clarity-mask="true" id="category" name="type" defaultValue={filters.type}>
                 <option value="">{t('All products')}</option>
                 {types.map((type) => (
                   <option key={type} value={type}>
@@ -119,6 +119,7 @@ export function CollectionTemplate({
                     {t('Search this collection')}
                   </label>
                   <input
+                    data-clarity-mask="true"
                     id="catalog-query"
                     name="q"
                     defaultValue={filters.q}
@@ -127,7 +128,7 @@ export function CollectionTemplate({
                 </>
               )}
               <label htmlFor="catalog-sort">{t('Sort by')}</label>
-              <select id="catalog-sort" name="sort" defaultValue={filters.sort}>
+              <select data-clarity-mask="true" id="catalog-sort" name="sort" defaultValue={filters.sort}>
                 <option value="featured">{t('Featured')}</option>
                 <option value="price-asc">{t('Price: low to high')}</option>
                 <option value="price-desc">{t('Price: high to low')}</option>

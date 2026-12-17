@@ -45,7 +45,7 @@ export default function AccountLayout() {
       : `Welcome to your account.`
     : 'Account Details';
   return (
-    <div className="account">
+    <div className="account" data-clarity-mask="true">
       <h1>{t(heading)}</h1>
       <br />
       <AccountMenu />

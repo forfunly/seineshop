@@ -36,7 +36,7 @@ export function syncClarityConsent({browser, document, allowed, nonce}) {
     return;
   }
   browser.clarity ??= function (...args) { (browser.clarity.q ??= []).push(args); };
-  // Strict text masking is present in the initial document, before script execution.
+  // Form fields and personal-information areas carry data-clarity-mask in the initial document, before script execution.
   browser.clarity('consentv2', consent(true));
   state.requested = true;
   state.active = true;

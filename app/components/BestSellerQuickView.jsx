@@ -263,6 +263,7 @@ export function CollectionProductCard({product, loading, badge, searchTerm}) {
           <>
             <div className="collection-product-card-buy-row">
               <input
+                data-clarity-mask="true"
                 type="number"
                 value="1"
                 readOnly
@@ -361,6 +362,7 @@ function HoverCart({variant, product, children}) {
     <>
       <div className="collection-product-card-buy-row" aria-busy={busy}>
         <input
+          data-clarity-mask="true"
           type="number"
           inputMode="numeric"
           form={formId}
@@ -678,6 +680,7 @@ function PreviewPurchase({product, variant, onVariantChange, detailsUrl, onClose
           −
         </button>
         <input
+          data-clarity-mask="true"
           type="number"
           inputMode="numeric"
           aria-label={t('Quantity')}

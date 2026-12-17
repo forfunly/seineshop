@@ -53,8 +53,8 @@ export function IphoneProCollection({collection, phone, series}) {
           {i === 2 && <section><h2>{t('Price')}{currency ? ` (${currency})` : ''}</h2>
             <Form method="get" className="ipc-price" key={`${phone.min}:${phone.max}`}>
               {preserve('min','max')}
-              <input type="number" name="min" min="0" step="any" defaultValue={phone.min ?? ''} placeholder={t('Min')} aria-label={t('Minimum price')} />
-              <span>–</span><input type="number" name="max" min="0" step="any" defaultValue={phone.max ?? ''} placeholder={t('Max')} aria-label={t('Maximum price')} />
+              <input data-clarity-mask="true" type="number" name="min" min="0" step="any" defaultValue={phone.min ?? ''} placeholder={t('Min')} aria-label={t('Minimum price')} />
+              <span>–</span><input data-clarity-mask="true" type="number" name="max" min="0" step="any" defaultValue={phone.max ?? ''} placeholder={t('Max')} aria-label={t('Maximum price')} />
               <button type="submit">OK</button>
             </Form>
           </section>}
@@ -79,14 +79,14 @@ export function IphoneProCollection({collection, phone, series}) {
           <h1>{t(collection.title)} <small>({phone.count} {t('Group Items')})</small></h1>
           <Form className="ipc-search" method="get" key={phone.q}>
             {preserve('q')}
-            <input name="q" type="search" defaultValue={phone.q} placeholder={t('Search in results')} aria-label={t('Search in results')} />
+            <input data-clarity-mask="true" name="q" type="search" defaultValue={phone.q} placeholder={t('Search in results')} aria-label={t('Search in results')} />
             <button type="submit" aria-label={t('Search')}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg></button>
           </Form>
           <div className="ipc-display-controls">
             <Form method="get" className="ipc-size" key={phone.size}>
               {preserve('size')}
               <label htmlFor="ipc-page-size">{t('Show')}:</label>
-              <select id="ipc-page-size" name="size" aria-label={t('Page size')} defaultValue={phone.size} onChange={(event) => navigate(href({size: event.currentTarget.value}), {preventScrollReset: true})}>
+              <select data-clarity-mask="true" id="ipc-page-size" name="size" aria-label={t('Page size')} defaultValue={phone.size} onChange={(event) => navigate(href({size: event.currentTarget.value}), {preventScrollReset: true})}>
                 {[40,60,80].map((size) => <option key={size} value={size}>{size}</option>)}
               </select>
               <noscript><button type="submit">OK</button></noscript>

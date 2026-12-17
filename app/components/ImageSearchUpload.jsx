@@ -8,7 +8,7 @@ export function ImageSearchUpload({onFile, busy = false}) {
   const [invalid, setInvalid] = useState(false);
   return <div className="image-upload">
     <label htmlFor={id}>{t('Upload a product image')}</label>
-    <input id={id} type="file" accept="image/jpeg,image/png,image/webp" disabled={busy}
+    <input data-clarity-mask="true" id={id} type="file" accept="image/jpeg,image/png,image/webp" disabled={busy}
       onChange={(event) => {
         const file = event.currentTarget.files?.[0];
         if (!file) return;
