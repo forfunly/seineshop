@@ -1620,6 +1620,14 @@ export type SeineArticleModificationDatesQuery = {
   };
 };
 
+export type SeineSitemapNewArrivalsQueryVariables = StorefrontAPI.Exact<{
+  [key: string]: never;
+}>;
+
+export type SeineSitemapNewArrivalsQuery = {
+  products: {nodes: Array<Pick<StorefrontAPI.Product, 'updatedAt'>>};
+};
+
 export type SeineSitemapPoliciesQueryVariables = StorefrontAPI.Exact<{
   [key: string]: never;
 }>;
@@ -3228,6 +3236,10 @@ interface GeneratedQueryTypes {
   '#graphql\n  query SeineArticleModificationDates($page: Int!) {\n    sitemap(type: ARTICLE) {\n      pagesCount { count }\n      resources(page: $page) { items { handle updatedAt } }\n    }\n  }\n': {
     return: SeineArticleModificationDatesQuery;
     variables: SeineArticleModificationDatesQueryVariables;
+  };
+  '#graphql\n  query SeineSitemapNewArrivals {\n    products(first: 24, sortKey: CREATED_AT, reverse: true) { nodes { updatedAt } }\n  }\n': {
+    return: SeineSitemapNewArrivalsQuery;
+    variables: SeineSitemapNewArrivalsQueryVariables;
   };
   '#graphql\n  query SeineSitemapPolicies {\n    shop {\n      privacyPolicy { handle }\n      shippingPolicy { handle }\n      termsOfService { handle }\n      refundPolicy { handle }\n      subscriptionPolicy { handle }\n    }\n  }\n': {
     return: SeineSitemapPoliciesQuery;

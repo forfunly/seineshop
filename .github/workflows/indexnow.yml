@@ -1,0 +1,55 @@
+# IndexNow sync (approved by pia 2026-12-16, YICH-729): every 6 hours, compare the
+# public production sitemap with the previous snapshot and notify IndexNow about
+# changed URLs. Read-only repository access; no secrets (the IndexNow key is public
+# by protocol). Rules: docs/rules/seo.md#indexnow.
+name: IndexNow sync
+
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/indexnow-sync.mjs
+            app/lib/indexnow.js
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Restore previous snapshot
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/tooling/indexnow/state.json
+          key: indexnow-state-${{ github.run_id }}
+          restore-keys: indexnow-state-
+      - name: Sync changed URLs to IndexNow
+        run: node scripts/indexnow-sync.mjs --submit
+      - name: Save snapshot
+        if: always() && hashFiles('.cache/tooling/indexnow/state.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/tooling/indexnow/state.json
+          key: indexnow-state-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Keep submission log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: indexnow-log-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .cache/tooling/indexnow/logs/
+          if-no-files-found: ignore
+          retention-days: 30

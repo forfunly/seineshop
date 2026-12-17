@@ -8,6 +8,7 @@ const storefront = {query: async (query, {variables} = {}) => {
     const start = Number(variables.after || 0), end = Math.min(start + 250, 501);
     return {products:{nodes:Array.from({length:end-start},(_,i)=>{const n=variables.reverse?500-start-i:start+i;return {id:String(n+1),handle:n?`test-product-${n}`:'test-product',updatedAt:'2026-10-29T00:00:00Z'};}),pageInfo:{hasNextPage:end<501,endCursor:String(end)}}};
   }
+  if (query.includes('SeineSitemapNewArrivals')) return {products:{nodes:[{updatedAt:'2026-12-10T00:00:00Z'},{updatedAt:'2026-12-12T08:00:00Z'}]}};
   if (query.includes('SeineArticleModificationDates')) return {sitemap:{pagesCount:{count:0},resources:{items:[]}}};
   if (query.includes('SeineSitemapCounts')) return {products:{pagesCount:{count:3}},collections:{pagesCount:{count:1}},pages:{pagesCount:{count:0}}};
   if (query.includes('SeineSitemapCollections')) return {collections:{nodes:[{handle:'full',updatedAt:'2026-10-29T00:00:00Z',products:{nodes:[{id:'1'}]}},{handle:'empty',products:{nodes:[]}}],pageInfo:{hasNextPage:false,endCursor:null}}};
@@ -236,7 +237,7 @@ test('packaging service appears once per language in pages only with its confirm
    if(resource==='pages-1') {
     const entries=[...xml.matchAll(/<url>[\s\S]*?<\/url>/g)].map(m=>m[0]);
     assert.ok(entries.find(block=>block.includes(loc)).includes('<lastmod>2026-12-02</lastmod>'));
-    for(const path of ['/support','/help/api']) assert.doesNotMatch(entries.find(block=>block.includes(`<loc>${env.PUBLIC_SITE_URL}${prefix}${path}</loc>`)),/<lastmod>/);
+    for(const [path,date] of [['/support','2026-12-03'],['/help/api','2026-11-27']]) assert.ok(entries.find(block=>block.includes(`<loc>${env.PUBLIC_SITE_URL}${prefix}${path}</loc>`)).includes(`<lastmod>${date}</lastmod>`),path);
    }
   }
  }
@@ -272,9 +273,52 @@ test('only verified substantive static edits receive fixed lastmod, never the re
   }
   const home=entries.find(e=>e.includes(`<loc>${env.PUBLIC_SITE_URL}${prefix}/</loc>`));
   assert.match(home, /<lastmod>2026-12-16<\/lastmod>/);
-  const unchanged=entries.find(e=>e.includes(`<loc>${env.PUBLIC_SITE_URL}${prefix}/support</loc>`));
-  assert.ok(unchanged && !unchanged.includes('<lastmod>'));
+  for(const [path,date] of [['/collections','2026-11-27'],['/support','2026-12-03'],['/page/order-tracking','2026-11-12'],['/discover/b20a','2026-11-01'],['/help/contact','2026-12-03'],['/help/api','2026-11-27'],['/help/ai-assistant-setup-guide','2026-11-27']]) {
+   const entry=entries.find(e=>e.includes(`<loc>${env.PUBLIC_SITE_URL}${prefix}${path}</loc>`));
+   assert.ok(entry?.includes(`<lastmod>${date}</lastmod>`),path);
+  }
+  // New arrivals listing: newest update among its 24 newest products, not the request clock.
+  const arrivals=entries.find(e=>e.includes(`<loc>${env.PUBLIC_SITE_URL}${prefix}/discover/new-arrivals</loc>`));
+  assert.match(arrivals, /<lastmod>2026-12-12T08:00:00Z<\/lastmod>/);
+  // Every pages entry now carries a trusted date.
+  assert.ok(entries.every(e=>e.includes('<lastmod>')));
  }
+});
+
+test('new arrivals omit lastmod when any listed product lacks a trusted date', async () => {
+ const a=args('pages-1');
+ a.context={...a.context,storefront:{query:async(query,options)=>query.includes('SeineSitemapNewArrivals')
+  ? {products:{nodes:[{updatedAt:'2026-12-10T00:00:00Z'},{updatedAt:'bad'}]}}
+  : storefront.query(query,options)}};
+ const xml=await (await resourceLoader(a)).text();
+ const entry=[...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(m=>m[1]).find(e=>e.includes('/discover/new-arrivals</loc>'));
+ assert.ok(entry && !entry.includes('<lastmod>'));
+});
+
+test('blog listings and tags take the newest listed article date, or omit it when one is unknown', async () => {
+ const {mergeEntryDates} = await import('../app/lib/sitemaps.server.js');
+ assert.deepEqual(mergeEntryDates([{path:'/blog/',updatedAt:'2026-11-01T08:00:00Z'},{path:'/blog/',updatedAt:'2026-12-01'},{path:'/x',updatedAt:'2026-01-01'}]),
+  [{path:'/blog/',updatedAt:'2026-12-01'},{path:'/x',updatedAt:'2026-01-01'}]);
+ assert.deepEqual(mergeEntryDates([{path:'/blog/',updatedAt:'2026-11-01'},{path:'/blog/'}]),[{path:'/blog/'}]);
+ const dated=args('blog-collections-1');
+ dated.context={...dated.context,storefront:{query:async(query,options)=>query.includes('SeineArticleModificationDates')
+  ? {sitemap:{pagesCount:{count:1},resources:{items:[{handle:'how-to-buy-wholesale-phone-cases',updatedAt:'2026-12-05T01:00:00Z'}]}}}
+  : storefront.query(query,options)}};
+ for (const [resource, context] of [['blog-collections-1', dated.context]]) {
+  const a=args(resource); a.context=context;
+  const xml=await (await resourceLoader(a)).text();
+  const entries=[...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(m=>m[1]);
+  assert.ok(entries.length>0);
+  const blog=entries.find(e=>e.includes('<loc>https://www.seineshop.com/blog/</loc>'));
+  assert.match(blog, /<lastmod>2026-12-05T01:00:00Z<\/lastmod>/);
+  assert.equal(entries.filter(e=>e.includes('<loc>https://www.seineshop.com/blog/</loc>')).length,1);
+ }
+ // Without a native date for the Shopify article, the listing that contains it omits lastmod.
+ const xml=await (await resourceLoader(args('blog-collections-1'))).text();
+ const blog=[...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(m=>m[1]).find(e=>e.includes('<loc>https://www.seineshop.com/blog/</loc>'));
+ assert.ok(blog && !blog.includes('<lastmod>'));
+ const tags=await (await resourceLoader(args('blog-tags-1'))).text();
+ for (const entry of [...tags.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(m=>m[1])) assert.match(entry, /<lastmod>/);
 });
 
 test('native ARTICLE sitemap modification times attach only to unambiguous canonical article paths', async () => {

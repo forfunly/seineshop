@@ -1,5 +1,5 @@
 import {articlePath, journalBlogPath, tagPath} from './blog-paths.js';
-import {loadCategoryArticles, populatedCategoryPaths} from './blog-categories.js';
+import {categoryBreadcrumbs, loadCategoryArticles, populatedCategoryPaths} from './blog-categories.js';
 import {shopifyBlogArticleEntries} from './shopify-blog.js';
 import {NEW_ARRIVALS_PATH} from '../data/discovery-navigation.js';
 import {catalogSelections, retiredCatalogSelections} from '../data/catalog-sections.js';
@@ -40,6 +40,14 @@ const STATIC_PAGE_MODIFIED = {
   '/help/why-choose-us': '2026-12-02',
   '/wholesale': '2026-12-02',
   '/labeling-and-packaging-service': '2026-12-02',
+  // 2026-12-16 evidence pass (git history of each page's own source; see docs/qa/2026-12-16-indexnow.md).
+  '/collections': '2026-11-27',
+  '/support': '2026-12-03',
+  '/page/order-tracking': '2026-11-12',
+  '/discover/b20a': '2026-11-01',
+  '/help/contact': '2026-12-03',
+  '/help/api': '2026-11-27',
+  '/help/ai-assistant-setup-guide': '2026-11-27',
 };
 export const escapeXml = (value) =>
   String(value)
@@ -80,6 +88,23 @@ function modificationDate(value) {
   if (zone && zone !== 'Z' && (Number(zone.slice(1, 3)) > 23 || Number(zone.slice(4)) > 59)) return null;
   return value;
 }
+// Listing pages change when any listed item changes: use the newest item date,
+// and omit lastmod for the whole listing if any member lacks a trusted date.
+export function mergeEntryDates(entries) {
+  const groups = new Map();
+  for (const entry of entries) {
+    const group = groups.get(entry.path);
+    if (group) group.push(entry);
+    else groups.set(entry.path, [entry]);
+  }
+  return [...groups.values()].map((group) => {
+    const first = {...group[0]};
+    delete first.updatedAt;
+    const dates = group.map(({updatedAt}) => modificationDate(updatedAt));
+    if (dates.some((date) => !date)) return first;
+    return {...first, updatedAt: dates.reduce((a, b) => (Date.parse(b) > Date.parse(a) ? b : a))};
+  });
+}
 export function urlset(entries, origin) {
   const seen = new Set();
   const unique = entries.filter((entry) => {
@@ -107,12 +132,12 @@ export function localEntries(type, now = Date.now()) {
     }));
   if (type === 'blog-collections')
     return [
-      ...published.map(() => ({path: journalBlogPath})),
+      ...published.map((a) => ({path: journalBlogPath, updatedAt: a.updatedAt})),
     ];
   if (type === 'blog-tags')
-    return published.flatMap((a) =>
-      (a.tags || []).map((t) => ({path: tagPath(t.handle)})),
-    );
+    return mergeEntryDates(published.flatMap((a) =>
+      (a.tags || []).map((t) => ({path: tagPath(t.handle), updatedAt: a.updatedAt})),
+    ));
   return [];
 }
 export const isAllowed = (type, settings) =>
@@ -256,6 +281,18 @@ async function articleModificationEntries(storefront, articles) {
     return {path, ...(updatedAt ? {updatedAt} : {})};
   });
 }
+export const NEW_ARRIVALS_DATES_QUERY = `#graphql
+  query SeineSitemapNewArrivals {
+    products(first: 24, sortKey: CREATED_AT, reverse: true) { nodes { updatedAt } }
+  }
+`;
+// First page of /discover/new-arrivals (24 newest products): newest member update.
+async function newArrivalsModified(storefront) {
+  const result = await storefront.query(NEW_ARRIVALS_DATES_QUERY);
+  const nodes = result?.products?.nodes;
+  if (result?.errors?.length || !Array.isArray(nodes) || !nodes.length) return undefined;
+  return mergeEntryDates(nodes.map(({updatedAt}) => ({path: NEW_ARRIVALS_PATH, updatedAt})))[0].updatedAt;
+}
 export const POLICIES_QUERY = `#graphql
   query SeineSitemapPolicies {
     shop {
@@ -388,9 +425,23 @@ export async function resourceLoader({request, context, params}) {
   const locale = LOCALES.find((item) => item.code === params.language);
   let entries = localEntries(type);
   if (type === 'blog-collections') {
-    const cards = await loadCategoryArticles(context.storefront, locale.language);
-    entries.push(...populatedCategoryPaths(cards).map((path) => ({path})),
-      ...cards.filter((article) => article.shopify && article.href.startsWith('/blogs/')).map((article) => ({path: `/blogs/${article.blog.handle}`})));
+    const [cards, shopifyArticles] = await Promise.all([
+      loadCategoryArticles(context.storefront, locale.language),
+      shopifyBlogArticleEntries(context.storefront, locale.language),
+    ]);
+    const articleDates = new Map([...localEntries('articles'), ...await articleModificationEntries(context.storefront, shopifyArticles)]
+      .map(({path, updatedAt}) => [path, updatedAt]));
+    const listed = new Set(populatedCategoryPaths(cards));
+    entries.push(...cards.flatMap((article) => {
+      const updatedAt = articleDates.get(article.href);
+      return [
+        // The /blog/ index lists every published card.
+        {path: journalBlogPath, updatedAt},
+        ...categoryBreadcrumbs(article).filter(({path}) => listed.has(path)).map(({path}) => ({path, updatedAt})),
+        ...(article.shopify && article.href.startsWith('/blogs/') ? [{path: `/blogs/${article.blog.handle}`, updatedAt}] : []),
+      ];
+    }));
+    entries = mergeEntryDates(entries);
   }
   if (type === 'articles') {
     const articles = await shopifyBlogArticleEntries(context.storefront, locale.language);
@@ -412,7 +463,9 @@ export async function resourceLoader({request, context, params}) {
     }));
     if (type === 'pages' && page === 1) {
       const paths = counts.products ? [...STATIC_PAGES, '/collections/all', NEW_ARRIVALS_PATH] : STATIC_PAGES;
+      const newArrivals = counts.products ? await newArrivalsModified(context.storefront) : undefined;
       entries.unshift(...paths.map((path) => ({
+        ...(path === NEW_ARRIVALS_PATH && newArrivals ? {updatedAt: newArrivals} : {}),
         path,
         // Confirmed substantive service content date, not request/build time.
         ...(STATIC_PAGE_MODIFIED[path] ? {updatedAt: STATIC_PAGE_MODIFIED[path]} : {}),

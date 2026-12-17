@@ -1,3 +1,7 @@
+# IndexNow 与 sitemap lastmod（2026-12-16，北京时间；本地候选）
+
+- pia 批准 YICH-729：IndexNow 由 GitHub Actions 每 6 小时比对正式 sitemap 后推送（公开仓库、只读权限、无 secret），不开通 Bing Webmaster Tools，以返回码验收；不用 Shopify webhook，没有新增 scope、凭据、Oxygen 变量或收费服务。博客列表/标签/新品页和 7 个静态页补齐可信 lastmod；政策页改用正文指纹触发推送，lastmod 继续登记为缺口。本地 621/622（唯一失败是既有 dropship 子应用缺依赖）、lint/codegen/build/筛选/来源审计通过，本机 key 路由和正式 sitemap 只读演练通过。新增工作流属于获批的 CI 变更，但 push 和 Production 部署仍须逐次批准；目前未 push、未部署。详见[验收记录](qa/2026-12-16-indexnow.md)。
+
 # 首页认证、评价征集、Blog 与视频（2026-12-16，北京时间；本地候选）
 
 - **当前分批发布候选（覆盖下方表单展示历史）：** 用户OK确认整理范围，未授权本次push／Production。首页店铺评价表单与API由共用开关关闭，真实GET／POST均503且不调用插件；商品评价不变。来源自动优惠继续暂缓，不改正式价格／折扣／库存／权限／凭据，不重试Testing登录／MFA。固定候选.cache/page-release-check-20261216在Node24.24.0下619/619、lint零错误两旧warning、codegen／build／筛选／构建来源审计通过；39三语HTML、12旧址301、6禁用API与7真实数据地图模拟响应通过。1440／768／390／320代表布局及单次白色B-20A×1/USD19的原生购物车→订单核对一致；未进入托管付款或下单。完整65文件范围与剩余风险见[原导航QA](qa/2026-11-25-header-navigation.md#page-release-20261216)。保留并行规范改动及独有副本，3091仅本机候选，不是Production；任务页16已关闭，其余用户／并行标签不动。

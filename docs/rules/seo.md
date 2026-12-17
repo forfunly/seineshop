@@ -64,8 +64,22 @@
 - `lastmod` 在协议中是可选项，项目要求有可信页面更新时间的资源应输出，不得在映射过程中丢失；商品、集合及文章优先使用上游真实更新时间。静态页面须建立有证据的实质内容修改时间来源，不能用每次请求、构建或部署时间代替。缺少可信来源时明确登记缺口，暂时省略而非伪造。
 - 日期采用有效 W3C 日期／时间格式；页面条目的时间代表该页面实质修改，索引条目的时间代表对应 sitemap 文件修改，两者不得混用。`changefreq`、`priority` 不属于必需字段，Google 不使用这两项，不为凑字段填无依据数值。
 - 回归须覆盖真实日期保留、无效日期不输出、各资源映射及规范 URL／语言一致性；生成器测试和生产实际 XML／响应头验收分别记录，不能以规则已写或测试通过宣称线上已完成。
+- 列表类页面（博客首页、分类、标签、新品页）的 lastmod 取其所列条目可信更新时间的最大值；任一条目缺少可信时间则整页省略，不以部分最大值代替（2026-12-16）。代码定义的静态页面在 `STATIC_PAGE_MODIFIED` 登记日期，证据为该页自身源文件的 git 实质修改记录，并在对应 QA 列出。政策页 Storefront 无更新时间，维持不输出 lastmod 的登记缺口，不为补字段把 Admin token 放进 Oxygen。
 
 官方依据（核对日期：2026-12-02）：[Sitemaps XML 协议](https://www.sitemaps.org/protocol.html)、[Google sitemap 最佳实践](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)。
+
+## IndexNow
+
+依据 pia 2026-12-16 批准（YICH-729）：页面新增、更新或删除后，通过 IndexNow 通知 Bing 等参与引擎。Google 不支持 IndexNow，仍依靠 sitemap 和 GSC，本流程不改 Google 提交方式。
+
+- **触发源只有 sitemap**：`scripts/indexnow-sync.mjs` 读取正式站 `/sitemap.xml` 全部分片，与上次快照比对；「什么时候算更新」与 lastmod 是同一套规则。推送条件：新增 URL、lastmod 前进、无 lastmod 的页面（政策页）正文文本指纹变化、已移除且实测 404/410/301/308 的 URL。仍返回 200 的移除 URL 暂缓，下一轮复核。不使用 Shopify webhook（文章、页面、翻译无对应主题，且需新增生产凭据）。
+- **运行方式**：GitHub Actions `.github/workflows/indexnow.yml`，每 6 小时一次（UTC 第 23 分），可手动触发；仅 `contents: read`，不使用任何 secret，快照存 Actions cache，运行日志保存 30 天的 artifact。仓库为公开仓库，标准运行器不计分钟。修改频率、触发条件或工作流属于 CI 变更，须用户明确批准。
+- **密钥**：IndexNow key 按协议公开，维护于 `app/lib/indexnow.js`，由同名路由 `/<key>.txt` 以 `text/plain; charset=utf-8`、noindex 提供。轮换时同时改常量和路由文件名，旧 key 文件保留到新 key 验证通过。它不是 Shopify/Google 凭据，不放 `.env` 或 Oxygen 变量。
+- **防误推**：只接受 `https://www.seineshop.com`；首次运行（或快照缺失）只建立基线，不全量推送；任一分片失败或 XML 不完整即中止且不更新快照；URL 总数较上次减少超过 20% 中止；单次候选超过 500 条中止并以失败退出（GitHub 通知即告警）；同一 URL 24 小时内不重复推送；IndexNow 返回 200/202 才记为已推送，其余（含 429）保留旧记录待下轮重试。默认 dry-run，只有 `--submit` 才发送。
+- **人工抽查**：`node scripts/indexnow-sync.mjs --url <正式URL> [--url ...] --submit` 只推送指定的正式 URL，不改快照；用于验收抽样，不用于批量推送。
+- **验收口径**：以 IndexNow 返回码为准（200 已接收、202 key 待验证），不等于已抓取或已收录。pia 2026-12-16 决定暂不开通 Bing Webmaster Tools。
+
+官方依据（核对日期：2026-12-16）：[IndexNow 文档](https://www.indexnow.org/documentation)。
 
 ## URL 变更与 sitemap 强制维护流程
 

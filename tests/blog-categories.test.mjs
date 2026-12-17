@@ -37,6 +37,7 @@ const store = (read = async () => connection()) => ({i18n: {language: 'EN'}, que
   if (query.includes('ShopifyBlogArticle(')) return {blog: {handle: 'news', title: 'News', articleByHandle: options.variables.article === titleHandle ? published() : null}};
   if (query.includes('JournalLinkedProduct')) return {product: null};
   if (query.includes('ShopifyBlogArticlePaths')) return {articles: {nodes: [published()], pageInfo: {hasNextPage: false}}};
+  if (query.includes('SeineArticleModificationDates')) return {sitemap: {pagesCount: {count: 1}, resources: {items: [{handle: titleHandle, updatedAt: '2026-12-05T01:00:00Z'}]}}};
   throw new Error('unexpected query');
 }});
 const args = (categoryHandle, subcategoryHandle, suffix = '', storefront = store()) => ({request: new Request(`${origin}/blog/${categoryHandle}/${subcategoryHandle ? `${subcategoryHandle}/` : ''}${suffix}`), params: {categoryHandle, subcategoryHandle}, context: {storefront}});
@@ -182,6 +183,8 @@ test('category URLs in three-language sitemaps include only topics with real pub
     const xml = await response.text();
     for (const path of ['/blog/business-thrive/', '/blog/business-thrive/how-to-series/', '/blog/product-trend/top-picks-recommendations/']) assert.ok(xml.includes(`${origin}${prefix}${path}`));
     for (const path of ['/blog/latest', '/blog/brand-partnership', '/blog/the-ceo-blog', '/blogs/news']) assert.ok(!xml.includes(`${origin}${prefix}${path}`));
+    // Each listing carries the newest date among its listed articles.
+    for (const entry of [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1])) assert.match(entry, /<lastmod>20\d\d-\d\d-\d\d/);
   }
 });
 

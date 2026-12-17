@@ -1,3 +1,8 @@
+# IndexNow 与 sitemap lastmod 补齐（2026-12-16，本地候选）
+
+- 新增公开 IndexNow key 文件路由、`scripts/indexnow-sync.mjs` 和每 6 小时运行的 GitHub Actions 工作流：只推送 sitemap 中新增、lastmod 前进、政策页正文变化或已下线的 URL，首次只建基线，设有 24 小时去重、500 条上限和收缩保护。
+- sitemap 补齐博客首页/分类/标签、新品页及 7 个静态页的可信 lastmod；政策页仍不输出（Storefront 无时间字段）。未改商品数据、页面内容或 Google 提交方式；未 push、未部署。
+
 # 首页认证、店铺评价征集、Blog 与视频框架（2026-12-16，本地候选）
 
 - 最新更正：保留 New Arrivals／Best Sellers，后两栏改 Everyday Carry（日常随行）／Charging Essentials（充电专区），桌面标签与手机对应位置同步。两区各18件真实可售商品，跨区去重；完整列表支持范围内搜索、原生筛选、价格排序与翻页。旧榜单／趋势集合及发现入口按语言直接301至新区，三语规范地址及sitemap同步。320px商品卡购买行重排以保持44px加购目标。独立614/614及lint／codegen／build／筛选／构建来源审计通过；仍为本地候选，未push／部署。下方市场榜单建议为已被替代的历史记录。
