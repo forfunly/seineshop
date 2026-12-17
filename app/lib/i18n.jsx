@@ -24,28 +24,93 @@ export function setLocaleMessages(code, dictionary) {
 export function setLocaleMessagesLoader(loader) {
   dictionaryLoader = loader;
 }
+/** A stalled dictionary download counts as failed after this long. */
+export const LOCALE_MESSAGES_TIMEOUT_MS = 6000;
+/** Server-rendered map of hashed dictionary URLs, read by the retry below. */
+export const LOCALE_DICTIONARIES_META = 'seine-locale-dictionaries';
+let retryCount = 0;
+
+function dictionaryUrl(code) {
+  if (typeof document === 'undefined') return null;
+  try {
+    const urls = JSON.parse(document.querySelector(`meta[name="${LOCALE_DICTIONARIES_META}"]`)?.getAttribute('content') || '{}');
+    return typeof urls[code] === 'string' ? urls[code] : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Safari keeps a failed module URL in its module map and rejects a repeated import() of that URL
+ * without sending a new request. The retry therefore adds a fresh query string, which forces a real
+ * download. It only runs after the first attempt failed, so a dictionary is never downloaded twice.
+ * Development builds have no hashed URL and repeat the normal import instead.
+ */
+function retryDictionary(code, loader) {
+  const url = dictionaryUrl(code);
+  if (!url) return loader(code);
+  const retryUrl = new URL(url, globalThis.location?.href);
+  retryCount += 1;
+  retryUrl.searchParams.set('retry', String(retryCount));
+  return import(/* @vite-ignore */ retryUrl.href);
+}
+
 /**
  * Loads one language dictionary, retrying once after a failed download.
- * Resolves true when the dictionary is available and false when both attempts failed;
- * it never rejects, so callers decide how to keep the page in its server-rendered language.
+ * Resolves true when the dictionary is available and false when both attempts failed or the
+ * download did not finish within `timeoutMs`. It never rejects, so callers decide how to keep the
+ * page in its server-rendered language. A download that finishes after the timeout is still kept.
+ * @param {string} code
+ * @param {{timeoutMs?: number}} [options]
  * @returns {Promise<boolean>}
  */
-export function loadLocaleMessages(code) {
+export function loadLocaleMessages(code, {timeoutMs = LOCALE_MESSAGES_TIMEOUT_MS} = {}) {
   if (hasLocaleMessages(code)) return Promise.resolve(true);
   if (!dictionaryLoader) return Promise.resolve(false);
+  if (pending[code]) return pending[code];
   const loader = dictionaryLoader;
-  pending[code] ||= loader(code)
-    .catch(() => loader(code))
-    .then((module) => {
-      setLocaleMessages(code, module.default);
-      return true;
-    })
-    .catch(() => {
-      // Allow a later navigation to try again.
-      delete pending[code];
-      return false;
-    });
-  return pending[code];
+  const download = Promise.resolve()
+    .then(() => loader(code))
+    .catch(() => retryDictionary(code, loader))
+    .then(
+      (module) => {
+        setLocaleMessages(code, module.default);
+        return true;
+      },
+      () => false,
+    );
+  let timer;
+  const timeout = new Promise((resolve) => {
+    timer = setTimeout(resolve, timeoutMs, false);
+  });
+  const attempt = Promise.race([download, timeout]).then((ready) => {
+    clearTimeout(timer);
+    // Allow a later navigation to try again.
+    if (!ready && pending[code] === attempt) delete pending[code];
+    return ready;
+  });
+  pending[code] = attempt;
+  return attempt;
+}
+
+/**
+ * Root client middleware for navigations into another language: the dictionary downloads in
+ * parallel with the route data, so the next page renders translated on its first paint. Requests
+ * in a language that is already loaded (including cart submissions and revalidations) pass
+ * straight through, so they add no requests.
+ * If the dictionary fails or stalls, a full page load gets server-rendered text in the new
+ * language, unless the navigation was already cancelled by a newer one.
+ * @param {{request: Request}} args
+ * @param {() => Promise<unknown>} next
+ * @param {(url: string) => void} [reload]
+ */
+export async function localeMessagesMiddleware({request}, next, reload = (url) => window.location.assign(url)) {
+  const code = localeFromPath(new URL(request.url).pathname).code;
+  if (hasLocaleMessages(code)) return next();
+  const [ready, result] = await Promise.all([loadLocaleMessages(code), next()]);
+  if (ready || request.signal.aborted) return result;
+  reload(request.url);
+  return new Promise(() => {});
 }
 
 /** @type {Array<{pattern: RegExp, render: (match: RegExpMatchArray, ja: boolean, code: string) => string}>} */
