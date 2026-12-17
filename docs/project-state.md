@@ -1,6 +1,6 @@
-# IndexNow 与 sitemap lastmod（2026-12-16，北京时间；本地候选）
+# IndexNow 与 sitemap lastmod（2026-12-16，北京时间；2026-12-17 已发布 Production）
 
-- pia 批准 YICH-729：IndexNow 由 GitHub Actions 每 6 小时比对正式 sitemap 后推送（公开仓库、只读权限、无 secret），不开通 Bing Webmaster Tools，以返回码验收；不用 Shopify webhook，没有新增 scope、凭据、Oxygen 变量或收费服务。博客列表/标签/新品页和 7 个静态页补齐可信 lastmod；政策页改用正文指纹触发推送，lastmod 继续登记为缺口。本地 621/622（唯一失败是既有 dropship 子应用缺依赖）、lint/codegen/build/筛选/来源审计通过，本机 key 路由和正式 sitemap 只读演练通过。新增工作流属于获批的 CI 变更，但 push 和 Production 部署仍须逐次批准；目前未 push、未部署。详见[验收记录](qa/2026-12-16-indexnow.md)。
+- pia 批准 YICH-729：IndexNow 由 GitHub Actions 每 6 小时比对正式 sitemap 后推送（公开仓库、只读权限、无 secret），不开通 Bing Webmaster Tools，以返回码验收；不用 Shopify webhook，没有新增 scope、凭据、Oxygen 变量或收费服务。博客列表/标签/新品页和 7 个静态页补齐可信 lastmod；政策页改用正文指纹触发推送，lastmod 继续登记为缺口。本地 621/622（唯一失败是既有 dropship 子应用缺依赖）、lint/codegen/build/筛选/来源审计通过，本机 key 路由和正式 sitemap 只读演练通过。2026-12-17 pia 批准后已 push b1038df 并部署 Oxygen Production：线上 key 文件 200、三种语言 sitemap 除政策页外 lastmod 齐全；商品、集合、文章抽查推送 IndexNow 返回 202；工作流 active，已手动触发首轮基线。详见[验收记录](qa/2026-12-16-indexnow.md)。
 
 # 首页认证、评价征集、Blog 与视频（2026-12-16，北京时间；本地候选）
 
