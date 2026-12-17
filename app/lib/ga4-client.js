@@ -1,4 +1,5 @@
 import {GA_MEASUREMENT_ID} from './google-analytics-consent.js';
+import {leadEventParams} from './ga4-lead.js';
 
 /** New ecommerce tracking uses Shopify's current analytics permission. */
 export function commerceTrackingAllowed(browser = globalThis.window) {
@@ -35,6 +36,15 @@ export function sendCommerceEvent(name, payload, key, browser = globalThis.windo
 export function sendCartReceipt(receipt, browser = globalThis.window) {
   if (!receipt?.eventId || !Array.isArray(receipt.events)) return;
   receipt.events.forEach((payload, index) => sendCommerceEvent('add_to_cart', payload, `${receipt.eventId}:${index}`, browser));
+}
+
+/** Call only after the server confirmed the submission. `submissionKey` is the
+ * idempotent submission/inquiry reference, so an uncertain retry cannot count twice.
+ */
+export function sendLeadEvent(formType, formId, submissionKey, browser = globalThis.window) {
+  if (!browser || !submissionKey) return false;
+  const params = leadEventParams({formType, formId}, browser.location);
+  return params ? sendCommerceEvent('generate_lead', params, `lead:${submissionKey}`, browser) : false;
 }
 
 /** gtag owns cookie formats. A blocked tag must never hold checkout open. */

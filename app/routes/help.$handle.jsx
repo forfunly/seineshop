@@ -5,6 +5,8 @@ import {helpPage, supportLinks} from '~/data/header-destinations';
 import {useLocale} from '~/lib/i18n';
 import {contactTopics, initialContactTopic, validateContact} from '~/lib/contact';
 import {usePolicyReturnFocus} from '~/lib/use-policy-return-focus';
+import {contactLeadType} from '~/lib/ga4-lead';
+import {sendLeadEvent} from '~/lib/ga4-client';
 
 const EMAIL = 'hello@seineshop.com';
 export const faqTopics = faqTopicDefinitions.map(([, title]) => title);
@@ -83,6 +85,11 @@ export function Contact({initialTopic, formOnly = false, formId = 'contact-form'
       });
       const data = await response.json();
       const code = response.ok && data.code === 'accepted' && data.submissionId === submissionId ? 'accepted' : response.ok ? 'uncertain' : data.code || 'unavailable';
+      // Only a server-confirmed send counts as a lead; topic and form ID carry no visitor data.
+      if (code === 'accepted') {
+        const formType = contactLeadType(formId, values.topic);
+        if (formType) sendLeadEvent(formType, formId, submissionId);
+      }
       setFeedback({code, errors: data.errors});
     } catch {
       setFeedback({code: 'uncertain'});
