@@ -129,7 +129,7 @@ export function ProductForm({product, productOptions, selectedVariant, quantity,
         <label htmlFor={quantityId}>{t('Quantity')}</label>
         <div className="pdp-quantity">
           <button type="button" aria-label={t('Decrease quantity')} disabled={busy || Number(quantity) <= firstQuantity} onClick={() => setQuantity(String(Math.max(firstQuantity, Number(stepBulkQuantity(quantity, rule, -1)))))}>−</button>
-          <input id={quantityId} type="number" min={firstQuantity} max={lastQuantity} step={limits.increment} inputMode="numeric" value={quantity} disabled={busy} onChange={(event) => setQuantity(event.target.value)} />
+          <input data-clarity-mask="true" id={quantityId} type="number" min={firstQuantity} max={lastQuantity} step={limits.increment} inputMode="numeric" value={quantity} disabled={busy} onChange={(event) => setQuantity(event.target.value)} />
           <button type="button" aria-label={t('Increase quantity')} disabled={busy || Number(quantity) >= lastQuantity} onClick={() => setQuantity(stepBulkQuantity(quantity, rule, 1))}>+</button>
         </div>
       </div>

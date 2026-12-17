@@ -58,7 +58,7 @@ export default function Downloads() {
   return <div className="navigation-page">
     <header className="navigation-hero"><h1>{t('Images Download List')}</h1><p>{t('Saved on this device.')}</p></header>
     <form className="help-api-test" onSubmit={(event) => {event.preventDefault(); const handle = String(new FormData(event.currentTarget).get('handle') || '').trim(); if (PRODUCT_HANDLE.test(handle)) {setSelected(handle); setError('');}}}>
-      <label>{t('Product handle')}<input name="handle" required pattern="[a-z0-9][a-z0-9\-]*" maxLength={255} /></label><button type="submit">{t('Find product images')}</button>
+      <label>{t('Product handle')}<input data-clarity-mask="true" name="handle" required pattern="[a-z0-9][a-z0-9\-]*" maxLength={255} /></label><button type="submit">{t('Find product images')}</button>
     </form>
     {handles.length ? <nav className="catalog-section-tabs download-saved-products" aria-label={t('Saved products')}>{handles.map((handle) => <button key={handle} type="button" aria-pressed={active === handle} onClick={() => setSelected(handle)}>{handle}</button>)}</nav> : !active && <div className="navigation-empty"><h2>{t('Your image download list is empty')}</h2><Link to={localize('/collections/best-sellers')}>{t('Browse collections')}</Link></div>}
     {active && !fresh && <p role="status">{t('Loading…')}</p>}

@@ -25,7 +25,7 @@ function Directory({collection, presentation, values}) {
     <section>
       <h2>{t('Brands in All Categories')}</h2>
       <div className="brand-category-list"><button type="button" aria-pressed={!category} onClick={() => setCategory('')}>{t('All Categories')}</button>{categoryValues.map((label) => <button type="button" key={label} aria-pressed={category === label} onClick={() => setCategory(label)}>{t(label)} <small>[{values.filter((item) => item.categories?.includes(label)).length}]</small></button>)}</div>
-      <label>{t('Search brands')}<input type="search" value={query} onChange={(event) => setQuery(event.target.value)} /></label>
+      <label>{t('Search brands')}<input data-clarity-mask="true" type="search" value={query} onChange={(event) => setQuery(event.target.value)} /></label>
       <div className="brand-index"><button type="button" aria-pressed={!letter} onClick={() => setLetter('')}>{t('ALL')}</button>{initials.map((initial) => <button type="button" key={initial} disabled={!categoryBrands.some((item) => initialOf(item) === initial)} aria-pressed={letter === initial} onClick={() => setLetter(initial)}>{initial}</button>)}</div>
       {filtered.length ? <div className="brand-tiles">{filtered.map((item) => <Link key={item.id} to={link(item)}>{item.label}</Link>)}</div> : <div className="navigation-empty"><h3>{t(values.length ? 'No matching brands' : 'No brands in this directory yet')}</h3></div>}
     </section>

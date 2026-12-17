@@ -31,9 +31,16 @@
     };
   }
 
-  function payloadFor(event) {
+  async function digestOf(text) {
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+    return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
+  }
+
+  async function payloadFor(event) {
     const checkout = event.data?.checkout;
     if (!checkout || !/^[A-Z]{3}$/.test(checkout.currencyCode || '')) return null;
+    const name = mappings[event.name];
+    const notes = [];
     const items = [];
     for (const line of checkout.lineItems || []) {
       const id = numericId(line.variant?.id);
@@ -42,7 +49,13 @@
       const original = amount(line.variant?.price?.amount);
       const discounts = (line.discountAllocations || []).reduce((sum, entry) => sum + (amount(entry.amount?.amount) || 0), 0);
       const final = amount(line.finalLinePrice?.amount) ?? (original === null ? null : Math.max(0, original * quantity - discounts));
-      if (!id || !Number.isInteger(quantity) || quantity < 1 || final === null) return null;
+      if (!id || !Number.isInteger(quantity) || quantity < 1 || final === null) {
+        // A completed order is still one transaction: skip only the unmappable
+        // line. Its revenue is not guessed, so value may be partial.
+        if (name !== 'purchase') return null;
+        if (!notes.includes('partial_items')) notes.push('partial_items');
+        continue;
+      }
       items.push({
         item_id: id,
         item_name: line.variant?.product?.title || line.title || '',
@@ -52,10 +65,15 @@
         quantity,
       });
     }
-    if (!items.length) return null;
-    const name = mappings[event.name];
-    const transactionId = numericId(checkout.order?.id);
-    if (name === 'purchase' && !transactionId) return null;
+    if (!items.length && name !== 'purchase') return null;
+    let transactionId = numericId(checkout.order?.id);
+    if (name === 'purchase' && !transactionId) {
+      // checkout.order can be null on checkout_completed. Keep the transaction
+      // with a one-way checkout digest; the usable token never leaves the pixel.
+      if (!checkout.token) return null;
+      transactionId = `chk-${(await digestOf(`transaction:${checkout.token}`)).slice(0, 32)}`;
+      notes.push('order_id_missing');
+    }
     const payload = {
       currency: checkout.currencyCode,
       value: round(items.reduce((sum, item) => sum + item.price * item.quantity, 0)),
@@ -65,9 +83,10 @@
         transaction_id: transactionId,
         ...(amount(checkout.totalTax?.amount) !== null ? {tax: amount(checkout.totalTax.amount)} : {}),
         ...(amount(checkout.shippingLine?.price?.amount) !== null ? {shipping: amount(checkout.shippingLine.price.amount)} : {}),
+        ...(notes.length ? {tracking_note: notes.join(',')} : {}),
       } : {}),
     };
-    return {name, payload, transactionId};
+    return {name, payload, transactionId, orderId: numericId(checkout.order?.id)};
   }
 
   function initialize(context) {
@@ -98,18 +117,18 @@
 
   async function handle(event) {
     if (!allowed()) return;
-    const result = payloadFor(event);
+    const result = await payloadFor(event);
     if (!result) return;
     const checkout = event.data.checkout;
     const proof = (checkout.attributes || []).find(({key}) => key === 'seine_ga_server_proof')?.value;
-    if (result.name === 'purchase' && proof) {
+    if (result.name === 'purchase' && proof && result.orderId) {
       // Server verifies this proof against the actual paid Shopify order. No price,
       // contact data, checkout token or arbitrary destination comes from the pixel.
       // Never also send a browser purchase, including on an uncertain response.
       if (allowed()) await fetch('https://www.seineshop.com/api/ga4-checkout', {
         method: 'POST', credentials: 'omit',
         headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({orderId: result.transactionId, proof, analyticsAllowed: true}),
+        body: JSON.stringify({orderId: result.orderId, proof, analyticsAllowed: true}),
         keepalive: true,
       });
       return;
@@ -117,11 +136,11 @@
     const timestamp = Date.parse(event.timestamp);
     if (!Number.isFinite(timestamp)) return;
     const context = contextFor(checkout, timestamp);
-    const sourceKey = result.name === 'purchase' ? result.transactionId : checkout.token || event.id;
+    // A purchase is one per checkout, whether or not the order ID is present yet.
+    const sourceKey = result.name === 'purchase' ? checkout.token || result.transactionId : checkout.token || event.id;
     if (!sourceKey) return;
-    // Store a digest, never a usable checkout token. The digest is not sent to GA.
-    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${result.name}:${sourceKey}`));
-    const key = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
+    // Store a digest, never a usable checkout token. This digest is not sent to GA.
+    const key = await digestOf(`${result.name}:${sourceKey}`);
     const now = Date.now();
     const ttl = result.name === 'purchase' ? 90 * 86400000 : 30 * 60000;
     let entries = [];

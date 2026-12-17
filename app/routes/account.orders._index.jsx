@@ -166,6 +166,7 @@ function OrderSearchForm({currentFilters}) {
 
         <div className="order-search-inputs">
           <input
+            data-clarity-mask="true"
             type="search"
             name={ORDER_FILTER_FIELDS.NAME}
             placeholder={t('Order #')}
@@ -174,6 +175,7 @@ function OrderSearchForm({currentFilters}) {
             className="order-search-input"
           />
           <input
+            data-clarity-mask="true"
             type="search"
             name={ORDER_FILTER_FIELDS.CONFIRMATION_NUMBER}
             placeholder={t('Confirmation #')}

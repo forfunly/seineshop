@@ -192,7 +192,7 @@ export function Layout({children}) {
         <SiteSeo />
         <Links />
       </head>
-      <body data-clarity-mask="true">
+      <body>
         <Fragment key={messagesVersion}>{children}</Fragment>
         <ScrollRestoration nonce={nonce} />
         <Scripts nonce={nonce} />

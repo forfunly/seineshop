@@ -90,6 +90,7 @@ export default function SearchPage() {
         {({inputRef}) => (
           <>
             <input
+              data-clarity-mask="true"
               defaultValue={term}
               name="q"
               placeholder={t('Search…')}
