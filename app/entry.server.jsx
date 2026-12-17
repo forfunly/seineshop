@@ -37,11 +37,15 @@ export default async function handleRequest(
       'https://*.clarity.ms',
       'https://*.google-analytics.com',
       'https://*.analytics.google.com',
+      // Consent metrics from Shopify's privacy banner and perf-kit scripts, both loaded by Hydrogen's <Analytics.Provider>.
+      'https://otlp-http-production.shopifysvc.com',
     ],
     imgSrc: [
       'https://i.ytimg.com',
       'https://www.googletagmanager.com',
       'https://*.clarity.ms',
+      // Clarity's c.clarity.ms/c.gif beacon redirects here.
+      'https://c.bing.com',
       'https://*.google-analytics.com',
 
       "'self'",
