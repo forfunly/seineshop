@@ -1,3 +1,9 @@
+# 首页评价恢复与 YouTube 并行准备（2026-12-17；本地，未推送／发布）
+
+- 用户明确保留YouTube嵌入，不再要求隐藏品牌／改原生；候选SDK与iframe并行，桌面load后idle预备两条、省流／2G／减少动效跳过主动准备，手机近区按需。已缓冲悬停343／271ms，不能承诺100倍。
+- 恢复被fe6b586开关关闭的紧凑直接评价表单／API；一条首页真实内部测试已在Customerssay Store Reviews读回3星／Unpublished／完整测试正文。后台手动审核只读确认，未改配置、不公开测试。原商品评价不变。
+- 641/641及lint／codegen／build／筛选／来源审计通过，1440和390日语／320德语显示及日语有声触屏通过；三语初始HTML和内部正式请求真实地图4响应200／UTF-8、首页唯一／lastmod2026-12-17。生产尚未变化。详情见原导航QA末尾；本次13文件清单在该节。
+
 # IndexNow 与 sitemap lastmod（2026-12-16，北京时间；本地候选）
 
 - pia 批准 YICH-729：IndexNow 由 GitHub Actions 每 6 小时比对正式 sitemap 后推送（公开仓库、只读权限、无 secret），不开通 Bing Webmaster Tools，以返回码验收；不用 Shopify webhook，没有新增 scope、凭据、Oxygen 变量或收费服务。博客列表/标签/新品页和 7 个静态页补齐可信 lastmod；政策页改用正文指纹触发推送，lastmod 继续登记为缺口。本地 621/622（唯一失败是既有 dropship 子应用缺依赖）、lint/codegen/build/筛选/来源审计通过，本机 key 路由和正式 sitemap 只读演练通过。新增工作流属于获批的 CI 变更，但 push 和 Production 部署仍须逐次批准；目前未 push、未部署。详见[验收记录](qa/2026-12-16-indexnow.md)。

@@ -75,6 +75,15 @@ export function HomeVideos({videos = HOME_VIDEOS}) {
   const active = useRef(playing);
   active.current = playing;
   useEffect(() => {
+    let cancelled = false;
+    let cleanup;
+    import('~/lib/youtube-player.client').then(({prepareYouTubeOnIdle}) => {
+      if (!cancelled) cleanup = prepareYouTubeOnIdle(() => setPrepared((previous) =>
+        [...new Set([...previous, ...available.slice(0, 2).map((video) => video.id)])].slice(0, 2)));
+    });
+    return () => {cancelled = true; cleanup?.();};
+  }, [available]);
+  useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
       const incoming = entries.filter((entry) => entry.isIntersecting).map((entry) => entry.target.dataset.videoId);
       if (incoming.length) setPrepared((previous) => [...new Set([...(active.current ? [active.current] : []), ...incoming, ...previous])].slice(0, 2));

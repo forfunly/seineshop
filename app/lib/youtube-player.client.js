@@ -31,8 +31,8 @@ export function loadYouTubeApi() {
 }
 
 export async function mountYouTubePlayer(host, video, callbacks, signal) {
-  const api = await loadYouTubeApi();
   if (signal.aborted) return;
+  const apiPromise = loadYouTubeApi();
   const iframe = document.createElement('iframe');
   const url = new URL(video.embed);
   url.searchParams.set('enablejsapi', '1');
@@ -50,6 +50,14 @@ export async function mountYouTubePlayer(host, video, callbacks, signal) {
   iframe.allowFullscreen = true;
   iframe.referrerPolicy = 'strict-origin-when-cross-origin';
   host.replaceChildren(iframe);
+  // Start the frame and SDK together instead of waiting for the SDK round trip.
+  const cancelPending = () => host.replaceChildren();
+  signal.addEventListener('abort', cancelPending, {once: true});
+  let api;
+  try {api = await apiPromise;}
+  catch (error) {if (!signal.aborted) host.replaceChildren(); throw error;}
+  finally {signal.removeEventListener('abort', cancelPending);}
+  if (signal.aborted) return;
   let player;
   let ready = false;
   let warming = video.playback === 'idle' && video.prebuffer === true;
@@ -109,4 +117,32 @@ export async function mountYouTubePlayer(host, video, callbacks, signal) {
   } catch (error) {destroy(); throw error;}
   destroy.setPlayback = setPlayback;
   return destroy;
+}
+
+// Warm only two desktop clips after page load, without competing with the hero.
+export function prepareYouTubeOnIdle(prepare) {
+  if (!window.matchMedia('(any-hover: hover) and (prefers-reduced-motion: no-preference)').matches ||
+    window.navigator?.connection?.saveData || /^(slow-)?2g$/.test(window.navigator?.connection?.effectiveType || '')) return () => {};
+  let idle;
+  let timer;
+  let stopped = false;
+  let scheduled = false;
+  const run = () => {if (!stopped && !document.hidden) {stopped = true; prepare();}};
+  const schedule = () => {
+    if (stopped || scheduled || document.hidden || document.readyState !== 'complete') return;
+    scheduled = true;
+    const task = () => {scheduled = false; run();};
+    if (window.requestIdleCallback) idle = window.requestIdleCallback(task, {timeout: 1500});
+    else timer = setTimeout(task, 500);
+  };
+  window.addEventListener('load', schedule, {once: true});
+  document.addEventListener('visibilitychange', schedule);
+  schedule();
+  return () => {
+    stopped = true;
+    clearTimeout(timer);
+    if (idle !== undefined) window.cancelIdleCallback?.(idle);
+    window.removeEventListener('load', schedule);
+    document.removeEventListener('visibilitychange', schedule);
+  };
 }

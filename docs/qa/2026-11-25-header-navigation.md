@@ -1622,3 +1622,17 @@ tests/sitemaps.test.mjs
 - 桌面当前2卡各320×569居中，手机390下285×508、横滑露下一卡；首次无iframe、点击只加载一个隐私增强播放器；第一条真实自然播放结束已接第二条，持续仅1个iframe；第二条播完恢复2张封面，iframe与播放卡均为0，未循环回首条。1440桌面／390英文与320英德日手机无横溢，手机箭头44px，播放圆按钮54px。修复真实封面导致播放按钮被last-child样式拉宽的问题，手机标题／频道入口分行，箭头44px。官方Shorts实测会无ENDED直接循环，因此保留官方结束事件并补自然播放尾部回绕检测；离开页面清理监听／定时器。
 - 全量621/621、lint零错误／2既有warning、codegen／build／集合筛选／构建来源审计通过；Toolkit CSP校验通过，非目录UI未获完整TypeScript检查。真实Storefront正式域名模拟总地图与英日德pages子图共4响应200／UTF-8，首页唯一、lastmod仍为同日2026-12-16。视频只维护显式配置，不宣称自动同步频道。
 - 两条公开描述没有可精确核对的商品SKU或站内链接，商品区保留待绑定；不猜款。播放后的YouTube官方品牌／控件不能保证隐藏。本轮代码尚未push或部署，不沿用前一批发布授权。
+
+
+### 首页评价恢复与 YouTube 提前准备（2026-12-17；本地）
+
+- 用户要求恢复消失的评价板块；根因为 fe6b586 共用开关关闭了表单和API。复用原紧凑直接展示表单与Customerssay接口，不改凭据或商品评价。官方Headless及完整v1契约已重读，后台Store Reviews手动审核已只读确认。
+- 最小内部测试计划：经本机表单仅提交一条“Seine Shop Internal QA”，评分3、无邮箱／图片，内容明确注明内部接口验证。预期只在本店Customerssay Store Reviews保存未发布，不触发邀评／真实客户通知，不公开评分；读回实际状态，测试记录保留不删除。未修改审核配置。
+- 用户最新决定保留YouTube嵌入、不要求隐藏品牌；继续优化SDK／iframe并行和桌面空闲提前两条准备，手机／省流／减少动效保留按需行为，不承诺100倍。后台Files VIDEO筛选无素材，只作只读事实，不再依赖原片。
+
+- 实际结果：本机3093通过现有表单提交一次，成功提示后在Customerssay Store Reviews读回“Seine Shop Internal QA”、3星、完整测试正文、2026-12-17、Unpublished；无邮箱／媒体，不改审核、不公开或删除记录。此前仅商品评价测试存在，本条确认为店铺评价链路。
+- 视频：旧正式页到达视频区后首次iframe等待3308ms，已缓冲hover样本613ms；新候选在滚动到视频区前已有两播放器state2，hover为343／271ms、mute=true、同iframe。该样本不是冷缓存对照实验，不作为倍数提升结论；优化点是提前准备及减少串行等待。390日语实际点击state1/muted=false；320德语卡210px，390卡238px，页面横溢0，保留9:16。
+- 评价布局：1440桌面板块400px高，390日语552px、320德语573px；双列联系字段、16px输入、44px星级／按钮，三语SSR均200且有表单，截图目视通过。没有重开无关交易链路。
+- 新鲜验证：641/641全量，lint0错误／两旧console warning，codegen/build、集合筛选及构建来源审计通过；首次全量仅首页日期旧预期失败，修正后通过。普通本机总图200且空索引、子图404为预览保护；同一构建在回环内部模拟正式请求、读取真实Storefront后总图156分片及三语pages各19项均200／UTF-8，首页各唯一、lastmod2026-12-17、无评价API。日志归.cache/review-video-*20261217*。
+- 常规npm run dev因既有CLI认证等待终止，不继续MFA；复用既有本机Oxygen预览脚本和现有只读配置，未修改.env／凭据／CI。已fetch并快进b1038df，保留所有并行文档及同步前stash。任务新增35／36／43已关闭（失败new_page未保留标签），用户／并行页保留；3093本机预览供审核，内部地图3094结束后停止。尚未push／Production，旧线上仍无评价板块。
+- 本次候选文件：app/components/HomepageContent.jsx、app/lib/homepage-content.js、app/lib/sitemaps.server.js、app/lib/youtube-player.client.js、app/routes/_index.jsx；tests/homepage-content.test.mjs、tests/homepage.test.mjs、tests/sitemaps.test.mjs、tests/youtube-player.test.mjs；README.md、RELEASE-NOTES.md、docs/project-state.md及本QA。既有部署补记和并行规则不纳入本次提交。

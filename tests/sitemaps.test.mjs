@@ -272,7 +272,7 @@ test('only verified substantive static edits receive fixed lastmod, never the re
    assert.ok(entry?.includes('<lastmod>2026-12-02</lastmod>'),path);
   }
   const home=entries.find(e=>e.includes(`<loc>${env.PUBLIC_SITE_URL}${prefix}/</loc>`));
-  assert.match(home, /<lastmod>2026-12-16<\/lastmod>/);
+  assert.match(home, /<lastmod>2026-12-17<\/lastmod>/);
   for(const [path,date] of [['/collections','2026-11-27'],['/support','2026-12-03'],['/page/order-tracking','2026-11-12'],['/discover/b20a','2026-11-01'],['/help/contact','2026-12-03'],['/help/api','2026-11-27'],['/help/ai-assistant-setup-guide','2026-11-27']]) {
    const entry=entries.find(e=>e.includes(`<loc>${env.PUBLIC_SITE_URL}${prefix}${path}</loc>`));
    assert.ok(entry?.includes(`<lastmod>${date}</lastmod>`),path);

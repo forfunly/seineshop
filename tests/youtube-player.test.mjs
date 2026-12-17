@@ -169,3 +169,47 @@ test('a prepared player buffers once silently, pauses until hover and promotes t
   abort.abort();
   assert.equal(player.destroyed, 1);
 }));
+
+
+test('the iframe starts loading while the SDK is pending and abort immediately clears it', async () => environment(async ({module, window, instances, Player}) => {
+  const host = {children: [], replaceChildren(...children) {this.children = children;}};
+  const abort = new AbortController();
+  const pending = module.mountYouTubePlayer(host, youtubeVideo(values[0]), {}, abort.signal);
+  assert.equal(host.children.length, 1);
+  assert.match(host.children[0].src, /^https:\/\/www.youtube-nocookie.com\/embed\//);
+  assert.equal(instances.length, 0);
+  abort.abort();
+  assert.equal(host.children.length, 0);
+  window.YT = {Player}; window.onYouTubeIframeAPIReady();
+  await pending;
+  assert.equal(instances.length, 0);
+}));
+
+test('desktop preparation waits for page load and idle, respects data saving and cleans up', async () => environment(async ({module, window, document, listeners}) => {
+  const events = new Map(); const tasks = new Map(); let next = 0; let prepared = 0;
+  window.addEventListener = (name, fn) => events.set(name, fn);
+  window.removeEventListener = (name, fn) => {if (events.get(name) === fn) events.delete(name);};
+  window.requestIdleCallback = (fn) => {tasks.set(++next, fn); return next;};
+  window.cancelIdleCallback = (id) => tasks.delete(id);
+  window.matchMedia = () => ({matches: true});
+  window.navigator = {connection: {saveData: false}};
+  document.readyState = 'loading';
+  const stop = module.prepareYouTubeOnIdle(() => prepared++);
+  assert.equal(tasks.size, 0);
+  document.readyState = 'complete'; events.get('load')();
+  assert.equal(tasks.size, 1); assert.equal(prepared, 0);
+  tasks.get(1)(); assert.equal(prepared, 1);
+  listeners.get('visibilitychange')(); assert.equal(prepared, 1);
+  stop(); assert.equal(tasks.size, 0); assert.equal(listeners.size, 0);
+  const cancelled = module.prepareYouTubeOnIdle(() => prepared++);
+  const late = tasks.get(2); cancelled(); late(); assert.equal(prepared, 1);
+  for (const connection of [{saveData: true}, {effectiveType: '2g'}, {effectiveType: 'slow-2g'}]) {
+    window.navigator.connection = connection;
+    module.prepareYouTubeOnIdle(() => prepared++)();
+    assert.equal(tasks.size, 0);
+  }
+  window.navigator.connection = {};
+  window.matchMedia = () => ({matches: false});
+  module.prepareYouTubeOnIdle(() => prepared++)();
+  assert.equal(tasks.size, 0);
+}));
