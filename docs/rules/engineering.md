@@ -124,7 +124,7 @@
 | 纯 Markdown / 规则文档 | `git diff --check`；检查 UTF-8、路径/相对链接、规则保留情况和状态一致性；核对文中命令确实存在 | 规则无遗漏/冲突，链接可定位，当前与历史分开；不为纯文档改动强制跑前台构建 |
 | 业务逻辑 / 本地工具 / 测试 | `npm run lint`；运行受影响的 `node --test tests/<name>.test.mjs`，共用逻辑或影响不明时运行全量测试；工具检查实际输入输出 | 对应行为已验证，无新增检查失败，不使用绕过标记；工具变更补 README |
 | 前台页面 / 组件 / 路由 / 多语言 / GraphQL | lint、相关测试、`npm run codegen`、`npm run build`；涉及集合筛选时加 `node scripts/check-collection-filters.mjs` | 桌面/手机、相关键盘操作、受影响商品选择/购物车/结账跳转和 SEO 代表页检查；按既有边界不进行完整结账 |
-| 生产发布候选 | 全量测试、lint、codegen、build、集合筛选和 `node scripts/audit-source-exposure.mjs --built`；审查 diff、敏感内容、目标环境及实际发布范围 | 本地检查有新鲜证据、缺口明确，分别取得 push/生产发布授权；候选变更后重跑受影响验证 |
+| 生产发布候选 | 全量测试、lint、codegen、build、集合筛选和 `node scripts/audit-source-exposure.mjs --built`；审查 diff、敏感内容、目标环境及实际发布范围 | 本地检查有新鲜证据、缺口明确；推送任务分支开 PR，由决策者按 Git 工作流审查合并与部署；候选变更后重跑受影响验证 |
 | 已获准的生产发布之后 | 按 SEO 规范检查真实域名、状态码、页面与购物车；实测文本 Content-Type 的 `charset=utf-8` 并用浏览器检查多语言/特殊符号 | 记录实际部署标识、线上结果与缺口；Git 哈希/构建结果不能代替生产验收 |
 
 - 完成前审查本次 diff，确认没有无关改动、业务回归或敏感信息。报告本次实际执行的命令、结果和未验证项；失败先回到修复节点，不能沿用历史通过记录或把未执行的检查标为通过。

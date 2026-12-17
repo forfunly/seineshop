@@ -9,7 +9,10 @@ import {
 } from '~/components/HomepageSections';
 import homepageStyles from '~/styles/homepage.css?url';
 
-export const links = () => [{rel: 'stylesheet', href: homepageStyles}];
+export const links = () => [
+  {rel: 'stylesheet', href: homepageStyles},
+  ...['https://www.youtube.com', 'https://www.youtube-nocookie.com', 'https://i.ytimg.com'].map((href) => ({rel: 'preconnect', href})),
+];
 
 export async function loader({context, request}) {
   return loadHomepage(context, request);

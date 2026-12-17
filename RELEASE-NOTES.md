@@ -1,3 +1,9 @@
+# 首页评价恢复与 YouTube 提前准备（2026-12-17，本地候选，未发布）
+
+- 恢复首页直接展开的紧凑评价表单及原Customerssay代理；一条真实内部提交已在Store Reviews读回Unpublished，审核设置未改，未公开评分。
+- 保留YouTube嵌入，SDK／iframe并行，桌面首页主要资源加载后空闲准备前两条；手机按需，悬停／点击复用播放器。本机已缓冲悬停343／271ms，不承诺100倍或所有网络即播。
+- 641/641、lint零错误两旧warning、codegen/build及筛选／来源审计通过；1440／390日语／320德语及实际日语触屏播放通过。首页真实内容日期及三语sitemap同步，Production仍待本次单独授权。
+
 # IndexNow 与 sitemap lastmod 补齐（2026-12-16，本地候选）
 
 - 新增公开 IndexNow key 文件路由、`scripts/indexnow-sync.mjs` 和每 6 小时运行的 GitHub Actions 工作流：只推送 sitemap 中新增、lastmod 前进、政策页正文变化或已下线的 URL，首次只建基线，设有 24 小时去重、500 条上限和收缩保护。
