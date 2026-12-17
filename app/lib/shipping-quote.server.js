@@ -1,16 +1,10 @@
-import {MARKET_COUNTRIES} from './markets.js';
+import {isCountryCode} from './markets.js';
+import {getMarketLocalization} from './markets.server.js';
 import {SHIPPING_REGIONS} from './shipping-regions.js';
 import {businessResponse, businessSessionValues, guardBusinessRequest, limitedBody} from './business-tools.server.js';
 
 const HEADERS = {'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow'};
 const response = (value, status = 200) => Response.json(value, {status, headers: HEADERS});
-
-const COUNTRIES_QUERY = `#graphql
-  query ShippingQuoteCountries($country: CountryCode, $language: LanguageCode)
-    @inContext(country: $country, language: $language) {
-    localization { availableCountries { isoCode name } }
-  }
-`;
 
 const QUOTE_MUTATION = `#graphql
   mutation ProductShippingQuote($input: CartInput!, $country: CountryCode!, $language: LanguageCode)
@@ -34,7 +28,7 @@ export function shippingInput(input) {
     typeof input.merchandiseId !== 'string' ||
     !/^gid:\/\/shopify\/ProductVariant\/[1-9]\d*$/.test(input.merchandiseId || '') ||
     !Number.isInteger(input.quantity) || input.quantity < 1 || input.quantity > 9999 ||
-    !MARKET_COUNTRIES.includes(input.countryCode)) return null;
+    !isCountryCode(input.countryCode)) return null;
   const address = {countryCode: input.countryCode};
   for (const [name, max] of [['address1', 255], ['city', 100], ['provinceCode', 100], ['zip', 32]]) {
     const value = input[name];
@@ -52,11 +46,9 @@ export function shippingInput(input) {
 
 export async function shippingQuoteLoader({context}) {
   return businessResponse(async () => {
-    const {localization} = await context.storefront.query(COUNTRIES_QUERY, {
-      variables: context.storefront.i18n, cache: context.storefront.CacheNone(),
-    });
-    const countries = localization.availableCountries.filter(({isoCode}) => MARKET_COUNTRIES.includes(isoCode));
-    return response({success: true, countries, country: context.storefront.i18n.country, csrf: businessSessionValues(context).csrf});
+    const localization = await getMarketLocalization(context);
+    const countries = localization.availableCountries.map(({isoCode, name}) => ({isoCode, name}));
+    return response({success: true, countries, country: localization.country.isoCode, csrf: businessSessionValues(context).csrf});
   });
 }
 
@@ -73,6 +65,10 @@ export async function shippingQuoteAction({request, context}) {
     }
     const cartInput = shippingInput(input);
     if (!cartInput) return response({success: false, code: 'invalid'}, 400);
+    const localization = await getMarketLocalization(context);
+    if (!localization.availableCountries.some(({isoCode}) => isoCode === input.countryCode)) {
+      return response({success: false, code: 'invalid'}, 400);
+    }
     // Direct mutation keeps the estimate separate from context.cart and its cookie.
     const result = await context.storefront.mutate(QUOTE_MUTATION, {
       variables: {input: cartInput, country: input.countryCode, language: context.storefront.i18n.language},

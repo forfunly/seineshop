@@ -1,7 +1,5 @@
 import {LOCALES, localizePath} from './locale.js';
-// Launch regions authorized for this storefront; currencies always come from Shopify.
-export const MARKET_COUNTRIES = 'US JP GB CA AU AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE'.split(' ');
-export const marketCountry = (value) => MARKET_COUNTRIES.includes(value) ? value : 'US';
+export const isCountryCode = (value) => typeof value === 'string' && /^[A-Z]{2}$/.test(value);
 export function marketReturnTo(value, language) {
   const locale = LOCALES.find((item) => item.code === language);
   if (!locale) return null;

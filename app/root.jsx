@@ -1,4 +1,4 @@
-import {LOCALIZATION_QUERY, MARKET_COUNTRIES} from '~/lib/markets';
+import {getMarketLocalization} from '~/lib/markets.server';
 import {localeFromPath} from '~/lib/locale';
 import {SiteSeo} from '~/components/SiteSeo';
 import {siteSettings} from '~/lib/seo';
@@ -130,10 +130,10 @@ async function loadCriticalData({context}) {
         headerMenuHandle: 'main-menu', // Adjust to your header menu handle
       },
     }),
-    storefront.query(LOCALIZATION_QUERY),
+    getMarketLocalization(context),
   ]);
 
-  return {header, localization: {...marketData.localization, availableCountries: marketData.localization.availableCountries.filter((item) => MARKET_COUNTRIES.includes(item.isoCode))}};
+  return {header, localization: marketData};
 }
 
 /**

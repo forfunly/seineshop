@@ -1,6 +1,6 @@
-import {marketCountry} from './markets';
+import {readMarketLocalization} from './markets.server';
 import {localeFromPath} from './locale';
-import {createHydrogenContext, createWithCache} from '@shopify/hydrogen';
+import {createHydrogenContext, createStorefrontClient, createWithCache} from '@shopify/hydrogen';
 import {AppSession} from '~/lib/session';
 import {CART_QUERY_FRAGMENT} from '~/lib/fragments';
 
@@ -38,6 +38,16 @@ export async function createHydrogenRouterContext(
     AppSession.init(request, [env.SESSION_SECRET]),
   ]);
 
+  const language = localeFromPath(new URL(request.url).pathname).language;
+  const {storefront: marketStorefront} = createStorefrontClient({
+    cache, waitUntil, i18n: {language, country: 'US'},
+    storefrontId: env.PUBLIC_STOREFRONT_ID,
+    storeDomain: env.PUBLIC_STORE_DOMAIN,
+    privateStorefrontToken: env.PRIVATE_STOREFRONT_API_TOKEN,
+    publicStorefrontToken: env.PUBLIC_STOREFRONT_API_TOKEN,
+  });
+  const marketLocalization = await readMarketLocalization(marketStorefront, session.get('marketCountry'));
+  const country = marketLocalization.country.isoCode;
   const hydrogenContext = createHydrogenContext(
     {
       env,
@@ -47,15 +57,15 @@ export async function createHydrogenRouterContext(
       session,
       // Or detect from URL path based on locale subpath, cookies, or any other strategy
       i18n: {
-        language: localeFromPath(new URL(request.url).pathname).language,
-        country: marketCountry(session.get('marketCountry')),
+        language,
+        country,
       },
+      buyerIdentity: {countryCode: country},
       cart: {
         queryFragment: CART_QUERY_FRAGMENT,
-        buyerIdentity: {countryCode: marketCountry(session.get('marketCountry'))},
       },
     },
-    {...additionalContext, catalogCache: createWithCache({cache, waitUntil, request})},
+    {...additionalContext, marketLocalization, catalogCache: createWithCache({cache, waitUntil, request})},
   );
 
   return hydrogenContext;

@@ -11,7 +11,7 @@ function context(mutate) {
   return {
     session: {get: (key) => values.get(key), set: (key, value) => values.set(key, value)},
     cart: {create: () => assert.fail('Saved cart must not change'), setCartId: () => assert.fail('Saved cart cookie must not change')},
-    storefront: {i18n: {country: 'US', language: 'EN'}, CacheNone: () => ({}), mutate},
+    storefront: {i18n: {country: 'US', language: 'EN'}, CacheNone: () => ({}), query: async () => ({localization: {country: {isoCode:'US'}, availableCountries: [{isoCode:'US',name:'United States'}]}}), mutate},
   };
 }
 function result() {
@@ -44,7 +44,7 @@ test('shipping estimate sanitizes cart input and keeps the saved cart, addresses
 
 test('rejects invalid destination, variant and quantity before creating a quote cart', async () => {
   for (const change of [
-    {countryCode: 'ZZ'}, {countryCode: 'US', provinceCode: 'ON'}, {provinceCode: ''}, {provinceCode: 'California'},
+    {countryCode: 'Z1'}, {countryCode: 'US', provinceCode: 'ON'}, {provinceCode: ''}, {provinceCode: 'California'},
     {address1: ' '}, {city: ''}, {zip: ''}, {zip: 'x'.repeat(33)}, {city: 'city\nname'},
     {quantity: 0}, {quantity: '2'}, {quantity: 1.5}, {quantity: 10000},
     {merchandiseId: ['gid://shopify/ProductVariant/456']}, {merchandiseId: 'gid://shopify/Product/456'},
@@ -97,11 +97,31 @@ test('empty rates are distinct from stock adjustments and service failure, with 
 test('shipping form loads only supported Shopify markets and a private CSRF token without a quote cart', async () => {
   const ctx = context(() => assert.fail('GET must not create a cart'));
   ctx.storefront.query = async (_query, options) => {
-    assert.deepEqual(options.variables, ctx.storefront.i18n);
-    return {localization: {availableCountries: [{isoCode: 'US', name: 'United States'}, {isoCode: 'ZZ', name: 'Unsupported'}]}};
+    assert.deepEqual(options.variables, {country:'US',language:'EN'});
+    return {localization: {availableCountries: [{isoCode: 'US', name: 'United States'}, {isoCode: 'NZ', name: 'New Zealand'}]}};
   };
   const response = await shippingQuoteLoader({context: ctx});
   assert.equal(response.status, 200);
-  assert.deepEqual(await response.json(), {success: true, csrf: 'csrf', country: 'US', countries: [{isoCode: 'US', name: 'United States'}]});
+  assert.deepEqual(await response.json(), {success: true, csrf: 'csrf', country: 'US', countries: [{isoCode: 'US', name: 'United States'}, {isoCode: 'NZ', name: 'New Zealand'}]});
   assert.equal(response.headers.get('Cache-Control'), 'private, no-store');
+});
+
+test('new Shopify market can quote and closing it rejects stale submissions before cart creation',async()=>{
+ let available=[{isoCode:'US',name:'United States'},{isoCode:'NZ',name:'New Zealand'}];let mutations=0;
+ const ctx=context(async(_query,options)=>{
+  mutations++;assert.equal(options.variables.country,'NZ');return result();
+ });
+ ctx.storefront.query=async()=>({localization:{country:{isoCode:'US'},availableCountries:available}});
+ const value={...input(),countryCode:'NZ',provinceCode:''};
+ assert.equal((await shippingQuoteAction({request:request(value),context:ctx})).status,200);
+ assert.equal(mutations,1);available=[available[0]];
+ assert.equal((await shippingQuoteAction({request:request(value),context:ctx})).status,400);
+ assert.equal((await shippingQuoteAction({request:request({...value,countryCode:'ZZ'}),context:ctx})).status,400);
+ assert.equal(mutations,1);
+});
+test('market service failure does not create a quote cart or expose the underlying error',async()=>{
+ const ctx=context(()=>assert.fail('Must not create cart on unknown market availability'));
+ ctx.storefront.query=async()=>{throw new Error('private upstream error');};
+ const res=await shippingQuoteAction({request:request(input()),context:ctx});
+ assert.equal(res.status,503);assert.doesNotMatch(await res.text(),/private upstream/);
 });

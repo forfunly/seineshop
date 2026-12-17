@@ -1455,17 +1455,6 @@ export type BulkPurchaseVariantsQuery = {
   >;
 };
 
-export type ShippingQuoteCountriesQueryVariables = StorefrontAPI.Exact<{
-  country?: StorefrontAPI.InputMaybe<StorefrontAPI.CountryCode>;
-  language?: StorefrontAPI.InputMaybe<StorefrontAPI.LanguageCode>;
-}>;
-
-export type ShippingQuoteCountriesQuery = {
-  localization: {
-    availableCountries: Array<Pick<StorefrontAPI.Country, 'isoCode' | 'name'>>;
-  };
-};
-
 export type ProductShippingQuoteMutationVariables = StorefrontAPI.Exact<{
   input: StorefrontAPI.CartInput;
   country: StorefrontAPI.CountryCode;
@@ -3208,10 +3197,6 @@ interface GeneratedQueryTypes {
   '#graphql\n  query BulkPurchaseVariants($handle: String!, $after: String, $country: CountryCode, $language: LanguageCode)\n    @inContext(country: $country, language: $language) {\n    product(handle: $handle) {\n      id title handle\n      leadTime: metafield(namespace: "custom", key: "lead_time") { value }\n      images(first: 100) { nodes { url altText width height } }\n      variants(first: 50, after: $after) {\n        nodes {\n          id title sku availableForSale\n          selectedOptions { name value }\n          quantityRule { minimum maximum increment }\n          quantityPriceBreaks(first: 100) { nodes { minimumQuantity price { amount currencyCode } } pageInfo { hasNextPage } }\n          image { url altText width height }\n          price { amount currencyCode }\n        }\n        pageInfo { hasNextPage endCursor }\n      }\n    }\n  }\n': {
     return: BulkPurchaseVariantsQuery;
     variables: BulkPurchaseVariantsQueryVariables;
-  };
-  '#graphql\n  query ShippingQuoteCountries($country: CountryCode, $language: LanguageCode)\n    @inContext(country: $country, language: $language) {\n    localization { availableCountries { isoCode name } }\n  }\n': {
-    return: ShippingQuoteCountriesQuery;
-    variables: ShippingQuoteCountriesQueryVariables;
   };
   '#graphql\n  query ShopifyBlogArticle($blog: String!, $article: String!, $language: LanguageCode)\n    @inContext(language: $language) {\n    blog(handle: $blog) {\n      title handle\n      articleByHandle(handle: $article) {\n        title handle contentHtml excerpt publishedAt tags\n        author: authorV2 { name }\n        image { url altText width height }\n        seo { title description }\n      }\n    }\n  }\n': {
     return: ShopifyBlogArticleQuery;

@@ -266,6 +266,12 @@ Error responses and missing root SEO settings render a title and `noindex` witho
 
 Official integration: https://www.17track.net/en/widget. Hydrogen CSP guidance: https://shopify.dev/docs/storefronts/headless/legacy/hydrogen/content-security-policy.
 
+## Shopify market availability
+
+Country and currency choices come from Shopify `localization.availableCountries`, read without shared caching once per request. The request context, selector and shipping estimate reuse that result; submissions validate the country before changing buyer identity, saving a preference or creating an estimate cart. An old country preference falls back to Shopify's available default after that market closes. Language paths remain English, Japanese and German. Opening a market still requires a verified fulfillment plan; available countries do not prove carrier coverage.
+
+Regression checks: `node --test tests/markets.test.mjs tests/shipping-quote.test.mjs`. No frontend country allowlist or exchange-rate table needs editing when Shopify market availability changes.
+
 ## Test-store dropshipping draft import
 
 The CLI-scaffolded application in [apps/dropshipping/seine-shop-dropshipping-dev](apps/dropshipping/seine-shop-dropshipping-dev/README.md) reads explicitly selected public Storefront product fields and imports one DRAFT into the fixed development shop. Product/variant identifiers and mappings are app-owned, with Storefront access disabled. Repeated imports reuse verified IDs instead of overwriting merchant edits. No channel publication, inventory quantities or orders are written.

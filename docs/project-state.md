@@ -16,7 +16,7 @@
 - 定位是综合型货源站，以 3C 为主，之后扩展到个护健康等品类。新增大类要 pia 批准。
 - Seine Shop 是店铺品牌，不宣称商品是自有品牌。要不要在页面展示商品的真实厂商品牌，还等 pia 决定。
 - 定价不在本项目维护，不改价格，也不推导售价。
-- 推送任务分支和开 PR 不需要批准。合并进 main 和部署 Production 由决策者执行。例外见 [Git 工作流](rules/git-workflow.md#分支合并与发布)。
+- 小队历史流程见 [Git 工作流](rules/git-workflow.md#分支合并与发布)。本次市场同步修复以当前聊天要求为准，每次 push、合并 PR 和生产发布均须用户具体批准。
 - IndexNow 已接入。商品数据通道（Google Merchant Center 等）暂不开通，规则见 [商品规范](rules/catalog.md)。
 
 ## 进行中，未上线
@@ -27,6 +27,7 @@
 - **页面逐项对齐参考站**：导航、分类筛选、商品详情页购买区等局部成果已在本地完成。自动阶梯优惠暂缓，因为后台浏览器的安全验证没有完成，pia 要求先不做这一步。
 - **技术 SEO 模板修订**：标题截词、摘要兜底、首页三种语言的主题等修复，记录为"本地待发布"，需要核对是否已经进入 main。详情见 [SEO 验收记录](qa/2026-11-12-inventory-seo.md)。
 - **商品正文翻译**：日语和德语的商品正文大多还是英文，是已知缺口。
+- **市场同步修复**：Shopify 后台已关闭墨西哥，保留美国、加拿大、日本、德国。网站候选从后台读取国家名单，校验币种并拒绝已关闭国家，旧会话回退到可用国家。本地 646 项测试、构建和浏览器验收通过，尚未推送或上线。副本为 `shopify-settings-sync`，分支为 `codex/shopify-settings-sync`，保留待授权与收尾。详情见 [原导航验收记录](qa/2026-11-25-header-navigation.md#market-sync-20261217)。
 
 ## 已知缺口
 
@@ -39,11 +40,12 @@
 
 现在用的连接以平台上的项目说明为准。所有凭据都存在工作区的私密配置里，不写进仓库。
 
-- **Shopify Admin**：SeineShop AI Manager 的长期 offline token，共 28 项权限，2026-12-17 已核验。新增了配送读写和市场只读。有权限不等于批准修改正式数据。
+- **Shopify Admin**：SeineShop AI Manager 的长期 offline token，共 29 项权限。2026-12-17 已重新授权并更新原共用私密连接，原 28 项全部保留，新增 `read_delivery_customizations`。决策者在 [YICH-742](https://agent.rifyagency.com:28888/yichuango/issues/YICH-742) 真实读取配送档案和配送自定义成功。有权限不等于批准修改正式数据。
 - **GitHub**：账号 piu218，对本仓库有读写权限，没有管理员权限。
 - **Oxygen 发布**：专用部署 token，有效期到 2027-12-16。
-- **GA4 和 GSC**：通过 geo-seosystem 的站点 12 只读。
-- **GEOly**：已绑定 Seine Shop 项目，可读写。
+- **GA4 和 GSC**：通过 geo-seosystem 的站点 12 只读，域名为 seineshop.com，决策者已真实读到数据并完成导出。独立 Google MCP 仍未分配本站资源，GSC 完整用户和 GA4 编辑者的写能力尚未接通。
+- **GEOly**：已建立 Seine Shop 项目，`brand_id` 为 `6GtCL7VMi7nTrJozli52-`，只读可达。尚未建立监测提问，也未绑定 Geoly 内的 GA4/GSC。
+- **小队共享连接**：Shopify、GitHub、Oxygen 三个原有私密连接已分配四名成员。建设者和技术工程师已补齐 geo-seosystem、SEO、Domain Traffic、Geoly 四项工作区 MCP。平台不支持按小队自动继承，新成员仍须勾选已有连接，不需要重复填写凭据。决策者已复验自身运行，其他成员的私密变量注入尚未逐一运行验证。
 
 ## 管理 App 连接与授权范围
 

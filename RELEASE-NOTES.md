@@ -1,3 +1,9 @@
+## 2026-12-17 — Shopify market synchronization (local candidate)
+
+- Country selection and shipping estimates use Shopify's current available countries. Newly opened markets require no code allowlist update; closed-country and tampered-currency submissions are refused before cart/session changes. Old session countries fall back to Shopify's available default.
+- Request context now passes the verified country to Hydrogen's top-level buyer identity option. English/Japanese/German routes are unchanged. No new URLs, sitemap entries, freight prices or product weights are introduced.
+- Shopify Markets separately saved and verified as US/CA/JP/DE; Mexico removed under the user's instruction. This candidate has not been pushed or deployed.
+
 # 首页评价恢复与 YouTube 提前准备（2026-12-17，本地候选，未发布）
 
 - 恢复首页直接展开的紧凑评价表单及原Customerssay代理；一条真实内部提交已在Store Reviews读回Unpublished，审核设置未改，未公开评分。

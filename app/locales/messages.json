@@ -3612,6 +3612,14 @@
     "ja": "対応する国と言語を選択してください。",
     "de": "Bitte wähle ein unterstütztes Land und eine Sprache."
   },
+  "Country or currency options have changed. Please refresh and try again.": {
+    "ja": "国または通貨の選択肢が変更されました。ページを更新して、もう一度お試しください。",
+    "de": "Die verfügbaren Länder oder Währungen haben sich geändert. Bitte laden Sie die Seite neu und versuchen Sie es erneut."
+  },
+  "Country options are unavailable. Please try again.": {
+    "ja": "国の選択肢を読み込めません。もう一度お試しください。",
+    "de": "Die verfügbaren Länder konnten nicht geladen werden. Bitte versuchen Sie es erneut."
+  },
   "Currency options have changed. Please refresh and try again.": {
     "ja": "通貨設定が変更されました。再読み込みしてお試しください。",
     "de": "Die Währungsoptionen haben sich geändert. Bitte lade die Seite neu."

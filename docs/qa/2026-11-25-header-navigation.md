@@ -1636,3 +1636,21 @@ tests/sitemaps.test.mjs
 - 新鲜验证：641/641全量，lint0错误／两旧console warning，codegen/build、集合筛选及构建来源审计通过；首次全量仅首页日期旧预期失败，修正后通过。普通本机总图200且空索引、子图404为预览保护；同一构建在回环内部模拟正式请求、读取真实Storefront后总图156分片及三语pages各19项均200／UTF-8，首页各唯一、lastmod2026-12-17、无评价API。日志归.cache/review-video-*20261217*。
 - 常规npm run dev因既有CLI认证等待终止，不继续MFA；复用既有本机Oxygen预览脚本和现有只读配置，未修改.env／凭据／CI。已fetch并快进b1038df，保留所有并行文档及同步前stash。任务新增35／36／43已关闭（失败new_page未保留标签），用户／并行页保留；3093本机预览供审核，内部地图3094结束后停止。尚未push／Production，旧线上仍无评价板块。
 - 本次候选文件：app/components/HomepageContent.jsx、app/lib/homepage-content.js、app/lib/sitemaps.server.js、app/lib/youtube-player.client.js、app/routes/_index.jsx；tests/homepage-content.test.mjs、tests/homepage.test.mjs、tests/sitemaps.test.mjs、tests/youtube-player.test.mjs；README.md、RELEASE-NOTES.md、docs/project-state.md及本QA。既有部署补记和并行规则不纳入本次提交。
+
+<a id="market-sync-20261217"></a>
+## 市场同步与智能体连接复验（2026-12-17）
+
+用户要求先完成不依赖补充业务资料的修复，暂时跳过订单 #1001。本轮不推算承运费率、税费、法律主体资料或商品重量，不写正式商品、订单及配送费率。
+
+- Shopify 后台已将父市场保存为 United States, Canada, Japan & Germany，移除 Mexico。原 International 子市场保持加拿大、德国、日本。真实 Storefront 及智能体 Admin 查询均读回四国，没有墨西哥。
+- 网站候选取消硬编码国家名单，每次请求从 Shopify localization.availableCountries 读取一次，供页面、提交校验及运费估算共用。国家和币种校验通过后才更新既有购物车及偏好。修正 Hydrogen buyerIdentity 的配置层级，关闭国家的旧会话回退到可用默认国家。
+- 浏览器实点加拿大配 CAD，保存后正确进入 /jp/，页面 lang=ja；德国配 EUR，保存后进入 /de/，390px 视口的 scrollWidth=390。模拟旧页面提交 MX 返回 422，德语显示明确错误。持有真实签名旧 MX 会话的本地只读请求回退 US；带有效防伪标识的 MX 运费估算请求返回 400 invalid，不创建购物车。
+- 普通本机 sitemap 为空属于既有预览防索引。相同构建在仅监听回环的内部代理中模拟正式域名请求，使用真实 Storefront：总图 156 个分片，英文、日文、德文 pages 子图各 19 项，英文首张商品子图 250 项，均为 200 和 application/xml; charset=utf-8。未改 URL、地图生成源或 lastmod。
+- App 新版本 seineshop-delivery-read-20261217 已 Active。用户完成身份验证后执行安装重新授权，保持非到期 offline token，更新 Bemo 原 Seine Shop Shopify 共用私密连接。真实读回店铺 ps83if-c4.myshopify.com、应用 SeineShop AI Manager、29 项 scopes；deliveryCustomizations 查询成功并返回空列表，原 28 项均保留。Admin GraphQL 2026-10 查询经官方 Toolkit schema 校验通过。
+- [YICH-739](https://agent.rifyagency.com:28888/yichuango/issues/YICH-739) 第 6 轮及 [YICH-742](https://agent.rifyagency.com:28888/yichuango/issues/YICH-742) 第 7 轮由决策者自身运行完成。新授权配送读取、本站 GSC/GA4 和专属 Geoly 只读查询成功。GSC/GA4 使用 geo-seosystem siteId=12；独立 Google MCP 没有本站资源，未验证 GSC/GA4 写入。Geoly 项目无监测数据，不等于可见度 0%。
+- Shopify、GitHub、Oxygen 共用私密连接已在 UI 确认分配四名成员；建设者及工程师补齐四项本站 MCP。决策者运行确认这些 MCP 分配已可见，但平台 CLI 不能查私密 API 分配，其他成员的变量注入未逐一运行。未通过实际商品写入、Git 推送、PR 合并或生产部署测试写权限。
+- 最终源代码检查为 646/646 测试通过，lint 无错误、两条既有 console warning，codegen、React Router typegen、build、集合筛选及构建来源暴露审计通过。独立 Toolkit UI 校验有缺少仓库类型上下文的限制，不把构建通过称为完整 TypeScript 检查。普通旧会话的 React 418/423 历史问题不在本轮宣称修复；本轮新隔离会话操作未见同类错误。
+- npm run dev 被 Shopify CLI 登录要求阻塞后已停止，改用现有 MiniOxygen 运行构建 Worker。代理最初未传递原始主机名，导致 Single Fetch 防伪校验拒绝；补齐本机代理的 x-forwarded-host 后通过，不修改生产校验或设置绕过。
+- 已同步保留远程 a3199d3 的文档重写和历史归档。本轮未 push、未合并 PR、未部署。副本保留待本次授权与收尾，不删除主目录或其他任务成果。
+
+本次候选共 16 个文件：AGENTS.md、README.md、RELEASE-NOTES.md；app/lib/context.js、app/lib/markets.js、app/lib/markets.server.js、app/lib/shipping-quote.server.js、app/locales/messages.json、app/root.jsx；docs/project-state.md、docs/rules/git-workflow.md、docs/rules/shipping-pricing.md、本 QA；storefrontapi.generated.d.ts；tests/markets.test.mjs、tests/shipping-quote.test.mjs。没有凭据、依赖或 CI 配置。
