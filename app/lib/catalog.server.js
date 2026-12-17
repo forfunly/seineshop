@@ -1,16 +1,25 @@
-import products from '~/data/catalog-preview.json';
-import samples from '~/data/navigation-preview.json';
 import {categories} from '~/data/navigation';
 export const collectionNodes = categories.flatMap((c) => [c, ...c.children]);
 export const collectionIntro =
   'Find your everyday fit: protective cases, screen protectors and camera protection listed for iPhone 18 Pro Max. Compare materials, finishes and features, and check the exact device compatibility on each product.';
+// Preview data is development-only: production builds drop the JSON imports below.
 export function previewEnabled(context, request) {
   return (
+    import.meta.env.DEV &&
     context.env.PUBLIC_CATALOG_PREVIEW === 'true' &&
     ['localhost', '127.0.0.1'].includes(new URL(request.url).hostname)
   );
 }
-export function previewCollection(request, handle = 'iphone-18-pro-max') {
+async function previewData() {
+  if (!import.meta.env.DEV) return {products: [], samples: []};
+  const [{default: products}, {default: samples}] = await Promise.all([
+    import('~/data/catalog-preview.json'),
+    import('~/data/navigation-preview.json'),
+  ]);
+  return {products, samples};
+}
+export async function previewCollection(request, handle = 'iphone-18-pro-max') {
+  const {products, samples} = await previewData();
   const category = collectionNodes.find((c) => c.handle === handle);
   const source = handle === 'iphone-18-pro-max' ? products : samples.filter((p) => p.collectionHandle === handle);
   if (handle !== 'iphone-18-pro-max' && !category) throw new Response('Not found', {status: 404});
@@ -51,6 +60,7 @@ export function previewCollection(request, handle = 'iphone-18-pro-max') {
     types: [...new Set(source.map((p) => p.type))],
   };
 }
-export function previewProduct(sku) {
+export async function previewProduct(sku) {
+  const {products, samples} = await previewData();
   return samples.find((p) => p.id === sku) || products.find((p) => p.id === sku);
 }

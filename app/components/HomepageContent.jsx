@@ -8,7 +8,7 @@ import {BUSINESS_ERRORS} from '~/lib/business-tools';
 
 export function HomeBlog({data}) {
   const {t, localize, locale} = useLocale();
-  const groups = homepageBlogGroups(data?.value);
+  const groups = homepageBlogGroups(data?.value || []);
   const [selected, setSelected] = useState('latest');
   const active = groups.find((group) => group.key === selected) || groups[0];
   const articleCard = (article, lead = false) => <article className={`home-blog-card${lead ? ' home-blog-lead' : ' home-blog-compact'}`} key={article.href}>
@@ -18,7 +18,7 @@ export function HomeBlog({data}) {
   </article>;
   return <section className="home-section home-blog" aria-labelledby="home-blog-title">
     <div className="home-blog-heading"><h2 id="home-blog-title">{t('Seine Shop Blog')}</h2>{active && <div className="home-blog-categories" aria-label={t('Blog categories')}>{groups.map((group) => <button type="button" key={group.key} aria-pressed={active.key === group.key} onClick={() => setSelected(group.key)}>{t(group.title)}</button>)}</div>}<Link className="home-blog-all" to={localize('/blog/')}>{t('All articles')} <span aria-hidden="true">&#8250;</span></Link></div>
-    {active ? <div className="home-blog-layout" data-count={active.articles.length} data-columns={active.articles.length > 1 ? 2 : 1}>{articleCard(active.articles[0], true)}{active.articles.length > 1 && <div className="home-blog-list">{active.articles.slice(1).map((article) => articleCard(article))}</div>}</div> : <p>{t(data?.status === 'unavailable' ? 'Articles are temporarily unavailable. Please try again later.' : 'No articles are available yet.')}</p>}
+    {active ? <div className="home-blog-layout" data-count={active.articles.length} data-columns={active.articles.length > 1 ? 2 : 1}>{articleCard(active.articles[0], true)}{active.articles.length > 1 && <div className="home-blog-list">{active.articles.slice(1).map((article) => articleCard(article))}</div>}</div> : <p>{t(data?.status === 'loading' ? 'Loading…' : data?.status === 'unavailable' ? 'Articles are temporarily unavailable. Please try again later.' : 'No articles are available yet.')}</p>}
   </section>;
 }
 

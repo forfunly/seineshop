@@ -67,7 +67,7 @@ export function HomeHero({categoryImages, best}) {
           <p>{t(slide.description)}</p><Link className="home-button" to={localize(slide.href)}>{t(slide.action)}</Link>
         </div>
         <div className="home-slide-art" aria-hidden="true">
-          {slide.image ? <img src={slide.image} alt="" width="600" height="600" loading={index ? 'lazy' : 'eager'}/> : image ? <Image data={image} alt="" loading={index ? 'lazy' : 'eager'} sizes="(max-width:760px) 200px, 460px"/> : <div className="home-packaging-art"><ServiceIcon name="package"/><span>Seine Shop</span></div>}
+          {slide.image ? <img src={slide.image} alt="" width="600" height="600" loading={index ? 'lazy' : 'eager'} fetchpriority={index ? undefined : 'high'}/> : image ? <Image data={image} alt="" loading={index ? 'lazy' : 'eager'} fetchpriority={index ? undefined : 'high'} sizes="(max-width:760px) 200px, 460px"/> : <div className="home-packaging-art"><ServiceIcon name="package"/><span>Seine Shop</span></div>}
         </div>
       </div>;
     })}
@@ -125,8 +125,9 @@ export function HorizontalRail({children, label, className = ''}) {
   </div>;
 }
 
-export function HomeEmpty({message, unavailable = false}) {
+export function HomeEmpty({message, unavailable = false, loading = false}) {
   const {t, localize} = useLocale();
+  if (loading) return <div className="home-empty" role="status" aria-busy="true"><p>{t('Loading…')}</p></div>;
   return <div className="home-empty" role="status"><p>{t(unavailable ? 'Products are temporarily unavailable. Please try again later.' : message)}</p><Link to={localize('/collections/all')}>{t('Browse all products')} <span aria-hidden="true">›</span></Link></div>;
 }
 
@@ -164,14 +165,14 @@ export function HomeHeading({title, href = undefined, linkLabel = 'View All'}) {
 
 export function HomeFeaturedCategories({data}) {
   const {t, localize} = useLocale();
-  return <section className="home-section home-featured-categories"><HomeHeading title="Featured Categories" href="/collections"/>{data.value?.length ? <HorizontalRail className="home-category-rail" label={t('Featured Categories')}>{data.value.map((category) => <Link key={category.key} className="home-category-tile" to={localize(category.href)}><span><Image data={category.image} alt="" loading="lazy" sizes="(max-width:760px) 88px, 136px"/></span><h3>{t(category.title)}</h3></Link>)}</HorizontalRail> : <HomeEmpty unavailable={data.status !== 'ready'} message="There are no categories to show yet."/>}</section>;
+  return <section className="home-section home-featured-categories"><HomeHeading title="Featured Categories" href="/collections"/>{data.value?.length ? <HorizontalRail className="home-category-rail" label={t('Featured Categories')}>{data.value.map((category) => <Link key={category.key} className="home-category-tile" to={localize(category.href)}><span><Image data={category.image} alt="" loading="lazy" sizes="(max-width:760px) 88px, 136px"/></span><h3>{t(category.title)}</h3></Link>)}</HorizontalRail> : <HomeEmpty unavailable={data.status !== 'ready'} loading={data.status === 'loading'} message="There are no categories to show yet."/>}</section>;
 }
 
 export function HomeBrands({data}) {
   const {t, localize} = useLocale();
   return <>
     <Link className="home-brand-banner" to={localize('/wholesale')}><div><span>{t('Handpicked Brands')}</span><h2>{t('Find brands for your next product selection.')}</h2><b>{t('Request a quote')} <span aria-hidden="true">›</span></b></div><ServiceIcon name="brands"/></Link>
-    <section className="home-section home-brands"><HomeHeading title="Top Brands" href="/collections/brands" linkLabel="View All Brands"/>{data.value?.length ? <HorizontalRail className="home-brand-rail" label={t('Top Brands')}>{data.value.map((brand) => <Link key={brand.label} className="home-brand-card" to={localize(brand.href)}><strong>{brand.label}</strong><div>{brand.products.map((product) => <Image key={product.id} data={product.featuredImage} alt={t(product.title)} loading="lazy" sizes="(max-width:760px) 90px, 170px"/>)}</div></Link>)}</HorizontalRail> : <HomeEmpty unavailable={data.status !== 'ready'} message="No brands have been added to this directory yet."/>}</section>
+    <section className="home-section home-brands"><HomeHeading title="Top Brands" href="/collections/brands" linkLabel="View All Brands"/>{data.value?.length ? <HorizontalRail className="home-brand-rail" label={t('Top Brands')}>{data.value.map((brand) => <Link key={brand.label} className="home-brand-card" to={localize(brand.href)}><strong>{brand.label}</strong><div>{brand.products.map((product) => <Image key={product.id} data={product.featuredImage} alt={t(product.title)} loading="lazy" sizes="(max-width:760px) 90px, 170px"/>)}</div></Link>)}</HorizontalRail> : <HomeEmpty unavailable={data.status !== 'ready'} loading={data.status === 'loading'} message="No brands have been added to this directory yet."/>}</section>
   </>;
 }
 
@@ -182,7 +183,7 @@ export function HomeCertified({data, compact = false}) {
   return <section className={compact ? 'home-certified-inset' : 'home-section home-desktop-certified'}>
     <HomeHeading title="Certified Products"/>
     <p className="home-certification-note">{t('Certification labels are listed in the product specifications. Contact us for documentation.')}</p>
-    {products.length ? compact ? cards : <HorizontalRail className="home-product-rail" label={t('Certified Products')}>{cards}</HorizontalRail> : <HomeEmpty unavailable={data?.status !== 'ready'} message="No products with certification details are available yet."/>}
+    {products.length ? compact ? cards : <HorizontalRail className="home-product-rail" label={t('Certified Products')}>{cards}</HorizontalRail> : <HomeEmpty unavailable={data?.status !== 'ready'} loading={data?.status === 'loading'} message="No products with certification details are available yet."/>}
   </section>;
 }
 

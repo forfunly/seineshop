@@ -39,7 +39,7 @@ test('brand cards come from actual product vendors and link to that vendor, with
  const partial={...brands};delete partial.hoco;assert.throws(()=>homepageBrands(partial));
 });
 test('one unavailable homepage source does not erase the other independently loaded sections',async()=>{
- const storefront={CacheShort:()=>({mode:'short'}),query:async(query)=>{
+ const storefront={CacheShort:()=>({mode:'short'}),CacheLong:()=>({mode:'long'}),query:async(query)=>{
   if(query===HOME_CATEGORIES_QUERY)throw new Error('network');
   if(query===HOME_MERCHANDISING_QUERY)return merchandising;
   if(query===HOME_BRANDS_QUERY)return brands;
@@ -47,8 +47,10 @@ test('one unavailable homepage source does not erase the other independently loa
  }};
  const result=await loadHomepage({storefront});
  assert.equal(result.merchandising.status,'ready');
- assert.equal(result.brands.status,'ready');
- assert.deepEqual(result.categories,{status:'unavailable',value:null});
+ // Lower sections are deferred promises that settle independently and never reject.
+ assert.equal(typeof result.brands.then,'function');
+ assert.equal((await result.brands).status,'ready');
+ assert.deepEqual(await result.categories,{status:'unavailable',value:null});
 });
 
 const output=new URL('../.cache/homepage-test.mjs',import.meta.url);
@@ -81,4 +83,41 @@ test('curated selections balance groups, omit unavailable and repeated products 
  assert.deepEqual(value.charging.map(p=>p.id),['w1','c1','p1']);
  assert.equal(value.charging[0].priceRange.minVariantPrice.amount,'2.27');
  assert.equal(value.newest.length,1);assert.equal(value.best.length,1);
+});
+
+test('homepage reads only the newest journal page and awaits only first-screen queries',async()=>{
+ const {HOME_ARTICLES_QUERY}=await import('../app/lib/blog-categories.js');
+ const {HOME_HERO_QUERY}=await import('../app/lib/homepage.server.js');
+ const calls=[];
+ let releaseArticles;
+ const storefront={CacheShort:()=>({mode:'short'}),CacheLong:()=>({mode:'long'}),query:async(query,options)=>{
+  calls.push({query,cache:options.cache?.mode});
+  if(query===HOME_MERCHANDISING_QUERY)return merchandising;
+  if(query===HOME_HERO_QUERY)return {iphone:{nodes:[product]},watch:{nodes:[]},stylus:{nodes:[product]}};
+  if(query===HOME_ARTICLES_QUERY)return new Promise((resolve)=>{releaseArticles=()=>resolve({articles:{nodes:[{id:'a',handle:'qa-article',title:'QA article',publishedAt:'2026-01-01T00:00:00Z',blog:{handle:'news',title:'News'}}]}});});
+  throw new Error('network');
+ }};
+ const result=await loadHomepage({storefront});
+ assert.deepEqual(result.hero.value.map(({key})=>key),['iphone','stylus']);
+ assert.equal(calls.filter(({query})=>query===HOME_ARTICLES_QUERY).length,1);
+ assert.match(HOME_ARTICLES_QUERY,/articles\(first: 6,/);
+ assert.doesNotMatch(HOME_ARTICLES_QUERY,/pageInfo/);
+ assert.equal(calls.find(({query})=>query===HOME_CATEGORIES_QUERY).cache,'long');
+ assert.equal(calls.find(({query})=>query===HOME_BRANDS_QUERY).cache,'long');
+ releaseArticles();
+ const articles=await result.articles;
+ assert.equal(articles.status,'ready');
+ assert.ok(articles.value.some((article)=>article.handle==='qa-article'));
+ assert.equal((await result.certified).status,'unavailable');
+});
+
+test('deferred homepage sections render loading states before their data arrives',async()=>{
+ const country={isoCode:'US',name:'United States',currency:{isoCode:'USD',symbol:'$'}};
+ const pending=new Promise(()=>{});
+ const handler=createStaticHandler([{id:'root',path:'/',loader:()=>({localization:{country,availableCountries:[country]}}),element:createElement(Fragment,null,createElement(Outlet),createElement(Footer)),children:[{path:':locale?',loader:()=>({merchandising:{status:'ready',value:homepageMerchandising(merchandising)},hero:{status:'ready',value:[]},categories:pending,brands:pending,certified:pending,articles:pending}),element:createElement(Homepage)}]}]);
+ const context=await handler.query(new Request('https://www.seineshop.com/'));
+ const html=renderToStaticMarkup(createElement(StaticRouterProvider,{router:createStaticRouter(handler.dataRoutes,context),context,hydrate:false}));
+ assert.ok(html.includes('Featured Categories'));
+ assert.ok(html.includes('Loading…'));
+ assert.doesNotMatch(html,/temporarily unavailable/);
 });

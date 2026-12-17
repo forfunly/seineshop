@@ -1,12 +1,40 @@
 import {fileURLToPath} from 'node:url';
-import {realpathSync} from 'node:fs';
+import {readFileSync, realpathSync} from 'node:fs';
 import {defineConfig} from 'vite';
 import {hydrogen} from '@shopify/hydrogen/vite';
 import {oxygen} from '@shopify/mini-oxygen/vite';
 import {reactRouter} from '@react-router/dev/vite';
 
+const MESSAGES = fileURLToPath(new URL('./app/locales/messages.json', import.meta.url));
+const LOCALE_MODULE = 'virtual:seine-locale/';
+
+// The browser receives one language dictionary at a time instead of the full translation table.
+// Server rendering keeps importing app/locales/messages.json directly.
+function localeDictionaries() {
+  return {
+    name: 'seine-locale-dictionaries',
+    enforce: 'pre',
+    async resolveId(id, importer, options) {
+      if (id.startsWith(LOCALE_MODULE)) return `\0${id}`;
+      if (options?.ssr || !importer || !id.endsWith('messages.json')) return null;
+      const resolved = await this.resolve(id, importer, {...options, skipSelf: true});
+      return resolved?.id.split('?')[0] === MESSAGES ? '\0seine-locale-client-table' : null;
+    },
+    load(id) {
+      if (id === '\0seine-locale-client-table') return 'export default {};';
+      if (!id.startsWith(`\0${LOCALE_MODULE}`)) return null;
+      const code = id.slice(LOCALE_MODULE.length + 1);
+      if (!['ja', 'de'].includes(code)) throw new Error(`Unknown locale dictionary: ${code}`);
+      this.addWatchFile(MESSAGES);
+      const table = JSON.parse(readFileSync(MESSAGES, 'utf8'));
+      const dictionary = Object.fromEntries(Object.entries(table).flatMap(([key, value]) => value?.[code] ? [[key, value[code]]] : []));
+      return `export default ${JSON.stringify(dictionary)};`;
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [hydrogen(), oxygen(), reactRouter()],
+  plugins: [localeDictionaries(), hydrogen(), oxygen(), reactRouter()],
   resolve: {
     alias: {
       // Vite's native tsconfig path resolver does not cover JavaScript

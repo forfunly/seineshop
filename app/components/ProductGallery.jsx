@@ -139,7 +139,7 @@ export function ProductGallery({images, selectedImage, sku, title, supplemental 
           onClick={openPhoto} onPointerMove={moveMagnifier} onPointerLeave={hideMagnifier} onKeyDown={(event) => navigateByKey(event, false)} onPointerDown={startTouch} onPointerUp={finishTouch} onPointerCancel={() => {touch.current = null;}}>
           <span className="pdp-photo-track" style={{transform: `translateX(${-index * 100}%)`}}>
             {gallery.map((image, i) => <span className="pdp-photo-slide" key={image.url} aria-hidden={index !== i}>
-              <Image data={image} alt={image.altText || title} sizes="(min-width: 900px) 48vw, 100vw" loading={index === i ? 'eager' : 'lazy'} draggable={false} />
+              <Image data={image} alt={image.altText || title} sizes="(min-width: 900px) 48vw, 100vw" loading={index === i ? 'eager' : 'lazy'} fetchpriority={index === i ? 'high' : undefined} draggable={false} />
             </span>)}
           </span>
           <span ref={lensRef} className="pdp-magnifier-lens" aria-hidden="true" />

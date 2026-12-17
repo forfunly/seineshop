@@ -1,5 +1,5 @@
-import {HOME_CATEGORIES, HOME_CERTIFIED_PRODUCT_IDS} from '../data/homepage.js';
-import {loadCategoryArticles} from './blog-categories.js';
+import {HOME_CATEGORIES, HOME_CERTIFIED_PRODUCT_IDS, HOME_SLIDES} from '../data/homepage.js';
+import {loadHomepageArticles} from './blog-categories.js';
 import {localeFromPath} from './locale.js';
 
 export function publicProducts(connection) {
@@ -73,26 +73,46 @@ export function homepageCertified(data) {
   });
 }
 
+export function homepageHeroImages(data) {
+  if (!data || data.errors?.length) throw new Error('Homepage hero images unavailable');
+  return HOME_SLIDES.flatMap(({key}) => {
+    const image = data[key]?.nodes?.find((product) => product.featuredImage?.url)?.featuredImage;
+    return image ? [{key, image}] : [];
+  });
+}
+
+// Await only the first-screen data. Lower sections stream in after the first byte.
 export async function loadHomepage(context, request = new Request('https://www.seineshop.com/')) {
-  const read = async (query, adapt, variables = {}) => {
+  const {storefront} = context;
+  const read = async (query, adapt, variables = {}, cache = storefront.CacheShort()) => {
     try {
-      const data = await context.storefront.query(query, {variables, cache: context.storefront.CacheShort()});
+      const data = await storefront.query(query, {variables, cache});
       return {status: 'ready', value: adapt(data)};
     } catch {
       return {status: 'unavailable', value: null};
     }
   };
-  const [merchandising, categories, brands, certified, articles] = await Promise.all([
+  const language = localeFromPath(new URL(request.url).pathname).language;
+  const categories = read(HOME_CATEGORIES_QUERY, homepageCategories, {}, storefront.CacheLong());
+  const brands = read(HOME_BRANDS_QUERY, homepageBrands, {}, storefront.CacheLong());
+  const certified = read(HOME_CERTIFIED_QUERY, homepageCertified, {ids: HOME_CERTIFIED_PRODUCT_IDS});
+  const articles = loadHomepageArticles(storefront, language)
+    .then((value) => ({status: 'ready', value}))
+    .catch(() => ({status: 'unavailable', value: null}));
+  const [merchandising, hero] = await Promise.all([
     read(HOME_MERCHANDISING_QUERY, homepageMerchandising),
-    read(HOME_CATEGORIES_QUERY, homepageCategories),
-    read(HOME_BRANDS_QUERY, homepageBrands),
-    read(HOME_CERTIFIED_QUERY, homepageCertified, {ids: HOME_CERTIFIED_PRODUCT_IDS}),
-    loadCategoryArticles(context.storefront, localeFromPath(new URL(request.url).pathname).language)
-      .then((value) => ({status: 'ready', value}))
-      .catch(() => ({status: 'unavailable', value: null})),
+    read(HOME_HERO_QUERY, homepageHeroImages, {}, storefront.CacheLong()),
   ]);
-  return {merchandising, categories, brands, certified, articles};
+  return {merchandising, hero, categories, brands, certified, articles};
 }
+
+export const HOME_HERO_QUERY = `#graphql
+  query HomeHeroImages($country: CountryCode, $language: LanguageCode) @inContext(country: $country, language: $language) {
+    iphone: products(first: 1, query: "iPhone") { nodes { id featuredImage { id url altText width height } } }
+    watch: products(first: 1, query: "smart watch") { nodes { id featuredImage { id url altText width height } } }
+    stylus: products(first: 1, query: "stylus") { nodes { id featuredImage { id url altText width height } } }
+  }
+`;
 
 export const HOME_CERTIFIED_QUERY = `#graphql
   query HomeCertificationProducts($ids: [ID!]!, $country: CountryCode, $language: LanguageCode) @inContext(country: $country, language: $language) {

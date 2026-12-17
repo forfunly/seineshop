@@ -1,6 +1,7 @@
 import {MarketSelector} from '~/components/MarketSelector';
 import {useLocale} from '~/lib/i18n';
 import {Link} from 'react-router';
+import {CookiePreferences} from '~/components/CookiePreferences';
 
 export function Footer() {
   const {t, localize} = useLocale();
@@ -30,6 +31,7 @@ export function Footer() {
     <div className="footer-columns">
       {groups.map((group) => <nav key={group.title} aria-label={t(group.label || group.title)}><h2>{t(group.title)}</h2>
         {group.links.map(([title, href]) => <Link key={href} to={localize(href)} {...(href === '/labeling-and-packaging-service' ? {target: '_blank', rel: 'noopener noreferrer'} : {})}>{t(title)}</Link>)}
+        {group.title === 'Information & resources' && <CookiePreferences/>}
       </nav>)}
       <div className="footer-contact-column">
         <div className="footer-brand-summary"><Link className="brand" to={localize('/')}>{t('seine')}<span>{t('shop')}</span></Link><p>{t('Thoughtful tech.')}<br/>{t('Everyday possibilities.')}</p><a href="mailto:hello@seineshop.com">hello@seineshop.com</a></div>

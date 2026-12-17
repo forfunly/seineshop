@@ -1,12 +1,12 @@
 import {useLocale} from '~/lib/i18n';
 import {Link, useLoaderData} from 'react-router';
 import {previewEnabled, previewProduct} from '~/lib/catalog.server';
-export function loader({context, request, params}) {
+export async function loader({context, request, params}) {
   if (!previewEnabled(context, request))
     throw new Response('Not found', {
       status: 404,
     });
-  const item = previewProduct(params.sku);
+  const item = await previewProduct(params.sku);
   if (!item)
     throw new Response('Not found', {
       status: 404,

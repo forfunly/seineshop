@@ -130,6 +130,8 @@ export default [
       'jsx-a11y/label-has-for': 'off',
       'react/display-name': 'off',
       'react/no-array-index-key': 'warn',
+      // React 18 renders the image priority hint only with its lowercase HTML name.
+      'react/no-unknown-property': ['error', {ignore: ['fetchpriority']}],
       'react/prop-types': 'off',
       'react/react-in-jsx-scope': 'off',
     },

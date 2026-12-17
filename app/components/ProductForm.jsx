@@ -181,7 +181,7 @@ function ProductOptionSwatch({swatch, name, variantImage}) {
         backgroundColor: color || 'transparent',
       }}
     >
-      {!!image && <img src={image} alt={t(name)} />}
+      {!!image && <img src={image} alt={t(name)} width="20" height="20" />}
     </div>
   );
 }
