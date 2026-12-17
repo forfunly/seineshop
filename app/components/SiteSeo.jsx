@@ -22,7 +22,8 @@ import {
   isJournalPath,
 } from '~/lib/seo';
 
-export function SiteSeo() {
+// part="product" renders only the Product JSON-LD in the page body, after deferred reviews resolve.
+export function SiteSeo({part = 'head', reviews = null} = {}) {
   const location = useLocation();
   const {locale, t, localize} = useLocale();
   const pathname = stripLocale(location.pathname);
@@ -93,6 +94,7 @@ export function SiteSeo() {
   // A failed root loader has no trusted site settings. Error pages must not
   // advertise a guessed canonical, alternates or content structured data.
   if (error || !settings) {
+    if (part === 'product') return null;
     return (
       <>
         <title>{title}</title>
@@ -181,10 +183,11 @@ export function SiteSeo() {
     });
     structured.push(collectionSchema(data.collection, canonical, settings.origin, localize));
   }
+  const deferredReviews = typeof data.reviews?.then === 'function';
   if (!error && data.product && !data.preview) {
     const p = data.product,
       v = p.selectedOrFirstAvailableVariant;
-    structured.push({
+    if (part !== 'product') structured.push({
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
@@ -193,10 +196,10 @@ export function SiteSeo() {
         {'@type': 'ListItem', position: 3, name: p.title, item: canonical},
       ],
     });
-    structured.push({
+    if (part === 'product' || !deferredReviews) structured.push({
       '@context': 'https://schema.org',
       '@type': 'Product',
-      ...reviewSchema(data.reviews),
+      ...reviewSchema(part === 'product' ? reviews : data.reviews),
       name: p.title,
       description: plainText(p.description),
       ...(image ? {image: [image]} : {}),
@@ -310,6 +313,36 @@ export function SiteSeo() {
     });
 
   }
+  const structuredData = part === 'product' ? structured.filter((item) => item['@type'] === 'Product') : structured;
+  const structuredScript = (
+      <script
+        nonce={nonce}
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLd(
+            JSON.parse(
+              JSON.stringify(structuredData, (key, value) => {
+                if (typeof value !== 'string') return value;
+                // The storefront and its publisher have one identity across languages.
+                if (pathname === '/') return value;
+                if (
+                  ['url', 'item', '@id'].includes(key) &&
+                  value.startsWith(settings.origin)
+                )
+                  return (
+                    settings.origin +
+                    localize(value.slice(settings.origin.length) || '/')
+                  );
+                return ['name', 'headline', 'description'].includes(key)
+                  ? t(value)
+                  : value;
+              }),
+            ),
+          ),
+        }}
+      />
+  );
+  if (part === 'product') return structuredData.length ? structuredScript : null;
   return (
     <>
       <title>{title}</title>
@@ -387,32 +420,7 @@ export function SiteSeo() {
       {image && <meta name="twitter:image" content={image} />}
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
-      <script
-        nonce={nonce}
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: jsonLd(
-            JSON.parse(
-              JSON.stringify(structured, (key, value) => {
-                if (typeof value !== 'string') return value;
-                // The storefront and its publisher have one identity across languages.
-                if (pathname === '/') return value;
-                if (
-                  ['url', 'item', '@id'].includes(key) &&
-                  value.startsWith(settings.origin)
-                )
-                  return (
-                    settings.origin +
-                    localize(value.slice(settings.origin.length) || '/')
-                  );
-                return ['name', 'headline', 'description'].includes(key)
-                  ? t(value)
-                  : value;
-              }),
-            ),
-          ),
-        }}
-      />
+      {structuredScript}
     </>
   );
 }

@@ -24,7 +24,7 @@ await build({
         export function useSelectedOptionInUrlParam() {} export function getSelectedProductOptions() {return [];}`
       : `import {createElement} from 'react';
         export const ProductForm = ({selectedVariant}) => createElement('div', {'data-purchase-variant': selectedVariant?.id});
-        ${['ProductRating', 'ProductReviews', 'BusinessInquiry', 'SalesContact', 'WholesaleTiers', 'ProductStickyBar', 'ProductBuyingGuide', 'ProductCommerceView', 'ProductSpecifications', 'ProductPrice', 'ProductWishlistButton', 'ProductPurchaseModes'].map((name) => `export const ${name} = () => null;`).join('\n')}`,
+        ${['ProductRating', 'ProductReviews', 'BusinessInquiry', 'SalesContact', 'WholesaleTiers', 'ProductStickyBar', 'ProductBuyingGuide', 'ProductCommerceView', 'ProductSpecifications', 'ProductPrice', 'ProductWishlistButton', 'ProductPurchaseModes', 'ProductReviewsLoading', 'SiteSeo'].map((name) => `export const ${name} = () => null;`).join('\n')}`,
     }));
   }}],
 });

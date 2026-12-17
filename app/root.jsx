@@ -27,9 +27,10 @@ import footerStyles from '~/styles/footer.css?url';
 import {PageLayout} from './components/PageLayout';
 import {CommerceAnalytics} from './components/CommerceAnalytics';
 import {ClarityAnalytics} from './components/ClarityAnalytics';
-import {useEffect, useState} from 'react';
+import {ConsentAnalytics} from './components/ConsentAnalytics';
+import {Fragment, useEffect, useState} from 'react';
 import {reportActiveCheckoutError} from '~/lib/checkout-diagnostics-client';
-import {useLocale} from '~/lib/i18n';
+import {useLocale, useLocaleMessagesVersion} from '~/lib/i18n';
 
 /**
  * This is important to avoid re-fetching root queries on sub-navigations
@@ -107,7 +108,8 @@ export async function loader(args) {
     consent: {
       checkoutDomain: env.PUBLIC_CHECKOUT_DOMAIN,
       storefrontAccessToken: env.PUBLIC_STOREFRONT_API_TOKEN,
-      withPrivacyBanner: false,
+      // Shopify decides by visitor region whether consent is required (Customer Privacy settings).
+      withPrivacyBanner: true,
       // localize the privacy banner
       country: args.context.storefront.i18n.country,
       language: args.context.storefront.i18n.language,
@@ -171,28 +173,12 @@ function loadDeferredData({context}) {
 export function Layout({children}) {
   const nonce = useNonce();
   const locale = localeFromPath(useLocation().pathname);
+  const messagesVersion = useLocaleMessagesVersion(locale.code);
 
   return (
     <html lang={locale.code}>
       <head>
         <meta charSet="utf-8" />
-        {/* Google tag (gtag.js): initialize once in the shared document head. */}
-        <script
-          async
-          nonce={nonce}
-          src="https://www.googletagmanager.com/gtag/js?id=G-BKLZMJ9EP7"
-        />
-        <script
-          nonce={nonce}
-          dangerouslySetInnerHTML={{
-            __html: `
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-BKLZMJ9EP7');
-          `,
-          }}
-        />
         <meta name="viewport" content="width=device-width,initial-scale=1" />
         <link rel="stylesheet" href={resetStyles}></link>
         <link rel="stylesheet" href={appStyles}></link>
@@ -207,7 +193,7 @@ export function Layout({children}) {
         <Links />
       </head>
       <body>
-        {children}
+        <Fragment key={messagesVersion}>{children}</Fragment>
         <ScrollRestoration nonce={nonce} />
         <Scripts nonce={nonce} />
       </body>
@@ -229,6 +215,7 @@ export default function App() {
       shop={data.shop}
       consent={data.consent}
     >
+      <ConsentAnalytics />
       <CommerceAnalytics />
       <ClarityAnalytics enabled={data.clarityEnabled} />
       <PageLayout {...data}>

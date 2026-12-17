@@ -1,17 +1,18 @@
 import {catalogColorLabel, catalogDisplayTitle} from '~/lib/catalog-labels';
 import {readProductReviews} from '~/lib/business-tools.server';
 import {productRating} from '~/lib/business-tools';
-import {ProductRating, ProductReviews} from '~/components/ProductReviews';
+import {ProductRating, ProductReviews, ProductReviewsLoading} from '~/components/ProductReviews';
+import {SiteSeo} from '~/components/SiteSeo';
 import {Image} from '@shopify/hydrogen';
 import {productGallery} from '~/lib/product-gallery';
 import {prepareProductDetails} from '~/lib/product-details';
 import {BusinessInquiry, SalesContact, WholesaleTiers} from '~/components/ProductBusiness';
-import {useEffect, useState} from 'react';
+import {Suspense, useEffect, useState} from 'react';
 import {ProductStickyBar} from '~/components/ProductStickyBar';
 import {ProductBuyingGuide} from '~/components/ProductBuyingGuide';
 import {useLocale} from '~/lib/i18n';
 import {ProductCommerceView} from '~/components/CommerceAnalytics';
-import {Link, useLoaderData, useFetchers, useNavigation} from 'react-router';
+import {Await, Link, useLoaderData, useFetchers, useNavigation} from 'react-router';
 import {
   getSelectedProductOptions,
   Analytics,
@@ -54,7 +55,8 @@ export async function loader(args) {
 
   // Await the critical data required to render initial state of the page
   const criticalData = await loadCriticalData(args);
-  const reviews = await readProductReviews(args.context, args.request, criticalData.product.id);
+  // Reviews stream in after the first byte; a failed review read only affects the review area.
+  const reviews = readProductReviews(args.context, args.request, criticalData.product.id).catch(() => ({status: 'unavailable', reviews: [], summary: null, page: 1, hasNextPage: false}));
   return {
     reviews,
     ...deferredData,
@@ -174,7 +176,11 @@ export default function Product() {
           <p className="pdp-eyebrow">SEINESHOP / {t('Everyday essentials')}</p>
           <h1>{t(title)}</h1>
           {selectedVariant?.sku && <p className="pdp-sku">{t('Item No.')}: {selectedVariant.sku}</p>}
-          <ProductRating summary={reviews.status === 'ready' ? reviews.summary : reviews.status === 'unconfigured' ? productRating(product) : null}/>
+          <Suspense fallback={<ProductRating summary={null}/>}>
+            <Await resolve={reviews} errorElement={<ProductRating summary={null}/>}>
+              {(result) => <ProductRating summary={result.status === 'ready' ? result.summary : result.status === 'unconfigured' ? productRating(product) : null}/>}
+            </Await>
+          </Suspense>
           <div className="pdp-price-quote-row">
             <ProductPrice price={purchaseMode === 'Wholesale' ? unitPrice : selectedVariant?.price} compareAtPrice={selectedVariant?.compareAtPrice} />
             <button type="button" className="pdp-quote-entry" disabled={busy} onClick={(event) => requestInquiry(purchaseMode, event.currentTarget)}>{t('Request a quote')} <span aria-hidden="true">↗</span></button>
@@ -231,7 +237,11 @@ export default function Product() {
         <p>{selectedVariant?.title === 'Default Title' ? t(title) : t(catalogColorLabel(selectedVariant?.title))}</p>
         <div>{detailImages.map((image) => <Image key={image.url} data={image} alt={image.altText || title} loading="lazy" sizes="(min-width: 900px) 700px, 100vw" />)}</div>
       </section>
-      <ProductReviews key={`reviews-${product.id}`} product={product} initialData={reviews}/>
+      <Suspense fallback={<ProductReviewsLoading/>}>
+        <Await resolve={reviews} errorElement={<SiteSeo part="product"/>}>
+          {(result) => <><ProductReviews key={`reviews-${product.id}`} product={product} initialData={result}/><SiteSeo part="product" reviews={result}/></>}
+        </Await>
+      </Suspense>
       <BusinessInquiry key={product.id} product={product} variant={selectedVariant} quantity={quantity} request={inquiryRequest?.productId === product.id ? inquiryRequest : null} onRequest={requestInquiry}/>
       <ProductStickyBar title={title} variant={selectedVariant} quantity={quantity} purchaseMode={purchaseMode} onRequest={requestInquiry}/>
       <Analytics.ProductView

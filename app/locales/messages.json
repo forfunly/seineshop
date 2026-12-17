@@ -6288,5 +6288,13 @@
   "Explore chargers, cables and power banks for your next product selection. Check connectors, power requirements and device compatibility.": {
     "ja": "次の仕入れに向けて充電器、ケーブル、モバイルバッテリーを比較。端子、必要な電源、対応機種をご確認ください。",
     "de": "Entdecken Sie Ladegeräte, Kabel und Powerbanks für Ihre nächste Produktauswahl. Prüfen Sie Anschlüsse, Stromversorgung und Gerätekompatibilität."
+  },
+  "Cookie settings": {
+    "ja": "Cookie設定",
+    "de": "Cookie-Einstellungen"
+  },
+  "Cookie settings are loading": {
+    "ja": "Cookie設定を読み込み中",
+    "de": "Cookie-Einstellungen werden geladen"
   }
 }

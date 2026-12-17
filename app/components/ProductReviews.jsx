@@ -37,6 +37,18 @@ export function ProductRating({summary}) {
   );
 }
 
+export function ProductReviewsLoading() {
+  const {t} = useLocale();
+  return (
+    <section className="product-reviews" id="product-reviews" aria-labelledby="product-reviews-heading" aria-busy="true">
+      <div className="product-reviews-heading">
+        <h2 id="product-reviews-heading">{t('Customer reviews')}</h2>
+      </div>
+      <p>{t('Loading…')}</p>
+    </section>
+  );
+}
+
 export function ProductReviews({product, initialData}) {
   const {t, localize, locale} = useLocale();
   const [data, setData] = useState(initialData);
