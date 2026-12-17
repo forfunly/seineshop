@@ -66,3 +66,38 @@
 - `node --test tests/ga4-lead.test.mjs`：8 项通过。
 - `node scripts/ga4-lead-mp-debug.mjs`：4 组负载在 Measurement Protocol 校验端点 `/debug/mp/collect` 返回 200，`validationMessages` 为空。用非法事件名对照，校验端点返回 `NAME_INVALID`，证明它确实在校验。该端点不入库。
 - 本地没有联系表单的发信密钥，无法在浏览器里完成一次真实成功提交，所以 DebugView 端到端截图留到 Preview 或正式站验收。
+
+## 12-16 真实订单未进 GA4 的定位（YICH-751）
+
+核对时间：2026-12-17。来源：GA4 站点 12（只读，媒体资源时区 America/Los_Angeles）、Shopify `shop.ianaTimezone`（America/Los_Angeles，与 GA4 一致）、仓库代码。未读订单、客户数据。
+
+GA4 12-16 正式站 `www.seineshop.com` 结账相关事件（不含 localhost、127.0.0.1）：
+
+| 时间（PT） | 会话 | 事件 |
+| --- | --- | --- |
+| 04:34–04:36 | San Jose，Mac，Chrome，direct，新用户 | add_to_cart，/order-review 浏览 |
+| 13:23–13:38 | Pointe-Claire（加拿大），Windows，Chrome | 8 次 add_to_cart，/cart、/order-review 浏览，没有提交 |
+| 17:50 | Shanghai，Windows，Chrome，google organic，老用户 | /order-review 浏览 + form_submit（提交去结账），**没有 begin_checkout** |
+| 21:55、21:58 | San Jose，Mac，Chrome，direct，新用户 | /order-review form_submit + **2 次 begin_checkout**，之后**没有 add_payment_info、没有 purchase** |
+
+近 30 天 begin_checkout 只有上面 2 次，add_payment_info 和 purchase 都是 0。没有其他主机名（结账域名、shop.app 等）的电商事件。
+
+候选原因（订单下单时间未知，两个候选不能互相排除）：
+
+1. **像素收到了结账开始，但购买事件被丢弃或没触发**（对应 21:55 会话）。旧版像素在下面两种情况下会整笔放弃 purchase，且不留痕迹：`checkout.order` 为空（Shopify 文档把它标为可空）；任意一行缺 variant id 或价格。另外 `checkout_completed` 只在感谢页（或首个追加销售页）加载成功时触发一次。没有 add_payment_info 与快捷支付（PayPal、Shop Pay、Apple Pay 等）路径一致，`payment_info_submitted` 在这些路径下不一定触发。状态：初判。
+2. **下单会话从未让像素发送任何事件**（对应 17:50 会话或其他非站内路径）：结账内分析许可为否、当时像素尚未连接，或订单不是经站内结账产生（草稿订单 / 发票付款 / 后台手动 / 其他渠道）。状态：初判。
+
+区分需要的订单字段：下单时间（到分钟，PT）、销售渠道 / source name、支付网关、是否测试单、是否来自草稿订单、是否有追加销售页。
+
+已验证：
+
+- 后台像素 174522627 上次读回的源码 SHA256 是 `af37890…`，对应提交 `3945896` 的版本，不含服务端回执分支；仓库当前版本是 `0eaaa0b…`。正式站服务端未就绪时购物车不会写入 `seine_ga_server_proof`（`checkoutServerAttributes` 返回空），所以两个版本在正式站都走浏览器 gtag 直发，回执分支不是这次漏报的原因。
+- 两个版本对 purchase 的门控相同：分析许可、币种、行项目、`checkout.order.id`、本地去重。
+
+本次像素改动（需要决策者把新源码贴到后台像素 174522627 才生效）：
+
+- `checkout.order` 为空时仍发 purchase，`transaction_id` 用 `chk-` 加结账 token 的 SHA-256 前 32 位，token 本身不发出。
+- 某一行无法映射时只跳过该行，不猜它的金额，purchase 仍计 1 笔；其他两个步骤保持原来的严格校验。
+- 走了以上兜底的 purchase 带 `tracking_note`（`order_id_missing`、`partial_items`），以后可在 GA4 里查到是哪种情况。
+- purchase 的本地去重改为按结账 token，同一结账先无订单号、后有订单号也只计一次。
+- 有服务端凭证但没有订单号时，改走浏览器 purchase，因为服务端无法核对订单。
