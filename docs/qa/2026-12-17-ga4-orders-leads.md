@@ -57,6 +57,7 @@
 - 订单数：`eventName = purchase` 的 `transactions` 指标。
 - 销售额：`purchaseRevenue`，以 GA4 媒体资源币种 USD 计，不含税费和运费。
 - 询价数：`eventName = generate_lead` 的 `eventCount`，按 `customEvent:form_type` 分组。
+- 按 form_type 分组前，要先在 GA4 后台把 `form_type` 和 `form_id` 注册为事件范围的自定义维度。注册只对之后的数据生效。
 - 排除：`hostName` 不是 `www.seineshop.com` 的行。
 - 已知偏差：purchase 受分析许可、拦截插件和感谢页加载影响，会少于 Shopify 订单数；浏览器路径会计入测试网关订单。询价数同样受分析许可和拦截插件影响，以后台收到的询价为准。GA4 报表有 24 到 48 小时处理延迟。
 
