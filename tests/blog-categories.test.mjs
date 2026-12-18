@@ -227,3 +227,86 @@ for (const prefix of ['', '/jp', '/de']) {
     assert.equal(none.data.articles.length, 0);
   });
 }
+
+const worksheet = '<div role="region" tabindex="0"><table><tbody><tr><td>1</td></tr></tbody></table></div>';
+const guideBody = (first) =>
+  `<p>Intro</p><h2>${first}</h2><p>A</p><h2>B</h2><p>B</p><h2>C</h2><p>C</p>` +
+  `<h2>D</h2><p>Plan</p>${worksheet}<h2>E</h2><h3>Q</h3><p>A</p><h2>F</h2>` +
+  '<p><a href="mailto:hello@seineshop.com">Email</a></p>';
+
+async function renderGuide(prefix, contentHtml, handle = titleHandle) {
+  const path = handle === titleHandle ? `/blog/business-thrive/${handle}` : `/blogs/news/${handle}`;
+  const {html, context} = await render(prefix + path, {
+    query: async (query) => {
+      assert.match(query, /ShopifyBlogArticle\(/);
+      return {blog: {handle: 'news', articleByHandle: {...published(handle), contentHtml}}};
+    },
+  });
+  assert.equal(context.statusCode, 200);
+  return html.slice(html.indexOf('<article '));
+}
+
+for (const prefix of ['', '/jp', '/de']) {
+  test(`${prefix || 'en'}: guide renders the first four headings and a single localized worksheet gallery`, async () => {
+    const first = prefix === '/jp' ? '機種を選ぶ' : 'Choose models';
+    const html = await renderGuide(prefix, guideBody(first));
+    const ids = ['models', 'moq', 'samples', 'order-sheet'];
+    assert.deepEqual([...html.matchAll(/href="#([^"]+)"/g)].map(m => m[1]), ids);
+    assert.deepEqual([...html.matchAll(/<h2 id="([^"]+)" class="wholesale-step">/g)].map(m => m[1]), ids);
+    assert.ok(html.includes(`href="#models">${first}</a>`));
+    assert.ok(html.includes('>D</h2></div><div class="wholesale-product-examples">'));
+    assert.equal(html.match(/class="wholesale-gallery"/g)?.length, 1);
+    assert.ok(html.includes(`<p>Plan</p>${worksheet}<h2>E</h2><h3>Q</h3><p>A</p><h2>F</h2>`));
+    const gallery = html.split('class="wholesale-gallery">')[1].split('<p>Plan</p>')[0];
+    assert.equal(gallery.match(/<img /g)?.length, 3);
+    assert.equal(gallery.split(`href="${prefix}/products/`).length - 1, 3);
+    assert.ok(gallery.includes(`href="${prefix}/collections/iphone-18-pro-max"`));
+    assert.ok(html.includes(`href="${prefix}/wholesale"`));
+    assert.ok(html.includes('href="mailto:hello@seineshop.com"'));
+    if (prefix === '/jp') {
+      assert.equal(gallery.match(/alt="[^"]*[ぁ-んァ-ン][^"]*"/g)?.length, 3);
+      assert.equal(gallery.match(/>[^<]*[ぁ-んァ-ン][^<]*<\/a>/g)?.length, 4);
+      assert.doesNotMatch(gallery.replace(/(?:href|src|srcSet)="[^"]*"/g, ''), /SKU|\d{10}/);
+    } else {
+      assert.ok(gallery.includes('alt="Transparent phone case"'));
+      assert.ok(gallery.includes('>Clear TPU case</a>'));
+    }
+  });
+}
+
+test('guide navigation renders plain text once, preserving inline markup only in the body', async () => {
+  const first = '<strong>One</strong>&nbsp;&amp; &#x32; &lt;em&gt;';
+  const html = await renderGuide('/jp', guideBody(first));
+  assert.ok(html.includes('href="#models">One &amp; 2 &lt;em&gt;</a>'));
+  assert.ok(html.includes(`class="wholesale-step">${first}</h2>`));
+});
+
+test('an unexpected guide structure preserves the entire body without partial enhancements', async () => {
+  const body = guideBody('First');
+  for (const changed of [
+    null,
+    body.replace('First', 'B'),
+    body.replace('<h2>B</h2>', ''),
+    body + '<h2>Extra</h2>',
+    body.replace('First', '&nbsp;'),
+    body.replace('First', '<span hidden>Invisible</span>'),
+    body.replace('<h2>D</h2>', '<div><h2>D</h2></div>'),
+    body.replace('</h2>', ''),
+    body.replace(worksheet, ''),
+    body.replace(worksheet, '') + worksheet,
+    body + worksheet,
+    '<p id="models">Other</p>' + body,
+    '<!-- <h2>First</h2> -->' + body,
+  ]) {
+    const html = await renderGuide('/jp', changed);
+    assert.ok(html.includes(`class="wholesale-copy">${changed ?? ''}</div>`));
+    assert.doesNotMatch(html, /wholesale-(toc|step|gallery)/);
+  }
+});
+
+test('unrelated articles keep their own markup even with the same six sections', async () => {
+  const body = guideBody('First');
+  const html = await renderGuide('/jp', body, 'another-guide');
+  assert.ok(html.includes(body));
+  assert.doesNotMatch(html, /wholesale-(toc|step|gallery|article)/);
+});
