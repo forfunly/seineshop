@@ -1,0 +1,125 @@
+{
+  "date": "2026-12-18",
+  "encoding": "UTF-8",
+  "source": "Semrush MCP keyword_overview + organic_keywords",
+  "fresh": true,
+  "batches": [
+    {
+      "database": "us",
+      "cached": false,
+      "fetched_at": "2026-12-18T06:53:56.565Z",
+      "notes": [
+        "数据为 Semrush 估算值，空值表示没有数据，不是 0。本次消耗约 200 个 API 点数。"
+      ]
+    },
+    {
+      "database": "us",
+      "cached": false,
+      "fetched_at": "2026-12-18T06:53:58.979Z",
+      "notes": [
+        "数据为 Semrush 估算值，空值表示没有数据，不是 0。本次消耗约 180 个 API 点数。",
+        "以下关键词在该国家库没有数据：wholesale airpods cases、bulk phone straps"
+      ]
+    },
+    {
+      "database": "us",
+      "cached": false,
+      "fetched_at": "2026-12-18T06:54:01.050Z",
+      "notes": [
+        "数据为 Semrush 估算值，空值表示没有数据，不是 0。本次消耗约 120 个 API 点数。"
+      ]
+    },
+    {
+      "database": "jp",
+      "cached": false,
+      "fetched_at": "2026-12-18T06:53:48.707Z",
+      "notes": [
+        "数据为 Semrush 估算值，空值表示没有数据，不是 0。本次消耗约 50 个 API 点数。"
+      ]
+    },
+    {
+      "domain": "tvcmall.com",
+      "database": "us",
+      "sort": "traffic",
+      "offset": 0,
+      "cached": false,
+      "fetched_at": "2026-12-18T06:54:50.301Z",
+      "notes": [
+        "数据为 Semrush 估算值，空值表示没有数据，不是 0。本次消耗约 1000 个 API 点数。"
+      ]
+    },
+    {
+      "domain": "tvcmall.com",
+      "database": "us",
+      "sort": "traffic",
+      "offset": 100,
+      "cached": false,
+      "fetched_at": "2026-12-18T06:55:01.137Z",
+      "notes": [
+        "数据为 Semrush 估算值，空值表示没有数据，不是 0。本次消耗约 1000 个 API 点数。"
+      ]
+    },
+    {
+      "domain": "tvcmall.com",
+      "database": "us",
+      "sort": "traffic",
+      "offset": 200,
+      "cached": false,
+      "fetched_at": "2026-12-18T06:55:02.394Z",
+      "notes": [
+        "数据为 Semrush 估算值，空值表示没有数据，不是 0。本次消耗约 1000 个 API 点数。"
+      ]
+    },
+    {
+      "domain": "tvcmall.com",
+      "database": "us",
+      "sort": "traffic",
+      "offset": 300,
+      "cached": false,
+      "fetched_at": "2026-12-18T06:55:04.026Z",
+      "notes": [
+        "数据为 Semrush 估算值，空值表示没有数据，不是 0。本次消耗约 1000 个 API 点数。"
+      ]
+    },
+    {
+      "domain": "tvcmall.com",
+      "database": "us",
+      "sort": "traffic",
+      "offset": 400,
+      "cached": false,
+      "fetched_at": "2026-12-18T06:55:05.391Z",
+      "notes": [
+        "数据为 Semrush 估算值，空值表示没有数据，不是 0。本次消耗约 1000 个 API 点数。"
+      ]
+    }
+  ],
+  "traffic_check": {
+    "source": "domain_traffic_overview tvcmall.com",
+    "status": "异常关键词，未采信",
+    "traffic": {
+      "global_rank": 411191,
+      "country_rank": {
+        "country": "US",
+        "rank": 423451
+      },
+      "visits": 97807,
+      "bounce_rate": 0.4580270150205817,
+      "pages_per_visit": 2.638997203160655,
+      "time_on_site_seconds": 67.92151081275657,
+      "month": "2026-11"
+    }
+  },
+  "note": "01 沿用旧表顺序，KE 为 Keywords Everywhere。02 同词不同排名保留，公式前缀加单引号。均为估算。",
+  "files": [
+    {
+      "file": "01-keywords.csv",
+      "rows": 57,
+      "sha256": "f59a4480a2a152e00a50f8a2d69d1378b9cd0ed0007d3dfd90c3b6dcb53d51f4"
+    },
+    {
+      "file": "02-us-organic.csv",
+      "rows": 500,
+      "sha256": "a6869a8424dbdcb8fd2d3f695c271b2032d4d7e6eb470786e541b5cf1094a7fa"
+    }
+  ]
+}

@@ -2,9 +2,83 @@
 
 ## 选品调研与优先级
 
-按[全球选品与本地化](../rules/catalog.md#全球选品与本地化)执行。后续复查在本节按日期倒序补充，保留历史来源和统计口径；更新前核对实际商品、目标市场需求与本站搜索、询价及成交表现。
+按[全球选品与本地化](../rules/catalog.md#全球选品与本地化)执行。复查时原位更新下方总表及建议，历史证据按日期倒序登记到调研数据索引；更新前核对实际商品、目标市场需求与本站搜索、询价及成交表现。
+
+### 市场调研总表
+
+**2026-12-18 更新。** 美国批发优先检查手机壳、充电器和保护膜分类的搜索覆盖。日本先整理现有手机壳机型页，再核查独立挂绳和表带缺口。竞品国家排序待核实，暂缓依据该排序调整市场投入。
+
+按原词清单强制刷新，9 批均未命中缓存。日本 5 词月搜及 KD 与旧表一致。英文 52 词使用美国库，50 词返回月搜和 KD，`wholesale airpods cases`、`bulk phone straps` 无数据。工具返回的 KD 0 原样保留，不代表没有竞争。旧全球月搜和 Keywords Everywhere KD 不与美国 Semrush 数值计算变化。
+
+美国两条批发总词月搜均为 390，KD 分别为 53、55。优先核对已有分类能否承接 wholesale phone cases（260，KD 22）、wholesale phone chargers（210，KD 11）、bulk screen protectors（170，KD 3）。以上仅为搜索估算，不推断成交。
+
+竞品美国自然排名按流量取前 500 条，467 个不同词。按独立单词 wholesale、bulk、supplier、distributor 匹配 17 条，工具流量占比合计 4.27 个百分点，全部样本合计 80.72 个百分点。与旧样本来源、分母不同。域名流量工具给出同月 97,807 次访问，与历史 240,200 冲突且热门词异常，暂不据此判断市场顺序。未重测 Trends、独立落地页榜、DA、供货榜或本站库存。
+
+国家月搜与 KD 取自 12 月 18 日 Semrush，停用词面估分和平均 DA 作为难度依据。全球月搜沿用 12 月 15 日英文原表估算，未复测，仅作背景。日文词未采集全球值，以 — 表示。详见[调研数据索引](#调研数据索引)。
+
+| 市场 | 关键词 | 国家月搜 | 国家 KD | 全球月搜（历史） |
+| --- | --- | ---: | ---: | ---: |
+| US | wholesale cell phone accessories | 390 | 53 | 9900 |
+| US | wholesale phone cases | 260 | 22 | 1900 |
+| US | wholesale tempered glass | 90 | 6 | 1600 |
+| US | phone cases bulk | 70 | 25 | 1300 |
+| US | wholesale phone accessories | 390 | 55 | 590 |
+| US | wholesale iphone cases | 70 | 13 | 480 |
+| US | wholesale screen protectors | 140 | 5 | 260 |
+| US | wholesale phone chargers | 210 | 11 | 260 |
+| US | bulk iphone cases | 90 | 14 | 210 |
+| US | wholesale watch bands | 110 | 7 | 170 |
+| US | wholesale watch straps | 90 | 2 | 170 |
+| US | wholesale phone case supplier | 10 | 0 | 140 |
+| US | bulk screen protectors | 170 | 3 | 90 |
+| US | wholesale wireless chargers | 20 | 0 | 70 |
+| US | wholesale cell phone cases | 50 | 28 | 50 |
+| US | wholesale apple watch bands | 20 | 0 | 40 |
+| US | wholesale phone holders | 20 | 0 | 30 |
+| US | wholesale ipad cases | 20 | 0 | 30 |
+| US | wholesale samsung phone cases | 20 | 0 | 10 |
+| US | wholesale phone straps | 20 | 0 | 10 |
+| US | wholesale airpods cases | 暂无数据 | 暂无数据 | 10 |
+| US | wholesale tablet cases | 20 | 0 | 10 |
+| US | bulk phone straps | 暂无数据 | 暂无数据 | 0 |
+| US | phone case | 74000 | 44 | 673000 |
+| US | iphone 17 case | 135000 | 36 | 368000 |
+| US | apple watch band | 33100 | 71 | 301000 |
+| US | wireless charger | 33100 | 65 | 246000 |
+| US | iphone case | 22200 | 52 | 201000 |
+| US | ipad case | 49500 | 41 | 201000 |
+| US | handheld game console | 27100 | 75 | 165000 |
+| US | screen protector | 33100 | 42 | 110000 |
+| US | phone holder | 14800 | 23 | 110000 |
+| US | airpods pro 3 case | 18100 | 25 | 110000 |
+| US | titanium cutting board | 33100 | 30 | 74000 |
+| US | phone strap | 6600 | 37 | 60500 |
+| US | watch band | 6600 | 13 | 49500 |
+| US | samsung phone cases | 5400 | 41 | 33100 |
+| US | garmin watch bands | 9900 | 40 | 33100 |
+| US | phone lanyard | 5400 | 39 | 33100 |
+| US | wireless lavalier microphone | 6600 | 32 | 33100 |
+| US | iphone 17 screen protector | 9900 | 23 | 27100 |
+| US | digital wall calendar | 8100 | 60 | 27100 |
+| US | magsafe car mount | 6600 | 34 | 18100 |
+| US | shoe dryer | 4400 | 32 | 18100 |
+| US | pixel 10a case | 2900 | 16 | 14800 |
+| US | bike phone mount | 5400 | 30 | 14800 |
+| US | smart watch bands | 1300 | 17 | 8100 |
+| US | galaxy s26 case | 1300 | 21 | 6600 |
+| US | crossbody phone strap | 1900 | 17 | 6600 |
+| US | 3 in 1 wireless charger | 1000 | 23 | 6600 |
+| US | electric spice grinder | 1600 | 34 | 3600 |
+| US | pixel 10a screen protector | 140 | 21 | 1300 |
+| JP | スマホストラップ | 74000 | 32 | — |
+| JP | アップルウォッチ バンド | 49500 | 35 | — |
+| JP | スマホホルダー | 33100 | 35 | — |
+| JP | スマホケース | 246000 | 41 | — |
+| JP | ガラスフィルム | 12100 | 23 | — |
 
 ### 2026-12-15 全站覆盖与市场需求
+
+> 历史记录，仅供追溯。选品、竞争难度及市场优先级以[市场调研总表](#市场调研总表)为准。
 
 **建议先整理手机壳、保护膜和手机配件批发入口，再核查独立挂绳、Apple Watch 表带、车载支架和 Samsung 机型缺口。** USB 适配器、充电器列为次选。仅凭竞品流量不扩展汽车诊断等偏离核心场景的品类。以上为候选方向，无固定上架配额。
 
@@ -30,6 +104,8 @@
 - 英文全球月搜量：`wholesale cell phone accessories` 9,900，`wholesale phone accessories` 590，建议共用批发入口。前者美国 Google 样本 9 条，平均域名权威度 DA 25，值得试验。52 个英文词仅 5 个有 Keywords Everywhere 原版 KD；其余 47 个中 43 个有美国 Google 样本，4 个仅补查 Bing。词面估分、DA 和广告竞争度均不能替代 KD。
 
 ### 调研数据索引
+
+**2026-12-18** · [美日关键词对照 57 词](market-data/2026-12-18/01-keywords.csv) · [美国自然排名 500 条](market-data/2026-12-18/02-us-organic.csv) · [查询时间、口径和校验值](market-data/2026-12-18/manifest.json)。旧值来自下方 12 月 15 日表 01、02。
 
 按调研日期倒序登记；每次新增资料先读[附件管理约定](../rules/engineering.md#目录与命名)。按下方相对本文件的路径查找；若未获附件，先从授权持有人取得对应版本并核验 SHA-256，不用当天的在线榜单替代历史样本。
 
