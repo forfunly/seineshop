@@ -228,7 +228,11 @@ for (const prefix of ['', '/jp', '/de']) {
   });
 }
 
-const worksheet = '<div role="region" tabindex="0"><table><tbody><tr><td>1</td></tr></tbody></table></div>';
+const worksheetRow = `<tr>${'<td>1</td>'.repeat(8)}</tr>`;
+const worksheet =
+  '<div style="overflow-x:auto" role="region" aria-label="Plan" tabindex="0"><table>' +
+  `<thead><tr>${'<th scope="col">Column</th>'.repeat(8)}</tr></thead>` +
+  `<tbody>${worksheetRow.repeat(3)}</tbody></table></div>`;
 const guideBody = (first) =>
   `<p>Intro</p><h2>${first}</h2><p>A</p><h2>B</h2><p>B</p><h2>C</h2><p>C</p>` +
   `<h2>D</h2><p>Plan</p>${worksheet}<h2>E</h2><h3>Q</h3><p>A</p><h2>F</h2>` +
@@ -275,11 +279,18 @@ for (const prefix of ['', '/jp', '/de']) {
 }
 
 test('guide navigation renders plain text once, preserving inline markup only in the body', async () => {
-  const first = '<strong>One</strong>&nbsp;&amp; &#x32; &lt;em&gt;';
+  const first = '<strong>One</strong> <em>item</em>&nbsp;&amp; &#x32; &lt;em&gt;';
   const html = await renderGuide('/jp', guideBody(first));
-  assert.ok(html.includes('href="#models">One &amp; 2 &lt;em&gt;</a>'));
+  assert.ok(html.includes('href="#models">One item &amp; 2 &lt;em&gt;</a>'));
   assert.ok(html.includes(`class="wholesale-step">${first}</h2>`));
 });
+
+async function assertGuideFallback(changed) {
+  const html = await renderGuide('/jp', changed);
+  assert.ok(html.includes(`class="wholesale-copy">${changed ?? ''}</div>`));
+  assert.doesNotMatch(html, /wholesale-(toc|step|gallery|product-examples)/);
+  assert.doesNotMatch(html, /href="#(?:models|moq|samples|order-sheet)"/);
+}
 
 test('an unexpected guide structure preserves the entire body without partial enhancements', async () => {
   const body = guideBody('First');
@@ -298,9 +309,72 @@ test('an unexpected guide structure preserves the entire body without partial en
     '<p id="models">Other</p>' + body,
     '<!-- <h2>First</h2> -->' + body,
   ]) {
-    const html = await renderGuide('/jp', changed);
-    assert.ok(html.includes(`class="wholesale-copy">${changed ?? ''}</div>`));
-    assert.doesNotMatch(html, /wholesale-(toc|step|gallery)/);
+    await assertGuideFallback(changed);
+  }
+});
+
+test('the worksheet and mail link accept reordered attributes and either quote style', async () => {
+  const body = guideBody('First')
+    .replace('style="overflow-x:auto" role="region"', "role='region' style='overflow-x: auto;'")
+    .replace('href="mailto:hello@seineshop.com"', "href='mailto:hello@seineshop.com'");
+  const html = await renderGuide('/jp', body);
+  assert.ok(html.includes('class="wholesale-gallery"'));
+  assert.ok(html.includes("href='mailto:hello@seineshop.com'"));
+});
+
+test('malformed or ambiguous attributes cannot swallow an injected anchor', async () => {
+  const body = guideBody('First');
+  for (const opening of ['<p title=">', "<p title='>", '<p title="x"hidden>', '<p style="display:none">']) {
+    await assertGuideFallback(body.replace('<p>', opening));
+  }
+  await assertGuideFallback(body.replace('aria-label="Plan"', 'aria-label="Plan'));
+  await assertGuideFallback(body.replace('scope="col"', 'scope="col'));
+});
+
+test('only a complete worksheet with three rows of eight populated cells gets the gallery', async () => {
+  const body = guideBody('First');
+  for (const changed of [
+    body.replace(/<table>.*?<\/table>/, '<table></table>'),
+    body.replace(/<tbody>.*?<\/tbody>/, '<tbody></tbody>'),
+    body.replace(worksheetRow, ''),
+    body.replace(worksheetRow, worksheetRow.repeat(2)),
+    body.replace('<td>1</td>', ''),
+    body.replace('<td>1</td>', '<td>&#8203;</td>'),
+    body.replace('<td>1</td>', '<th scope="col">1</th>'),
+    body.replace(/<thead>.*?<\/thead>/, ''),
+  ]) {
+    await assertGuideFallback(changed);
+  }
+});
+
+test('empty steps, incomplete questions and a missing or misplaced contact link keep the original copy', async () => {
+  const body = guideBody('First');
+  const contact = '<a href="mailto:hello@seineshop.com">Email</a>';
+  for (const changed of [
+    body.slice(0, body.lastIndexOf('</h2>') + 5),
+    body.replace('<p>B</p>', ''),
+    body.replace('<p>C</p>', '<p> &nbsp;&#x200b;</p>'),
+    body.replace('<p>Plan</p>', ''),
+    body.replace('<h3>Q</h3><p>A</p>', '<h3>Q</h3>'),
+    body.replace(contact, 'Email'),
+    body.replace(contact, '').replace('Intro', contact),
+    body.replace(contact, contact.repeat(2)),
+    body.replace('href="mailto:', 'data-href="mailto:'),
+    body.replace('href="mailto:', '\u00a0href="mailto:'),
+    body.replace('href="mailto:', 'href="" href="mailto:'),
+    body.replace('mailto:hello@seineshop.com', 'mailto:'),
+    body.replace('>Email</a>', '>&nbsp;</a>'),
+  ]) {
+    await assertGuideFallback(changed);
+  }
+});
+
+test('unreadable headings and ambiguous character references disable all guide enhancements', async () => {
+  for (const first of [
+    '&#8203;', '\u200b\ufeff', '<em>&#x200d;</em>', 'A &ndash; B',
+    'A &AMP B', 'A &Amp; B', 'A &#x110000;', 'A &#0;', 'A &#128;',
+  ]) {
+    await assertGuideFallback(guideBody(first));
   }
 });
 
