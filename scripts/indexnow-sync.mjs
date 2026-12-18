@@ -174,7 +174,7 @@ export async function syncIndexNow(options, {fetchImpl = fetch, now = Date.now()
     log.urlCount = Object.keys(snapshot.urls).length;
     log.warnings = snapshot.warnings;
     const before = previous?.urls || {};
-    const beforeCount = Object.keys(before).length;
+    const beforeCount = previous?.snapshotCount ?? Object.keys(before).length;
     if (beforeCount && log.urlCount < beforeCount * 0.8) {
       log.result = 'aborted: sitemap shrank by more than 20%';
       log.previousCount = beforeCount;
@@ -197,6 +197,10 @@ export async function syncIndexNow(options, {fetchImpl = fetch, now = Date.now()
       const recent = submitted[change.url] && now - Date.parse(submitted[change.url]) < DAY;
       if (recent) {
         deferred.push({...change, why: 'submitted within 24h'});
+        continue;
+      }
+      if (candidates.length >= options.max) {
+        deferred.push({...change, why: 'batch limit'});
         continue;
       }
       if (change.reason === 'removed') {
@@ -229,7 +233,7 @@ export async function syncIndexNow(options, {fetchImpl = fetch, now = Date.now()
       if (previous.urls[url]) next[url] = previous.urls[url];
       else delete next[url];
     }
-    await writeState({version: 1, updatedAt: log.startedAt, urls: next, submitted});
+    await writeState({version: 1, updatedAt: log.startedAt, snapshotCount: log.urlCount, urls: next, submitted});
   };
   if (!candidates.length) {
     log.result = 'no changes';

@@ -151,6 +151,8 @@
 
 官方依据（核对日期：2026-12-02）：[Sitemaps XML 协议](https://www.sitemaps.org/protocol.html)、[Google sitemap 最佳实践](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)。
 
+商品结构化数据的 Product.name 使用商品原名，超过 150 字符时优先保留完整短语，不改商品原始标题和 URL。
+
 ## IndexNow
 
 依据 pia 2026-12-16 批准（YICH-729）：页面新增、更新或删除后，通过 IndexNow 通知 Bing 等参与引擎。Google 不支持 IndexNow，仍依靠 sitemap 和 GSC，本流程不改 Google 提交方式。
@@ -158,7 +160,7 @@
 - **触发源只有 sitemap**：`scripts/indexnow-sync.mjs` 读取正式站 `/sitemap.xml` 全部分片，与上次快照比对；「什么时候算更新」与 lastmod 是同一套规则。推送条件：新增 URL、lastmod 前进、无 lastmod 的页面（政策页）正文文本指纹变化、已移除且实测 404/410/301/308 的 URL。仍返回 200 的移除 URL 暂缓，下一轮复核。不使用 Shopify webhook（文章、页面、翻译无对应主题，且需新增生产凭据）。
 - **运行方式**：GitHub Actions `.github/workflows/indexnow.yml`，每 6 小时一次（UTC 第 23 分），可手动触发；仅 `contents: read`，不使用任何 secret，快照存 Actions cache，运行日志保存 30 天的 artifact。仓库为公开仓库，标准运行器不计分钟。修改频率、触发条件或工作流属于 CI 变更，须用户明确批准。
 - **密钥**：IndexNow key 按协议公开，维护于 `app/lib/indexnow.js`，由同名路由 `/<key>.txt` 以 `text/plain; charset=utf-8`、noindex 提供。轮换时同时改常量和路由文件名，旧 key 文件保留到新 key 验证通过。它不是 Shopify/Google 凭据，不放 `.env` 或 Oxygen 变量。
-- **防误推**：只接受 `https://www.seineshop.com`；首次运行（或快照缺失）只建立基线，不全量推送；任一分片失败或 XML 不完整即中止且不更新快照；URL 总数较上次减少超过 20% 中止；单次候选超过 500 条中止并以失败退出（GitHub 通知即告警）；同一 URL 24 小时内不重复推送；IndexNow 返回 200/202 才记为已推送，其余（含 429）保留旧记录待下轮重试。默认 dry-run，只有 `--submit` 才发送。
+- **防误推**：只接受 `https://www.seineshop.com`；首次运行（或快照缺失）只建立基线，不全量推送；任一分片失败或 XML 不完整即中止且不更新快照；URL 总数较上次减少超过 20% 中止；自动同步每轮最多发送 500 条，超额保留原记录下轮重新比对，人工抽查超限仍中止；同一 URL 24 小时内不重复推送；IndexNow 返回 200/202 才记为已推送，其余（含 429）保留旧记录待下轮重试。默认 dry-run，只有 `--submit` 才发送。
 - **人工抽查**：`node scripts/indexnow-sync.mjs --url <正式URL> [--url ...] --submit` 只推送指定的正式 URL，不改快照；用于验收抽样，不用于批量推送。
 - **验收口径**：以 IndexNow 返回码为准（200 已接收、202 key 待验证），不等于已抓取或已收录。pia 2026-12-16 决定暂不开通 Bing Webmaster Tools。
 

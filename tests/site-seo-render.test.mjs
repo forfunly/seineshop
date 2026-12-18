@@ -126,3 +126,11 @@ test('product snippets use localized copy and keep the selected offer intact', a
     assert.doesNotMatch(html, /Shop online/);
   }
 });
+
+test('long merchant names retain the model and leave the full breadcrumb intact', async () => {
+  const model = 'For iPhone 17 Pro Max Magnetic Case TPU + PC Phone Cover';
+  const title = model + ' with High Aluminium-silicon Glass Screen Protector + Lens Protector + Card Holder - Transparent';
+  const {html} = await renderHead('/jp/products/case', {childData: {product: {title, description: 'Case'}}});
+  assert.ok(html.includes(`"name":"${model}"`));
+  assert.ok(html.includes(`"name":"${title}"`));
+});

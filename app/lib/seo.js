@@ -82,6 +82,16 @@ export function searchSnippet(value, limit = 160) {
 
 const snippetWords = new Intl.Segmenter('ja', {granularity: 'word'});
 
+export function productSchemaName(title) {
+  if (!title || title.length <= 150) return title;
+  const clause = title.split(/,\s+|\s+(?:with|mit|[-–—])\s+/i)[0];
+  if (clause.length >= 50 && clause.length <= 150) return clause;
+  const snippet = searchSnippet(title, 150);
+  if (snippet.length <= 150) return snippet;
+  // A single unbroken identifier may have no word boundary.
+  return title.slice(0, 149).replace(/[\uD800-\uDBFF]$/u, '') + '…';
+}
+
 function productTitle(custom, name, handle, code) {
   // The source SEO field may stop midway through a word, even after translation.
   if (!name) return custom;

@@ -14,6 +14,7 @@ import {useNonce} from '@shopify/hydrogen';
 import {
   canonicalUrl,
   plainText,
+  productSchemaName,
   jsonLd,
   pageTitle,
   searchSnippet,
@@ -200,7 +201,7 @@ export function SiteSeo({part = 'head', reviews = null} = {}) {
       '@context': 'https://schema.org',
       '@type': 'Product',
       ...reviewSchema(part === 'product' ? reviews : data.reviews),
-      name: p.title,
+      name: productSchemaName(p.title),
       description: plainText(p.description),
       ...(image ? {image: [image]} : {}),
       ...(v?.sku ? {sku: v.sku} : {}),

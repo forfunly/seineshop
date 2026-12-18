@@ -1,3 +1,8 @@
+## 2026-12-18 — Search fixes (local candidate)
+
+- Scheduled IndexNow runs defer excess changes after 500 URLs. Manual samples still reject overflow.
+- Product JSON-LD names over 150 characters use a shorter phrase. Product titles, URLs and sitemap dates remain unchanged.
+
 ## 2026-12-17 — Shopify market synchronization (local candidate)
 
 - Country selection and shipping estimates use Shopify's current available countries. Newly opened markets require no code allowlist update; closed-country and tampered-currency submissions are refused before cart/session changes. Old session countries fall back to Shopify's available default.

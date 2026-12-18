@@ -145,16 +145,33 @@ test('same URL is not resubmitted within 24 hours and is retried afterwards', as
 });
 function DAY() { return 24 * 60 * 60 * 1000; }
 
-test('too many changes abort without submitting or advancing state', async () => {
+test('automatic batches drain the backlog across runs without skipping or repeating URLs', async () => {
   const previous = {version: 1, urls: {}, submitted: {}};
   for (let i = 0; i < 10; i++) previous.urls[`${O}/products/p${i}`] = {lastmod: '2026-12-01'};
   const {fetchImpl, posts} = site({entries: Array.from({length: 10}, (_, i) => [`/products/p${i}`, '2026-12-16'])});
   const h = harness(previous);
   const {exitCode, log} = await run({submit: true, max: 5}, {fetchImpl, ...h.io});
-  assert.equal(exitCode, 2);
-  assert.match(log.result, /exceed --max 5/);
-  assert.equal(posts.length, 0);
-  assert.equal(h.box.state.urls[`${O}/products/p0`].lastmod, '2026-12-01');
+  assert.equal(exitCode, 0);
+  assert.equal(log.deferred.length, 5);
+  assert.equal(h.box.state.urls[`${O}/products/p5`].lastmod, '2026-12-01');
+  await run({submit: true, max: 5}, {fetchImpl, ...h.io});
+  await run({submit: true, max: 5}, {fetchImpl, ...h.io});
+  assert.deepEqual(posts.map(p => p.urlList.length), [5, 5]);
+  assert.deepEqual(posts.flatMap(p => p.urlList), Object.keys(previous.urls));
+});
+
+test('manual overflow still aborts and sitemap shrink protection includes pending additions', async () => {
+  const h = harness({version: 1, urls: {}, submitted: {}});
+  const siteData = site({entries: ['/a','/b','/c'].map(path => [path, '2026-12-16'])});
+  const options = {submit: true, max: 1};
+  const manual = await run({...options, urls: [O+'/a', O+'/b']}, {...siteData, ...h.io});
+  assert.equal(manual.exitCode, 2);
+  assert.equal(siteData.posts.length, 0);
+  await run(options, {...siteData, ...h.io});
+  const smaller = site({entries: [['/a', '2026-12-16']]});
+  const result = await run(options, {...smaller, ...h.io});
+  assert.equal(result.exitCode, 2);
+  assert.match(result.log.result, /shrank/);
 });
 
 test('rejected submissions keep the previous record for retry', async () => {
