@@ -1654,3 +1654,12 @@ tests/sitemaps.test.mjs
 - 已同步保留远程 a3199d3 的文档重写和历史归档。本轮未 push、未合并 PR、未部署。副本保留待本次授权与收尾，不删除主目录或其他任务成果。
 
 本次候选共 16 个文件：AGENTS.md、README.md、RELEASE-NOTES.md；app/lib/context.js、app/lib/markets.js、app/lib/markets.server.js、app/lib/shipping-quote.server.js、app/locales/messages.json、app/root.jsx；docs/project-state.md、docs/rules/git-workflow.md、docs/rules/shipping-pricing.md、本 QA；storefrontapi.generated.d.ts；tests/markets.test.mjs、tests/shipping-quote.test.mjs。没有凭据、依赖或 CI 配置。
+
+
+### 市场同步发布前复核（2026-12-18，北京时间）
+
+- 用户明确授权将提交 `7a8991b` 推送到 main 并部署 Production。复用原 `shopify-settings-sync` 副本，不改主目录的未提交成果。
+- 远程 main 已前进到 `3ea1293`，通过普通 merge 合入候选，保留已上线的语言切换、统计和内容安全策略修复。发布说明冲突保留双方条目。相对远程仍是原来的 16 个文件。
+- Node 24.24.0 下全量 680 项测试全部通过。lint 没有错误，有 3 条现有 console 警告。代码生成、React Router 类型生成、构建、集合筛选和构建来源暴露审计通过。没有改依赖、凭据、CI/CD 或系统配置。
+- 桌面应用内置 Node 的签名限制曾导致原生模块加载失败。切换到已有独立 Node 后通过，未修改检查规则。构建仍有既有 bundle analyzer 缺少 metafile 提示，不影响构建退出结果。
+- Shopify CLI 登录已失效，已请求用户本人恢复登录。正式站此时仍引用 Oxygen `5455605`。生产部署及线上市场验收尚未执行，不把本地结果记为上线通过。
