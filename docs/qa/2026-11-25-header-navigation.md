@@ -1663,3 +1663,16 @@ tests/sitemaps.test.mjs
 - Node 24.24.0 下全量 680 项测试全部通过。lint 没有错误，有 3 条现有 console 警告。代码生成、React Router 类型生成、构建、集合筛选和构建来源暴露审计通过。没有改依赖、凭据、CI/CD 或系统配置。
 - 桌面应用内置 Node 的签名限制曾导致原生模块加载失败。切换到已有独立 Node 后通过，未修改检查规则。构建仍有既有 bundle analyzer 缺少 metafile 提示，不影响构建退出结果。
 - Shopify CLI 登录已失效，已请求用户本人恢复登录。正式站此时仍引用 Oxygen `5455605`。生产部署及线上市场验收尚未执行，不把本地结果记为上线通过。
+
+### 市场同步生产结果（2026-12-18，北京时间）
+
+- 用户恢复 Shopify CLI 登录后，候选已推送至 origin/main。远程独立读回 `8d696810ca9cbbaa66fa3ea6bbe3edcb9d0f231e`。从最新 main 的干净检出执行 `hydrogen deploy --env production`，CLI 确认 Production、production、main 并返回部署成功。正式域名资源为 Oxygen `5464011`。
+- 数分钟后复查，正式站仍引用 `5464011`，`entry.client-LtzrCvuf.js` 与 `root-_Wj326xl.js` 均与本机构建一致。再次 fetch 后 main 仍为 `8d69681`。构建来源暴露审计再次通过。回滚点为 main `3e7d32b`、Oxygen `5455605`。
+- 生产隔离会话显示 CA、DE、JP、US，初始 US 配 USD。加拿大选项联动 CAD，保存日语进入 /jp/，lang 为 ja；日本选项联动 JPY；德国联动 EUR，保存德语进入 /de/，lang 为 de。
+- MX 配 MXN 和 CA 配 USD 的同源偏好提交均返回 422。运费 GET 返回四国，使用其有效防伪标识提交 MX 返回 400 invalid。只验证拒绝路径，没有创建购物车、订单、支付或发送通知。生产签名的历史 MX 会话未重新构造，沿用单元测试及原本地证据，不计为新增生产实测。
+- HTTP 覆盖英文、日文、德文首页，以及英文集合、商品、购物车和搜索，共 7 个页面；均为 200、UTF-8，lang 和 canonical 正确。浏览器检查日文桌面、德文手机。390px 视口的 scrollWidth 为 390，德语设置弹窗宽 358px，文字、币种和操作显示正常。没有重开完整交易链路。
+- robots.txt、llms.txt、agents.md 均为 200，Content-Type 含 charset=utf-8。实际打开 agents.md，浏览器报告 UTF-8，日文和破折号正常，没有替换字符。资源没有中文内容，不凭空添加中文样例。
+- 正式 sitemap.xml 共 153 个分片。抽查英文、日文、德文 pages 子图各 19 项，英文首个 products 子图 250 项；XML 无解析错误、均为 UTF-8，URL 属于正式域名，没有账户、购物车、搜索、llms.txt 或 agents.md。未新增或迁移 URL，不改生成源和 lastmod。本次不是全分片或全库正文审核。
+- 一次由 agents.md 返回手机英文首页时看到 React 421 可恢复错误。正文随后存在，刷新后未复现，页面有 90 个商品链接。原因未定位，不称既有问题或已修复。国家和币种验收通过，不宣称全站控制台零错误。
+- 未改变商品、价格、库存、配送费率、生产环境变量或店铺密码。主目录的未提交成果和其他任务副本保留。本轮新建的浏览器页面均已关闭，专用浏览器因仍有其他页面而保留。
+- 本段和项目状态的生产结果为上线后本地补记，尚未第二次 push。副本保留这两份记录和检查日志，不清理独有成果。
