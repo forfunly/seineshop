@@ -66,6 +66,23 @@ export async function loadCategoryArticles(storefront, language) {
   return mergeBlogCards(journal.filter(available), published.filter(available));
 }
 
+export const HOME_ARTICLES_QUERY = `#graphql
+  query HomeJournalArticles($language: LanguageCode) @inContext(language: $language) {
+    articles(first: 6, sortKey: PUBLISHED_AT, reverse: true) {
+      nodes { id handle title excerpt publishedAt tags blog { handle title } image { url altText width height } }
+    }
+  }
+`;
+// The homepage shows only the newest articles, so it reads one page instead of the full archive.
+export async function loadHomepageArticles(storefront, language) {
+  const result = await storefront.query(HOME_ARTICLES_QUERY, {variables: {language}, ...(storefront.CacheShort ? {cache: storefront.CacheShort()} : {})});
+  if (result?.errors?.length || !Array.isArray(result?.articles?.nodes)) throw new Error('Incomplete journal read');
+  const now = Date.now();
+  const published = result.articles.nodes.filter((article) => article.handle && article.blog?.handle && article.title &&
+    Number.isFinite(Date.parse(article.publishedAt)) && Date.parse(article.publishedAt) <= now);
+  return mergeBlogCards(journal.filter((article) => Date.parse(article.publishedAt) <= now), published);
+}
+
 export async function loadBlogCategory({context, request, params = {}}) {
   const category = params.categoryHandle || 'latest';
   const match = findBlogCategory(category, params.subcategoryHandle);

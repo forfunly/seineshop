@@ -204,6 +204,7 @@ function FacetedCollectionContent({collection, browse, searchMode = false, secti
         <label>
           <span className="sr-only">{t('Minimum price')}</span>
           <input
+            data-clarity-mask="true"
             type="number"
             name="min"
             min="0"
@@ -216,6 +217,7 @@ function FacetedCollectionContent({collection, browse, searchMode = false, secti
         <label>
           <span className="sr-only">{t('Maximum price')}</span>
           <input
+            data-clarity-mask="true"
             type="number"
             name="max"
             min="0"
@@ -340,6 +342,7 @@ function FacetedCollectionContent({collection, browse, searchMode = false, secti
                           }
                         >
                           <input
+                            data-clarity-mask="true"
                             type="checkbox"
                             name="filter"
                             value={input}
@@ -425,6 +428,7 @@ function FacetedCollectionContent({collection, browse, searchMode = false, secti
                   )}
                 </label>
                 <input
+                  data-clarity-mask="true"
                   id="browse-query"
                   name="q"
                   placeholder={t(
@@ -444,6 +448,7 @@ function FacetedCollectionContent({collection, browse, searchMode = false, secti
             <label className="browse-size">
               {t('Show')}
               <select
+                data-clarity-mask="true"
                 name="size"
                 defaultValue={browse.size}
                 onChange={(e) => submit(e.currentTarget.form)}
@@ -495,6 +500,7 @@ function FacetedCollectionContent({collection, browse, searchMode = false, secti
               <label>
                 {t('Sort by')}
                 <select
+                  data-clarity-mask="true"
                   name="sort"
                   defaultValue={browse.sort}
                   onChange={(e) => submit(e.currentTarget.form)}

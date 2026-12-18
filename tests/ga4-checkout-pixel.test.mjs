@@ -113,15 +113,57 @@ test('analytics refusal, grant and revocation control both script loading and ca
   assert.equal(pixel.events().length, 1);
 });
 
-test('missing order and malformed prices do not invent revenue; fallback prices subtract discounts', async () => {
-  const pixel = harness();
+test('a completed checkout without an order ID still counts once with a one-way transaction ID', async () => {
+  const storage = new Map();
+  const pixel = harness({storage});
   await pixel.send(event('checkout_completed', {order: null}));
-  await pixel.send(event('checkout_completed', {lineItems: [{quantity: 1, variant: {id: '42', price: {amount: 'NaN'}}}]}));
-  assert.equal(pixel.events().length, 0);
+  await pixel.send(event('checkout_completed', {order: null}));
+  assert.equal(pixel.events().length, 1);
+  const purchase = pixel.events()[0][2];
+  assert.match(purchase.transaction_id, /^chk-[0-9a-f]{32}$/);
+  assert.equal(purchase.value, 36);
+  assert.equal(purchase.tracking_note, 'order_id_missing');
+  assert.ok(!JSON.stringify(pixel.commands()).includes('private'));
+  // A later callback for the same checkout that now carries the order ID is not a second transaction.
+  const reloaded = harness({storage});
+  await reloaded.send(event('checkout_completed'));
+  assert.equal(reloaded.events().length, 0);
+  // Without any checkout identity there is nothing stable to deduplicate on.
+  const anonymous = harness();
+  await anonymous.send(event('checkout_completed', {order: null, token: undefined}));
+  assert.equal(anonymous.events().length, 0);
+});
+
+test('an unmappable line keeps the purchase without inventing its revenue; other steps stay strict', async () => {
+  const pixel = harness();
+  const malformed = {quantity: 1, variant: {id: '43', price: {amount: 'NaN'}}};
+  const sample = event('checkout_completed');
+  sample.data.checkout.lineItems.push(malformed, {quantity: 1, title: 'Custom line', finalLinePrice: {amount: 5}});
+  await pixel.send(sample);
+  await pixel.send(event('checkout_started', {lineItems: [malformed]}));
+  assert.equal(pixel.events().length, 1);
+  const purchase = pixel.events()[0][2];
+  assert.equal(purchase.value, 36);
+  assert.equal(JSON.stringify(purchase.items.map((item) => item.item_id)), '["42"]');
+  assert.equal(purchase.tracking_note, 'partial_items');
+  const only = harness();
+  await only.send(event('checkout_completed', {lineItems: [malformed]}));
+  assert.equal(only.events()[0][2].value, 0);
+  assert.equal(only.events()[0][2].items.length, 0);
+});
+
+test('fallback line prices subtract discounts', async () => {
+  const pixel = harness();
   const fallback = event('checkout_completed');
   delete fallback.data.checkout.lineItems[0].finalLinePrice;
   await pixel.send(fallback);
   assert.equal(pixel.events()[0][2].value, 36);
+});
+
+test('server-mode proof without an order ID falls back to one browser purchase instead of an unverifiable receipt', async () => {
+  const pixel = harness();
+  await pixel.send(event('checkout_completed', {order: null, attributes: [{key: 'seine_ga_server_proof', value: 'signed-proof'}]}));
+  assert.equal(pixel.events().length, 1);
 });
 
 test('expired session identity is not forced into a later checkout', async () => {

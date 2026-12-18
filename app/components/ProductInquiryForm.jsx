@@ -6,6 +6,8 @@ import {
 } from '~/lib/business-tools';
 import {INQUIRY_TYPES, SALES_EMAIL} from '~/lib/wholesale';
 import {useLocale} from '~/lib/i18n';
+import {productLeadType} from '~/lib/ga4-lead';
+import {sendLeadEvent} from '~/lib/ga4-client';
 
 export async function formRequest(url, options) {
   try {
@@ -186,6 +188,9 @@ export function ProductInquiryForm({
     pending.current = false;
     setBusy(false);
     if (response.ok) {
+      // The server returns an inquiry ID only after the business service created it.
+      const formType = productLeadType(serviceType);
+      if (formType) sendLeadEvent(formType, 'pdp-quote', response.data.inquiryId);
       setReceived(response.data.inquiryId);
       return;
     }
@@ -216,6 +221,7 @@ export function ProductInquiryForm({
   const locked = busy || !!attempt.current;
   return (
     <form
+      data-clarity-mask="true"
       onSubmit={(event) => {
         void submit(event);
       }}
@@ -255,6 +261,7 @@ export function ProductInquiryForm({
                 {t('Quantity')} {line.title}
               </span>
               <input
+                data-clarity-mask="true"
                 aria-label={`${t('Quantity')} ${line.title}`}
                 type="number"
                 min="1"
@@ -293,6 +300,7 @@ export function ProductInquiryForm({
               <label>
                 <span className="sr-only">{t('Add another option')}</span>
                 <select
+                  data-clarity-mask="true"
                   value=""
                   onChange={(event) => {
                     const next = variants.find(
@@ -348,6 +356,7 @@ export function ProductInquiryForm({
         <label>
           {t('Service type')} *
           <select
+            data-clarity-mask="true"
             name="serviceType"
             required
             value={serviceType}
@@ -363,6 +372,7 @@ export function ProductInquiryForm({
         <label>
           {t('Your requirements')} *
           <textarea
+            data-clarity-mask="true"
             name="requirements"
             rows={3}
             required
@@ -376,6 +386,7 @@ export function ProductInquiryForm({
           <label>
             {t('Email address')} *
             <input
+              data-clarity-mask="true"
               name="customerEmail"
               type="email"
               autoComplete="email"
@@ -386,6 +397,7 @@ export function ProductInquiryForm({
           <label>
             {t('Phone / WhatsApp')} *
             <input
+              data-clarity-mask="true"
               name="phone"
               type="tel"
               autoComplete="tel"
@@ -397,6 +409,7 @@ export function ProductInquiryForm({
           <label>
             {t('Your name')} *
             <input
+              data-clarity-mask="true"
               name="customerName"
               autoComplete="name"
               required
@@ -406,6 +419,7 @@ export function ProductInquiryForm({
           <label>
             {t('Company name')} *
             <input
+              data-clarity-mask="true"
               name="company"
               autoComplete="organization"
               required
@@ -415,6 +429,7 @@ export function ProductInquiryForm({
           <label>
             {t('Sample link (optional)')}
             <input
+              data-clarity-mask="true"
               name="sampleLink"
               type="url"
               pattern="https?://.+"
@@ -425,6 +440,7 @@ export function ProductInquiryForm({
           <label>
             {t('Delivery country / target market (optional)')}
             <input
+              data-clarity-mask="true"
               name="destination"
               autoComplete="country-name"
               maxLength={120}
@@ -439,13 +455,14 @@ export function ProductInquiryForm({
               {field.required ? ' *' : ''}
               {field.fieldType === 'textarea' ? (
                 <textarea
+                  data-clarity-mask="true"
                   name={`custom-${field.id}`}
                   required={field.required}
                   maxLength={5000}
                   rows={3}
                 />
               ) : field.fieldType === 'select' ? (
-                <select name={`custom-${field.id}`} required={field.required}>
+                <select data-clarity-mask="true" name={`custom-${field.id}`} required={field.required}>
                   <option value="">{t('Please select')}</option>
                   {field.options.map((option) => (
                     <option key={option} value={option}>
@@ -455,6 +472,7 @@ export function ProductInquiryForm({
                 </select>
               ) : (
                 <input
+                  data-clarity-mask="true"
                   name={`custom-${field.id}`}
                   type={field.fieldType}
                   min={field.fieldType === 'number' ? '0' : undefined}

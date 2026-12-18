@@ -38,10 +38,10 @@ export default function AccountProfile() {
         <fieldset disabled={busy}>
           <legend>{t('Personal information')}</legend>
           <label htmlFor="firstName">{t('First name')}</label>
-          <input id="firstName" name="firstName" type="text" autoComplete="given-name"
+          <input data-clarity-mask="true" id="firstName" name="firstName" type="text" autoComplete="given-name"
             defaultValue={customer.firstName ?? ''} maxLength={255} />
           <label htmlFor="lastName">{t('Last name')}</label>
-          <input id="lastName" name="lastName" type="text" autoComplete="family-name"
+          <input data-clarity-mask="true" id="lastName" name="lastName" type="text" autoComplete="family-name"
             defaultValue={customer.lastName ?? ''} maxLength={255} />
           <button type="submit">{t(busy ? 'Updating' : 'Update')}</button>
         </fieldset>

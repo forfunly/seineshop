@@ -8,7 +8,7 @@ import {BUSINESS_ERRORS} from '~/lib/business-tools';
 
 export function HomeBlog({data}) {
   const {t, localize, locale} = useLocale();
-  const groups = homepageBlogGroups(data?.value);
+  const groups = homepageBlogGroups(data?.value || []);
   const [selected, setSelected] = useState('latest');
   const active = groups.find((group) => group.key === selected) || groups[0];
   const articleCard = (article, lead = false) => <article className={`home-blog-card${lead ? ' home-blog-lead' : ' home-blog-compact'}`} key={article.href}>
@@ -18,7 +18,7 @@ export function HomeBlog({data}) {
   </article>;
   return <section className="home-section home-blog" aria-labelledby="home-blog-title">
     <div className="home-blog-heading"><h2 id="home-blog-title">{t('Seine Shop Blog')}</h2>{active && <div className="home-blog-categories" aria-label={t('Blog categories')}>{groups.map((group) => <button type="button" key={group.key} aria-pressed={active.key === group.key} onClick={() => setSelected(group.key)}>{t(group.title)}</button>)}</div>}<Link className="home-blog-all" to={localize('/blog/')}>{t('All articles')} <span aria-hidden="true">&#8250;</span></Link></div>
-    {active ? <div className="home-blog-layout" data-count={active.articles.length} data-columns={active.articles.length > 1 ? 2 : 1}>{articleCard(active.articles[0], true)}{active.articles.length > 1 && <div className="home-blog-list">{active.articles.slice(1).map((article) => articleCard(article))}</div>}</div> : <p>{t(data?.status === 'unavailable' ? 'Articles are temporarily unavailable. Please try again later.' : 'No articles are available yet.')}</p>}
+    {active ? <div className="home-blog-layout" data-count={active.articles.length} data-columns={active.articles.length > 1 ? 2 : 1}>{articleCard(active.articles[0], true)}{active.articles.length > 1 && <div className="home-blog-list">{active.articles.slice(1).map((article) => articleCard(article))}</div>}</div> : <p>{t(data?.status === 'loading' ? 'Loading…' : data?.status === 'unavailable' ? 'Articles are temporarily unavailable. Please try again later.' : 'No articles are available yet.')}</p>}
   </section>;
 }
 
@@ -176,12 +176,12 @@ function StoreReviewForm() {
   };
   return <section className="home-reviews home-review-invitation" aria-labelledby="home-review-title">
     <div className="home-review-story"><span className="home-review-eyebrow">Seine Shop</span><h2 id="home-review-title">{t('Share your experience')}</h2><p>{t('Thank you for choosing Seine Shop. Your honest feedback helps others choose and helps us improve.')}</p><span className="home-review-slogan">{t('Everyday technology. A way of life.')}</span></div>
-    <div id="home-store-review-form">{success ? <div role="status"><h3>{t('Thank you for your review.')}</h3><p>{t('Your review has been received. It will appear according to our review approval settings.')}</p></div> : <form onSubmit={submit} aria-labelledby="home-review-title">
+    <div id="home-store-review-form" data-clarity-mask="true">{success ? <div role="status"><h3>{t('Thank you for your review.')}</h3><p>{t('Your review has been received. It will appear according to our review approval settings.')}</p></div> : <form onSubmit={submit} aria-labelledby="home-review-title">
       <fieldset disabled={busy || uncertain}><legend className="sr-only">{t('A store review is about your shopping experience.')}</legend>
-        <div className="home-review-rating-row"><span className="home-review-rating-label">{t('Your rating')} <span aria-hidden="true">*</span></span><div className="home-review-ratings">{[1,2,3,4,5].map((value) => <label key={value}><input type="radio" name="rating" value={value} required checked={rating === value} onChange={() => setRating(value)} aria-label={`${t('Your rating')}: ${value} / 5`}/><span data-active={rating >= value} aria-hidden="true">★</span></label>)}</div><span className="home-review-rating-hint" aria-live="polite">{rating ? `${rating} / 5` : t('Choose a rating')}</span></div>
-        <div className="home-review-fields"><label>{t('Your name')} <span aria-hidden="true">*</span><input name="user_name" autoComplete="nickname" maxLength={150} required/></label><label>{t('Email (optional)')}<input name="user_email" type="email" autoComplete="email" maxLength={254}/></label></div>
-        <label>{t('Your review')} <span aria-hidden="true">*</span><textarea name="content" rows={3} maxLength={4000} placeholder={t('What would you like others to know about your experience?')} required/></label>
-        <label className="home-review-honeypot" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off"/></label>
+        <div className="home-review-rating-row"><span className="home-review-rating-label">{t('Your rating')} <span aria-hidden="true">*</span></span><div className="home-review-ratings">{[1,2,3,4,5].map((value) => <label key={value}><input data-clarity-mask="true" type="radio" name="rating" value={value} required checked={rating === value} onChange={() => setRating(value)} aria-label={`${t('Your rating')}: ${value} / 5`}/><span data-active={rating >= value} aria-hidden="true">★</span></label>)}</div><span className="home-review-rating-hint" aria-live="polite">{rating ? `${rating} / 5` : t('Choose a rating')}</span></div>
+        <div className="home-review-fields"><label>{t('Your name')} <span aria-hidden="true">*</span><input data-clarity-mask="true" name="user_name" autoComplete="nickname" maxLength={150} required/></label><label>{t('Email (optional)')}<input data-clarity-mask="true" name="user_email" type="email" autoComplete="email" maxLength={254}/></label></div>
+        <label>{t('Your review')} <span aria-hidden="true">*</span><textarea data-clarity-mask="true" name="content" rows={3} maxLength={4000} placeholder={t('What would you like others to know about your experience?')} required/></label>
+        <label className="home-review-honeypot" aria-hidden="true">Website<input data-clarity-mask="true" name="website" tabIndex={-1} autoComplete="off"/></label>
         <div className="home-review-actions"><p className="home-review-privacy">{t('Your email address will not be displayed publicly.')}</p><button type="submit" className="home-review-button">{t(busy ? 'Submitting…' : 'Submit review')}</button></div>
       </fieldset>{error && <p role="alert">{t(BUSINESS_ERRORS[error] || BUSINESS_ERRORS.unavailable)}</p>}
     </form>}<p className="home-review-help">{t('Need help with an order?')} <Link to={localize('/help/contact')}>{t('Contact us')}</Link></p></div>

@@ -147,7 +147,7 @@ export function BlogNavigation({category = 'latest', subcategory, search = ''}) 
       </div>
       <Form key={search} role="search" aria-label={t('Search Blog')} className="blog-search" action={localize('/blog/')} method="get">
         <label className="visually-hidden" htmlFor={`${menuId}-search`}>{t('Search Blog')}</label>
-        <input id={`${menuId}-search`} name="q" type="search" maxLength={200} placeholder={t('Search Blog')} defaultValue={search} />
+        <input data-clarity-mask="true" id={`${menuId}-search`} name="q" type="search" maxLength={200} placeholder={t('Search Blog')} defaultValue={search} />
         <button type="submit" aria-label={t('Search Blog')}><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.5"/><path d="m12 12 5 5" stroke="currentColor" strokeWidth="1.5"/></svg></button>
       </Form>
     </div>

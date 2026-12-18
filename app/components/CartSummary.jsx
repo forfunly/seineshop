@@ -17,7 +17,7 @@ export function CartSummary({cart, layout}) {
   const giftCardHeadingId = useId();
   const giftCardInputId = useId();
   return (
-    <div aria-labelledby={summaryId} className={className}>
+    <div aria-labelledby={summaryId} className={className} data-clarity-mask="true">
       <h4 id={summaryId}>{t('Order summary')}</h4>
       <dl role="group" className="cart-subtotal">
         <dt>{t('Subtotal')}</dt>
@@ -117,6 +117,7 @@ function CartDiscounts({
             {t('Discount code')}
           </label>
           <input
+            data-clarity-mask="true"
             id={discountCodeInputId}
             type="text"
             name="discountCode"
@@ -235,6 +236,7 @@ function CartGiftCard({giftCardCodes, giftCardHeadingId, giftCardInputId}) {
             {t('Gift card code')}
           </label>
           <input
+            data-clarity-mask="true"
             id={giftCardInputId}
             type="text"
             name="giftCardCode"

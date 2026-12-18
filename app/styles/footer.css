@@ -15,3 +15,10 @@
  .aligned-footer.market-footer{padding:26px 16px 20px}.aligned-footer .footer-columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 20px;padding-bottom:22px}.aligned-footer h2{font-size:13px;margin-bottom:8px}.aligned-footer .footer-columns nav a{font-size:12px;min-height:32px;padding:6px 0}.aligned-footer .footer-contact-column{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding-top:18px;border-top:1px solid #c9dfd0}.aligned-footer .footer-brand-summary>.brand{font-size:25px}.aligned-footer .footer-contact-column p,.aligned-footer .footer-brand-summary>a:not(.brand){font-size:11px}.aligned-footer .footer-subscribe{font-size:11px;padding:10px;overflow-wrap:anywhere}
  .footer-shopping-info{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:18px 0}.footer-shopping-info section{display:block}.footer-shopping-info h2{font-size:12px;margin-bottom:4px}.footer-shopping-info a{font-size:11px;min-height:32px}.footer-shopping-info section:last-child{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px}.footer-shopping-info section:last-child h2{margin:0}.footer-shopping-info .market-selector-trigger{max-width:100%}.aligned-footer .footer-bottom{flex-direction:column;align-items:start;font-size:10px;gap:4px}
 }
+
+/* Customer privacy preferences use the existing footer link typography. */
+.footer-columns .cookie-settings{align-self:flex-start;min-height:44px;padding:8px 0;border:0;background:transparent;color:inherit;font:inherit;text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.cookie-settings:focus-visible{outline:2px solid #294b38;outline-offset:4px}
+.cookie-settings:disabled{cursor:wait;opacity:.65}
+/* Shopify's option copy uses full width plus checkbox padding. */
+#shopify-pc__prefs__dialog .shopify-pc__prefs__option p,#shopify-pc__prefs__dialog h2{box-sizing:border-box}

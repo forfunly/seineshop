@@ -65,7 +65,7 @@ export default function DropshippingWorkspace() {
     } finally {locked.current = false;setPending(false);}
   }
 
-  return <div className="dropship-workspace">
+  return <div className="dropship-workspace" data-clarity-mask="true">
     <header className="dropship-heading">
       <p className="eyebrow">Seine Shop</p>
       <h1>{t('Dropshipping workspace')}</h1>
@@ -96,11 +96,11 @@ export default function DropshippingWorkspace() {
     <section className="dropship-panel" id="product-imports" aria-busy={pending}>
       <div className="dropship-section-heading"><span aria-hidden="true">02</span><div><h2>{t('Product imports')}</h2><p>{t('Import a product as a draft, then review it in your Shopify admin.')}</p></div></div>
       <form className="dropship-import-form" onSubmit={(event) => {event.preventDefault();void act('import', {handle});}}>
-        <label>{t('Destination store')}<select value={connectionId} disabled={!ready || !active.length} onChange={(event) => {setSelected(event.target.value);setProducts(null);}} required>
+        <label>{t('Destination store')}<select data-clarity-mask="true" value={connectionId} disabled={!ready || !active.length} onChange={(event) => {setSelected(event.target.value);setProducts(null);}} required>
           {!active.length && <option value="">{t('Connect a store first')}</option>}
           {active.map(({id, shop}) => <option key={id} value={id}>{shop}</option>)}
         </select></label>
-        <label>{t('Seine Shop product link')}<input type="url" value={productLink} onChange={(event) => setProductLink(event.target.value)} required maxLength={2048} placeholder="https://www.seineshop.com/products/…" disabled={pending} aria-describedby="dropship-handle-help"/></label>
+        <label>{t('Seine Shop product link')}<input data-clarity-mask="true" type="url" value={productLink} onChange={(event) => setProductLink(event.target.value)} required maxLength={2048} placeholder="https://www.seineshop.com/products/…" disabled={pending} aria-describedby="dropship-handle-help"/></label>
         <p id="dropship-handle-help" className="dropship-note">{t('Paste the product page link from Seine Shop.')}</p>
         <div className="dropship-buttons"><button className="dropship-primary" disabled={!ready || !connectionId || !validProductHandle(handle)} type="submit">{t('Import as draft')} →</button>
           <button type="button" disabled={!ready || !connectionId} onClick={() => act('products')}>{t('View imported products')}</button></div>

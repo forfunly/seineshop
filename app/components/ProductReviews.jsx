@@ -37,6 +37,18 @@ export function ProductRating({summary}) {
   );
 }
 
+export function ProductReviewsLoading() {
+  const {t} = useLocale();
+  return (
+    <section className="product-reviews" id="product-reviews" aria-labelledby="product-reviews-heading" aria-busy="true">
+      <div className="product-reviews-heading">
+        <h2 id="product-reviews-heading">{t('Customer reviews')}</h2>
+      </div>
+      <p>{t('Loading…')}</p>
+    </section>
+  );
+}
+
 export function ProductReviews({product, initialData}) {
   const {t, localize, locale} = useLocale();
   const [data, setData] = useState(initialData);
@@ -203,6 +215,7 @@ export function ProductReviews({product, initialData}) {
               <label className="reviews-filter">
                 {t('Filter by rating')}
                 <select
+                  data-clarity-mask="true"
                   disabled={loading}
                   value={filter}
                   onChange={(event) => {
@@ -359,6 +372,7 @@ export function ProductReviews({product, initialData}) {
             </div>
           ) : (
             <form
+              data-clarity-mask="true"
               onSubmit={(event) => {
                 void submit(event);
               }}
@@ -389,6 +403,7 @@ export function ProductReviews({product, initialData}) {
                         className={value <= rating ? 'is-filled' : ''}
                       >
                         <input
+                          data-clarity-mask="true"
                           type="radio"
                           name="rating"
                           value={value}
@@ -407,6 +422,7 @@ export function ProductReviews({product, initialData}) {
                     {t('Display name')}
                     {setup?.settings.requireName ? ' *' : ''}
                     <input
+                      data-clarity-mask="true"
                       name="nickname"
                       autoComplete="nickname"
                       required={setup?.settings.requireName}
@@ -416,6 +432,7 @@ export function ProductReviews({product, initialData}) {
                   <label>
                     {t('Email address')} *
                     <input
+                      data-clarity-mask="true"
                       name="email"
                       type="email"
                       autoComplete="email"
@@ -431,6 +448,7 @@ export function ProductReviews({product, initialData}) {
                   {t('Review title')}
                   {setup?.settings.requireTitle ? ' *' : ''}
                   <input
+                    data-clarity-mask="true"
                     name="title"
                     required={setup?.settings.requireTitle}
                     maxLength={300}
@@ -440,6 +458,7 @@ export function ProductReviews({product, initialData}) {
                   {t('Your review')}
                   {setup?.settings.requireFeedback ? ' *' : ''}
                   <textarea
+                    data-clarity-mask="true"
                     name="content"
                     rows={5}
                     maxLength={16000}
@@ -450,6 +469,7 @@ export function ProductReviews({product, initialData}) {
                   <label>
                     {t('Photos (optional)')}
                     <input
+                      data-clarity-mask="true"
                       type="file"
                       accept="image/jpeg,image/png,image/webp,image/gif"
                       multiple

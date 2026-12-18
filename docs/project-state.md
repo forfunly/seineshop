@@ -5,10 +5,13 @@
 ## 正式站
 
 - 官网：https://www.seineshop.com。店铺：ps83if-c4.myshopify.com。托管：Oxygen。
-- 最近一次 Production 部署：2026-12-17，main 提交 `21a3f04`，Oxygen 部署编号 5453317。上线内容：首页店铺评价表单恢复、YouTube 播放器预加载、首页 lastmod 更新。
-- 部署前在 Node 24.24.0 下检查：628 项测试通过 627 项，唯一失败是代发子应用缺依赖，这是已知问题，与前台无关。lint 没有错误，codegen、build、集合筛选、来源暴露审计都通过。
-- 部署后抽查：英文、日文 `/jp/`、德文 `/de/` 首页，集合页、商品页、购物车、搜索、sitemap、robots.txt、llms.txt、agents.md 都返回 200，编码 UTF-8。首页已出现新版的评价表单和 YouTube 预连接。
-- 上一次部署是 `b1038df`（IndexNow），验收见 [IndexNow 验收记录](qa/2026-12-16-indexnow.md)。
+- 最近一次 Production 部署：2026-12-17，main 提交 `3e7d32b`，Oxygen 部署编号 5455605。上线内容：PR #17（YICH-758）CSP 的 `img-src` 增加 `https://c.bing.com`（Clarity 回传），`connect-src` 增加 `https://otlp-http-production.shopifysvc.com`（Shopify 同意横幅和 perf-kit 指标）；PR #18（YICH-757）语言词典加载兜底：词典 6 秒未下载完按失败处理并整页加载目标语言，已被新跳转取消的旧跳转不再整页接管，失败后的重试改用 `?retry=N` 地址以确保 Safari 也真的重新请求，等待词典的逻辑改为 root `clientMiddleware`，加购和重新验证不再多发 `_routes=root` 请求。站内跨语言跳转不整页重挂载、日文和德文页预加载当前语言词典、商品页评价区按商品 key 等 YICH-756 的行为保持不变。
+- 部署前在最新 main 上检查：662 项测试 661 通过，唯一失败是已知的代发子应用缺 `@shopify/shopify-api`；lint 0 错误；codegen 无差异；build、集合筛选、来源暴露审计通过。
+- 部署后核对：首页引用的静态资源全部来自 5455605，与本次构建一致；英文、日文、德文首页和一个英文商品页无 CSP 违规和控制台错误，首页实际发出 `c.bing.com` 请求未被拦截；三种语言首页的 CSP 响应头一致，与上一版相比只多上述两个来源。正式站模拟词典挂起时约 6 秒后整页加载到日文页；挂起途中改点英文页，最终停在英文页；第一次词典请求失败后发出 `?retry=1` 并完成站内跳转；正常跳转只请求一次词典；手动重新验证只发一个 `.data` 请求。
+- 未在正式站实测：无头浏览器没有触发 `otlp-http-production.shopifysvc.com` 请求，该来源的放行只由响应头核对。
+- 统计口径变化：从 5454385 起，德国访客不同意就不进 GA。Shopify 后台「客户隐私」目前只有德国需要同意，其他欧盟国家、英国、瑞士不需要，是否扩大等 pia 决定。
+- 回滚点：上一次部署是 main `27dfcbb`，Oxygen 5454994（PR #15，YICH-756）。
+- 待办：Clarity 后台遮挡模式未核实（Strict 会整页遮挡），需 pia 确认改为 Balanced 后看一条新回放。
 - 正式站开着店铺密码，没有指令时保持开启。
 
 ## 已定决策（2026-12-17，pia）

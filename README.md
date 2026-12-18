@@ -113,6 +113,10 @@ Configure the matching store/environment using Shopify CLI and merchant-owned cr
 node_modules/.bin/shopify.cmd hydrogen deploy --env production --no-json-output
 ```
 
+Catalog preview data (`app/data/catalog-preview.json`, `app/data/navigation-preview.json`) is loaded only by `npm run dev` with `PUBLIC_CATALOG_PREVIEW=true` on localhost; production builds do not contain it.
+
+Translations live in `app/locales/messages.json`. Server rendering and tests read the full table. The Vite plugin in `vite.config.js` serves the browser one dictionary per language (`virtual:seine-locale/ja`, `virtual:seine-locale/de`); English pages load none, and `app/entry.client.jsx` loads the current language before hydration.
+
 The production environment requires the variables listed in `.env.example`; set `PUBLIC_SITE_URL=https://www.seineshop.com`, `PUBLIC_INDEXABLE=true`, `PUBLIC_JOURNAL_INDEXABLE=true`, and `PUBLIC_CATALOG_PREVIEW=false` only for the intended production environment. Verify the public domain after publishing; propagation can lag deployment completion.
 
 ## Project map
@@ -190,11 +194,15 @@ Run `node --test tests/ga4-commerce.test.mjs tests/ga4-checkout-pixel.test.mjs t
 
 No production pixel activation, source push, production deployment, real payment or production GA4 revenue acceptance is included in this local candidate.
 
+## GA4 lead events (2026-12-17)
+
+`generate_lead` is sent by the browser only after the server confirms a submission: `/api/contact` returns `accepted`, or `/api/business-inquiry` returns an `inquiryId`. Parameters are limited to `form_type`, `form_id` and `page_path`; no contact details, message text, query string or inquiry ID is sent. Feedback and existing-order messages are not leads. Hosts other than `www.seineshop.com` / `seineshop.com` add `traffic_type=internal` and `debug_mode=true`. The same submission reference is counted once. `app/lib/ga4-lead.js` defines the vocabulary. Run `node --test tests/ga4-lead.test.mjs` and `node scripts/ga4-lead-mp-debug.mjs` (validation endpoint only, no ingestion). The purchase-path audit and morning-report metrics are in [GA4 orders and leads QA](docs/qa/2026-12-17-ga4-orders-leads.md).
+
 ## Analytics consent
 
 ### Clarity and server delivery candidate (2026-11-17)
 
-The merchant's Clarity project is **Seine Shop**, public installation ID `zey8gxj9j0`. `PUBLIC_CLARITY_ENABLED=true` enables the consent-controlled loader after approved configuration. It is off by default. Public storefront routes only, advertising storage denied, strict text masking from the initial HTML, global privacy control respected, explicit stop on refusal/private navigation. Unknown or sensitive query parameters prevent collection. The script is integrated directly into Hydrogen; installing it in the Shopify theme or an empty GTM container would not cover this headless storefront. Clarity dashboard/API tokens are not required for installation.
+The merchant's Clarity project is **Seine Shop**, public installation ID `zey8gxj9j0`. `PUBLIC_CLARITY_ENABLED=true` enables the consent-controlled loader after approved configuration. It is off by default. Public storefront routes only, advertising storage denied, targeted masking from the initial HTML (every visible input, textarea and select, plus inquiry, review, contact, shipping-estimate, tracking, cart-summary, account and dropshipping areas carry `data-clarity-mask="true"`; body copy stays readable, YICH-747), global privacy control respected, explicit stop on refusal/private navigation. Unknown or sensitive query parameters prevent collection. The script is integrated directly into Hydrogen; installing it in the Shopify theme or an empty GTM container would not cover this headless storefront. Clarity dashboard/API tokens are not required for installation.
 
 GA4 server delivery is also off by default. These are configuration names, not populated credentials; do not modify real environment files or create platform definitions without the merchant's specific approval:
 
@@ -208,9 +216,9 @@ Amounts use presentment currency, allocated discounts and separate tax/shipping,
 
 Run `node --test tests/ga4-server.test.mjs tests/clarity-consent.test.mjs tests/ga4-checkout-pixel.test.mjs tests/ga4-commerce.test.mjs` plus the normal release checks. See [the updated plan](docs/plans/2026-11-03-analytics-consent-fix.md) and [analytics QA](docs/qa/2026-11-03-analytics-consent.md) for configuration and integration gaps.
 
-The consent-gated implementation is retained in source but is currently disconnected from the application: `ConsentAnalytics`, `CookiePreferences`, `app/lib/google-analytics-consent.js`, and their controlled tests are dormant. The root and footer do not import or render these components, and the new privacy banner is not enabled. The active release candidate preserves the previous GA4 behavior; it does not claim that GA4 now stops after refusal.
+GA4 is consent-gated (YICH-740, pia 2026-12-17). The root enables Shopify's privacy banner (`withPrivacyBanner: true`) and renders `ConsentAnalytics`; the footer renders `CookiePreferences` so visitors can reopen and withdraw their choice. `app/lib/google-analytics-consent.js` sets Consent Mode v2 defaults to denied and requests the Google tag only after Shopify reports that analytics is allowed. Granting sends `config` (and its `page_view`); a later re-grant sends `page_view`; withdrawal sets the GA opt-out flag and a denied consent update. The document head no longer hard-codes the GA tag or measurement ID.
 
-`node --test tests/analytics-consent.test.mjs` verifies only the dormant helper. Earlier browser evidence describes that earlier candidate, not the active release candidate. See [earlier consent QA](docs/qa/2026-11-03-analytics-consent.md) and [release history](docs/project-state.md) for the merchant's later decision and deployment boundaries. No environment variables or dependencies are added by this scope change.
+Which visitors see the banner is decided by the Shopify admin Customer Privacy region settings, not by code. Regions that do not require consent are treated as allowed by Shopify, so GA collects normally there. `node --test tests/analytics-consent.test.mjs` covers the helper; browser checks are recorded in the YICH-740 PR.
 
 See [RELEASE-NOTES.md](RELEASE-NOTES.md) for the complete iteration summary and validation record.
 

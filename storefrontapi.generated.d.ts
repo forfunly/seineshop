@@ -25,6 +25,26 @@ export type JournalCategoryArticlesQuery = {
   };
 };
 
+export type HomeJournalArticlesQueryVariables = StorefrontAPI.Exact<{
+  language?: StorefrontAPI.InputMaybe<StorefrontAPI.LanguageCode>;
+}>;
+
+export type HomeJournalArticlesQuery = {
+  articles: {
+    nodes: Array<
+      Pick<
+        StorefrontAPI.Article,
+        'id' | 'handle' | 'title' | 'excerpt' | 'publishedAt' | 'tags'
+      > & {
+        blog: Pick<StorefrontAPI.Blog, 'handle' | 'title'>;
+        image?: StorefrontAPI.Maybe<
+          Pick<StorefrontAPI.Image, 'url' | 'altText' | 'width' | 'height'>
+        >;
+      }
+    >;
+  };
+};
+
 export type BusinessQuoteProductQueryVariables = StorefrontAPI.Exact<{
   handle: StorefrontAPI.Scalars['String']['input'];
   after?: StorefrontAPI.InputMaybe<StorefrontAPI.Scalars['String']['input']>;
@@ -513,6 +533,50 @@ export type FooterQuery = {
       >;
     }
   >;
+};
+
+export type HomeHeroImagesQueryVariables = StorefrontAPI.Exact<{
+  country?: StorefrontAPI.InputMaybe<StorefrontAPI.CountryCode>;
+  language?: StorefrontAPI.InputMaybe<StorefrontAPI.LanguageCode>;
+}>;
+
+export type HomeHeroImagesQuery = {
+  iphone: {
+    nodes: Array<
+      Pick<StorefrontAPI.Product, 'id'> & {
+        featuredImage?: StorefrontAPI.Maybe<
+          Pick<
+            StorefrontAPI.Image,
+            'id' | 'url' | 'altText' | 'width' | 'height'
+          >
+        >;
+      }
+    >;
+  };
+  watch: {
+    nodes: Array<
+      Pick<StorefrontAPI.Product, 'id'> & {
+        featuredImage?: StorefrontAPI.Maybe<
+          Pick<
+            StorefrontAPI.Image,
+            'id' | 'url' | 'altText' | 'width' | 'height'
+          >
+        >;
+      }
+    >;
+  };
+  stylus: {
+    nodes: Array<
+      Pick<StorefrontAPI.Product, 'id'> & {
+        featuredImage?: StorefrontAPI.Maybe<
+          Pick<
+            StorefrontAPI.Image,
+            'id' | 'url' | 'altText' | 'width' | 'height'
+          >
+        >;
+      }
+    >;
+  };
 };
 
 export type HomeCertificationProductsQueryVariables = StorefrontAPI.Exact<{
@@ -3142,6 +3206,10 @@ interface GeneratedQueryTypes {
     return: JournalCategoryArticlesQuery;
     variables: JournalCategoryArticlesQueryVariables;
   };
+  '#graphql\n  query HomeJournalArticles($language: LanguageCode) @inContext(language: $language) {\n    articles(first: 6, sortKey: PUBLISHED_AT, reverse: true) {\n      nodes { id handle title excerpt publishedAt tags blog { handle title } image { url altText width height } }\n    }\n  }\n': {
+    return: HomeJournalArticlesQuery;
+    variables: HomeJournalArticlesQueryVariables;
+  };
   '#graphql\n  query BusinessQuoteProduct($handle: String!, $after: String, $country: CountryCode, $language: LanguageCode) @inContext(country: $country, language: $language) {\n    product(handle: $handle) {\n      id title handle\n      variants(first: 50, after: $after) {\n        nodes { id title sku availableForSale image { url altText width height } }\n        pageInfo { hasNextPage endCursor }\n      }\n    }\n  }\n': {
     return: BusinessQuoteProductQuery;
     variables: BusinessQuoteProductQueryVariables;
@@ -3157,6 +3225,10 @@ interface GeneratedQueryTypes {
   '#graphql\n  query Footer(\n    $country: CountryCode\n    $footerMenuHandle: String!\n    $language: LanguageCode\n  ) @inContext(language: $language, country: $country) {\n    menu(handle: $footerMenuHandle) {\n      ...Menu\n    }\n  }\n  #graphql\n  fragment MenuItem on MenuItem {\n    id\n    resourceId\n    tags\n    title\n    type\n    url\n  }\n  fragment ChildMenuItem on MenuItem {\n    ...MenuItem\n  }\n  fragment ParentMenuItem on MenuItem {\n    ...MenuItem\n    items {\n      ...ChildMenuItem\n    }\n  }\n  fragment Menu on Menu {\n    id\n    items {\n      ...ParentMenuItem\n    }\n  }\n\n': {
     return: FooterQuery;
     variables: FooterQueryVariables;
+  };
+  '#graphql\n  query HomeHeroImages($country: CountryCode, $language: LanguageCode) @inContext(country: $country, language: $language) {\n    iphone: products(first: 1, query: "iPhone") { nodes { id featuredImage { id url altText width height } } }\n    watch: products(first: 1, query: "smart watch") { nodes { id featuredImage { id url altText width height } } }\n    stylus: products(first: 1, query: "stylus") { nodes { id featuredImage { id url altText width height } } }\n  }\n': {
+    return: HomeHeroImagesQuery;
+    variables: HomeHeroImagesQueryVariables;
   };
   '#graphql\n  query HomeCertificationProducts($ids: [ID!]!, $country: CountryCode, $language: LanguageCode) @inContext(country: $country, language: $language) {\n    nodes(ids: $ids) { ... on Product { id title handle vendor availableForSale\n      featuredImage { id url altText width height }\n      priceRange { minVariantPrice { amount currencyCode } }\n      specifications: metafield(namespace: "custom", key: "technical_specifications") { value }\n    } }\n  }\n': {
     return: HomeCertificationProductsQuery;

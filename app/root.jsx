@@ -27,9 +27,12 @@ import footerStyles from '~/styles/footer.css?url';
 import {PageLayout} from './components/PageLayout';
 import {CommerceAnalytics} from './components/CommerceAnalytics';
 import {ClarityAnalytics} from './components/ClarityAnalytics';
+import {ConsentAnalytics} from './components/ConsentAnalytics';
 import {useEffect, useState} from 'react';
 import {reportActiveCheckoutError} from '~/lib/checkout-diagnostics-client';
-import {useLocale} from '~/lib/i18n';
+import {LOCALE_DICTIONARIES_META, localeMessagesMiddleware, useLocale} from '~/lib/i18n';
+// Hashed URLs of the client dictionary chunks; empty in development and in the client bundle.
+import LOCALE_DICTIONARY_URLS from 'virtual:seine-locale-urls';
 
 /**
  * This is important to avoid re-fetching root queries on sub-navigations
@@ -92,10 +95,15 @@ export async function loader(args) {
   const criticalData = await loadCriticalData(args);
 
   const {storefront, env} = args.context;
+  const localeCode = localeFromPath(new URL(args.request.url).pathname).code;
 
   return {
     ...deferredData,
     ...criticalData,
+    // Lets the browser download the language dictionary in parallel with the entry script.
+    localeDictionaryUrl: LOCALE_DICTIONARY_URLS[localeCode] ?? null,
+    // Lets a failed dictionary download retry with a cache-busting URL (see app/lib/i18n.jsx).
+    localeDictionaryUrls: Object.keys(LOCALE_DICTIONARY_URLS).length ? LOCALE_DICTIONARY_URLS : null,
     seoSettings: siteSettings(env, args.request.url),
     localNavigationPreview: ['localhost', '127.0.0.1', '[::1]'].includes(new URL(args.request.url).hostname),
     publicStoreDomain: env.PUBLIC_STORE_DOMAIN,
@@ -107,13 +115,24 @@ export async function loader(args) {
     consent: {
       checkoutDomain: env.PUBLIC_CHECKOUT_DOMAIN,
       storefrontAccessToken: env.PUBLIC_STOREFRONT_API_TOKEN,
-      withPrivacyBanner: false,
+      // Shopify decides by visitor region whether consent is required (Customer Privacy settings).
+      withPrivacyBanner: true,
       // localize the privacy banner
       country: args.context.storefront.i18n.country,
       language: args.context.storefront.i18n.language,
     },
   };
 }
+
+/**
+ * Client-side navigations that change language (for example an in-app link into /jp/ or /de/)
+ * wait for the new dictionary together with the route data, so the next page renders translated
+ * on its first paint without remounting the tree. This is middleware rather than a root
+ * clientLoader: a clientLoader would take root out of the batched single-fetch request and add a
+ * separate `_routes=root` request to every cart submission and revalidation.
+ * @type {Route.ClientMiddlewareFunction[]}
+ */
+export const clientMiddleware = [(args, next) => localeMessagesMiddleware(args, next)];
 
 /**
  * Load data necessary for rendering content above the fold. This is the critical data
@@ -171,28 +190,16 @@ function loadDeferredData({context}) {
 export function Layout({children}) {
   const nonce = useNonce();
   const locale = localeFromPath(useLocation().pathname);
+  const rootData = useRouteLoaderData('root');
+  // The preload hint only helps the first page load. Keep the server-rendered value: a hint
+  // rendered after a client navigation could re-download a URL that the retry already replaced.
+  const [localeDictionaryUrl] = useState(rootData?.localeDictionaryUrl);
+  const localeDictionaryUrls = rootData?.localeDictionaryUrls;
 
   return (
     <html lang={locale.code}>
       <head>
         <meta charSet="utf-8" />
-        {/* Google tag (gtag.js): initialize once in the shared document head. */}
-        <script
-          async
-          nonce={nonce}
-          src="https://www.googletagmanager.com/gtag/js?id=G-BKLZMJ9EP7"
-        />
-        <script
-          nonce={nonce}
-          dangerouslySetInnerHTML={{
-            __html: `
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-BKLZMJ9EP7');
-          `,
-          }}
-        />
         <meta name="viewport" content="width=device-width,initial-scale=1" />
         <link rel="stylesheet" href={resetStyles}></link>
         <link rel="stylesheet" href={appStyles}></link>
@@ -203,10 +210,16 @@ export function Layout({children}) {
         <link rel="stylesheet" href={searchStyles} />
         <link rel="stylesheet" href={navigationPageStyles} />
         <link rel="stylesheet" href={footerStyles} />
+        {localeDictionaryUrl && (
+          <link rel="modulepreload" href={localeDictionaryUrl} nonce={nonce} />
+        )}
+        {localeDictionaryUrls && (
+          <meta name={LOCALE_DICTIONARIES_META} content={JSON.stringify(localeDictionaryUrls)} />
+        )}
         <SiteSeo />
         <Links />
       </head>
-      <body data-clarity-mask="true">
+      <body>
         {children}
         <ScrollRestoration nonce={nonce} />
         <Scripts nonce={nonce} />
@@ -229,6 +242,7 @@ export default function App() {
       shop={data.shop}
       consent={data.consent}
     >
+      <ConsentAnalytics />
       <CommerceAnalytics />
       <ClarityAnalytics enabled={data.clarityEnabled} />
       <PageLayout {...data}>
