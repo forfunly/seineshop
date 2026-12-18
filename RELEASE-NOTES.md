@@ -1,3 +1,8 @@
+## 2026-12-18 — Contact URL consolidation (local candidate)
+
+- English, German and Japanese empty contact pages now redirect to the matching help form. Only the form remains in page sitemaps.
+- Verified all three loader responses with a wholesale query, sitemap output, 682 tests, lint (three existing warnings), codegen, build, filter checks and source audit. Production verification pending.
+
 ## 2026-12-18 — Search fixes (local candidate)
 
 - Scheduled IndexNow runs defer excess changes after 500 URLs. Manual samples still reject overflow.

@@ -15,7 +15,7 @@ const storefront = {query: async (query, {variables} = {}) => {
   if (query.includes('JournalCategoryArticles')) return {articles:{nodes:[{id:'published-1',handle:'how-to-buy-wholesale-phone-cases',title:'Wholesale guide',publishedAt:'2026-11-30T02:03:11Z',blog:{handle:'news',title:'News'}}],pageInfo:{hasNextPage:false}}};
   if (query.includes('ShopifyBlogArticlePaths')) return {articles:{nodes:[{handle:'how-to-buy-wholesale-phone-cases',blog:{handle:'news'}}],pageInfo:{hasNextPage:false}}};
   if (query.includes('SeineSitemapPolicies')) return {shop:{privacyPolicy:{handle:'privacy-policy'},refundPolicy:null}};
-  return {sitemap:{resources:{items:variables.type === 'PAGE' ? [] : [{handle:'test-product',updatedAt:'2026-10-29T00:00:00Z'}]}}};
+  return {sitemap:{resources:{items:variables.type === 'PAGE' ? [{handle:'contact'}] : [{handle:'test-product',updatedAt:'2026-10-29T00:00:00Z'}]}}};
 }};
 const args = (resource, overrides={}) => ({request:new Request('https://www.seineshop.com/sitemap.xml'),context:{env:{...env,...overrides},storefront},params:{language:'en',resource}});
 test('index is flat, language-scoped and keeps every product shard',async()=>{
@@ -449,6 +449,8 @@ test('complete catalog homepage enters each page sitemap only with public produc
   assert.equal(xml.split(`<loc>${env.PUBLIC_SITE_URL}${prefix}/collections/all</loc>`).length - 1, 1);
   assert.match(xml, /\/collections\/all<\/loc>\s*<lastmod>2026-12-09<\/lastmod>/);
   assert.ok(!xml.includes('cursor='));
+  assert.ok(!xml.includes('/pages/contact</loc>'));
+  assert.equal(xml.split(`<loc>${env.PUBLIC_SITE_URL}${prefix}/help/contact</loc>`).length - 1, 1);
   a.context = {...a.context, storefront: {query: (query, options) => query.includes('SeineSitemapProducts')
    ? {products: {nodes: [], pageInfo: {hasNextPage: false}}}
    : storefront.query(query, options)}};

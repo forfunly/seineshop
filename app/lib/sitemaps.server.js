@@ -461,6 +461,8 @@ export async function resourceLoader({request, context, params}) {
       updatedAt: item.updatedAt,
       image: sitemapImageUrl(item.image?.filepath, context.env.PUBLIC_STORE_DOMAIN),
     }));
+    // The empty Shopify contact page redirects to the localized help form.
+    if (type === 'pages') entries = entries.filter(({path}) => path !== '/pages/contact');
     if (type === 'pages' && page === 1) {
       const paths = counts.products ? [...STATIC_PAGES, '/collections/all', NEW_ARRIVALS_PATH] : STATIC_PAGES;
       const newArrivals = counts.products ? await newArrivalsModified(context.storefront) : undefined;

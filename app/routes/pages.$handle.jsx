@@ -1,5 +1,6 @@
 import {useLocale} from '~/lib/i18n';
-import {useLoaderData} from 'react-router';
+import {localeFromPath, localizePath} from '~/lib/locale';
+import {redirect, useLoaderData} from 'react-router';
 import {redirectIfHandleIsLocalized} from '~/lib/redirect';
 
 /**
@@ -17,6 +18,11 @@ export const meta = ({data}) => {
  * @param {Route.LoaderArgs} args
  */
 export async function loader(args) {
+  if (args.params.handle === 'contact') {
+    const {pathname, search} = new URL(args.request.url);
+    return redirect(localizePath('/help/contact', localeFromPath(pathname)) + search, 301);
+  }
+
   // Start fetching non-critical data without blocking time to first byte
   const deferredData = loadDeferredData();
 
