@@ -46,7 +46,7 @@
 
 ### 多个 PR 同时待合并时
 
-按 2026-12-17 的 D29 执行。
+2026-12-17 的 D29 仅作历史引用。原条款见[提交 `5be9860`](https://github.com/forfunly/seineshop/blob/5be98605b11401503b3acf37c9fce07806442566/docs/rules/git-workflow.md?plain=1#L18-L22)。
 
 1. 派任务时列明文件或目录，避免两个进行中的任务修改同一批文件。确需修改同一处时，前一个合并后再开下一个。
 2. 每个 PR 尽量小，只做一件事。
@@ -56,7 +56,7 @@
 
 ### 防止部署退回旧版本
 
-按 2026-12-17 的 D26 和 D27，任何人在任何机器上部署 Production 都要完成以下三步。
+任何人在任何机器上部署 Production 都要完成以下三步。2026-12-17 的 D26 和 D27 仅作历史引用。原条款见[提交 `b5027aa`](https://github.com/forfunly/seineshop/blob/b5027aaf37bbd5527db7ea3d4141227c18055a69/docs/rules/git-workflow.md?plain=1#L18-L21)。
 
 1. 部署前重新拉取远程 `main`，只部署最新的 `main`。不用任务分支或旧目录部署。
 2. 部署后再次拉取 `main`。如果部署期间有新提交，立即再部署一次最新的 `main`。
