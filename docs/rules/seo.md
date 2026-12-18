@@ -155,6 +155,8 @@
 
 ## IndexNow
 
+**2026-12-18 暂停决定优先。** 全站工作流已手动停用。未经用户重新授权，不启用工作流、不重跑旧任务、不执行手动提交。以下为启用时的机制，当前状态见[交接记录](../project-state.md#搜索收录交接)。
+
 依据 pia 2026-12-16 批准（YICH-729）：页面新增、更新或删除后，通过 IndexNow 通知 Bing 等参与引擎。Google 不支持 IndexNow，仍依靠 sitemap 和 GSC，本流程不改 Google 提交方式。
 
 - **触发源只有 sitemap**：`scripts/indexnow-sync.mjs` 读取正式站 `/sitemap.xml` 全部分片，与上次快照比对；「什么时候算更新」与 lastmod 是同一套规则。推送条件：新增 URL、lastmod 前进、无 lastmod 的页面（政策页）正文文本指纹变化、已移除且实测 404/410/301/308 的 URL。仍返回 200 的移除 URL 暂缓，下一轮复核。不使用 Shopify webhook（文章、页面、翻译无对应主题，且需新增生产凭据）。

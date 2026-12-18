@@ -1,18 +1,18 @@
-## 2026-12-18 — Contact URL consolidation (local candidate)
+## 2026-12-18 — Contact URL consolidation (Production 5466568, 0b35a78)
 
 - English, German and Japanese empty contact pages now redirect to the matching help form. Only the form remains in page sitemaps.
-- Verified all three loader responses with a wholesale query, sitemap output, 682 tests, lint (three existing warnings), codegen, build, filter checks and source audit. Production verification pending.
+- Verified all three loader responses with a wholesale query, sitemap output, 682 tests, lint (three existing warnings), codegen, build, filter checks and source audit. Production checks confirmed all three 301s, preserved query parameters, working form destinations and one canonical entry per language sitemap.
 
-## 2026-12-18 — Search fixes (local candidate)
+## 2026-12-18 — Search fixes (Production 5464200, 0d30097)
 
-- Scheduled IndexNow runs defer excess changes after 500 URLs. Manual samples still reject overflow.
+- IndexNow was manually disabled after [run 5](https://github.com/forfunly/seineshop/actions/runs/50244258880). Keep it disabled. When enabled, runs defer excess changes after 500 URLs. Manual samples still reject overflow.
 - Product JSON-LD names over 150 characters use a shorter phrase. Product titles, URLs and sitemap dates remain unchanged.
 
-## 2026-12-17 — Shopify market synchronization (local candidate)
+## 2026-12-17 — Shopify market synchronization (released 2026-12-18, Production 5464011)
 
 - Country selection and shipping estimates use Shopify's current available countries. Newly opened markets require no code allowlist update; closed-country and tampered-currency submissions are refused before cart/session changes. Old session countries fall back to Shopify's available default.
 - Request context now passes the verified country to Hydrogen's top-level buyer identity option. English/Japanese/German routes are unchanged. No new URLs, sitemap entries, freight prices or product weights are introduced.
-- Shopify Markets separately saved and verified as US/CA/JP/DE; Mexico removed under the user's instruction. This candidate has not been pushed or deployed.
+- Shopify Markets separately saved and verified as US/CA/JP/DE; Mexico removed under the user's instruction. Released at 8d69681.
 
 # 速度优化第一批与 GA 按地区征求同意（2026-12-17，YICH-740，任务分支，未合并、未部署）
 

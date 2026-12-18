@@ -2,7 +2,7 @@
 
 Production storefront: https://www.seineshop.com
 
-Run `node scripts/indexnow-sync.mjs` to inspect the sitemap without submitting. Scheduled sync processes up to 500 changes per run and rechecks remaining differences against the next sitemap. See [IndexNow](docs/rules/seo.md#indexnow).
+**搜索收录交接**（2026-12-18）见[项目状态](docs/project-state.md#搜索收录交接)和[待办与验收](docs/qa/2026-11-12-inventory-seo.md#非商品页面收录复核)。只跟进保留的非商品页面。全站 [IndexNow](docs/rules/seo.md#indexnow) 已手动停用，勿恢复、补发或重试。
 
 A React Router / Shopify Hydrogen storefront hosted on Oxygen. This repository contains the complete application source, public assets, dependency lockfile, generated Storefront types, release checks and tests. Product, inventory, pricing, market and checkout data are managed in Shopify, not embedded database exports.
 
