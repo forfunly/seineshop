@@ -269,7 +269,6 @@ function Shelf() {
   const navigate = useNavigate();
   const [products, setProducts] = useState([]);
   const [loadError, setLoadError] = useState('');
-  const [revision, setRevision] = useState(0);
   const [rows, setRows] = useState([]);
   const [edit, setEdit] = useState(null);
   const [pending, setPending] = useState(null);
@@ -281,6 +280,16 @@ function Shelf() {
   const product = catalog.get(pathname.split('/')[2]);
   const query = new URLSearchParams(search);
   const variant = product && linkedVariant(product, query);
+
+  function selectProduct(data, selected) {
+    const updated = {...data, selectedOrFirstAvailableVariant: selected};
+    catalog.set(data.handle, updated);
+    setProducts((current) =>
+      current.some((p) => p.handle === data.handle)
+        ? current.map((p) => (p.handle === data.handle ? updated : p))
+        : [...current, updated],
+    );
+  }
 
   async function load(event) {
     event.preventDefault();
@@ -301,10 +310,7 @@ function Shelf() {
         setProducts((current) => current.filter((p) => p.handle !== handle));
         return;
       }
-      if (catalog.has(handle)) setRevision((n) => n + 1);
-      const seeded = {...data, selectedOrFirstAvailableVariant: selected};
-      catalog.set(handle, seeded);
-      setProducts((current) => [...current.filter((p) => p.handle !== handle), seeded]);
+      selectProduct(data, selected);
       input.value = '';
     } catch {
       setLoadError('无法载入，请核对本站商品网址或稍后再试。');
@@ -395,11 +401,11 @@ function Shelf() {
               </form>
               {loadError && <p role="alert">{loadError}</p>}
               <div className="collection-card-grid draft-grid">
-                <CollectionCardsProvider key={revision}>
+                <CollectionCardsProvider>
                   {products.map((p) => (
                     <CollectionProductCard
                       key={p.id}
-                      initialProduct={p}
+                      onVariantChange={(next) => selectProduct(p, next)}
                       product={{
                         ...p,
                         featuredImage: p.images.nodes[0],

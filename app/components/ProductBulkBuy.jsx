@@ -191,7 +191,14 @@ export function ProductBulkBuy({handle, title, disabled, triggerClassName = '', 
                   const valid = validBulkQuantity(quantity, variant.quantityRule);
                   const purchasable = variant.availableForSale && Number(stepBulkQuantity(0, variant.quantityRule, 1)) > 0;
                   const price = bulkUnitPrice(variant, quantity);
-                  return <tr className={`pdp-bulk-row ${focused?.id === variant.id && previewedId ? 'is-selected' : ''}`} key={variant.id} onPointerEnter={(event) => {if (event.pointerType === 'mouse') focusVariant(variant);}}>
+                  // A complete connection can appear under a stationary mouse.
+                  // Keep the linked SKU visible until the pointer actually moves.
+                  const hover = (event) => {
+                    if (event.pointerType === 'mouse' && previewedId !== variant.id) focusVariant(variant);
+                  };
+                  return <tr className={`pdp-bulk-row ${focused?.id === variant.id && previewedId ? 'is-selected' : ''}`} key={variant.id}
+                    onPointerEnter={loadProduct ? undefined : hover}
+                    onPointerMove={loadProduct ? hover : undefined}>
                     <td><button type="button" className="pdp-bulk-variant" aria-pressed={focused?.id === variant.id} onClick={() => focusVariant(variant)}>
                       {variant.image && <Image data={variant.image} alt="" width={32} height={32} sizes="32px" loading="lazy"/>}
                       <span><strong>{t(variant.title)}</strong>{variant.sku && <small className="sr-only">SKU: {variant.sku}</small>}{!variant.availableForSale && <small>{t('Sold out')}</small>}</span>
