@@ -35,6 +35,19 @@ npm run dev
 
 Open http://localhost:3000. Keep indexing disabled locally. Real environment files and deployment credentials are intentionally excluded from Git.
 
+### 本地跨款询价预览
+
+使用 Node.js 24 和仓库锁定的依赖。在仓库根目录运行以下命令，无须店铺凭据或环境文件。
+
+```sh
+node --test tests/inquiry-draft.test.mjs
+node scripts/inquiry-preview.mjs
+```
+
+打开终端显示的本机地址，逐个粘贴本站英文商品网址或商品 handle。多规格商品可在原商品卡使用 Bulk Buy。点商品图选规格，再点“加入跨款询价”，也可从本地购物车复制。试改一行数量、添加备注，然后再次复制并取消更新。重新核验会读取最新规格，失败时保留清单。按 Ctrl+C 停止。
+
+预览只读取公开商品数据和图片，购物车和清单只在当前标签页内存中保存，刷新即清空。预览没有结账、运费试算、统计上报或发送询价的能力。实际站点和部署入口不加载该工具。见[本地验收](docs/qa/2026-11-13-reviews-b2b-integration.md)。
+
 ## Shared project rules
 
 物流任务先读 [内部物流报价入口](docs/logistics/README.md) 与当前报价全文。原 Excel 原样保留，全文由 `python3 scripts/extract-logistics-quote.py <source.xlsx> <new-output.md>` 生成（Python 需已有 `openpyxl`；输出拒绝覆盖）。输入只读，输出含单元格坐标／公式缓存／SHA-256，不读取凭据；不导入公开构建。报价更新、币种及后台运费核查规则以该入口为准。
