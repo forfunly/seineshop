@@ -35,6 +35,21 @@ npm run dev
 
 Open http://localhost:3000. Keep indexing disabled locally. Real environment files and deployment credentials are intentionally excluded from Git.
 
+### 本地跨款询价预览
+
+使用 Node.js 24 和仓库锁定的依赖。在仓库根目录运行以下命令，无须店铺凭据或环境文件。
+
+```sh
+node --test tests/inquiry-draft.test.mjs
+node scripts/inquiry-preview.mjs
+```
+
+打开终端显示的本机地址，逐个粘贴本站英文商品网址或商品 handle。多规格商品可在原商品卡使用 Bulk Buy。点商品图选规格，再点“加入跨款询价”，也可从本地购物车复制。试给一行填机型和定制要求，修改另一行的数量，再次复制。核对每行的新增、改量和保留情况。勾选“另加标准款”才会额外加入同规格标准行。取消后整份清单不变。重新核验会读取最新规格，失败时保留清单。按 Ctrl+C 停止。
+
+网址指定的规格必须唯一且可售。重新载入同款网址时，只有该卡片跟随链接选色，之后仍能手选。其他卡片和清单保持原样。批购窗先核对完整规格，指定项不可用时须重选。预览只读取公开商品数据和图片，购物车和清单只在当前标签页内存中保存，刷新即清空。预览没有结账、运费试算、统计上报或发送询价的能力。实际站点和部署入口不加载该工具。见[本地验收](docs/qa/2026-11-13-reviews-b2b-integration.md)。
+
+选色浏览器回归可单独运行 `node --test tests/inquiry-selection.browser.mjs`。需本机已有 Chrome，且 Node 能解析测试环境的 `playwright` 包（可通过 `NODE_PATH` 指定其所在的 `node_modules`）。测试使用合成商品，拦截外部请求。
+
 ## Shared project rules
 
 物流任务先读 [内部物流报价入口](docs/logistics/README.md) 与当前报价全文。原 Excel 原样保留，全文由 `python3 scripts/extract-logistics-quote.py <source.xlsx> <new-output.md>` 生成（Python 需已有 `openpyxl`；输出拒绝覆盖）。输入只读，输出含单元格坐标／公式缓存／SHA-256，不读取凭据；不导入公开构建。报价更新、币种及后台运费核查规则以该入口为准。

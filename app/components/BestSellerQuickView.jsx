@@ -124,7 +124,7 @@ export function CollectionCardsProvider({children}) {
   );
 }
 
-export function CollectionProductCard({product, loading, badge, searchTerm}) {
+export function CollectionProductCard({product, loading, badge, searchTerm, onVariantChange}) {
   const {favorites, toggleFavorite, setQuickProduct, choices, chooseVariant} = useContext(CollectionCardsContext);
   const favorite = favorites?.includes(product.handle) ?? false;
   const onFavorite = () => toggleFavorite(product.handle);
@@ -145,10 +145,16 @@ export function CollectionProductCard({product, loading, badge, searchTerm}) {
     observer.observe(cardRef.current);
     return () => observer.disconnect();
   }, [requested]);
-  const choice = choices[product.handle] || null;
-  const setChoice = (id) => chooseVariant(product.handle, id);
+  // A caller supplying the full product and controlling its selection owns
+  // both link loads and swatches. Only uncontrolled cards use route history.
+  const controlledProduct = onVariantChange ? product : null;
+  const choice = controlledProduct
+    ? controlledProduct.selectedOrFirstAvailableVariant.id
+    : choices[product.handle] || null;
+  const setChoice = (option) =>
+    onVariantChange ? onVariantChange(option) : chooseVariant(product.handle, option.id);
   // A restored ID must load fresh data even before hover/focus on desktop.
-  const {result, error} = usePreviewProduct(requested || choice ? product.handle : null);
+  const {result, error} = usePreviewProduct(requested || choice ? product.handle : null, controlledProduct);
   const variant =
     result?.variants.nodes.find(({id}) => id === choice) ||
     result?.selectedOrFirstAvailableVariant;
@@ -236,7 +242,7 @@ export function CollectionProductCard({product, loading, badge, searchTerm}) {
                 <button
                   type="button"
                   key={option.id}
-                  onClick={() => setChoice(option.id)}
+                  onClick={() => setChoice(option)}
                   aria-pressed={option.id === variant.id}
                   aria-label={t(option.title)}
                   title={t(option.title)}
