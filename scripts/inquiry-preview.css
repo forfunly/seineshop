@@ -219,3 +219,59 @@
     grid-row: 1;
   }
 }
+.cart-diff {
+  border-top: 1px solid var(--brand-border);
+  padding: 12px 0;
+}
+.cart-diff p {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 6px;
+}
+.cart-diff div + div {
+  margin-top: 4px;
+  color: var(--brand-muted);
+  text-wrap: pretty;
+}
+.draft-dialog .cart-diff label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 0;
+  padding: 10px;
+  background: var(--brand-soft);
+  cursor: pointer;
+}
+.cart-diff input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: var(--brand-strong);
+}
+.cart-diff-footer {
+  background: white;
+  border-top: 1px solid var(--brand-border);
+  padding-top: 6px;
+}
+@media (min-height: 560px) {
+  .cart-diff-footer {
+    position: sticky;
+    bottom: 0;
+  }
+}
+.cart-diff label:has(:checked) {
+  background: var(--brand-mint);
+  color: var(--brand-strong);
+  font-weight: 600;
+}
+.cart-diff-footer p {
+  font-size: 14px;
+  text-wrap: balance;
+}
+/* Reserve space for both quick actions when a product has no image. */
+.draft-grid .product-item:not(:has(img)) {
+  display: block;
+  box-sizing: border-box;
+  min-height: 104px;
+  padding-right: 52px;
+}

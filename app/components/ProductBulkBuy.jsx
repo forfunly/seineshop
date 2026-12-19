@@ -1,4 +1,4 @@
-import {useEffect, useId, useRef, useState} from 'react';
+import {createContext, useContext, useEffect, useId, useRef, useState} from 'react';
 import {createPortal} from 'react-dom';
 import {useFetcher, useRouteLoaderData} from 'react-router';
 import {CartForm, Image, Money} from '@shopify/hydrogen';
@@ -8,7 +8,12 @@ import {bulkGalleryImages, bulkPriceTotal, bulkPriceTiers, bulkUnitPrice, stepBu
 import {useAside} from './Aside';
 import {CartAnalyticsInput} from './CommerceAnalytics';
 
+// An isolated host may supply a complete, validated connection. The storefront
+// keeps its existing paginated request when no provider is mounted.
+export const BulkProductLoader = createContext(null);
+
 export function ProductBulkBuy({handle, title, disabled, triggerClassName = '', initialVariantId, initialImage}) {
+  const loadProduct = useContext(BulkProductLoader);
   const {t, localize} = useLocale();
   const {open} = useAside();
   const cart = useFetcher();
@@ -54,9 +59,14 @@ export function ProductBulkBuy({handle, title, disabled, triggerClassName = '', 
     try {
       const params = new URLSearchParams({handle});
       if (after) params.set('after', after);
-      const response = await fetch(`${localize('/api/product-variants')}?${params}`, {signal: controller.signal});
-      if (!response.ok) throw new Error('unavailable');
-      const {product} = await response.json();
+      let product;
+      if (loadProduct) {
+        product = await loadProduct(handle, initialVariantId, controller.signal);
+      } else {
+        const response = await fetch(`${localize('/api/product-variants')}?${params}`, {signal: controller.signal});
+        if (!response.ok) throw new Error('unavailable');
+        ({product} = await response.json());
+      }
       if (!Array.isArray(product?.variants?.nodes) || !product.variants.pageInfo ||
         (product.variants.pageInfo.hasNextPage && (!product.variants.pageInfo.endCursor || product.variants.pageInfo.endCursor === after))) throw new Error('invalid');
       if (controller.signal.aborted) return;
@@ -73,8 +83,8 @@ export function ProductBulkBuy({handle, title, disabled, triggerClassName = '', 
         if (initial) setQuantities({[initial.id]: stepBulkQuantity(0, initial.quantityRule, 1)});
       }
       setPageInfo(product.variants.pageInfo);
-    } catch {
-      if (!controller.signal.aborted) setLoadError(true);
+    } catch (error) {
+      if (!controller.signal.aborted) setLoadError(loadProduct && error?.message ? error.message : true);
     } finally {
       clearTimeout(timer);
       if (requestRef.current === controller) {
@@ -199,7 +209,7 @@ export function ProductBulkBuy({handle, title, disabled, triggerClassName = '', 
               </table>
             </fieldset>
           {loading && <p role="status">{t('Loading options…')}</p>}
-          {loadError && <div role="alert"><p>{t('Options could not be loaded. Your quantities have been kept.')}</p><button className="pdp-bulk-secondary" type="button" disabled={loading || busy} onClick={() => loadPage(pageInfo?.endCursor)}>{t('Try again')}</button></div>}
+          {loadError && <div role="alert"><p>{typeof loadError === 'string' ? loadError : t('Options could not be loaded. Your quantities have been kept.')}</p><button className="pdp-bulk-secondary" type="button" disabled={loading || busy} onClick={() => loadPage(pageInfo?.endCursor)}>{t('Try again')}</button></div>}
           {!loading && !loadError && pageInfo?.hasNextPage && <button className="pdp-bulk-secondary" type="button" disabled={busy || mustCheckCart} onClick={() => loadPage(pageInfo.endCursor)}>{t('Load more options')}</button>}
           {!loading && !loadError && pageInfo && !variants.length && <p role="status">{t('No options available.')}</p>}
           {invalid && <p role="alert">{t('Choose zero or a whole quantity that meets each option’s minimum, step and maximum.')}</p>}

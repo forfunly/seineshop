@@ -124,7 +124,7 @@ export function CollectionCardsProvider({children}) {
   );
 }
 
-export function CollectionProductCard({product, loading, badge, searchTerm}) {
+export function CollectionProductCard({product, loading, badge, searchTerm, initialProduct}) {
   const {favorites, toggleFavorite, setQuickProduct, choices, chooseVariant} = useContext(CollectionCardsContext);
   const favorite = favorites?.includes(product.handle) ?? false;
   const onFavorite = () => toggleFavorite(product.handle);
@@ -145,10 +145,10 @@ export function CollectionProductCard({product, loading, badge, searchTerm}) {
     observer.observe(cardRef.current);
     return () => observer.disconnect();
   }, [requested]);
-  const choice = choices[product.handle] || null;
+  const choice = choices[product.handle] || initialProduct?.selectedOrFirstAvailableVariant?.id || null;
   const setChoice = (id) => chooseVariant(product.handle, id);
   // A restored ID must load fresh data even before hover/focus on desktop.
-  const {result, error} = usePreviewProduct(requested || choice ? product.handle : null);
+  const {result, error} = usePreviewProduct(requested || choice ? product.handle : null, initialProduct);
   const variant =
     result?.variants.nodes.find(({id}) => id === choice) ||
     result?.selectedOrFirstAvailableVariant;

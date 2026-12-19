@@ -33,6 +33,7 @@ export async function startPreview(port = 0) {
     plugins: [
       {
         name: 'isolate-purchase-actions',
+        enforce: 'pre',
         resolveId(id) {
           if (/^\.\/(CheckoutForm|CommerceAnalytics|ProductShippingOptions)$/.test(id)) return '\0offline';
         },
@@ -51,9 +52,12 @@ export async function startPreview(port = 0) {
       },
     },
   });
+  const script = output.find((file) => file.isEntry).code;
+  if (/\/api\/(checkout-diagnostics|shipping-quote)|pdp-shipping-entry|gaClientId/.test(script))
+    throw new Error('Preview includes production purchase integrations');
   const assets = new Map([
     ['/', ['text/html', page]],
-    ['/preview.js', ['text/javascript', output.find((file) => file.isEntry).code]],
+    ['/preview.js', ['text/javascript', script]],
     ['/preview.css', ['text/css', output.find((file) => file.fileName.endsWith('.css')).source]],
   ]);
   const server = createServer(async (req, res) => {

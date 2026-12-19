@@ -7,8 +7,18 @@ import {CollectionCardsProvider, CollectionProductCard} from '~/components/BestS
 import {CartLineItem} from '~/components/CartLineItem';
 import {ProductGallery} from '~/components/ProductGallery';
 import {ProductForm} from '~/components/ProductForm';
+import {BulkProductLoader} from '~/components/ProductBulkBuy';
 import {bulkPriceTotal, stepBulkQuantity} from '~/lib/bulk-buy';
-import {propose, readProduct, rowKey, selection, verify} from './inquiry-draft.mjs';
+import {
+  linkedVariant,
+  propose,
+  proposeCart,
+  readBulkProduct,
+  readProduct,
+  rowKey,
+  selection,
+  verify,
+} from './inquiry-draft.mjs';
 import '~/styles/reset.css';
 import '~/styles/app.css';
 import '~/styles/mobile.css';
@@ -18,6 +28,7 @@ import './inquiry-preview.css';
 
 // One browser tab, no persistence or storefront cart ID.
 const catalog = new Map();
+const loadBulk = (handle, id, signal) => readBulkProduct(catalog.get(handle), id, signal);
 let cart = {lines: {nodes: []}};
 
 async function updateCart({request}) {
@@ -83,6 +94,63 @@ function label(row) {
   ]
     .filter(Boolean)
     .join(' · ');
+}
+
+function totals(rows) {
+  const count = rows.reduce((sum, row) => sum + (row.quantity ?? 0), 0);
+  const unknown = rows.filter((row) => row.quantity === null).length;
+  return `已定 ${count} 件 · 待定 ${unknown} 行`;
+}
+
+function CartReview({rows, lines, close, confirm}) {
+  const [extraIds, setExtraIds] = useState(new Set());
+  const proposal = proposeCart(rows, lines, extraIds);
+  return (
+    <Dialog title="核对购物车副本" close={close}>
+      {proposal.entries.map(({previous, row, canAddStandard, addStandard}) => {
+        const changed = previous && previous.quantity !== row.quantity;
+        return (
+          <section key={row.cartLineId} className="cart-diff">
+            <p>
+              <b>{!previous ? '新增' : changed ? '改量' : '保留'}</b>
+              <strong>
+                {changed && `${previous.quantity ?? '待定'} → `}
+                {row.quantity} 件
+              </strong>
+            </p>
+            <div>{row.title}</div>
+            <div>{label(row)}</div>
+            {canAddStandard && (
+              <label>
+                <input
+                  type="checkbox"
+                  checked={addStandard}
+                  onChange={(event) => {
+                    const next = new Set(extraIds);
+                    if (event.target.checked) next.add(row.cartLineId);
+                    else next.delete(row.cartLineId);
+                    setExtraIds(next);
+                  }}
+                />
+                另加标准款 · {row.variant} · {row.quantity} 件
+              </label>
+            )}
+          </section>
+        );
+      })}
+      <div className="cart-diff-footer">
+        <p aria-live="polite">
+          共 {proposal.rows.length} 行 · {totals(proposal.rows)}
+        </p>
+        <div className="draft-actions">
+          <button onClick={close}>取消</button>
+          <button className="primary" onClick={() => confirm(proposal.rows)}>
+            确认更新
+          </button>
+        </div>
+      </div>
+    </Dialog>
+  );
 }
 
 function Editor({item, save, close}) {
@@ -200,24 +268,24 @@ function Shelf() {
   const {pathname, search} = useLocation();
   const navigate = useNavigate();
   const [products, setProducts] = useState([]);
+  const [loadError, setLoadError] = useState('');
+  const [revision, setRevision] = useState(0);
   const [rows, setRows] = useState([]);
   const [edit, setEdit] = useState(null);
   const [pending, setPending] = useState(null);
+  const [cartReview, setCartReview] = useState(null);
   const [review, setReview] = useState(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const lines = localCart.lines.nodes;
   const product = catalog.get(pathname.split('/')[2]);
   const query = new URLSearchParams(search);
-  const variant =
-    product &&
-    (query.size
-      ? product.variants.nodes.find((v) => v.selectedOptions.every((o) => query.get(o.name) === o.value))
-      : product.variants.nodes.find((v) => v.availableForSale) || product.variants.nodes[0]);
+  const variant = product && linkedVariant(product, query);
 
   async function load(event) {
     event.preventDefault();
     const input = event.currentTarget.elements.handle;
+    setLoadError('');
     setBusy(true);
     setError('');
     try {
@@ -227,11 +295,19 @@ function Shelf() {
       const handle = url.pathname.split('/').filter(Boolean).at(-1);
       if (!value || !/^[a-z0-9_-]{1,255}$/i.test(handle || '')) throw new Error();
       const data = await readProduct(handle);
-      catalog.set(handle, data);
-      setProducts([...catalog.values()]);
+      const selected = linkedVariant(data, url.searchParams);
+      if (!selected) {
+        setLoadError('链接里的规格不可用或不明确，请重新选择规格或粘贴不含规格的商品网址。');
+        setProducts((current) => current.filter((p) => p.handle !== handle));
+        return;
+      }
+      if (catalog.has(handle)) setRevision((n) => n + 1);
+      const seeded = {...data, selectedOrFirstAvailableVariant: selected};
+      catalog.set(handle, seeded);
+      setProducts((current) => [...current.filter((p) => p.handle !== handle), seeded]);
       input.value = '';
     } catch {
-      setError('无法载入，请核对本站商品网址或稍后再试。');
+      setLoadError('无法载入，请核对本站商品网址或稍后再试。');
     } finally {
       setBusy(false);
     }
@@ -249,10 +325,13 @@ function Shelf() {
 
   function copyCart() {
     try {
-      stage(lines.map(({merchandise, quantity}) => selection(merchandise.product, merchandise, quantity)));
-      close();
+      const proposal = proposeCart(rows, lines);
+      setError('');
+      if (rows.length) setCartReview(lines);
+      else setRows(proposal.rows);
     } catch (err) {
       setError(err.message);
+    } finally {
       close();
     }
   }
@@ -314,11 +393,13 @@ function Shelf() {
                   载入商品
                 </button>
               </form>
+              {loadError && <p role="alert">{loadError}</p>}
               <div className="collection-card-grid draft-grid">
-                <CollectionCardsProvider>
+                <CollectionCardsProvider key={revision}>
                   {products.map((p) => (
                     <CollectionProductCard
                       key={p.id}
+                      initialProduct={p}
                       product={{
                         ...p,
                         featuredImage: p.images.nodes[0],
@@ -384,10 +465,7 @@ function Shelf() {
           ))}
           {!!rows.length && (
             <>
-              <p>
-                已定 {rows.reduce((sum, r) => sum + (r.quantity ?? 0), 0)} 件 · 待定{' '}
-                {rows.filter((r) => r.quantity === null).length} 行
-              </p>
+              <p>{totals(rows)}</p>
               <button className="draft-button primary" disabled={busy} onClick={check}>
                 重新核验并预览
               </button>
@@ -413,6 +491,17 @@ function Shelf() {
           )}
         </div>
       </Aside>
+      {cartReview && (
+        <CartReview
+          rows={rows}
+          lines={cartReview}
+          close={() => setCartReview(null)}
+          confirm={(next) => {
+            setRows(next);
+            setCartReview(null);
+          }}
+        />
+      )}
       {edit && <Editor item={edit} close={() => setEdit(null)} save={(row, key) => stage([row], key)} />}
       {pending && (
         <Dialog title="确认清单变化" close={() => setPending(null)}>
@@ -455,7 +544,9 @@ function Shelf() {
         <Dialog title="本地核对稿 · 未发送" close={() => setReview(null)}>
           {rows.map((row, i) => (
             <p key={rowKey(row)} className="draft-review">
-              <b>{i + 1}. {row.title}</b>
+              <b>
+                {i + 1}. {row.title}
+              </b>
               <span>{label(row)}</span>
               <strong>{row.quantity === null ? '数量待定' : row.quantity + ' 件'}</strong>
             </p>
@@ -476,7 +567,9 @@ const router = createMemoryRouter([
     loader: () => ({cart}),
     element: (
       <Aside.Provider>
-        <Shelf />
+        <BulkProductLoader.Provider value={loadBulk}>
+          <Shelf />
+        </BulkProductLoader.Provider>
       </Aside.Provider>
     ),
     children: [{path: 'cart', action: updateCart}, {path: 'products/:handle'}],
