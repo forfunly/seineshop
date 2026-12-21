@@ -1,7 +1,18 @@
+import registry from '../app/data/variant-routes.json' with {type: 'json'};
+import {variantHandle} from '../app/lib/variant-path.js';
 import {readFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import process from 'node:process';
 
+// Once published, option copy may change without changing the permalink.
+const reserved = new Map(
+  Object.values(registry).flatMap((p) =>
+    Object.values(p.variants).map(([sku, alias]) => [
+      sku.toLowerCase(),
+      {sku, base: '/products/' + p.handle, path: '/products/' + alias},
+    ]),
+  ),
+);
 const filled = (x) => typeof x === 'string' && x.trim().length > 0;
 const list = (x) => Array.isArray(x) && x.length > 0;
 const count = (x) => Number.isSafeInteger(x) && x >= 0;
@@ -152,20 +163,33 @@ export function checkReplacement(p) {
     pools.set(purchase, v.pool);
     need(!stock.has(v.pool) || stock.get(v.pool) === v.stock, 'stockConflict');
     stock.set(v.pool, v.stock);
-    const url = new URL(v.path || '/', 'https://www.seineshop.com');
+    let expected;
+    try {
+      const registration = reserved.get(v.sku.toLowerCase());
+      if (
+        registration &&
+        (registration.sku !== v.sku || registration.base !== p.basePath)
+      )
+        issues.add(prefix + 'url');
+      expected =
+        registration?.path ??
+        '/products/' +
+          variantHandle(p.basePath.replace(/^\/products\//, ''), v.sku, [
+            {name: 'Model', value: v.model},
+            {name: 'Color', value: v.color},
+          ]);
+    } catch {
+      issues.add(prefix + 'url');
+    }
     need(
-      url.origin === 'https://www.seineshop.com' &&
-        url.pathname === p.basePath &&
-        /^\/products\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.basePath) &&
-        url.searchParams.get('Color') === v.color &&
-        url.searchParams.get('Model') === v.model &&
-        [...url.searchParams].length === 2 &&
-        !url.hash &&
-        !links.has(url.href) &&
+      p.basePath?.startsWith('/products/') &&
+        expected &&
+        v.path === expected &&
+        !links.has(v.path) &&
         v.reloadChecked === true,
       prefix + 'url',
     );
-    links.add(url.href);
+    links.add(v.path);
   }
   need(list(p.locales), 'locales');
   for (const locale of p.locales ?? []) {

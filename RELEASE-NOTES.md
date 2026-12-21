@@ -1,3 +1,8 @@
+## 2026-12-21 — Variant links (local candidate)
+
+- Registered variants now use a single product URL segment with the permanent store SKU. Exact legacy option links redirect to the registered variant. Existing unregistered products keep their option links.
+- Canonical and language links point to the parent product. Only published parent products enter product sitemaps. See [local checks](docs/qa/2026-11-12-recent-sitemap.md#variant-links-20261221). Drafts remain unpublished.
+
 ## 2026-12-18 — Contact URL consolidation (Production 5466568, 0b35a78)
 
 - English, German and Japanese empty contact pages now redirect to the matching help form. Only the form remains in page sitemaps.

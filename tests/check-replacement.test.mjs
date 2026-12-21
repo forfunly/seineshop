@@ -8,7 +8,7 @@ function fixture() {
     model,
     brand: 'Example',
     verifiedFeatures: ['stand'],
-    sku: 'case-' + model,
+    sku: 'SS-case-' + model,
     color: 'Black',
     sourceId: 's',
     supplierSku: 'shared',
@@ -32,7 +32,12 @@ function fixture() {
       {from: 1, to: 9, price: '2.35', trial: '5.875', kind: 'regular'},
       {from: 10, to: null, price: '2', trial: '5.00', kind: 'regular'},
     ],
-    path: basePath + '?Color=Black&Model=' + model,
+    path:
+      basePath +
+      '-' +
+      model.toLowerCase() +
+      '-black-ss-case-' +
+      model.toLowerCase(),
     reloadChecked: true,
   }));
   return {
@@ -120,3 +125,14 @@ for (const [issue, change] of [
     assert.ok(checkReplacement(p).issues.includes(issue));
   });
 }
+
+test('a registered SKU retains its URL after a display name change, but cannot move to another product', () => {
+  const p = fixture();
+  const v = p.variants[0];
+  v.sku = 'SS-W02-BK-02';
+  v.path =
+    '/products/geometric-wallet-stand-case-for-iphone-17-pro-18-pro-black-ss-w02-bk-02';
+  assert.ok(checkReplacement(p).issues.includes('variant[0].url'));
+  p.basePath = '/products/geometric-wallet-stand-case-for-iphone';
+  assert.ok(!checkReplacement(p).issues.includes('variant[0].url'));
+});

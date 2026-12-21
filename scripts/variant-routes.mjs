@@ -1,0 +1,86 @@
+import {readFileSync, writeFileSync} from 'node:fs';
+import {pathToFileURL} from 'node:url';
+import process from 'node:process';
+import {variantHandle} from '../app/lib/variant-path.js';
+
+function number(id, type) {
+  const prefix = 'gid://shopify/' + type + '/';
+  if (!id?.startsWith(prefix) || !/^\d+$/.test(id.slice(prefix.length)))
+    throw Error('Invalid Shopify ID');
+  return id.slice(prefix.length);
+}
+export function mergeRoutes(existing, products) {
+  const result = structuredClone(existing);
+  if (!products?.length) throw Error('No products');
+  const seen = new Set();
+  for (const p of products) {
+    const id = number(p.id, 'Product');
+    if (
+      !p.variants?.nodes?.length ||
+      p.variants.pageInfo?.hasNextPage !== false
+    )
+      throw Error('Incomplete variants');
+    const row = (result[id] ??= {handle: p.handle, variants: {}});
+    if (row.handle !== p.handle)
+      throw Error('Handle migration requires review');
+    for (const v of p.variants.nodes) {
+      const vid = number(v.id, 'ProductVariant');
+      if (seen.has(vid) || !v.selectedOptions?.length)
+        throw Error('Duplicate or incomplete variant');
+      seen.add(vid);
+      const generated = variantHandle(p.handle, v.sku, v.selectedOptions);
+      const prior = row.variants[vid];
+      if (prior && prior[0] !== v.sku) throw Error('Permanent SKU changed');
+      row.variants[vid] ??= [v.sku, generated];
+    }
+  }
+  const paths = new Set(),
+    skus = new Set(),
+    ids = new Set();
+  for (const p of Object.values(result)) {
+    if (paths.has(p.handle)) throw Error('Duplicate handle');
+    paths.add(p.handle);
+    for (const [id, [sku, alias]] of Object.entries(p.variants)) {
+      if (ids.has(id) || skus.has(sku.toLowerCase()) || paths.has(alias))
+        throw Error('Duplicate variant identity or URL');
+      paths.add(alias);
+      skus.add(sku.toLowerCase());
+      ids.add(id);
+    }
+  }
+  return result;
+}
+if (
+  process.argv[1] &&
+  import.meta.url === pathToFileURL(process.argv[1]).href
+) {
+  const file = new URL(
+    '../app/data/variant-routes.json',
+    import.meta.url,
+  );
+  try {
+    let raw = '';
+    for await (const chunk of process.stdin.setEncoding('utf8')) raw += chunk;
+    const input = JSON.parse(raw);
+    const result = mergeRoutes(
+      JSON.parse(readFileSync(file, 'utf8')),
+      input.nodes,
+    );
+    if (process.argv.includes('--write'))
+      writeFileSync(file, JSON.stringify(result, null, 2) + '\n');
+    process.stdout.write(
+      JSON.stringify({
+        products: Object.keys(result).length,
+        variants: Object.values(result).reduce(
+          (n, p) => n + Object.keys(p.variants).length,
+          0,
+        ),
+      }) + '\n',
+    );
+  } catch (error) {
+    process.stderr.write(
+      (error instanceof SyntaxError ? 'Invalid JSON' : error.message) + '\n',
+    );
+    process.exitCode = 1;
+  }
+}

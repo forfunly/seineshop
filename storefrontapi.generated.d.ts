@@ -1748,6 +1748,23 @@ export type IphoneProSitemapMembersQuery = {
   }>;
 };
 
+export type VariantPathSelectionQueryVariables = StorefrontAPI.Exact<{
+  id: StorefrontAPI.Scalars['ID']['input'];
+  country?: StorefrontAPI.InputMaybe<StorefrontAPI.CountryCode>;
+  language?: StorefrontAPI.InputMaybe<StorefrontAPI.LanguageCode>;
+}>;
+
+export type VariantPathSelectionQuery = {
+  node?: StorefrontAPI.Maybe<
+    Pick<StorefrontAPI.ProductVariant, 'id' | 'sku'> & {
+      product: Pick<StorefrontAPI.Product, 'id' | 'handle'>;
+      selectedOptions: Array<
+        Pick<StorefrontAPI.SelectedOption, 'name' | 'value'>
+      >;
+    }
+  >;
+};
+
 export type PublicCatalogItemQueryVariables = StorefrontAPI.Exact<{
   handle: StorefrontAPI.Scalars['String']['input'];
   country?: StorefrontAPI.InputMaybe<StorefrontAPI.CountryCode>;
@@ -3309,6 +3326,10 @@ interface GeneratedQueryTypes {
   '#graphql\n  query IphoneProSitemapMembers($handle: String!, $after: String) {\n    collection(handle: $handle) {\n      products(first: 150, after: $after) {\n        nodes { productType category: metafield(namespace: "custom", key: "category_group") { value } }\n        pageInfo { hasNextPage endCursor }\n      }\n    }\n  }\n': {
     return: IphoneProSitemapMembersQuery;
     variables: IphoneProSitemapMembersQueryVariables;
+  };
+  '#graphql\n  query VariantPathSelection($id: ID!, $country: CountryCode, $language: LanguageCode)\n  @inContext(country: $country, language: $language) {\n    node(id: $id) {\n      ... on ProductVariant {\n        id sku product { id handle } selectedOptions { name value }\n      }\n    }\n  }\n': {
+    return: VariantPathSelectionQuery;
+    variables: VariantPathSelectionQueryVariables;
   };
   '#graphql\n  query PublicCatalogItem($handle: String!, $country: CountryCode, $language: LanguageCode) @inContext(country: $country, language: $language) {\n    product(handle: $handle) {\n      handle title description vendor availableForSale\n      featuredImage { url altText }\n      priceRange { minVariantPrice { amount currencyCode } maxVariantPrice { amount currencyCode } }\n    }\n  }\n': {
     return: PublicCatalogItemQuery;

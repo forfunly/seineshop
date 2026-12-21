@@ -134,3 +134,15 @@ test('long merchant names retain the model and leave the full breadcrumb intact'
   assert.ok(html.includes(`"name":"${model}"`));
   assert.ok(html.includes(`"name":"${title}"`));
 });
+
+test('variant offer is shareable while canonical and language links use the parent product', async () => {
+  const {html} = await renderHead('/de/products/case-blue-ss01', {childData: {
+    variantPaths: {v: '/products/case-blue-ss01'},
+    product: {handle: 'case', title: 'Schutzhülle', description: 'Blau', selectedOrFirstAvailableVariant: {
+      id: 'v', sku: 'SS01', price: {amount: '15', currencyCode: 'EUR'}, availableForSale: true,
+    }},
+  }});
+  assert.ok(html.includes('rel="canonical" href="https://www.seineshop.com/de/products/case"'));
+  assert.ok(html.includes('hrefLang="ja" href="https://www.seineshop.com/jp/products/case"'));
+  assert.ok(html.includes('"url":"https://www.seineshop.com/de/products/case-blue-ss01"'));
+});

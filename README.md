@@ -390,3 +390,7 @@ The shared card and product-page entry opens a 660px right-side purchase panel a
 ### 替代商品检查
 
 按[采集规范](docs/rules/catalog.md#替代款只读筛选)，用 Node.js 运行 `node scripts/check-replacement.mjs`，从标准输入读取一个受限 JSON 对象，不使用中转文件。结构和虚构示例见 [测试](tests/check-replacement.test.mjs)。每个对象对应一个旧商品和一个候选 SPU，original 为旧规格，variants 为候选规格，sources 为去重供应链接。证据标记只能来自实际复核，未知留空。程序不访问商店，不验证证书真伪或自动翻译，不输出原始输入。退出码 0 表示通过规则待人工审核，1 表示存在缺口，2 表示输入无效。运行 `node --test tests/check-replacement.test.mjs` 回归。
+
+### 商品变体单层网址
+
+按[商品 URL 规范](docs/rules/catalog.md#商品-url-与-handle)操作。将已核对本站 SKU 的 Admin 查询 JSON 通过管道交给 `node scripts/variant-routes.mjs` 只读检查。输入为 `{nodes:[{id,handle,variants:{nodes:[{id,sku,selectedOptions:[{name,value}]}],pageInfo:{hasNextPage:false}}}]}`，使用英文原选项，分页必须先完整汇总。加 `--write` 仅合并本地服务端地址表。生成后检查差异并运行 `node --test tests/variant-routes.test.mjs tests/sitemaps.test.mjs`。地址表不发布商品。已有商品未登记前仍走原有选项链接。
