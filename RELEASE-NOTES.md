@@ -1,6 +1,7 @@
-## 2026-12-21 — Variant links (local candidate)
+## 2026-12-21 — Variant links (production code, unpublished replacement products)
 
 - Phone filters link to individual model names while shared cases keep one Shopify variant across those links. Original combined links remain valid.
+- PR #27 merged as ebcd740 and deployed to production. Replacement products remain drafts, so their live model URLs return 404. See the production verification in the linked QA record.
 - Registered variants now use a single product URL segment with the permanent store SKU. Exact legacy option links redirect to the registered variant. Existing unregistered products keep their option links.
 - Canonical and language links point to the parent product. Only published parent products enter product sitemaps. See [local checks](docs/qa/2026-11-12-recent-sitemap.md#variant-links-20261221). Drafts remain unpublished.
 
