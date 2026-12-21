@@ -275,3 +275,63 @@ test('Hydrogen loader and real purchase form resolve a shared model and expose i
     assert.ok(html.includes('cartFormInput') && html.includes(current.sku));
   }
 });
+
+test('model filters share exact merchandise, retain color context and separate Pro Max', async () => {
+  const {phoneModels, phoneSelection, modelLinks, isVariantAlias} =
+    await import('../app/lib/variant-routes.server.js');
+  const {browsePhone, indexPhoneProduct} =
+    await import('../app/lib/iphone-pro-collection.js');
+  for (const [pid, p] of Object.entries(routes)) {
+    const id = 'gid://shopify/Product/' + pid;
+    const index = indexPhoneProduct({
+      id,
+      routeModels: phoneModels(id),
+      priceRange: {minVariantPrice: {amount: '1'}},
+    });
+    const pick = (model, color = 'Black') =>
+      phoneSelection(id, {Model: [model], Color: [color]});
+    const black = pick('iPhone 17 Pro');
+    assert.equal(black.id, pick('iPhone 18 Pro').id);
+    assert.notEqual(black.id, pick('iPhone 17 Pro Max').id);
+    assert.equal(pick('iPhone 17 Pro', 'Unknown'), null);
+    assert.equal(
+      phoneSelection(id, {Model: ['iPhone 17 Pro', 'iPhone 18 Pro']}),
+      null,
+    );
+    for (const model of ['iPhone 17 Pro', 'iPhone 18 Pro']) {
+      assert.deepEqual(
+        browsePhone([index], null, new URLSearchParams({'filter.Model': model}))
+          .ids,
+        [id],
+      );
+      const {links} = pick(model);
+      const product = {
+        id,
+        handle: p.handle,
+        options: [],
+        adjacentVariants: Object.keys(links).map((vid) => ({
+          id: vid,
+          sku: p.variants[vid.split('/').pop()][0],
+        })),
+      };
+      for (const current of product.adjacentVariants) {
+        const alias = links[current.id].slice(10);
+        assert.ok(isVariantAlias(alias));
+        assert.ok(
+          alias.includes(model.toLowerCase().replaceAll(' ', '-') + '-'),
+        );
+        product.selectedOrFirstAvailableVariant = current;
+        const route = await resolveVariantPath(
+          {query: async () => ({node: {...current, product, selectedOptions}})},
+          alias,
+        );
+        assert.equal(route.model, model);
+        assert.deepEqual(productPaths(product, route), links);
+        assert.equal(
+          modelLinks(product, route).find((x) => x.selected).name,
+          model,
+        );
+      }
+    }
+  }
+});

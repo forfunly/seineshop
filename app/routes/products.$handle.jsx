@@ -1,4 +1,4 @@
-import {resolveVariantPath, productPaths, legacyVariantRedirect} from '~/lib/variant-routes.server';
+import {modelLinks, resolveVariantPath, productPaths, legacyVariantRedirect} from '~/lib/variant-routes.server';
 import {catalogColorLabel, catalogDisplayTitle} from '~/lib/catalog-labels';
 import {readProductReviews} from '~/lib/business-tools.server';
 import {productRating} from '~/lib/business-tools';
@@ -114,6 +114,7 @@ async function loadCriticalData({context, params, request}) {
   });
   return {
     variantPaths,
+    models: modelLinks(product, route),
     product: {...product, title: catalogDisplayTitle(product.title)},
   };
 }
@@ -132,7 +133,7 @@ function loadDeferredData() {
 export default function Product() {
   const {t, localize} = useLocale();
   /** @type {LoaderReturnData} */
-  const {product, reviews, variantPaths} = useLoaderData();
+  const {product, reviews, variantPaths, models = []} = useLoaderData();
   const [quantity, setQuantity] = useState(() => stepBulkQuantity(0, product.selectedOrFirstAvailableVariant?.quantityRule, 1));
   const [purchaseMode, setPurchaseMode] = useState('Wholesale');
   const [inquiryRequest, setInquiryRequest] = useState(null);
@@ -200,6 +201,12 @@ export default function Product() {
             <span aria-hidden="true">●</span> {t(selectedVariant?.availableForSale ? 'Available to order' : 'Sold out')}
           </p>
           <div id="product-purchase" tabIndex={-1}>
+            {models.length > 0 && <div className="product-options">
+              <div className="product-options-heading"><h5>{t('Compatible with')}</h5></div>
+              <div className="product-options-grid">{models.map(({name,path,selected}) =>
+                <Link className="product-options-item" key={name} to={localize(path)} preventScrollReset aria-current={selected ? 'page' : undefined} style={{border:selected ? '1px solid currentColor' : undefined}}>{name}</Link>
+              )}</div>
+            </div>}
             <ProductForm variantPaths={variantPaths} product={product} optionImages={Object.fromEntries(product.options.flatMap((option) => option.optionValues.map((value) => [`${option.name}:${value.name}`, value.firstSelectableVariant?.image])))} key={product.id} productOptions={productOptions} selectedVariant={selectedVariant} quantity={quantity} setQuantity={setQuantity} purchaseMode={purchaseMode} onRequest={requestInquiry} />
             <ProductWishlistButton handle={product.handle} />
           </div>

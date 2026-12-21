@@ -1,7 +1,7 @@
 import {readFileSync, writeFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import process from 'node:process';
-import {variantHandle} from '../app/lib/variant-path.js';
+import {variantHandle, modelAliases} from '../app/lib/variant-path.js';
 
 function number(id, type) {
   const prefix = 'gid://shopify/' + type + '/';
@@ -31,7 +31,20 @@ export function mergeRoutes(existing, products) {
       const generated = variantHandle(p.handle, v.sku, v.selectedOptions);
       const prior = row.variants[vid];
       if (prior && prior[0] !== v.sku) throw Error('Permanent SKU changed');
-      row.variants[vid] ??= [v.sku, generated];
+      const record = (row.variants[vid] ??= [v.sku, generated]);
+      const {Model, Color} = Object.fromEntries(
+        v.selectedOptions.map((o) => [o.name, o.value]),
+      );
+      if (
+        v.selectedOptions.length === 2 &&
+        Model?.startsWith('iPhone ') &&
+        Color &&
+        !record[2]
+      ) {
+        if (record[1] !== generated)
+          throw Error('Review original options before registering aliases');
+        record.push([Model, Color]);
+      }
     }
   }
   const paths = new Set(),
@@ -40,10 +53,16 @@ export function mergeRoutes(existing, products) {
   for (const p of Object.values(result)) {
     if (paths.has(p.handle)) throw Error('Duplicate handle');
     paths.add(p.handle);
-    for (const [id, [sku, alias]] of Object.entries(p.variants)) {
+    for (const [id, record] of Object.entries(p.variants)) {
+      const [sku, alias] = record;
       if (ids.has(id) || skus.has(sku.toLowerCase()) || paths.has(alias))
         throw Error('Duplicate variant identity or URL');
       paths.add(alias);
+      for (const link of Object.values(modelAliases(p.handle, record))) {
+        if (link === alias) continue;
+        if (paths.has(link)) throw Error('Duplicate model URL');
+        paths.add(link);
+      }
       skus.add(sku.toLowerCase());
       ids.add(id);
     }
@@ -54,10 +73,7 @@ if (
   process.argv[1] &&
   import.meta.url === pathToFileURL(process.argv[1]).href
 ) {
-  const file = new URL(
-    '../app/data/variant-routes.json',
-    import.meta.url,
-  );
+  const file = new URL('../app/data/variant-routes.json', import.meta.url);
   try {
     let raw = '';
     for await (const chunk of process.stdin.setEncoding('utf8')) raw += chunk;

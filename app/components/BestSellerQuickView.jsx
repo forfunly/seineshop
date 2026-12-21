@@ -150,13 +150,14 @@ export function CollectionProductCard({product, loading, badge, searchTerm}) {
   // A restored ID must load fresh data even before hover/focus on desktop.
   const {result, error} = usePreviewProduct(requested || choice ? product.handle : null);
   const variant =
-    result?.variants.nodes.find(({id}) => id === choice) ||
-    result?.selectedOrFirstAvailableVariant;
-  const onPreview = () => setQuickProduct({product, variant: choice ? variant || {id: choice} : null, previewProduct: result, searchTerm});
+    result?.variants.nodes.find(({id}) => id === (choice || product.filteredVariant?.id)) ||
+    (result && product.filteredVariant) || result?.selectedOrFirstAvailableVariant;
+  const onPreview = () => setQuickProduct({product, variant: choice ? variant || {id: choice} : product.filteredVariant ?? null, previewProduct: result, searchTerm});
   const image =
     choice && variant?.image ? variant.image : product.featuredImage;
-  const itemUrl = localize(`/products/${product.handle}`);
-  const detailUrl = cardDetailsUrl(itemUrl, choice ? variant : null, searchTerm, product.trackingParameters);
+  const filteredPath = product.modelPaths?.[choice || product.filteredVariant?.id];
+  const itemUrl = localize(filteredPath || `/products/${product.handle}`);
+  const detailUrl = cardDetailsUrl(itemUrl, choice && !filteredPath ? variant : null, searchTerm, product.trackingParameters);
   const pendingChoice = Boolean(choice && !result && !error);
   const {hash} = useLocation();
   return (
@@ -472,7 +473,7 @@ function CollectionQuickView({product: card, initialVariant, previewProduct, sea
   // One option owner drives the gallery, details URL and purchase controls.
   const [variantId, setVariantId] = useState(initialVariant?.id ?? null);
   const variant = result
-    ? result.variants.nodes.find(({id}) => id === variantId) || result.selectedOrFirstAvailableVariant
+    ? result.variants.nodes.find(({id}) => id === variantId) || (variantId === card.filteredVariant?.id ? card.filteredVariant : null) || result.selectedOrFirstAvailableVariant
     : initialVariant;
   useEffect(() => {
     const element = dialog.current;
@@ -488,8 +489,9 @@ function CollectionQuickView({product: card, initialVariant, previewProduct, sea
     };
   }, []);
   const downloadList = useDownloadList();
-  const itemUrl = localize(`/products/${card.handle}`);
-  const detailsUrl = cardDetailsUrl(itemUrl, variant, searchTerm, card.trackingParameters);
+  const filteredPath = card.modelPaths?.[variant?.id];
+  const itemUrl = localize(filteredPath || `/products/${card.handle}`);
+  const detailsUrl = cardDetailsUrl(itemUrl, filteredPath ? null : variant, searchTerm, card.trackingParameters);
   const images = result?.images.nodes.length
     ? result.images.nodes
     : card.featuredImage ? [card.featuredImage] : [];

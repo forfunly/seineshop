@@ -1,3 +1,4 @@
+import {modelAliases} from './variant-path.js';
 import {localeFromPath, localizePath} from './locale.js';
 import registry from '../data/variant-routes.json' with {type: 'json'};
 
@@ -7,9 +8,22 @@ for (const [id, {handle, variants}] of Object.entries(registry)) {
   const productId = 'gid://shopify/Product/' + id;
   const paths = new Map();
   products.set(productId, paths);
-  for (const [vid, [sku, alias]] of Object.entries(variants)) {
+  for (const [vid, record] of Object.entries(variants)) {
+    const [sku, alias, dimensions] = record;
+    const aliases = modelAliases(handle, record);
     const variantId = 'gid://shopify/ProductVariant/' + vid;
-    const entry = {handle, productId, variantId, sku, alias};
+    const entry = {
+      handle,
+      productId,
+      variantId,
+      sku,
+      alias,
+      aliases,
+      color: dimensions?.[1],
+    };
+    for (const [model, path] of Object.entries(aliases)) {
+      if (path !== alias) byPath.set(path, {...entry, alias: path, model});
+    }
     byPath.set(alias, entry);
     paths.set(variantId, entry);
   }
@@ -76,7 +90,8 @@ export function productPaths(product, route) {
   for (const variant of candidates) {
     const entry = paths.get(variant?.id);
     if (entry && entry.sku === variant.sku && entry.handle === product.handle)
-      links[entry.variantId] = '/products/' + entry.alias;
+      links[entry.variantId] =
+        '/products/' + (entry.aliases[route?.model] ?? entry.alias);
   }
   return links;
 }
@@ -94,4 +109,56 @@ export function legacyVariantRedirect(input, variant, paths) {
   }
   if (url.searchParams.has('variant')) return null;
   return localizePath(target, localeFromPath(url.pathname)) + url.search;
+}
+
+export function phoneModels(id) {
+  return [
+    ...new Set(
+      Array.from(products.get(id)?.values() ?? []).flatMap((e) =>
+        Object.keys(e.aliases),
+      ),
+    ),
+  ];
+}
+
+export function phoneSelection(id, active) {
+  const entries = products.get(id);
+  if (!entries || active.Model?.length !== 1) return null;
+  const [model] = active.Model;
+  const links = {};
+  let selected;
+  for (const entry of entries.values()) {
+    const alias = entry.aliases[model];
+    if (!alias) continue;
+    links[entry.variantId] = '/products/' + alias;
+    if (
+      !selected &&
+      (!active.Color?.length || active.Color.includes(entry.color))
+    )
+      selected = entry;
+  }
+  if (!selected) return null;
+  return {
+    id: selected.variantId,
+    sku: selected.sku,
+    handle: selected.handle,
+    links,
+  };
+}
+
+export function modelLinks(product, route) {
+  const current = product.selectedOrFirstAvailableVariant;
+  const entry = products.get(product.id)?.get(current?.id);
+  if (
+    !entry ||
+    entry.sku !== current.sku ||
+    entry.handle !== product.handle ||
+    Object.keys(entry.aliases).length < 2
+  )
+    return [];
+  return Object.entries(entry.aliases).map(([name, alias]) => ({
+    name,
+    path: '/products/' + alias,
+    selected: name === route?.model,
+  }));
 }

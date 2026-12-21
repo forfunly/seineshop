@@ -1410,6 +1410,49 @@ export type IphoneProCollectionCardsQuery = {
   >;
 };
 
+export type PhoneCardSelectionsQueryVariables = StorefrontAPI.Exact<{
+  ids:
+    | Array<StorefrontAPI.Scalars['ID']['input']>
+    | StorefrontAPI.Scalars['ID']['input'];
+  country?: StorefrontAPI.InputMaybe<StorefrontAPI.CountryCode>;
+  language?: StorefrontAPI.InputMaybe<StorefrontAPI.LanguageCode>;
+}>;
+
+export type PhoneCardSelectionsQuery = {
+  nodes: Array<
+    StorefrontAPI.Maybe<
+      Pick<
+        StorefrontAPI.ProductVariant,
+        'id' | 'sku' | 'title' | 'availableForSale'
+      > & {
+        product: Pick<StorefrontAPI.Product, 'id' | 'handle'>;
+        selectedOptions: Array<
+          Pick<StorefrontAPI.SelectedOption, 'name' | 'value'>
+        >;
+        quantityRule: Pick<
+          StorefrontAPI.QuantityRule,
+          'minimum' | 'maximum' | 'increment'
+        >;
+        quantityPriceBreaks: {
+          nodes: Array<
+            Pick<StorefrontAPI.QuantityPriceBreak, 'minimumQuantity'> & {
+              price: Pick<StorefrontAPI.MoneyV2, 'amount' | 'currencyCode'>;
+            }
+          >;
+          pageInfo: Pick<StorefrontAPI.PageInfo, 'hasNextPage'>;
+        };
+        image?: StorefrontAPI.Maybe<
+          Pick<
+            StorefrontAPI.Image,
+            'id' | 'altText' | 'url' | 'width' | 'height'
+          >
+        >;
+        price: Pick<StorefrontAPI.MoneyV2, 'amount' | 'currencyCode'>;
+      }
+    >
+  >;
+};
+
 export type IphoneProCollectionRankQueryVariables = StorefrontAPI.Exact<{
   handle: StorefrontAPI.Scalars['String']['input'];
   after?: StorefrontAPI.InputMaybe<StorefrontAPI.Scalars['String']['input']>;
@@ -3270,6 +3313,10 @@ interface GeneratedQueryTypes {
   '#graphql\n  query IphoneProCollectionCards($ids: [ID!]!, $country: CountryCode, $language: LanguageCode) @inContext(country: $country, language: $language) {\n    nodes(ids: $ids) {\n      ... on Product {\n        id title handle availableForSale\n        featuredImage { id altText url width height }\n        priceRange { minVariantPrice { amount currencyCode } }\n      }\n    }\n  }\n': {
     return: IphoneProCollectionCardsQuery;
     variables: IphoneProCollectionCardsQueryVariables;
+  };
+  '#graphql\n  query PhoneCardSelections($ids: [ID!]!, $country: CountryCode, $language: LanguageCode) @inContext(country: $country, language: $language) {\n    nodes(ids: $ids) {\n      ... on ProductVariant {\n        id sku title availableForSale product { id handle }\n        selectedOptions { name value }\n        quantityRule { minimum maximum increment }\n        quantityPriceBreaks(first: 100) { nodes { minimumQuantity price { amount currencyCode } } pageInfo { hasNextPage } }\n        image { id altText url width height }\n        price { amount currencyCode }\n      }\n    }\n  }\n': {
+    return: PhoneCardSelectionsQuery;
+    variables: PhoneCardSelectionsQueryVariables;
   };
   '#graphql\n  query IphoneProCollectionRank($handle: String!, $after: String, $reverse: Boolean!, $country: CountryCode, $language: LanguageCode) @inContext(country: $country, language: $language) {\n    collection(handle: $handle) {\n      products(first: 250, after: $after, sortKey: BEST_SELLING, reverse: $reverse) {\n        nodes { id }\n        pageInfo { hasNextPage endCursor }\n      }\n    }\n  }\n': {
     return: IphoneProCollectionRankQuery;

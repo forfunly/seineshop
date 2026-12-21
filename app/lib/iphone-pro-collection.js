@@ -48,7 +48,7 @@ export function indexPhoneProduct(product) {
   const facets = Object.fromEntries(PHONE_FACETS.map((key) => [key, parts(attrs[key])]));
   facets.Brand = [...new Set([...facets.Brand, ...parts(attrs.Brand), ...parts(product.vendor)].filter((x) => !/^seine\s?shop$|^n\/a$/i.test(x)))];
   facets.Manufacturer = compatible.filter((x) => x === 'Apple');
-  facets.Model = compatible.filter((x) => x !== 'Apple');
+  facets.Model = product.routeModels?.length ? product.routeModels : compatible.filter((x) => x !== 'Apple');
   facets.Color = [...new Set([...facets.Color, ...(product.options || []).filter((o) => /^(colou?r)$/i.test(o.name)).flatMap((o) => o.values)].map(catalogColorLabel).filter(Boolean))];
   facets['Estimated Lead Time'] = parts(product.leadTime?.value);
   facets['Product Tags'] = PHONE_TAGS.filter((tag) => (product.tags || []).some((v) => v.toLowerCase() === tag.toLowerCase() || (tag === 'Best Sellers' && v === 'seineshop-best-sellers')));

@@ -265,7 +265,7 @@ pia 于 2026-12-17 确认本节，适用于所有内容生产、模板页和监�
 
 ## URL 变更与 sitemap 强制维护流程
 
-2026-12-21 [商品变体单层网址](catalog.md#商品-url-与-handle)供直达已选规格，按语言统一指向 SPU 主网址的 canonical 和 hreflang，子地图只列已发布主网址。保留现有商品主网址及旧选项参数的访问能力。切换后刷新须恢复 SKU、图片、价格、库存和购物车变体。按 [Google 变体指南](https://developers.google.com/search/docs/appearance/structured-data/product-variants)验证。
+2026-12-21 [商品变体单层网址](catalog.md#商品-url-与-handle)（含单机型别名）供直达已选规格，按语言统一指向 SPU 主网址的 canonical 和 hreflang，子地图只列已发布主网址。保留现有商品主网址及旧选项参数的访问能力。切换后刷新须恢复 SKU、图片、价格、库存和购物车变体。按 [Google 变体指南](https://developers.google.com/search/docs/appearance/structured-data/product-variants)验证。
 
 按用户 2026-11-12 要求，新增页面、修改地址或更新内容时，在同一任务同步地图，不能留到以后。商品、集合、文章、自定义页面及其真实多语言版本都适用。本流程不表示已有自动化程序，也不改变生产发布和每次 Git push 的授权边界。
 

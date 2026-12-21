@@ -32,3 +32,24 @@ export function variantHandle(handle, sku, options) {
   }
   return [...parts, slug(sku)].join('-');
 }
+
+// The third registry field freezes the original English model and color.
+export function modelAliases(handle, [sku, original, dimensions]) {
+  if (!dimensions) return {};
+  const [group, color] = dimensions;
+  const parts = group.split(/\s*\/\s*/);
+  const aliases = {};
+  for (const part of parts) {
+    if (!part) throw Error('Missing model');
+    const model = /^iPhone /i.test(part) ? part : 'iPhone ' + part;
+    if (Object.hasOwn(aliases, model)) throw Error('Duplicate model');
+    aliases[model] =
+      parts.length === 1
+        ? original
+        : variantHandle(handle, sku, [
+            {name: 'Model', value: model},
+            {name: 'Color', value: color},
+          ]);
+  }
+  return aliases;
+}
