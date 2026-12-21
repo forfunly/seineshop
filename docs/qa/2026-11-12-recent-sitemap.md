@@ -1,5 +1,15 @@
 # 近期 URL 的生产 sitemap 核对（2026-11-12）
 
+<a id="variant-links-20261221"></a>
+## 2026-12-21 变体链接（北京时间，本地候选）
+
+- 2026-12-21 机型联动复验。两款草稿 238 个变体共 320 个单型号入口，含保留组合共 376 个唯一规格地址。分类按单选 Model 匹配，切色带入机型，未复制 SKU。通过原项目 Storefront 只读配置复跑索引与 12 张商品子图，2,436 条，无草稿及别名。712 项测试通过，构建、集合筛选及来源审计通过，原 lint 警告和分析摘要提示沿用。未推送或发布。
+- 本机独立预览复用分类筛选与地址解析逻辑、Admin 草稿图与变体，未接交易或完整线上主题。四个机型共 32 个颜色入口 HTTP 检查通过。专用浏览器黑色 18 Pro→17 Pro 变体 ID 相同，切蓝色保留 17 Pro 且变体 ID 改变。草稿兼容性仍需开孔验证。
+- 复用 sourcing-check 工作副本，分支 codex/sourcing-check。Shopify Admin 只读核对两款 DRAFT，分别 78 和 160 个规格。按 ID 合并，复查仍为 238 条，无重复。Storefront API 2026-10 查询通过 Toolkit 校验。未改商品或发布状态。
+- 使用真实 Storefront 数据与正式域名 Request 在内存执行本地 sitemap 生成器，索引响应 200，英/日/德商品子图 12 张共 2,436 个地址，未见重复地址、两款草稿主地址或其变体地址。本机 localhost 因关闭索引返回空索引。仅已发布主地址入图，防止变体地址与主地址冲突。
+- 本地 Chrome for Testing 旧商品选项黑→蓝→绿，SKU、主图和颜色对应，桌面及 500px 窄窗验证。两款草稿各抽一条变体路径，三语真实 Storefront 均 404。使用模拟 Storefront 响应验证 238 个 ID 往返、不可用时拒绝匹配、德语购买表单与相邻颜色链接、旧参数 301、canonical、hreflang 及 Offer。没有真实下单。
+- 首轮全量 711 项通过，lint 0 错误及原有 3 条 console 警告。codegen、build、集合筛选和构建来源审计通过，保留 Router、envFile 和构建分析摘要缺失提示。正式上线前仍须验证新商品可见时三语切换、刷新、价格、库存、购物车及正式子图。未推送、部署或提交搜索引擎。
+
 ## 2026-12-16 用途选品列表替代旧榜单（本地候选）
 
 - 新规范地址为`/collections/everyday-carry`、`/collections/charging-essentials`及日德对应版本。首页／导航内链同步，旧eu-top-rankings／trending-products的collections／discover三语12入口实测直接301并保留query；旧址不入地图。仅真实非空用途查询进入collections分片，lastmod为本日实际内容变更2026-12-16，不推移其他内容日期。

@@ -16,6 +16,7 @@ import {CheckoutForm} from './CheckoutForm';
  * @param {{
  *   productOptions: MappedProductOptions[];
  *   product: ProductFragment;
+ *   variantPaths?: Record<string, string> | null;
  *   optionImages?: Record<string, any>;
  *   selectedVariant: ProductFragment['selectedOrFirstAvailableVariant'];
  *   quantity: string;
@@ -24,7 +25,7 @@ import {CheckoutForm} from './CheckoutForm';
  *   onRequest?: (mode: string, trigger: HTMLButtonElement) => void;
  * }}
  */
-export function ProductForm({product, productOptions, selectedVariant, quantity, setQuantity, optionImages = {}, purchaseMode = 'Wholesale', onRequest}) {
+export function ProductForm({product, variantPaths, productOptions, selectedVariant, quantity, setQuantity, optionImages = {}, purchaseMode = 'Wholesale', onRequest}) {
   const {t, localize} = useLocale();
   const navigate = useNavigate();
   const {open} = useAside();
@@ -62,11 +63,9 @@ export function ProductForm({product, productOptions, selectedVariant, quantity,
                   isDifferentProduct,
                   swatch,
                 } = value;
-                if (isDifferentProduct) {
-                  // SEO
-                  // When the variant is a combined listing child product
-                  // that leads to a different url, we need to render it
-                  // as an anchor tag
+                const variantPath = variantPaths?.[value.variant?.id];
+                if (isDifferentProduct || (variantPath && exists && !selected && !busy)) {
+                  // Use a real link for variants with a registered permalink.
                   return (
                     <Link
                       className="product-options-item"
@@ -75,7 +74,7 @@ export function ProductForm({product, productOptions, selectedVariant, quantity,
                       prefetch="intent"
                       preventScrollReset
                       replace
-                      to={localize(`/products/${handle}?${variantUriQuery}`)}
+                      to={localize(variantPath || `/products/${handle}?${variantUriQuery}`)}
                       style={{
                         border: selected
                           ? '1px solid black'
@@ -87,11 +86,7 @@ export function ProductForm({product, productOptions, selectedVariant, quantity,
                     </Link>
                   );
                 } else {
-                  // SEO
-                  // When the variant is an update to the search param,
-                  // render it as a button with javascript navigating to
-                  // the variant so that SEO bots do not index these as
-                  // duplicated links
+                  const target = `/products/${product.handle}?${variantUriQuery}`;
                   return (
                     <button
                       type="button"
@@ -108,7 +103,7 @@ export function ProductForm({product, productOptions, selectedVariant, quantity,
                       aria-pressed={selected}
                       onClick={() => {
                         if (!selected) {
-                          void navigate(`?${variantUriQuery}`, {
+                          void navigate(localize(target), {
                             replace: true,
                             preventScrollReset: true,
                           });

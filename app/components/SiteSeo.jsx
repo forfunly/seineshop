@@ -27,7 +27,7 @@ import {
 export function SiteSeo({part = 'head', reviews = null} = {}) {
   const location = useLocation();
   const {locale, t, localize} = useLocale();
-  const pathname = stripLocale(location.pathname);
+
   // Route loaders expose different content shapes to this shared head component.
   const matches =
     /** @type {Array<{id: string, data?: Record<string, any>}>} */ (
@@ -37,6 +37,9 @@ export function SiteSeo({part = 'head', reviews = null} = {}) {
   const nonce = useNonce();
   const root = Object(matches.find((m) => m.id === 'root')?.data);
   const data = Object([...matches].reverse().find((m) => m.data)?.data);
+  const pathname = data.variantPaths && data.product?.handle
+    ? `/products/${data.product.handle}`
+    : stripLocale(location.pathname);
   const settings = root?.seoSettings;
   const content =
     data.product ||
@@ -209,7 +212,9 @@ export function SiteSeo({part = 'head', reviews = null} = {}) {
         ? {
             offers: {
               '@type': 'Offer',
-              url: canonical,
+              url: data.variantPaths?.[v.id]
+                ? new URL(localizePath(data.variantPaths[v.id], locale), settings.origin).href
+                : canonical,
               price: v.price.amount,
               priceCurrency: v.price.currencyCode,
               availability: `https://schema.org/${v.availableForSale ? 'InStock' : 'OutOfStock'}`,
