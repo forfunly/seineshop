@@ -76,6 +76,29 @@
 | JP | スマホケース | 246000 | 41 | — |
 | JP | ガラスフィルム | 12100 | 23 | — |
 
+### 配件长期增长情况
+
+**2026-12-22核验，永久编号 `AMAZON-MARKET-20261222`，本节为用户明确授权上传的8项配件数据。** 指标为全球市场2026—2031年销售额复合年增长率（CAGR），属于Mordor Intelligence的模型预测，不是2026年已实现同比，也不是亚马逊单平台增速。
+
+| 配件细分 | 2026—2031预测年均增长 | 来源 |
+| --- | ---: | --- |
+| 手机配件整体 | 7.80% | 手机配件报告 |
+| 充电宝整体 | 8.04% | 充电宝报告 |
+| 无线充电宝 | 8.47% | 充电宝报告 |
+| 无线充电器 | 6.96% | 手机配件报告 |
+| 手机保护壳整体 | 5.38% | 保护壳报告 |
+| 翻盖手机壳 | 6.17% | 保护壳报告 |
+| 真皮／PU皮手机壳 | 6.67% | 保护壳报告 |
+| 高端手机壳 | 6.86% | 保护壳报告 |
+
+公开来源：[手机配件报告](https://www.mordorintelligence.com/industry-reports/mobile-accessories-market)、[充电宝报告](https://www.mordorintelligence.com/industry-reports/power-bank-market)、[手机保护壳报告](https://www.mordorintelligence.com/industry-reports/mobile-protective-cases-market)。本表只摘录公开数值及来源链接，不上传付费报告正文。
+
+不同报告的市场定义独立；整体、子类、材质及价格层相互重叠，不加总、不按此表计算市场份额，不推断每个配件都有相同增速，也不据此自动改变本站选品优先级。
+
+附件约定：`market-data/2026-12-22-v5/`仅保存本次获准共享的8行子集，`01-accessory-growth-forecast.csv`使用UTF-8，`manifest.json`记录三个来源、指标、时期、授权范围及SHA-256。它不是此前完整调研的替代版本；其余本地研究与历史附件保留，不随本次上传，不自动清理。本次仅增加调研资料，不改商品、前台、配置或执行网站部署。
+
+[下载8项数据CSV](market-data/2026-12-22-v5/01-accessory-growth-forecast.csv) · [来源与校验](market-data/2026-12-22-v5/manifest.json)。
+
 ### 2026-12-15 全站覆盖与市场需求
 
 > 历史记录，仅供追溯。选品、竞争难度及市场优先级以[市场调研总表](#市场调研总表)为准。
@@ -104,6 +127,8 @@
 - 英文全球月搜量：`wholesale cell phone accessories` 9,900，`wholesale phone accessories` 590，建议共用批发入口。前者美国 Google 样本 9 条，平均域名权威度 DA 25，值得试验。52 个英文词仅 5 个有 Keywords Everywhere 原版 KD；其余 47 个中 43 个有美国 Google 样本，4 个仅补查 Bing。词面估分、DA 和广告竞争度均不能替代 KD。
 
 ### 调研数据索引
+
+**2026-12-22（配件公开子集）** · `AMAZON-MARKET-20261222` · 用户授权范围为[配件长期增长情况](#配件长期增长情况)8项预测及公开来源：[CSV](market-data/2026-12-22-v5/01-accessory-growth-forecast.csv) · [口径与SHA-256](market-data/2026-12-22-v5/manifest.json)。与全球电商、设备出货及其他本地调研分列。
 
 **2026-12-18** · [美日关键词对照 57 词](market-data/2026-12-18/01-keywords.csv) · [美国自然排名 500 条](market-data/2026-12-18/02-us-organic.csv) · [查询时间、口径和校验值](market-data/2026-12-18/manifest.json)。旧值来自下方 12 月 15 日表 01、02。
 
