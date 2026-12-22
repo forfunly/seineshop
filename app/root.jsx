@@ -2,7 +2,7 @@ import {getMarketLocalization} from '~/lib/markets.server';
 import {localeFromPath} from '~/lib/locale';
 import {SiteSeo} from '~/components/SiteSeo';
 import {siteSettings} from '~/lib/seo';
-import {CHATORA_ORIGIN, CHATORA_SITE_ID, shouldLoadChatora} from '~/lib/chatora';
+import {loadChatoraWidget, shouldLoadChatora} from '~/lib/chatora';
 import {Analytics, getShopAnalytics, useNonce} from '@shopify/hydrogen';
 import {
   Outlet,
@@ -197,6 +197,12 @@ export function Layout({children}) {
   // rendered after a client navigation could re-download a URL that the retry already replaced.
   const [localeDictionaryUrl] = useState(rootData?.localeDictionaryUrl);
   const localeDictionaryUrls = rootData?.localeDictionaryUrls;
+  const chatoraEnabled = rootData?.chatoraEnabled;
+
+  useEffect(() => {
+    // The vendor inserts an iframe in body. Wait until React has hydrated it.
+    if (chatoraEnabled) loadChatoraWidget(document, nonce);
+  }, [chatoraEnabled, nonce]);
 
   return (
     <html lang={locale.code}>
@@ -225,14 +231,7 @@ export function Layout({children}) {
         {children}
         <ScrollRestoration nonce={nonce} />
         <Scripts nonce={nonce} />
-        {rootData?.chatoraEnabled && (
-          <script
-            async
-            nonce={nonce}
-            src={`${CHATORA_ORIGIN}/widget/l.js`}
-            data-website-id={CHATORA_SITE_ID}
-          />
-        )}
+
       </body>
     </html>
   );

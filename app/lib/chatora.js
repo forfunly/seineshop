@@ -7,3 +7,15 @@ export function shouldLoadChatora(requestUrl) {
   return protocol === 'https:' &&
     (hostname === 'www.seineshop.com' || hostname === 'seineshop.com');
 }
+
+export function loadChatoraWidget(doc, nonce) {
+  const id = 'seineshop-chatora-loader';
+  if (doc.getElementById(id)) return;
+  const script = doc.createElement('script');
+  script.id = id;
+  script.async = true;
+  if (nonce) script.nonce = nonce;
+  script.dataset.websiteId = CHATORA_SITE_ID;
+  script.src = `${CHATORA_ORIGIN}/widget/l.js`;
+  doc.head.appendChild(script);
+}
