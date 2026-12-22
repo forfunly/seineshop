@@ -396,3 +396,7 @@ The shared card and product-page entry opens a 660px right-side purchase panel a
 按[商品 URL 规范](docs/rules/catalog.md#商品-url-与-handle)操作。将已核对本站 SKU 的 Admin 查询 JSON 通过管道交给 `node scripts/variant-routes.mjs` 只读检查。输入为 `{nodes:[{id,handle,variants:{nodes:[{id,sku,selectedOptions:[{name,value}]}],pageInfo:{hasNextPage:false}}}]}`，使用英文原选项，分页必须先完整汇总。加 `--write` 仅合并本地服务端地址表。生成后检查差异并运行 `node --test tests/variant-routes.test.mjs tests/sitemaps.test.mjs`。地址表不发布商品。已有商品未登记前仍走原有选项链接。
 
 单机型地址沿用原组合地址对应的变体。仅处理已核对的 Model 和 Color 二维组合。用 `node scripts/preview-variant-routes.mjs` 从标准输入读取同一格式（另含商品 title、变体 image.url），仅在 127.0.0.1:3988 内存预览两款草稿，关闭进程即释放，不保存输入，不接交易。
+
+## Chatora 在线客服
+
+Seineshop 使用独立的 Chatora 工作区。公开聊天组件从 Hydrogen 全局布局加载，只对生产官网域名启用；本地和 Oxygen 预览不会向正式客服工作区发送访客流量。此接入不替换现有询盘表单，也不主动把客户账号、电话或购物车资料传给聊天组件。发布后验收见 [Chatora 联调记录](docs/qa/chatora-storefront.md)。

@@ -2,6 +2,7 @@ import {getMarketLocalization} from '~/lib/markets.server';
 import {localeFromPath} from '~/lib/locale';
 import {SiteSeo} from '~/components/SiteSeo';
 import {siteSettings} from '~/lib/seo';
+import {CHATORA_ORIGIN, CHATORA_SITE_ID, shouldLoadChatora} from '~/lib/chatora';
 import {Analytics, getShopAnalytics, useNonce} from '@shopify/hydrogen';
 import {
   Outlet,
@@ -107,6 +108,7 @@ export async function loader(args) {
     seoSettings: siteSettings(env, args.request.url),
     localNavigationPreview: ['localhost', '127.0.0.1', '[::1]'].includes(new URL(args.request.url).hostname),
     publicStoreDomain: env.PUBLIC_STORE_DOMAIN,
+    chatoraEnabled: shouldLoadChatora(args.request.url),
     clarityEnabled: env.PUBLIC_CLARITY_ENABLED === 'true',
     shop: getShopAnalytics({
       storefront,
@@ -223,6 +225,14 @@ export function Layout({children}) {
         {children}
         <ScrollRestoration nonce={nonce} />
         <Scripts nonce={nonce} />
+        {rootData?.chatoraEnabled && (
+          <script
+            async
+            nonce={nonce}
+            src={`${CHATORA_ORIGIN}/widget/l.js`}
+            data-website-id={CHATORA_SITE_ID}
+          />
+        )}
       </body>
     </html>
   );
