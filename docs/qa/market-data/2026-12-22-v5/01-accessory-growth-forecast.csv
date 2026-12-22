@@ -1,0 +1,9 @@
+category,revenue_cagr_pct,forecast_period,geography,metric,status,source_id,source_url,checked_date,notes
+手机配件整体,7.80,2026-2031,全球,销售额复合年增长率,长期模型预测；非2026已实现同比,MORDOR-2026-MOBILE-ACCESSORIES,https://www.mordorintelligence.com/industry-reports/mobile-accessories-market,2026-12-22,父类，不向每个配件套用
+充电宝整体,8.04,2026-2031,全球,销售额复合年增长率,长期模型预测；非2026已实现同比,MORDOR-2026-POWERBANK,https://www.mordorintelligence.com/industry-reports/power-bank-market,2026-12-22,独立报告，与手机配件总额不相加
+无线充电宝,8.47,2026-2031,全球,销售额复合年增长率,长期模型预测；非2026已实现同比,MORDOR-2026-POWERBANK,https://www.mordorintelligence.com/industry-reports/power-bank-market,2026-12-22,充电宝子类
+无线充电器,6.96,2026-2031,全球,销售额复合年增长率,长期模型预测；非2026已实现同比,MORDOR-2026-MOBILE-ACCESSORIES,https://www.mordorintelligence.com/industry-reports/mobile-accessories-market,2026-12-22,手机配件子类，与无线充电宝不同
+手机保护壳整体,5.38,2026-2031,全球,销售额复合年增长率,长期模型预测；非2026已实现同比,MORDOR-2026-MOBILE-CASES,https://www.mordorintelligence.com/industry-reports/mobile-protective-cases-market,2026-12-22,独立报告
+翻盖手机壳,6.17,2026-2031,全球,销售额复合年增长率,长期模型预测；非2026已实现同比,MORDOR-2026-MOBILE-CASES,https://www.mordorintelligence.com/industry-reports/mobile-protective-cases-market,2026-12-22,保护壳形态子类
+真皮／PU皮手机壳,6.67,2026-2031,全球,销售额复合年增长率,长期模型预测；非2026已实现同比,MORDOR-2026-MOBILE-CASES,https://www.mordorintelligence.com/industry-reports/mobile-protective-cases-market,2026-12-22,保护壳材质子类
+高端手机壳,6.86,2026-2031,全球,销售额复合年增长率,长期模型预测；非2026已实现同比,MORDOR-2026-MOBILE-CASES,https://www.mordorintelligence.com/industry-reports/mobile-protective-cases-market,2026-12-22,价格层子类，可能与形态、材质重叠
