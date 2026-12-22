@@ -4,13 +4,13 @@ import registry from '../data/variant-routes.json' with {type: 'json'};
 
 const byPath = new Map();
 const products = new Map();
-for (const [id, {handle, variants}] of Object.entries(registry)) {
+for (const [id, {handle, variants, sharedModel = false}] of Object.entries(registry)) {
   const productId = 'gid://shopify/Product/' + id;
   const paths = new Map();
   products.set(productId, paths);
   for (const [vid, record] of Object.entries(variants)) {
     const [sku, alias, dimensions] = record;
-    const aliases = modelAliases(handle, record);
+    const aliases = modelAliases(handle, record, sharedModel);
     const variantId = 'gid://shopify/ProductVariant/' + vid;
     const entry = {
       handle,
@@ -20,6 +20,7 @@ for (const [id, {handle, variants}] of Object.entries(registry)) {
       alias,
       aliases,
       color: dimensions?.[1],
+      sharedModel,
     };
     for (const [model, path] of Object.entries(aliases)) {
       if (path !== alias) byPath.set(path, {...entry, alias: path, model});
@@ -151,6 +152,7 @@ export function modelLinks(product, route) {
   const entry = products.get(product.id)?.get(current?.id);
   if (
     !entry ||
+    entry.sharedModel ||
     entry.sku !== current.sku ||
     entry.handle !== product.handle ||
     Object.keys(entry.aliases).length < 2

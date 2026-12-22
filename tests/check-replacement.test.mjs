@@ -131,8 +131,10 @@ test('a registered SKU retains its URL after a display name change, but cannot m
   const v = p.variants[0];
   v.sku = 'SS-W02-BK-02';
   v.path =
-    '/products/geometric-wallet-stand-case-for-iphone-17-pro-18-pro-black-ss-w02-bk-02';
+    '/products/geometric-wallet-stand-case-for-iphone-18-pro-17-pro-black-ss-w02-bk-02';
   assert.ok(checkReplacement(p).issues.includes('variant[0].url'));
   p.basePath = '/products/geometric-wallet-stand-case-for-iphone';
   assert.ok(!checkReplacement(p).issues.includes('variant[0].url'));
+  v.path = '/products/geometric-wallet-stand-case-for-iphone-17-pro-black-ss-w02-bk-02';
+  assert.ok(checkReplacement(p).issues.includes('variant[0].url'));
 });

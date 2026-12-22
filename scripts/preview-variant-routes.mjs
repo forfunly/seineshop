@@ -1,5 +1,6 @@
 import {createServer} from 'node:http';
 import process from 'node:process';
+import {sharedModelName} from '../app/lib/variant-path.js';
 import {
   phoneModels,
   phoneSelection,
@@ -47,13 +48,13 @@ function esc(s) {
     .replaceAll('"', '&quot;');
 }
 function link(p, model, color) {
-  const s = phoneSelection(p.id, {Model: [model], Color: [color]});
+  const s = phoneSelection(p.id, {Model: [model.split(' / ')[0]], Color: [color]});
   if (!s) return null;
   const v = p.variants.nodes.find((v) => v.id === s.id && v.sku === s.sku);
   if (
     !v ||
     s.handle !== p.handle ||
-    !v.image.url.startsWith('https://cdn.shopify.com/')
+    !v.image?.url?.startsWith('https://cdn.shopify.com/')
   )
     return null;
   return {v, url: s.links[s.id]};
@@ -78,13 +79,16 @@ function card(p, m, c, detail) {
   const data = link(p, m, c);
   if (!data) return '';
   const {v, url} = data;
+  const groupModels = [...new Set(p.variants.nodes.map((item) => item.selectedOptions.find((o) => o.name === 'Model').value))];
+  const shared = Boolean(v.selectedOptions.find((o) => o.name === 'Model').value.includes(' / '));
+  const choices = shared ? groupModels : models;
   const img = new URL(v.image.url);
   img.searchParams.set('width', '850');
   return `<article><a href="${url}"><img alt="${esc(c + ' ' + p.title)}" src="${esc(img)}"></a><section>
  <small>${esc(v.sku)}</small><h2><a href="${url}">${esc(p.title)}</a></h2>
- ${detail ? '<b>Model</b><nav>' + pills(models, m, (x) => link(p, x, c).url) + '</nav>' : ''}
+ ${detail ? '<b>Model</b><nav>' + pills(choices, m, (x) => link(p, x, c)?.url ?? '#') + '</nav>' : ''}
  <b>Color · ${esc(c)}</b><nav>${pills(colors(p), c, (x) => link(p, m, x).url)}</nav>
- ${detail ? '<hr>Shopify Variant ID · ' + esc(v.id.split('/').at(-1)) + '<p>共用规格 · ' + esc(v.selectedOptions.find((o) => o.name === 'Model').value) + '</p><small>切换共用机型时，同色的 SKU 和变体 ID 保持不变。</small>' : '<a class="go" href="' + url + '">' + esc(m) + ' &nbsp; →</a>'}
+ ${detail ? '<hr>Shopify Variant ID · ' + esc(v.id.split('/').at(-1)) + '<p>共用规格 · ' + esc(sharedModelName(v.selectedOptions.find((o) => o.name === 'Model').value)) + '</p><small>切换共用机型时，同色的 SKU 和变体 ID 保持不变。</small>' : '<a class="go" href="' + url + '">' + esc(m) + ' &nbsp; →</a>'}
  </section></article>`;
 }
 async function render(u) {
@@ -124,7 +128,10 @@ async function render(u) {
     },
     u.pathname.slice(10),
   );
-  if (!route || !models.includes(route.model)) return '';
+  if (!route) return '';
+  const group = route.selectedOptions.find((o) => o.name === 'Model')?.value;
+  route.model ??= group;
+  if (!route.model) return '';
   const p = products.find((p) => p.id === route.productId);
   return (
     '<a class="back" href="' +

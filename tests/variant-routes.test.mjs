@@ -1,13 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import routes from '../app/data/variant-routes.json' with {type: 'json'};
-import {variantHandle} from '../app/lib/variant-path.js';
+import {variantHandle, sharedModelName, modelAliases} from '../app/lib/variant-path.js';
 import {
   resolveVariantPath,
   productPaths,
   legacyVariantRedirect,
 } from '../app/lib/variant-routes.server.js';
-import {mergeRoutes} from '../scripts/variant-routes.mjs';
+import {mergeRoutes, configureSharedModelRoutes} from '../scripts/variant-routes.mjs';
 import {readSitemapProducts} from '../app/lib/sitemaps.server.js';
 
 const selectedOptions = [
@@ -196,7 +196,7 @@ test('Hydrogen loader and real purchase form resolve a shared model and expose i
   };
   const variants = colors.map((color, i) => {
     const [vid, [sku, alias]] = Object.entries(group.variants).find(([, v]) =>
-      v[1].includes('17-pro-18-pro-' + color.toLowerCase() + '-'),
+      v[1].includes('18-pro-17-pro-' + color.toLowerCase() + '-'),
     );
     return {
       id: 'gid://shopify/ProductVariant/' + vid,
@@ -244,6 +244,23 @@ test('Hydrogen loader and real purchase form resolve a shared model and expose i
         };
       },
     };
+    const record = group.variants[current.id.split('/').pop()];
+    const oldPaths = [
+      ...Object.values(modelAliases(group.handle, record)),
+      variantHandle(group.handle, current.sku, current.selectedOptions),
+    ].filter((path) => path !== current.alias);
+    for (const old of new Set(oldPaths)) {
+      for (const prefix of ['', '/de', '/jp']) {
+        await assert.rejects(loader({
+          context: {storefront: {query: async (_, {variables}) => {
+            assert.equal(variables.handle, old);
+            return {product: null};
+          }}, env: {}},
+          request: new Request('https://www.seineshop.com' + prefix + '/products/' + old + '?utm_source=qa'),
+          params: {handle: old},
+        }), (response) => response.status === 404 && !response.headers.has('Location'));
+      }
+    }
     const data = await loader({
       context: {storefront, env: {}},
       request: new Request(url),
@@ -317,21 +334,65 @@ test('model filters share exact merchandise, retain color context and separate P
       for (const current of product.adjacentVariants) {
         const alias = links[current.id].slice(10);
         assert.ok(isVariantAlias(alias));
-        assert.ok(
-          alias.includes(model.toLowerCase().replaceAll(' ', '-') + '-'),
-        );
+        assert.ok(alias.includes(p.sharedModel ? '18-pro-17-pro-' : model.toLowerCase().replaceAll(' ', '-') + '-'));
         product.selectedOrFirstAvailableVariant = current;
         const route = await resolveVariantPath(
           {query: async () => ({node: {...current, product, selectedOptions}})},
           alias,
         );
-        assert.equal(route.model, model);
+        const shared = Boolean(p.sharedModel);
+        assert.equal(route.model, shared ? undefined : model);
         assert.deepEqual(productPaths(product, route), links);
-        assert.equal(
-          modelLinks(product, route).find((x) => x.selected).name,
-          model,
-        );
+        if (shared) assert.deepEqual(modelLinks(product, route), []);
+        else assert.equal(modelLinks(product, route).find((x) => x.selected).name, model);
       }
     }
   }
+});
+
+
+test('C final shared model URLs are deterministic and unregistered proposals do not redirect', async () => {
+  assert.equal(sharedModelName('iPhone 17 Pro / 18 Pro'), 'iPhone 18 Pro / 17 Pro');
+  assert.equal(sharedModelName('iPhone 18 Pro / 17 Pro'), 'iPhone 18 Pro / 17 Pro');
+  const configured = configureSharedModelRoutes(routes, '9925120426243');
+  assert.deepEqual(configured, routes);
+  assert.deepEqual(configured['9925116100867'], routes['9925116100867']);
+  const {phoneSelection, isVariantAlias} = await import('../app/lib/variant-routes.server.js');
+  const product = routes['9925120426243'];
+  const id = 'gid://shopify/Product/9925120426243';
+  assert.equal(product.sharedModel, true);
+  assert.deepEqual(phoneSelection(id, {Model: ['iPhone 17 Pro']}), phoneSelection(id, {Model: ['iPhone 18 Pro']}));
+  let excluded = 0;
+  for (const record of Object.values(product.variants)) {
+    const [sku, canonical, [model, color]] = record;
+    assert.equal(record.length, 3);
+    const proposals = new Set([
+      ...Object.values(modelAliases(product.handle, record)),
+      variantHandle(product.handle, sku, [{name: 'Model', value: model}, {name: 'Color', value: color}]),
+    ]);
+    proposals.delete(canonical);
+    assert.ok(isVariantAlias(canonical));
+    for (const proposal of proposals) {
+      assert.equal(isVariantAlias(proposal), false);
+      assert.equal(await resolveVariantPath({query: () => assert.fail('Unregistered proposals must not query a variant')}, proposal), null);
+      excluded++;
+    }
+  }
+  assert.ok(excluded > 0);
+});
+
+
+test('later source refreshes retain final shared model URLs without adding proposal aliases', () => {
+  const id = '9925120426243';
+  const product = routes[id];
+  const source = {id: 'gid://shopify/Product/' + id, handle: product.handle, variants: {
+    pageInfo: {hasNextPage: false},
+    nodes: [{id: 'gid://shopify/ProductVariant/999', sku: 'SS-W02-BK-99', selectedOptions: [
+      {name: 'Color', value: 'Black'}, {name: 'Model', value: 'iPhone 17 Pro / 18 Pro'},
+    ]}],
+  }};
+  const result = mergeRoutes(routes, [source]);
+  assert.equal(result[id].variants[999][1], product.handle + '-18-pro-17-pro-black-ss-w02-bk-99');
+  assert.equal(result[id].variants[999].length, 3);
+  assert.deepEqual(mergeRoutes(result, [source]), result);
 });

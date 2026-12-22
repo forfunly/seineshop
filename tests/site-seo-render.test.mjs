@@ -146,3 +146,21 @@ test('variant offer is shareable while canonical and language links use the pare
   assert.ok(html.includes('hrefLang="ja" href="https://www.seineshop.com/jp/products/case"'));
   assert.ok(html.includes('"url":"https://www.seineshop.com/de/products/case-blue-ss01"'));
 });
+
+
+test('C shared model URLs consolidate canonicals and language alternates to the SPU', async () => {
+  const handle = 'geometric-wallet-stand-case-for-iphone';
+  const alias = handle + '-18-pro-17-pro-black-ss-w02-bk-02';
+  for (const prefix of ['', '/de', '/jp']) {
+    const {html} = await renderHead(prefix + '/products/' + alias, {childData: {
+      variantPaths: {v: '/products/' + alias},
+      product: {handle, title: 'Geometric wallet case', description: 'Black', selectedOrFirstAvailableVariant: {
+        id: 'v', sku: 'SS-W02-BK-02', price: {amount: '0', currencyCode: 'USD'}, availableForSale: false,
+      }},
+    }});
+    assert.equal((html.match(/rel="canonical"/g) || []).length, 1);
+    assert.ok(html.includes('rel="canonical" href="https://www.seineshop.com' + prefix + '/products/' + handle + '"'));
+    assert.ok(html.includes('hrefLang="ja" href="https://www.seineshop.com/jp/products/' + handle + '"'));
+    assert.ok(html.includes('"availability":"https://schema.org/OutOfStock"'));
+  }
+});

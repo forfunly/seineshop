@@ -34,7 +34,7 @@ export function variantHandle(handle, sku, options) {
 }
 
 // The third registry field freezes the original English model and color.
-export function modelAliases(handle, [sku, original, dimensions]) {
+export function modelAliases(handle, [sku, original, dimensions], sharedModel = false) {
   if (!dimensions) return {};
   const [group, color] = dimensions;
   const parts = group.split(/\s*\/\s*/);
@@ -44,7 +44,7 @@ export function modelAliases(handle, [sku, original, dimensions]) {
     const model = /^iPhone /i.test(part) ? part : 'iPhone ' + part;
     if (Object.hasOwn(aliases, model)) throw Error('Duplicate model');
     aliases[model] =
-      parts.length === 1
+      sharedModel || parts.length === 1
         ? original
         : variantHandle(handle, sku, [
             {name: 'Model', value: model},
@@ -52,4 +52,21 @@ export function modelAliases(handle, [sku, original, dimensions]) {
           ]);
   }
   return aliases;
+}
+
+// Freeze each shared case as one URL, regardless of the discovery model.
+export function sharedModelName(group) {
+  const parts = group.split(/\s*\/\s*/).map((part) => part.replace(/^iPhone\s+/i, '').trim());
+  if (parts.some((part) => !part) || new Set(parts).size !== parts.length)
+    throw Error('Invalid shared model group');
+  parts.sort((a, b) => b.localeCompare(a, 'en', {numeric: true}));
+  return 'iPhone ' + parts.join(' / ');
+}
+
+export function sharedVariantHandle(handle, [sku, , dimensions]) {
+  if (!dimensions) throw Error('Missing original dimensions');
+  return variantHandle(handle, sku, [
+    {name: 'Model', value: sharedModelName(dimensions[0])},
+    {name: 'Color', value: dimensions[1]},
+  ]);
 }
