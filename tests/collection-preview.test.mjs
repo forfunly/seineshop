@@ -442,6 +442,31 @@ function selectCard(provider, id, item = product) {
   runtime.context = provider.render({}).props.value;
 }
 
+test('a controlled card follows reloaded options without reading or changing list history', () => {
+  runtime.prefix = '';
+  globalThis.window = {matchMedia: () => ({matches: false})};
+  const provider = enterList('controlled-card');
+  selectCard(provider, variants[0].id);
+  let selected = variants[1];
+  const card = harness(CollectionProductCard, [false, null]);
+  const render = () => card.render({
+    product: {...product, selectedOrFirstAvailableVariant: selected},
+    onVariantChange(next) { selected = next; },
+  });
+  assert.equal(option(render(), variants[1].id).props['aria-pressed'], true);
+  option(render(), variants[0].id).props.onClick();
+  assert.equal(selected.id, variants[0].id);
+  selected = variants[1];
+  const tree = render();
+  assert.equal(option(tree, selected.id).props['aria-pressed'], true);
+  assert.match(find(tree, (e) => e.props?.className === 'product-item').props.to, /Color=Gray/);
+  assert.equal(find(tree, (e) => e.props?.initialVariantId).props.initialVariantId, selected.id);
+  find(tree, (e) => e.props?.['aria-haspopup'] === 'dialog').props.onClick();
+  assert.equal(child(provider.render({}), CollectionQuickView).props.initialVariant.id, selected.id);
+  option(tree, variants[1].id).props.onClick();
+  assert.equal(provider.render({}).props.value.choices[product.handle], variants[0].id);
+});
+
 test('POP restores only the original entry/card ID, not the temporary dialog selection or new visits', () => {
   runtime.prefix = '';
   globalThis.window = {matchMedia: () => ({matches: false})};

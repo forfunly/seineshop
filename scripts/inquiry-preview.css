@@ -1,0 +1,277 @@
+.draft-shell,
+.draft-dialog {
+  color: var(--brand-ink);
+  font:
+    15px/1.55 system-ui,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+.draft-shell {
+  max-width: 1440px;
+  margin: auto;
+  padding: clamp(12px, 3vw, 40px);
+}
+.draft-shell h1 {
+  font-size: clamp(24px, 3vw, 34px);
+  margin: 24px 0 6px;
+}
+.draft-shell h2,
+.draft-dialog h2 {
+  font-size: 19px;
+  line-height: 1.4;
+  margin: 0 0 12px;
+}
+.draft-shell p,
+.draft-dialog p {
+  margin: 8px 0 14px;
+}
+.draft-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 30%);
+  gap: 24px;
+  margin-top: 26px;
+  align-items: start;
+}
+.draft-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+.draft-grid .collection-product-card {
+  max-width: 360px;
+  min-width: 0;
+}
+.draft-detail {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 20px;
+}
+.draft-list {
+  background: var(--brand-soft);
+  padding: 18px;
+  border: 1px solid var(--brand-border);
+  border-radius: 14px;
+}
+.draft-list article {
+  border-bottom: 1px solid var(--brand-border);
+  padding: 16px 0;
+}
+.draft-dialog {
+  border: 0;
+  padding: 24px;
+  border-radius: 16px;
+  width: min(520px, 94vw);
+  max-height: 90dvh;
+  margin: auto;
+}
+.draft-dialog::backdrop {
+  background: #122a2266;
+}
+.draft-dialog label {
+  display: block;
+  margin: 12px 0;
+}
+.draft-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.draft-actions strong,
+.draft-actions b {
+  margin-right: auto;
+}
+.draft-actions input,
+.draft-dialog input:not([type='checkbox']) {
+  width: 100%;
+  min-width: 0;
+  flex: 1 1 150px;
+  font: inherit;
+  padding: 9px;
+  border: 1px solid #9ab3a6;
+  border-radius: 8px;
+}
+.draft-actions button,
+.draft-button {
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 9px 14px;
+  min-height: 44px;
+  background: white;
+  color: var(--brand-strong);
+  border: 1px solid var(--brand-border);
+  border-radius: 10px;
+}
+.draft-actions .primary,
+.draft-button.primary {
+  background: var(--brand-strong);
+  color: white;
+}
+.draft-shell [role='alert'],
+.draft-dialog [role='alert'] {
+  color: #982600;
+}
+.draft-detail .pdp-checkout-note,
+.download-list-action {
+  display: none;
+}
+@media (max-width: 1080px) {
+  .draft-detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .draft-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .draft-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .draft-dialog {
+    padding: 16px;
+  }
+}
+.draft-dialog,
+.draft-dialog input,
+.draft-shell input {
+  box-sizing: border-box;
+}
+.draft-dialog form,
+.draft-shell form.draft-actions {
+  max-width: none;
+  margin: 0;
+}
+.draft-dialog p {
+  margin: 6px 0 12px;
+}
+.draft-dialog p strong {
+  color: var(--brand-strong);
+  background: var(--brand-mint);
+  padding: 2px 6px;
+}
+.draft-dialog .draft-actions {
+  margin-top: 18px;
+}
+.draft-shell .cart-main {
+  padding: 12px;
+}
+.draft-grid .product-item img {
+  height: auto;
+}
+/* Keep the existing Bulk Buy controls and all five columns in this preview. */
+@media (max-width: 480px) {
+  .pdp-bulk-scroll {
+    padding-inline: 5px;
+  }
+  .pdp-bulk-table th,
+  .pdp-bulk-table td {
+    padding-inline: 2px;
+    font-size: 12px;
+  }
+  .pdp-bulk-table th:nth-child(1) {
+    width: 22%;
+  }
+  .pdp-bulk-table th:nth-child(2) {
+    width: 14%;
+  }
+  .pdp-bulk-table th:nth-child(3) {
+    width: 12%;
+  }
+  .pdp-bulk-table th:nth-child(4) {
+    width: 31%;
+  }
+  .pdp-bulk-table th:nth-child(5) {
+    width: 21%;
+  }
+  .pdp-bulk-variant strong {
+    display: block;
+    overflow-wrap: anywhere;
+  }
+}
+.draft-dialog:has(.draft-review) {
+  width: min(760px, 94vw);
+}
+.draft-review {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--brand-border);
+}
+.draft-review span {
+  grid-column: 1;
+  color: var(--brand-muted);
+}
+.draft-review strong {
+  grid-area: 1 / 2 / 3 / 3;
+  align-self: start;
+  white-space: nowrap;
+}
+@media (max-width: 540px) {
+  .draft-review span {
+    grid-column: 1 / -1;
+  }
+  .draft-review strong {
+    grid-row: 1;
+  }
+}
+.cart-diff {
+  border-top: 1px solid var(--brand-border);
+  padding: 12px 0;
+}
+.cart-diff p {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 6px;
+}
+.cart-diff div + div {
+  margin-top: 4px;
+  color: var(--brand-muted);
+  text-wrap: pretty;
+}
+.draft-dialog .cart-diff label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 0;
+  padding: 10px;
+  background: var(--brand-soft);
+  cursor: pointer;
+}
+.cart-diff input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: var(--brand-strong);
+}
+.cart-diff-footer {
+  background: white;
+  border-top: 1px solid var(--brand-border);
+  padding-top: 6px;
+}
+@media (min-height: 560px) {
+  .cart-diff-footer {
+    position: sticky;
+    bottom: 0;
+  }
+}
+.cart-diff label:has(:checked) {
+  background: var(--brand-mint);
+  color: var(--brand-strong);
+  font-weight: 600;
+}
+.cart-diff-footer p {
+  font-size: 14px;
+  text-wrap: balance;
+}
+/* Reserve space for both quick actions when a product has no image. */
+.draft-grid .product-item:not(:has(img)) {
+  display: block;
+  box-sizing: border-box;
+  min-height: 104px;
+  padding-right: 52px;
+}
