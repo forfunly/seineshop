@@ -1,3 +1,4 @@
+import {phoneModels, phoneSelection} from './variant-routes.server.js';
 import {catalogDisplayTitle} from './catalog-labels.js';
 import {browsePhone, indexPhoneProduct, phoneCollection} from './iphone-pro-collection.js';
 
@@ -27,6 +28,20 @@ const CARDS = `#graphql
         id title handle availableForSale
         featuredImage { id altText url width height }
         priceRange { minVariantPrice { amount currencyCode } }
+      }
+    }
+  }
+`;
+const SELECTIONS = `#graphql
+  query PhoneCardSelections($ids: [ID!]!, $country: CountryCode, $language: LanguageCode) @inContext(country: $country, language: $language) {
+    nodes(ids: $ids) {
+      ... on ProductVariant {
+        id sku title availableForSale product { id handle }
+        selectedOptions { name value }
+        quantityRule { minimum maximum increment }
+        quantityPriceBreaks(first: 100) { nodes { minimumQuantity price { amount currencyCode } } pageInfo { hasNextPage } }
+        image { id altText url width height }
+        price { amount currencyCode }
       }
     }
   }
@@ -95,9 +110,9 @@ export async function loadPhoneCollection({storefront, catalogCache, env}, handl
   const {series, category} = definition;
   const cacheOptions = (key) => ({cacheKey: [key, series.handle, env.PUBLIC_STORE_DOMAIN, storefront.i18n.country, storefront.i18n.language], cacheStrategy: storefront.CacheCustom({mode: 'public', maxAge: 300, staleWhileRevalidate: 3600}), shouldCacheResult: (result) => Boolean(result.collection)});
   const [{collection, products}, rank] = await Promise.all([
-    catalogCache.run(cacheOptions('iphone-pro-index-v2'), async () => {
+    catalogCache.run(cacheOptions('iphone-pro-index-v3'), async () => {
       const {collection, products} = await readProducts(storefront, INDEX, series.handle);
-      return {collection: collection ? {id: collection.id} : null, products: products.map(indexPhoneProduct)};
+      return {collection: collection ? {id: collection.id} : null, products: products.map(p => indexPhoneProduct({...p, routeModels: phoneModels(p.id)}))};
     }),
     params.get('sort') === 'best-selling' ? catalogCache.run(cacheOptions('iphone-pro-rank-v1'), () => readProducts(storefront, SALES, series.handle)) : null,
   ]);
@@ -105,6 +120,21 @@ export async function loadPhoneCollection({storefront, catalogCache, env}, handl
   const phone = browsePhone(products, category, params, rank?.products.map((p) => p.id));
   const {nodes} = phone.ids.length ? await storefront.query(CARDS, {variables: {ids: phone.ids}}) : {nodes: []};
   const cards = new Map(nodes.filter((node) => node?.handle).map((node) => [node.id, {...node, title: catalogDisplayTitle(node.title), featuredImage: node.featuredImage ? {...node.featuredImage, altText: catalogDisplayTitle(node.featuredImage.altText || node.title)} : null}]));
+  const selections = new Map(phone.ids.map(id=>[id,phoneSelection(id,phone.active)]));
+  const ids = [...selections.values()].filter(Boolean).map(s=>s.id);
+  if (ids.length) {
+    const response = await storefront.query(SELECTIONS, {variables:{ids}});
+    for(const variant of response.nodes) {
+      const card=cards.get(variant?.product?.id);
+      const selection=selections.get(card?.id);
+      if(!selection || variant.id!==selection.id || variant.sku!==selection.sku || card.handle!==selection.handle || variant.product.handle!==card.handle) continue;
+      card.filteredVariant=variant;
+      card.modelPaths=selection.links;
+      card.featuredImage=variant.image ?? card.featuredImage;
+      card.priceRange={minVariantPrice:variant.price};
+      card.availableForSale=variant.availableForSale;
+    }
+  }
   const title = category ? `${series.title} ${category.title}` : series.title;
   const description = category?.key === 'cases' ? `Explore ${series.title} cases and compare their materials, features and device compatibility.` : category ? `Compare ${series.title} screen and camera lens protectors by material, coverage and finish.` : `Explore ${series.title} cases and screen protectors. Compare materials, protection features and device compatibility.`;
   return {phone, series, collection: {id: collection.id, handle, title, description, seo: {title, description}, products: {nodes: phone.ids.map((id) => cards.get(id)).filter(Boolean)}}};

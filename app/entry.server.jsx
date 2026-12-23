@@ -1,3 +1,4 @@
+import {CHATORA_ORIGIN, shouldLoadChatora} from '~/lib/chatora';
 import {siteSettings, isJournalPath} from '~/lib/seo';
 import {ServerRouter} from 'react-router';
 import {isbot} from 'isbot';
@@ -18,6 +19,7 @@ export default async function handleRequest(
   reactRouterContext,
   context,
 ) {
+  const chatoraSources = shouldLoadChatora(request.url) ? [CHATORA_ORIGIN] : [];
   const {nonce, header, NonceProvider} = createContentSecurityPolicy({
     scriptSrc: [
       "'self'",
@@ -27,9 +29,10 @@ export default async function handleRequest(
       'https://*.clarity.ms',
       'https://www.17track.net',
       'https://www.youtube.com',
+      ...chatoraSources,
     ],
     // Required on all documents so client-side navigation can open the widget.
-    frameSrc: ["'self'", 'https://cdn.shopify.com', 'https://shopify.com', 'https://extcall.17track.net', 'https://www.youtube-nocookie.com'],
+    frameSrc: ["'self'", 'https://cdn.shopify.com', 'https://shopify.com', 'https://extcall.17track.net', 'https://www.youtube-nocookie.com', ...chatoraSources],
     connectSrc: [
       "'self'",
       'https://cdn.shopify.com',

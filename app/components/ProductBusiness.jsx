@@ -6,6 +6,7 @@ import {useLocale} from '~/lib/i18n';
 import {useModalDialog} from '~/lib/use-modal-dialog';
 import {SALES_EMAIL} from '~/lib/wholesale';
 import {bulkPriceTiers} from '~/lib/bulk-buy';
+import {descriptionQuoteTiers} from '~/lib/product-details';
 
 export function SalesContact() {
   const {t} = useLocale();
@@ -14,18 +15,37 @@ export function SalesContact() {
   </div>;
 }
 
-export function WholesaleTiers({quantity, setQuantity, variant}) {
+export function WholesaleTiers({quantity, setQuantity, variant, descriptionHtml, onRequest}) {
   const {t} = useLocale();
   const navigation = useNavigation();
   const fetchers = useFetchers();
   const busy = navigation.state !== 'idle' || fetchers.some((fetcher) => fetcher.state !== 'idle');
   const tiers = bulkPriceTiers(variant);
   const active = [...tiers].reverse().find((tier) => Number(quantity) >= tier.minimumQuantity);
+  const quoteTiers = tiers.length === 1 ? descriptionQuoteTiers(descriptionHtml) : [];
+  if (quoteTiers.length) return <QuotePriceTiers tiers={quoteTiers} busy={busy} onRequest={onRequest} quantity={quantity} setQuantity={setQuantity}/>;
   return <section className="pdp-wholesale" aria-label={t('Quantity options')}>
     <div className="pdp-quantity-tiers">{tiers.map((tier)=><button key={tier.minimumQuantity} type="button" disabled={busy} aria-pressed={active === tier} onClick={()=>setQuantity(String(tier.minimumQuantity))}>
       <span>{tier.minimumQuantity}+ {t('pieces')}</span><strong><Money data={tier.price}/></strong>
     </button>)}</div>
     <p>{t(tiers.length > 1 ? 'Unit price follows the quantity selected. Shipping and taxes are calculated at checkout.' : 'Online orders use the displayed unit price. Contact us for a separate bulk-order quote.')}</p>
+  </section>;
+}
+
+/** Public customer prices only. Quote actions keep the selected SKU and cart quantity. */
+export function QuotePriceTiers({tiers, busy, onRequest, quantity = '1', setQuantity}) {
+  const {t, locale} = useLocale();
+  const numbers = new Intl.NumberFormat(locale.code);
+  const active = [...tiers].reverse().find((tier) => Number(quantity) >= tier.minimumQuantity);
+  return <section className="pdp-wholesale pdp-quote-tiers" aria-label={t('Volume pricing')}>
+    <div className="pdp-quote-tier-grid">{tiers.map((tier) => <button type="button" className="pdp-quote-tier" key={tier.minimumQuantity}
+      aria-pressed={active === tier} disabled={busy || (tier.quoteOnly ? !onRequest : !setQuantity)}
+      title={t(tier.quoteOnly ? 'Request a quote' : 'Online unit price')}
+      onClick={(event) => tier.quoteOnly ? onRequest('Wholesale', event.currentTarget, tier.minimumQuantity) : setQuantity(String(tier.minimumQuantity))}>
+      <span>{numbers.format(tier.minimumQuantity)} + {t('pieces')}</span>
+      <strong>US${tier.price.amount}</strong>
+    </button>)}</div>
+    <p>{t('Prices shown in USD for one SKU. Bulk tiers require a quote and are not applied automatically at checkout.')}</p>
   </section>;
 }
 
@@ -56,7 +76,7 @@ export function BusinessInquiry({product, variant, quantity, request, onRequest}
         {(variant?.image || product.images?.nodes?.[0]) && <img src={(variant?.image || product.images.nodes[0]).url} alt="" width="72" height="72"/>}
         <div><p>{t(product.title)}</p><p className="pdp-inquiry-sku">SKU: {variant?.sku || '—'} · {t(variant?.title)}</p>{variant?.price && <p>{t('Current unit price')}: <strong><Money as="span" data={variant.price}/></strong></p>}</div>
       </div>
-      <ProductInquiryForm product={product} variant={variant} quantity={quantity} type={request?.type || type} openRequest={request} onCancel={closeDialog}/></div>
+      <ProductInquiryForm product={product} variant={variant} quantity={request?.quantity ?? quantity} type={request?.type || type} openRequest={request} onCancel={closeDialog}/></div>
     </dialog>
   </section>;
 }

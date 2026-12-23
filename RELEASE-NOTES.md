@@ -1,3 +1,25 @@
+## 2026-12-22 — Volume prices and compact product options (local candidate)
+
+- Show verified customer volume prices beside the unit price, with quantity ranges, explicit USD currency and English, German and Japanese labels. Read the existing public pricing section without exposing procurement records.
+- Bulk tiers open an inquiry for the selected SKU with the tier minimum prefilled. Cart quantities and Shopify checkout prices remain unchanged.
+- Latest screenshot review replaces text-only colors with 48px thumbnail controls. Models use 32px text controls before colors, a compatible-brand selector and an expandable list. Volume prices use 55px cards with measured typography, spacing and selected borders.
+- Use one gallery for the selected color without scope switches. Detail images follow the same registered color mapping. Keep all backend media and download data. Deduplicate identical gallery URLs and use distinct review/inquiry keys.
+- Local verification is recorded in [product URL QA](docs/qa/2026-11-12-recent-sitemap.md#2026-12-22-阶梯价与规格按钮). This candidate has not been pushed or deployed.
+
+## 2026-12-22 — Shared model URLs for the geometric wallet case (local candidate)
+
+- One fixed URL per color and shared model group, with `iphone-18-pro-17-pro` ordering. Model categories and color changes link to the same Shopify variant URL.
+- Register only the final URLs for the unpublished geometric wallet case. Earlier proposed combined and individual model aliases are unregistered, with no migration redirects.
+- The shared model remains one product option, SKU and inventory pool. Canonical and language links use the parent product. Only published parent products enter sitemaps.
+- This code does not set prices, stock or publish products. Production verification is pending.
+
+## 2026-12-21 — Variant links (production code, unpublished replacement products)
+
+- Phone filters link to individual model names while shared cases keep one Shopify variant across those links. Original combined links remain valid.
+- PR #27 merged as ebcd740 and deployed to production. Replacement products remain drafts, so their live model URLs return 404. See the production verification in the linked QA record.
+- Registered variants now use a single product URL segment with the permanent store SKU. Exact legacy option links redirect to the registered variant. Existing unregistered products keep their option links.
+- Canonical and language links point to the parent product. Only published parent products enter product sitemaps. See [local checks](docs/qa/2026-11-12-recent-sitemap.md#variant-links-20261221). Drafts remain unpublished.
+
 ## 2026-12-18 — Contact URL consolidation (Production 5466568, 0b35a78)
 
 - English, German and Japanese empty contact pages now redirect to the matching help form. Only the form remains in page sitemaps.

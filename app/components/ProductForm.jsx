@@ -4,7 +4,7 @@ import {validPurchaseQuantity} from '~/lib/wholesale';
 import {bulkPriceTotal, bulkQuantityLimits, stepBulkQuantity} from '~/lib/bulk-buy';
 import {useLocale} from '~/lib/i18n';
 import {Link, useNavigate, useFetcher, useFetchers, useNavigation} from 'react-router';
-import {useId} from 'react';
+import {useEffect, useId, useRef, useState} from 'react';
 import {AddToCartButton} from './AddToCartButton';
 import {useAside} from './Aside';
 import {ProductModeRequest} from './ProductPurchaseModes';
@@ -16,7 +16,7 @@ import {CheckoutForm} from './CheckoutForm';
  * @param {{
  *   productOptions: MappedProductOptions[];
  *   product: ProductFragment;
- *   optionImages?: Record<string, any>;
+ *   variantPaths?: Record<string, string> | null;
  *   selectedVariant: ProductFragment['selectedOrFirstAvailableVariant'];
  *   quantity: string;
  *   setQuantity: (quantity: string) => void;
@@ -24,7 +24,7 @@ import {CheckoutForm} from './CheckoutForm';
  *   onRequest?: (mode: string, trigger: HTMLButtonElement) => void;
  * }}
  */
-export function ProductForm({product, productOptions, selectedVariant, quantity, setQuantity, optionImages = {}, purchaseMode = 'Wholesale', onRequest}) {
+export function ProductForm({product, variantPaths, productOptions, selectedVariant, quantity, setQuantity, purchaseMode = 'Wholesale', onRequest}) {
   const {t, localize} = useLocale();
   const navigate = useNavigate();
   const {open} = useAside();
@@ -41,16 +41,24 @@ export function ProductForm({product, productOptions, selectedVariant, quantity,
   const total = validQuantity && selectedVariant ? bulkPriceTotal([{variant: selectedVariant, quantity}]) : null;
   const busy = navigation.state !== 'idle' || fetchers.some((fetcher) => fetcher.state !== 'idle');
   const unavailable = !selectedVariant?.availableForSale || !validQuantity || busy;
-  const bulkOption = productOptions.find((option) => option.optionValues.length > 1)?.name;
+  const orderedOptions = [...productOptions].sort((a, b) => Number(b.name === 'Model') - Number(a.name === 'Model'));
+  const bulkOption = orderedOptions.find((option) => option.optionValues.length > 1)?.name;
   return (
     <div className="product-form">
-      {productOptions.map((option) => {
+      {orderedOptions.map((option) => {
         // If there is only a single value in the option values, don't display the option
         if (option.optionValues.length === 1) return null;
+        const isColor = /^(color|colour)$/i.test(option.name);
+        const isModel = option.name === 'Model';
+        const appleOnly = isModel && option.optionValues.every((value) => /^iPhone\b/.test(value.name));
+        const OptionGrid = isModel ? ModelOptionGrid : 'div';
         return (
-          <div className="product-options" key={option.name}>
-            <div className="product-options-heading"><h5>{t(option.name)} <span className="pdp-option-selected">{t(catalogColorLabel(option.optionValues.find((value) => value.selected)?.name))}</span></h5>{purchaseMode === 'Wholesale' && option.name === bulkOption && <ProductBulkBuy handle={product.handle} title={product.title} initialVariantId={selectedVariant?.id} initialImage={selectedVariant?.image} disabled={busy}/>}</div>
-            <div className="product-options-grid">
+          <div className={`product-options${isColor ? ' pdp-color-options' : ''}${isModel ? ' pdp-model-options' : ''}`} key={option.name}>
+            <div className="product-options-heading"><h5>{t(isModel ? 'select model:' : isColor ? 'Same Model in Different Color' : option.name)}{isColor && <span className="sr-only"> {t(catalogColorLabel(option.optionValues.find((value) => value.selected)?.name))}</span>}</h5>
+              {appleOnly && <select data-clarity-mask="true" aria-label={t('Compatible brand')} defaultValue="Apple"><option value="Apple">Apple</option></select>}
+              {purchaseMode === 'Wholesale' && (isColor || option.name === bulkOption) && <ProductBulkBuy handle={product.handle} title={product.title} initialVariantId={selectedVariant?.id} initialImage={selectedVariant?.image} disabled={busy}/>}
+            </div>
+            <OptionGrid className="product-options-grid">
               {option.optionValues.map((value) => {
                 const {
                   name,
@@ -60,22 +68,22 @@ export function ProductForm({product, productOptions, selectedVariant, quantity,
                   available,
                   exists,
                   isDifferentProduct,
-                  swatch,
                 } = value;
-                if (isDifferentProduct) {
-                  // SEO
-                  // When the variant is a combined listing child product
-                  // that leads to a different url, we need to render it
-                  // as an anchor tag
+                const optionImage = isColor ? product.options?.find((item) => item.name === option.name)?.optionValues.find((item) => item.name === name)?.firstSelectableVariant?.image : null;
+                const label = optionImage ? <Image data={optionImage} alt="" width={40} height={40} sizes="40px" loading="lazy"/> : <span className="pdp-option-text">{t(catalogColorLabel(name))}</span>;
+                const variantPath = variantPaths?.[value.variant?.id];
+                if (isDifferentProduct || (variantPath && exists && !selected && !busy)) {
+                  // Use a real link for variants with a registered permalink.
                   return (
                     <Link
                       className="product-options-item"
                       key={option.name + name}
                       aria-label={t(catalogColorLabel(name))}
+                      title={t(catalogColorLabel(name))}
                       prefetch="intent"
                       preventScrollReset
                       replace
-                      to={localize(`/products/${handle}?${variantUriQuery}`)}
+                      to={localize(variantPath || `/products/${handle}?${variantUriQuery}`)}
                       style={{
                         border: selected
                           ? '1px solid black'
@@ -83,21 +91,18 @@ export function ProductForm({product, productOptions, selectedVariant, quantity,
                         opacity: available ? 1 : 0.3,
                       }}
                     >
-                      <ProductOptionSwatch swatch={swatch} name={name} variantImage={optionImages[`${option.name}:${name}`]} />
+                      {label}
                     </Link>
                   );
                 } else {
-                  // SEO
-                  // When the variant is an update to the search param,
-                  // render it as a button with javascript navigating to
-                  // the variant so that SEO bots do not index these as
-                  // duplicated links
+                  const target = `/products/${product.handle}?${variantUriQuery}`;
                   return (
                     <button
                       type="button"
                       className={`product-options-item${exists && !selected ? ' link' : ''}`}
                       key={option.name + name}
                       aria-label={t(catalogColorLabel(name))}
+                      title={t(catalogColorLabel(name))}
                       style={{
                         border: selected
                           ? '1px solid black'
@@ -108,20 +113,19 @@ export function ProductForm({product, productOptions, selectedVariant, quantity,
                       aria-pressed={selected}
                       onClick={() => {
                         if (!selected) {
-                          void navigate(`?${variantUriQuery}`, {
+                          void navigate(localize(target), {
                             replace: true,
                             preventScrollReset: true,
                           });
                         }
                       }}
                     >
-                      <ProductOptionSwatch swatch={swatch} name={name} variantImage={optionImages[`${option.name}:${name}`]} />
+                      {label}
                     </button>
                   );
                 }
               })}
-            </div>
-            <br />
+            </OptionGrid>
           </div>
         );
       })}
@@ -160,33 +164,35 @@ export function ProductForm({product, productOptions, selectedVariant, quantity,
   );
 }
 
-/**
- * @param {{
- *   swatch?: Maybe<ProductOptionValueSwatch> | undefined;
- *   name: string;
- *   variantImage?: any;
- * }}
- */
-function ProductOptionSwatch({swatch, name, variantImage}) {
+/** Match a compact model list while keeping every option reachable. */
+function ModelOptionGrid({children, className}) {
   const {t} = useLocale();
-  if (variantImage) return <span className="pdp-option-photo"><Image data={variantImage} alt="" aria-hidden="true" sizes="64px" loading="lazy" /><span>{t(catalogColorLabel(name))}</span></span>;
-  const image = swatch?.image?.previewImage?.url;
-  const color = swatch?.color;
-  if (!image && !color) return <span className="pdp-option-text">{['Black', 'White'].includes(name) && <span className={`pdp-color-dot ${name.toLowerCase()}`} aria-hidden="true" />}{t(catalogColorLabel(name))}</span>;
-  return (
-    <div
-      aria-label={t(catalogColorLabel(name))}
-      className="product-option-label-swatch"
-      style={{
-        backgroundColor: color || 'transparent',
-      }}
-    >
-      {!!image && <img src={image} alt={t(name)} width="20" height="20" />}
-    </div>
-  );
+  const id = useId();
+  const grid = useRef(null);
+  const [expanded, setExpanded] = useState(false);
+  const [overflowing, setOverflowing] = useState(false);
+  useEffect(() => {
+    const element = grid.current;
+    if (!element) return;
+    const measure = () => setOverflowing(element.scrollHeight > 116);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+  useEffect(() => {
+    const element = grid.current;
+    const selected = element?.querySelector('[aria-pressed="true"]');
+    if (selected && selected.getBoundingClientRect().bottom - element.getBoundingClientRect().top > 84) setExpanded(true);
+  }, [children]);
+  return <div className={`pdp-model-list${expanded ? ' is-expanded' : ''}${overflowing ? ' has-overflow' : ''}`}>
+    <div id={id} className="pdp-model-clip" onFocusCapture={(event) => {
+      const clip = event.currentTarget.getBoundingClientRect();
+      if (event.target.getBoundingClientRect().bottom > clip.bottom - 32) setExpanded(true);
+    }}><div ref={grid} className={className}>{children}</div></div>
+    {overflowing && <button type="button" className="pdp-model-more" aria-controls={id} aria-expanded={expanded} aria-label={t(expanded ? 'Show fewer models' : 'Show all models')} onClick={() => setExpanded(!expanded)}><span aria-hidden="true">{expanded ? '⌃' : '⌄'}</span></button>}
+  </div>;
 }
 
 /** @typedef {import('@shopify/hydrogen').MappedProductOptions} MappedProductOptions */
-/** @typedef {import('@shopify/hydrogen/storefront-api-types').Maybe} Maybe */
-/** @typedef {import('@shopify/hydrogen/storefront-api-types').ProductOptionValueSwatch} ProductOptionValueSwatch */
 /** @typedef {import('storefrontapi.generated').ProductFragment} ProductFragment */

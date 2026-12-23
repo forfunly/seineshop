@@ -1410,6 +1410,49 @@ export type IphoneProCollectionCardsQuery = {
   >;
 };
 
+export type PhoneCardSelectionsQueryVariables = StorefrontAPI.Exact<{
+  ids:
+    | Array<StorefrontAPI.Scalars['ID']['input']>
+    | StorefrontAPI.Scalars['ID']['input'];
+  country?: StorefrontAPI.InputMaybe<StorefrontAPI.CountryCode>;
+  language?: StorefrontAPI.InputMaybe<StorefrontAPI.LanguageCode>;
+}>;
+
+export type PhoneCardSelectionsQuery = {
+  nodes: Array<
+    StorefrontAPI.Maybe<
+      Pick<
+        StorefrontAPI.ProductVariant,
+        'id' | 'sku' | 'title' | 'availableForSale'
+      > & {
+        product: Pick<StorefrontAPI.Product, 'id' | 'handle'>;
+        selectedOptions: Array<
+          Pick<StorefrontAPI.SelectedOption, 'name' | 'value'>
+        >;
+        quantityRule: Pick<
+          StorefrontAPI.QuantityRule,
+          'minimum' | 'maximum' | 'increment'
+        >;
+        quantityPriceBreaks: {
+          nodes: Array<
+            Pick<StorefrontAPI.QuantityPriceBreak, 'minimumQuantity'> & {
+              price: Pick<StorefrontAPI.MoneyV2, 'amount' | 'currencyCode'>;
+            }
+          >;
+          pageInfo: Pick<StorefrontAPI.PageInfo, 'hasNextPage'>;
+        };
+        image?: StorefrontAPI.Maybe<
+          Pick<
+            StorefrontAPI.Image,
+            'id' | 'altText' | 'url' | 'width' | 'height'
+          >
+        >;
+        price: Pick<StorefrontAPI.MoneyV2, 'amount' | 'currencyCode'>;
+      }
+    >
+  >;
+};
+
 export type IphoneProCollectionRankQueryVariables = StorefrontAPI.Exact<{
   handle: StorefrontAPI.Scalars['String']['input'];
   after?: StorefrontAPI.InputMaybe<StorefrontAPI.Scalars['String']['input']>;
@@ -1746,6 +1789,23 @@ export type IphoneProSitemapMembersQuery = {
       pageInfo: Pick<StorefrontAPI.PageInfo, 'hasNextPage' | 'endCursor'>;
     };
   }>;
+};
+
+export type VariantPathSelectionQueryVariables = StorefrontAPI.Exact<{
+  id: StorefrontAPI.Scalars['ID']['input'];
+  country?: StorefrontAPI.InputMaybe<StorefrontAPI.CountryCode>;
+  language?: StorefrontAPI.InputMaybe<StorefrontAPI.LanguageCode>;
+}>;
+
+export type VariantPathSelectionQuery = {
+  node?: StorefrontAPI.Maybe<
+    Pick<StorefrontAPI.ProductVariant, 'id' | 'sku'> & {
+      product: Pick<StorefrontAPI.Product, 'id' | 'handle'>;
+      selectedOptions: Array<
+        Pick<StorefrontAPI.SelectedOption, 'name' | 'value'>
+      >;
+    }
+  >;
 };
 
 export type PublicCatalogItemQueryVariables = StorefrontAPI.Exact<{
@@ -3254,6 +3314,10 @@ interface GeneratedQueryTypes {
     return: IphoneProCollectionCardsQuery;
     variables: IphoneProCollectionCardsQueryVariables;
   };
+  '#graphql\n  query PhoneCardSelections($ids: [ID!]!, $country: CountryCode, $language: LanguageCode) @inContext(country: $country, language: $language) {\n    nodes(ids: $ids) {\n      ... on ProductVariant {\n        id sku title availableForSale product { id handle }\n        selectedOptions { name value }\n        quantityRule { minimum maximum increment }\n        quantityPriceBreaks(first: 100) { nodes { minimumQuantity price { amount currencyCode } } pageInfo { hasNextPage } }\n        image { id altText url width height }\n        price { amount currencyCode }\n      }\n    }\n  }\n': {
+    return: PhoneCardSelectionsQuery;
+    variables: PhoneCardSelectionsQueryVariables;
+  };
   '#graphql\n  query IphoneProCollectionRank($handle: String!, $after: String, $reverse: Boolean!, $country: CountryCode, $language: LanguageCode) @inContext(country: $country, language: $language) {\n    collection(handle: $handle) {\n      products(first: 250, after: $after, sortKey: BEST_SELLING, reverse: $reverse) {\n        nodes { id }\n        pageInfo { hasNextPage endCursor }\n      }\n    }\n  }\n': {
     return: IphoneProCollectionRankQuery;
     variables: IphoneProCollectionRankQueryVariables;
@@ -3309,6 +3373,10 @@ interface GeneratedQueryTypes {
   '#graphql\n  query IphoneProSitemapMembers($handle: String!, $after: String) {\n    collection(handle: $handle) {\n      products(first: 150, after: $after) {\n        nodes { productType category: metafield(namespace: "custom", key: "category_group") { value } }\n        pageInfo { hasNextPage endCursor }\n      }\n    }\n  }\n': {
     return: IphoneProSitemapMembersQuery;
     variables: IphoneProSitemapMembersQueryVariables;
+  };
+  '#graphql\n  query VariantPathSelection($id: ID!, $country: CountryCode, $language: LanguageCode)\n  @inContext(country: $country, language: $language) {\n    node(id: $id) {\n      ... on ProductVariant {\n        id sku product { id handle } selectedOptions { name value }\n      }\n    }\n  }\n': {
+    return: VariantPathSelectionQuery;
+    variables: VariantPathSelectionQueryVariables;
   };
   '#graphql\n  query PublicCatalogItem($handle: String!, $country: CountryCode, $language: LanguageCode) @inContext(country: $country, language: $language) {\n    product(handle: $handle) {\n      handle title description vendor availableForSale\n      featuredImage { url altText }\n      priceRange { minVariantPrice { amount currencyCode } maxVariantPrice { amount currencyCode } }\n    }\n  }\n': {
     return: PublicCatalogItemQuery;

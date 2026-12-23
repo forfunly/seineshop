@@ -1,3 +1,4 @@
+import {modelLinks, resolveVariantPath, productPaths, legacyVariantRedirect} from '~/lib/variant-routes.server';
 import {catalogColorLabel, catalogDisplayTitle} from '~/lib/catalog-labels';
 import {readProductReviews} from '~/lib/business-tools.server';
 import {productRating} from '~/lib/business-tools';
@@ -75,11 +76,13 @@ async function loadCriticalData({context, params, request}) {
   if (!handle) {
     throw new Error('Expected product handle to be defined');
   }
+  const route = await resolveVariantPath(storefront, handle);
+  const baseHandle = route?.handle ?? handle;
   const [{product}] = await Promise.all([
     storefront.query(PRODUCT_QUERY, {
       variables: {
-        handle,
-        selectedOptions: getSelectedProductOptions(request),
+        handle: baseHandle,
+        selectedOptions: route?.selectedOptions ?? getSelectedProductOptions(request),
       },
     }),
     // Add other queries here, so that they are loaded in parallel
@@ -90,9 +93,14 @@ async function loadCriticalData({context, params, request}) {
     });
   }
 
+  const variantPaths = productPaths(product, route);
+  if (!route && variantPaths) {
+    const destination = legacyVariantRedirect(request.url, product.selectedOrFirstAvailableVariant, variantPaths);
+    if (destination) throw new Response(null, {status: 301, headers: {Location: destination}});
+  }
   while (product.images.pageInfo.hasNextPage) {
     const {product: next} = await storefront.query(PRODUCT_IMAGES_QUERY, {
-      variables: {handle, after: product.images.pageInfo.endCursor},
+      variables: {handle: baseHandle, after: product.images.pageInfo.endCursor},
     });
     if (!next || next.images.pageInfo.endCursor === product.images.pageInfo.endCursor) throw new Error('Unable to load complete product gallery');
     product.images.nodes.push(...next.images.nodes);
@@ -101,10 +109,12 @@ async function loadCriticalData({context, params, request}) {
 
   // The API handle might be localized, so redirect to the localized handle
   redirectIfHandleIsLocalized(request, {
-    handle,
+    handle: baseHandle,
     data: product,
   });
   return {
+    variantPaths,
+    models: modelLinks(product, route),
     product: {...product, title: catalogDisplayTitle(product.title)},
   };
 }
@@ -123,7 +133,7 @@ function loadDeferredData() {
 export default function Product() {
   const {t, localize} = useLocale();
   /** @type {LoaderReturnData} */
-  const {product, reviews} = useLoaderData();
+  const {product, reviews, variantPaths, models = []} = useLoaderData();
   const [quantity, setQuantity] = useState(() => stepBulkQuantity(0, product.selectedOrFirstAvailableVariant?.quantityRule, 1));
   const [purchaseMode, setPurchaseMode] = useState('Wholesale');
   const [inquiryRequest, setInquiryRequest] = useState(null);
@@ -131,7 +141,7 @@ export default function Product() {
   const fetchers = useFetchers();
   const busy = navigation.state !== 'idle' || fetchers.some((fetcher) => fetcher.state !== 'idle');
   useEffect(() => {setInquiryRequest(null); setPurchaseMode('Wholesale'); setQuantity('1');}, [product.id]);
-  const requestInquiry = (type, trigger) => setInquiryRequest({type, trigger, productId: product.id});
+  const requestInquiry = (type, trigger, quoteQuantity) => setInquiryRequest({type, trigger, quantity: quoteQuantity, productId: product.id});
   const hasBuyingGuide = product.handle === 'b-20a-3-in-1-foldable-wireless-charging-station';
 
   // Optimistically selects a variant with given available variant information
@@ -147,9 +157,8 @@ export default function Product() {
     setQuantity((previous) => validPurchaseQuantity(previous, {minimum, increment, maximum}) ? previous : String(Math.ceil(minimum / increment) * increment));
   }, [selectedVariant?.id, minimum, increment, maximum]);
 
-  // Sets the search param to the selected variant without navigation
-  // only when no search params are set in the url
-  useSelectedOptionInUrlParam(selectedVariant?.selectedOptions || []);
+  // Registered products keep a clean SPU or SKU path after hydration.
+  useSelectedOptionInUrlParam(variantPaths ? [] : selectedVariant?.selectedOptions || []);
 
   // Get the product options array
   const productOptions = getProductOptions({
@@ -186,13 +195,19 @@ export default function Product() {
             <ProductPrice price={purchaseMode === 'Wholesale' ? unitPrice : selectedVariant?.price} compareAtPrice={selectedVariant?.compareAtPrice} />
             <button type="button" className="pdp-quote-entry" disabled={busy} onClick={(event) => requestInquiry(purchaseMode, event.currentTarget)}>{t('Request a quote')} <span aria-hidden="true">↗</span></button>
           </div>
-          {purchaseMode === 'Wholesale' && <WholesaleTiers quantity={quantity} setQuantity={setQuantity} variant={selectedVariant} />}
+          {purchaseMode === 'Wholesale' && <WholesaleTiers quantity={quantity} setQuantity={setQuantity} variant={selectedVariant} descriptionHtml={descriptionHtml} onRequest={requestInquiry} />}
           {purchaseMode === 'Customization' && <p className="pdp-mode-note">{t('Reference unit price. Customized products are quoted separately.')}</p>}
           <p className={`pdp-availability ${selectedVariant?.availableForSale ? 'is-available' : ''}`}>
             <span aria-hidden="true">●</span> {t(selectedVariant?.availableForSale ? 'Available to order' : 'Sold out')}
           </p>
           <div id="product-purchase" tabIndex={-1}>
-            <ProductForm product={product} optionImages={Object.fromEntries(product.options.flatMap((option) => option.optionValues.map((value) => [`${option.name}:${value.name}`, value.firstSelectableVariant?.image])))} key={product.id} productOptions={productOptions} selectedVariant={selectedVariant} quantity={quantity} setQuantity={setQuantity} purchaseMode={purchaseMode} onRequest={requestInquiry} />
+            {models.length > 0 && <div className="product-options">
+              <div className="product-options-heading"><h5>{t('Compatible with')}</h5></div>
+              <div className="product-options-grid">{models.map(({name,path,selected}) =>
+                <Link className="product-options-item" key={name} to={localize(path)} preventScrollReset aria-current={selected ? 'page' : undefined} style={{border:selected ? '1px solid currentColor' : undefined}}>{name}</Link>
+              )}</div>
+            </div>}
+            <ProductForm variantPaths={variantPaths} product={product} key={product.id} productOptions={productOptions} selectedVariant={selectedVariant} quantity={quantity} setQuantity={setQuantity} purchaseMode={purchaseMode} onRequest={requestInquiry} />
             <ProductWishlistButton handle={product.handle} />
           </div>
           {purchaseMode === 'Wholesale' && <><div className="pdp-payment-methods" role="group" aria-label={t('Payment options')}>
@@ -238,12 +253,12 @@ export default function Product() {
         <p>{selectedVariant?.title === 'Default Title' ? t(title) : t(catalogColorLabel(selectedVariant?.title))}</p>
         <div>{detailImages.map((image) => <Image key={image.url} data={image} alt={image.altText || title} loading="lazy" sizes="(min-width: 900px) 700px, 100vw" />)}</div>
       </section>
-      <Suspense key={product.id} fallback={<ProductReviewsLoading/>}>
+      <Suspense key={`reviews-${product.id}`} fallback={<ProductReviewsLoading/>}>
         <Await resolve={reviews} errorElement={<SiteSeo part="product"/>}>
           {(result) => <><ProductReviews key={`reviews-${product.id}`} product={product} initialData={result}/><SiteSeo part="product" reviews={result}/></>}
         </Await>
       </Suspense>
-      <BusinessInquiry key={product.id} product={product} variant={selectedVariant} quantity={quantity} request={inquiryRequest?.productId === product.id ? inquiryRequest : null} onRequest={requestInquiry}/>
+      <BusinessInquiry key={`inquiry-${product.id}`} product={product} variant={selectedVariant} quantity={quantity} request={inquiryRequest?.productId === product.id ? inquiryRequest : null} onRequest={requestInquiry}/>
       <ProductStickyBar title={title} variant={selectedVariant} quantity={quantity} purchaseMode={purchaseMode} onRequest={requestInquiry}/>
       <Analytics.ProductView
         data={{

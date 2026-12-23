@@ -1,0 +1,58 @@
+{
+  "research_id": "AMAZON-MARKET-20261222",
+  "revision": 5,
+  "checked_date": "2026-12-22",
+  "timezone": "Asia/Shanghai",
+  "dataset_kind": "user-authorized public subset; not a replacement for the complete local research dataset",
+  "rows": 8,
+  "geography": "Worldwide, online and offline; not Amazon-specific",
+  "metric": "Revenue compound annual growth rate (CAGR), percent",
+  "forecast_period": "2026-2031",
+  "status": "Proprietary modeled forecasts, not realized2026 annual growth",
+  "public_sharing_authorized": true,
+  "authorization": {
+    "date": "2026-12-22",
+    "scope": "The8 accessory-growth figures selected by the user, with public source links and QA index; upload to forfunly/seineshop main. No deployment authorization.",
+    "user_instruction": "可以把这部分数据上传到Seine shop的远程仓库。",
+    "annotation_id": "c0b7d81b-6155-457d-8a01-4482e555b917"
+  },
+  "sources": {
+    "MORDOR-2026-MOBILE-ACCESSORIES": {
+      "url": "https://www.mordorintelligence.com/industry-reports/mobile-accessories-market",
+      "checked_date": "2026-12-22",
+      "forecast_period": "2026-2031",
+      "public_excerpt": "Mobile accessories revenue CAGR7.8%; wireless chargers6.96%."
+    },
+    "MORDOR-2026-POWERBANK": {
+      "url": "https://www.mordorintelligence.com/industry-reports/power-bank-market",
+      "checked_date": "2026-12-22",
+      "forecast_period": "2026-2031",
+      "public_excerpt": "Power bank revenue CAGR8.04%; wireless power banks8.47%."
+    },
+    "MORDOR-2026-MOBILE-CASES": {
+      "url": "https://www.mordorintelligence.com/industry-reports/mobile-protective-cases-market",
+      "checked_date": "2026-12-22",
+      "forecast_period": "2026-2031",
+      "public_excerpt": "Protective cases revenue CAGR5.38%; folio6.17%; genuine/PU leather6.67%; premium6.86%."
+    }
+  },
+  "files": [
+    {
+      "path": "01-accessory-growth-forecast.csv",
+      "rows": 8,
+      "sha256": "d1c4157a01f2c72f3438266f55a6249e76b13d2d1f6d1bca8b8e63ab18eea023"
+    }
+  ],
+  "limitations": [
+    "Independent report universes; overlapping parent/child, material and price segments are not additive.",
+    "CAGR is not2026 year-on-year observed growth, shipment-unit growth, market share or Amazon sales growth.",
+    "Only public numerical excerpts and links; no paid report text, credentials, personal data or private sourcing terms.",
+    "Other local research and historical attachments are outside this publication scope."
+  ],
+  "validation": {
+    "utf8": true,
+    "row_count": 8,
+    "source_ids_resolve": true,
+    "original_8_values_match_user_selection": true
+  }
+}

@@ -2,6 +2,7 @@ import {getMarketLocalization} from '~/lib/markets.server';
 import {localeFromPath} from '~/lib/locale';
 import {SiteSeo} from '~/components/SiteSeo';
 import {siteSettings} from '~/lib/seo';
+import {loadChatoraWidget, shouldLoadChatora} from '~/lib/chatora';
 import {Analytics, getShopAnalytics, useNonce} from '@shopify/hydrogen';
 import {
   Outlet,
@@ -107,6 +108,7 @@ export async function loader(args) {
     seoSettings: siteSettings(env, args.request.url),
     localNavigationPreview: ['localhost', '127.0.0.1', '[::1]'].includes(new URL(args.request.url).hostname),
     publicStoreDomain: env.PUBLIC_STORE_DOMAIN,
+    chatoraEnabled: shouldLoadChatora(args.request.url),
     clarityEnabled: env.PUBLIC_CLARITY_ENABLED === 'true',
     shop: getShopAnalytics({
       storefront,
@@ -195,6 +197,12 @@ export function Layout({children}) {
   // rendered after a client navigation could re-download a URL that the retry already replaced.
   const [localeDictionaryUrl] = useState(rootData?.localeDictionaryUrl);
   const localeDictionaryUrls = rootData?.localeDictionaryUrls;
+  const chatoraEnabled = rootData?.chatoraEnabled;
+
+  useEffect(() => {
+    // The vendor inserts an iframe in body. Wait until React has hydrated it.
+    if (chatoraEnabled) loadChatoraWidget(document, nonce);
+  }, [chatoraEnabled, nonce]);
 
   return (
     <html lang={locale.code}>
@@ -223,6 +231,7 @@ export function Layout({children}) {
         {children}
         <ScrollRestoration nonce={nonce} />
         <Scripts nonce={nonce} />
+
       </body>
     </html>
   );

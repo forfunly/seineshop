@@ -386,3 +386,17 @@ Shared collection cards use five columns above 1440px, four above 1240px, three 
 ## Bulk Buy drawer
 
 The shared card and product-page entry opens a 660px right-side purchase panel and a centered 500px image preview, sliding together over 300ms. Hovering or selecting a variant updates its preview (up to six images with arrows and a counter), item number and price tiers. The panel includes per-option quantities, Modify All, item-number copying, existing cart counts and actual published lead time when available. Card option thumbnails wrap onto as many rows as needed. Only complete same-currency Shopify quantity-price breaks are displayed; products without breaks retain their real base price. The approved next step is to connect the saved private SKU tiers to automatic cart/checkout pricing. This is not enabled yet; it requires current backend capability verification, a compatible pricing mechanism and boundary-quantity acceptance. Displaying those records as active discounts before that would be incorrect. Quantity minimums, increments, limits, pagination and uncertain cart responses retain the existing safeguards. Regression: `node --test tests/bulk-buy.test.mjs tests/collection-preview.test.mjs`.
+
+### 替代商品检查
+
+按[采集规范](docs/rules/catalog.md#替代款只读筛选)，用 Node.js 运行 `node scripts/check-replacement.mjs`，从标准输入读取一个受限 JSON 对象，不使用中转文件。结构和虚构示例见 [测试](tests/check-replacement.test.mjs)。每个对象对应一个旧商品和一个候选 SPU，original 为旧规格，variants 为候选规格，sources 为去重供应链接。证据标记只能来自实际复核，未知留空。程序不访问商店，不验证证书真伪或自动翻译，不输出原始输入。退出码 0 表示通过规则待人工审核，1 表示存在缺口，2 表示输入无效。运行 `node --test tests/check-replacement.test.mjs` 回归。
+
+### 商品变体单层网址
+
+按[商品 URL 规范](docs/rules/catalog.md#商品-url-与-handle)操作。将已核对本站 SKU 的 Admin 查询 JSON 通过管道交给 `node scripts/variant-routes.mjs` 只读检查。输入为 `{nodes:[{id,handle,variants:{nodes:[{id,sku,selectedOptions:[{name,value}]}],pageInfo:{hasNextPage:false}}}]}`，使用英文原选项，分页必须先完整汇总。加 `--write` 仅合并本地服务端地址表。生成后检查差异并运行 `node --test tests/variant-routes.test.mjs tests/sitemaps.test.mjs`。地址表不发布商品。已有商品未登记前仍走原有选项链接。
+
+C 款每个颜色与共壳机型组使用一个固定地址，组合机型按固定顺序排列，例如 `iphone-18-pro-17-pro`。不同分类入口使用相同地址。C 款尚未上线，只登记最终组合地址，移除试拟别名且不设置 301。配置命令为 `printf '{}' | node scripts/variant-routes.mjs --shared-model-product=9925120426243 --write`，只修改本地地址表并检查冲突，不改商品发布状态。仅处理已核对的 Model 和 Color 二维组合。用 `node scripts/preview-variant-routes.mjs` 从标准输入读取同一格式（另含商品 title、变体 image.url），仅在 127.0.0.1:3988 内存预览两款草稿，关闭进程即释放，不保存输入，不接交易。
+
+## Chatora 在线客服
+
+Seineshop 使用独立的 Chatora 工作区。公开聊天组件从 Hydrogen 全局布局加载，只对生产官网域名启用；本地和 Oxygen 预览不会向正式客服工作区发送访客流量。此接入不替换现有询盘表单，也不主动把客户账号、电话或购物车资料传给聊天组件。发布后验收见 [Chatora 联调记录](docs/qa/chatora-storefront.md)。

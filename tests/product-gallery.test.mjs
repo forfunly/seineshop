@@ -82,3 +82,22 @@ test('variant file references join the selected gallery even when filenames do n
   assert.deepEqual(productGallery([cover, other], cover, '123A', [extra, extra]).selected, [cover, extra]);
   assert.deepEqual(productGallery([cover, other], other, '123B').selected, [other]);
 });
+
+test('native and supplemental references to the same photo share one gallery entry', () => {
+  const url = 'https://cdn.shopify.com/photo-black.jpg?v=1';
+  const native = {id: 'native-id', url};
+  const supplemental = {id: 'supplemental-id', url};
+  const result = productGallery([native], native, 'QA', [supplemental]);
+  assert.equal(result.all.length, 1);
+  assert.equal(result.selected.length, 1);
+});
+
+test('explicit variant galleries keep other colors out of both gallery and detail images', () => {
+  const black = {id: 'black', url: 'https://cdn.shopify.com/black.jpg', altText: 'Product detail — Black'};
+  const blue = {id: 'blue', url: 'https://cdn.shopify.com/blue.jpg', altText: 'Product detail — Blue'};
+  const extra = {id: 'extra', url: 'https://cdn.shopify.com/black-extra.jpg', altText: 'Product detail — Black'};
+  const result = productGallery([black, blue, extra], black, 'QA-BLACK', [black, extra]);
+  assert.deepEqual(result.selected, [black, extra]);
+  assert.deepEqual(result.details, [black, extra]);
+  assert.equal(result.all.length, 3);
+});

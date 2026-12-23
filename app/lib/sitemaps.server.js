@@ -1,3 +1,4 @@
+import {isVariantAlias} from './variant-routes.server.js';
 import {articlePath, journalBlogPath, tagPath} from './blog-paths.js';
 import {categoryBreadcrumbs, loadCategoryArticles, populatedCategoryPaths} from './blog-categories.js';
 import {shopifyBlogArticleEntries} from './shopify-blog.js';
@@ -208,6 +209,7 @@ export async function readSitemapProducts(storefront) {
       const products = [...head, ...tail.filter(({id}) => !headIds.has(id))];
       const handles = new Set();
       return products.map((product) => {
+        if (isVariantAlias(product.handle)) throw new Error('Variant URL collides with a sitemap product');
         if (handles.has(product.handle)) throw new Error('Duplicate sitemap product handle');
         handles.add(product.handle);
         return {path: `/products/${product.handle}`, updatedAt: product.updatedAt,

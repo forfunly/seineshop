@@ -136,5 +136,5 @@ test('review boundaries are keyed by product so the next product is not held bac
   const product = source('routes/products.$handle.jsx');
   const boundaries = product.match(/<Suspense[^>]*>/g) || [];
   assert.equal(boundaries.length, 2);
-  for (const boundary of boundaries) assert.match(boundary, /key=\{product\.id\}/);
+  for (const boundary of boundaries) assert.match(boundary, /key=\{(?:product\.id|`reviews-\$\{product\.id\}`)\}/);
 });
