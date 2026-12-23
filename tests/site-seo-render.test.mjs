@@ -5,6 +5,7 @@ import {build} from 'esbuild';
 import {createElement} from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {createStaticHandler, createStaticRouter, StaticRouterProvider} from 'react-router';
+import {productVariantDisplayTitle} from '../app/lib/catalog-labels.js';
 
 // Render the real shared head inside React Router, including loader failures.
 const output = new URL('../.cache/site-seo-render-test.mjs', import.meta.url);
@@ -15,6 +16,21 @@ await build({
   alias: {'~': fileURLToPath(new URL('../app', import.meta.url))},
 });
 const {SiteSeo} = await import(output.href);
+
+test('shared model variant titles update document/share metadata while retaining parent canonical', async () => {
+  for (const prefix of ['', '/de', '/jp']) {
+    for (const [model, color] of [['iPhone 17 Pro Max / 18 Pro Max', 'Black'], ['iPhone 17 Pro / 18 Pro', 'Red']]) {
+      const product = {handle: 'geometric-wallet-stand-case-for-iphone', title: 'Geometric PU Leather iPhone Wallet Case with Wrist Strap',
+        description: 'A wallet case with a wrist strap.', selectedOrFirstAvailableVariant: {id: 'variant', sku: 'QA-variant', price: {amount: '4.48', currencyCode: 'USD'}, availableForSale: true}};
+      const variantTitle = productVariantDisplayTitle(product.title, [{name: 'Model', value: model}, {name: 'Color', value: color}]);
+      const {html} = await renderHead(`${prefix}/products/qa-model-color`, {childData: {product, variantTitle, variantPaths: {variant: '/products/qa-model-color'}}});
+      assert.ok(html.includes(`<title>${variantTitle} | Seine Shop</title>`));
+      assert.ok(html.includes(`property="og:title" content="${variantTitle} | Seine Shop"`));
+      assert.ok(html.includes(`rel="canonical" href="https://www.seineshop.com${prefix}/products/${product.handle}"`));
+      assert.ok(html.includes(`"name":"${variantTitle}"`));
+    }
+  }
+});
 
 async function renderHead(path, {rootError = false, childError = false, missingSettings = false, childData = null} = {}) {
   const head = createElement(SiteSeo);

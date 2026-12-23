@@ -1,10 +1,16 @@
-## 2026-12-22 — Volume prices and compact product options (local candidate)
+## 2026-12-22 — Model and color titles (local candidate)
+
+- On registered geometric wallet case variant pages, generate H1, document and share titles from the complete native model group and color. Preserve wrist-strap wording and the original Shopify product title.
+- Keep the parent product title, URL mapping, canonical, language alternates and sitemap policy unchanged. Other products keep their existing editorial titles.
+- This title update is local and has not been pushed or deployed. Existing product translation and hydration gaps remain.
+
+## 2026-12-22 — Volume prices and compact product options (Production 5510982, d78bbd6)
 
 - Show verified customer volume prices beside the unit price, with quantity ranges, explicit USD currency and English, German and Japanese labels. Read the existing public pricing section without exposing procurement records.
 - Bulk tiers open an inquiry for the selected SKU with the tier minimum prefilled. Cart quantities and Shopify checkout prices remain unchanged.
 - Latest screenshot review replaces text-only colors with 48px thumbnail controls. Models use 32px text controls before colors, a compatible-brand selector and an expandable list. Volume prices use 55px cards with measured typography, spacing and selected borders.
 - Use one gallery for the selected color without scope switches. Detail images follow the same registered color mapping. Keep all backend media and download data. Deduplicate identical gallery URLs and use distinct review/inquiry keys.
-- Local verification is recorded in [product URL QA](docs/qa/2026-11-12-recent-sitemap.md#2026-12-22-阶梯价与规格按钮). This candidate has not been pushed or deployed.
+- Local verification is recorded in [product URL QA](docs/qa/2026-11-12-recent-sitemap.md#2026-12-22-阶梯价与规格按钮). Released to Oxygen Production 5510982 with source d78bbd6. See the production checks in the same QA record.
 
 ## 2026-12-22 — Shared model URLs for the geometric wallet case (local candidate)
 

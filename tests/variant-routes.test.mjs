@@ -266,6 +266,9 @@ test('Hydrogen loader and real purchase form resolve a shared model and expose i
       request: new Request(url),
       params: {handle: current.alias},
     });
+    assert.equal(data.variantTitleEnabled, true);
+    assert.equal(data.variantTitle, `QA case for ${model} – ${colors[i]}`);
+    assert.equal(data.product.title, 'QA case');
     const element = h(
       Aside.Provider,
       null,
