@@ -23,7 +23,7 @@ export function WholesaleTiers({quantity, setQuantity, variant, descriptionHtml,
   const tiers = bulkPriceTiers(variant);
   const active = [...tiers].reverse().find((tier) => Number(quantity) >= tier.minimumQuantity);
   const quoteTiers = tiers.length === 1 ? descriptionQuoteTiers(descriptionHtml) : [];
-  if (quoteTiers.length) return <QuotePriceTiers tiers={quoteTiers} busy={busy} onRequest={onRequest}/>;
+  if (quoteTiers.length) return <QuotePriceTiers tiers={quoteTiers} busy={busy} onRequest={onRequest} quantity={quantity} setQuantity={setQuantity}/>;
   return <section className="pdp-wholesale" aria-label={t('Quantity options')}>
     <div className="pdp-quantity-tiers">{tiers.map((tier)=><button key={tier.minimumQuantity} type="button" disabled={busy} aria-pressed={active === tier} onClick={()=>setQuantity(String(tier.minimumQuantity))}>
       <span>{tier.minimumQuantity}+ {t('pieces')}</span><strong><Money data={tier.price}/></strong>
@@ -33,16 +33,18 @@ export function WholesaleTiers({quantity, setQuantity, variant, descriptionHtml,
 }
 
 /** Public customer prices only. Quote actions keep the selected SKU and cart quantity. */
-export function QuotePriceTiers({tiers, busy, onRequest}) {
+export function QuotePriceTiers({tiers, busy, onRequest, quantity = '1', setQuantity}) {
   const {t, locale} = useLocale();
   const numbers = new Intl.NumberFormat(locale.code);
+  const active = [...tiers].reverse().find((tier) => Number(quantity) >= tier.minimumQuantity);
   return <section className="pdp-wholesale pdp-quote-tiers" aria-label={t('Volume pricing')}>
-    <div className="pdp-wholesale-heading"><strong>{t('Volume pricing')}</strong><span>USD / {t('piece')}</span></div>
-    <div className="pdp-quote-tier-grid">{tiers.map((tier) => <div className="pdp-quote-tier" key={tier.minimumQuantity}>
-      <span>{numbers.format(tier.minimumQuantity)}{tier.maximumQuantity === null ? '+' : `–${numbers.format(tier.maximumQuantity)}`} {t('pieces')}</span>
+    <div className="pdp-quote-tier-grid">{tiers.map((tier) => <button type="button" className="pdp-quote-tier" key={tier.minimumQuantity}
+      aria-pressed={active === tier} disabled={busy || (tier.quoteOnly ? !onRequest : !setQuantity)}
+      title={t(tier.quoteOnly ? 'Request a quote' : 'Online unit price')}
+      onClick={(event) => tier.quoteOnly ? onRequest('Wholesale', event.currentTarget, tier.minimumQuantity) : setQuantity(String(tier.minimumQuantity))}>
+      <span>{numbers.format(tier.minimumQuantity)} + {t('pieces')}</span>
       <strong>US${tier.price.amount}</strong>
-      {tier.quoteOnly ? <button type="button" disabled={busy || !onRequest} onClick={(event) => onRequest('Wholesale', event.currentTarget, tier.minimumQuantity)}>{t('Request a quote')} ↗</button> : <span className="pdp-tier-status">{t('Online unit price')}</span>}
-    </div>)}</div>
+    </button>)}</div>
     <p>{t('Prices shown in USD for one SKU. Bulk tiers require a quote and are not applied automatically at checkout.')}</p>
   </section>;
 }

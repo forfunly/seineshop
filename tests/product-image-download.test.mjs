@@ -123,3 +123,25 @@ test('download URL encodes the complete loader handle as one parameter, never as
     assert.equal(url.hash, '');
   }
 });
+
+for (const prefix of ['', '/de', '/jp']) {
+  test(`${prefix || 'en'}: one color gallery without scope controls or other color detail images`, async () => {
+    const black = {id: 'black', url: 'https://cdn.shopify.com/qa-black.jpg', width: 400, height: 400, altText: 'Product detail — Black'};
+    const blue = {id: 'blue', url: 'https://cdn.shopify.com/qa-blue.jpg', width: 400, height: 400, altText: 'Product detail — Blue'};
+    for (const [color, image, other] of [['Black', black, blue], ['Blue', blue, black]]) {
+      const product = fixture('qa-color-gallery', color);
+      product.images.nodes = [black, blue];
+      product.selectedOrFirstAvailableVariant.image = image;
+      product.selectedOrFirstAvailableVariant.supplementalGallery = {references: {nodes: [{image}]}};
+      const {html} = await render(prefix, product);
+      const gallery = html.match(/<section class="pdp-gallery"[\s\S]*?<\/section>/)?.[0];
+      assert.ok(gallery);
+      assert.ok(gallery.includes(image.url));
+      assert.ok(!gallery.includes(other.url));
+      assert.doesNotMatch(gallery, /pdp-gallery-scope|Selected option|All photos/);
+      const details = html.match(/<section[^>]*id="product-photos"[\s\S]*?<\/section>/)?.[0];
+      assert.ok(details?.includes(image.url));
+      assert.ok(!details.includes(other.url));
+    }
+  });
+}

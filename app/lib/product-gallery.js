@@ -9,10 +9,11 @@ export function productGallery(images = [], selectedImage, sku = '', supplementa
     const pathname = new URL(image.url).pathname;
     return pattern.test(pathname) || coverPattern.test(pathname);
   }) : [];
-  const detailPhotos = all.filter((image) => image.altText?.startsWith('Product detail — '));
+  const selected = matching.length || supplemental.length ? unique([selectedImage, ...matching, ...supplemental]) : all;
+  const detailPhotos = (supplemental.length ? selected : all).filter((image) => image.altText?.startsWith('Product detail — '));
   const detailPattern = escaped ? new RegExp(`1000x1000_${escaped}-\\d+(?:[_.]|$)`, 'i') : null;
   const details = detailPhotos.filter((image) => !/1000x1000_\d+[a-z]-\d+/i.test(image.url) || detailPattern?.test(image.url));
-  return {all, details, selected: matching.length || supplemental.length ? unique([selectedImage, ...matching, ...supplemental]) : all};
+  return {all, details, selected};
 }
 
 export function galleryStep(index, direction, count, wrap = false) {

@@ -2,7 +2,8 @@
 
 - Show verified customer volume prices beside the unit price, with quantity ranges, explicit USD currency and English, German and Japanese labels. Read the existing public pricing section without exposing procurement records.
 - Bulk tiers open an inquiry for the selected SKU with the tier minimum prefilled. Cart quantities and Shopify checkout prices remain unchanged.
-- Color and model options use compact text buttons. Keep variant URLs, selected states and gallery updates. Deduplicate identical gallery URLs and use distinct review/inquiry keys.
+- Latest screenshot review replaces text-only colors with 48px thumbnail controls. Models use 32px text controls before colors, a compatible-brand selector and an expandable list. Volume prices use 55px cards with measured typography, spacing and selected borders.
+- Use one gallery for the selected color without scope switches. Detail images follow the same registered color mapping. Keep all backend media and download data. Deduplicate identical gallery URLs and use distinct review/inquiry keys.
 - Local verification is recorded in [product URL QA](docs/qa/2026-11-12-recent-sitemap.md#2026-12-22-阶梯价与规格按钮). This candidate has not been pushed or deployed.
 
 ## 2026-12-22 — Shared model URLs for the geometric wallet case (local candidate)

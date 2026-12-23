@@ -1,4 +1,8 @@
 {
+  "select model:": {"de": "Modell auswählen:", "ja": "モデルを選択："},
+  "Compatible brand": {"de": "Kompatible Marke", "ja": "対応ブランド"},
+  "Show all models": {"de": "Alle Modelle anzeigen", "ja": "すべてのモデルを表示"},
+  "Show fewer models": {"de": "Weniger Modelle anzeigen", "ja": "モデルを折りたたむ"},
   "Volume pricing": {"de": "Staffelpreise", "ja": "数量別価格"},
   "piece": {"de": "Stück", "ja": "点"},
   "Online unit price": {"de": "Online-Stückpreis", "ja": "オンライン単価"},

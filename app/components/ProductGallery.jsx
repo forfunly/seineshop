@@ -9,7 +9,6 @@ const initialView = {scale: 1, rotation: 0};
 export function ProductGallery({images, selectedImage, sku, title, supplemental = []}) {
   const {t} = useLocale();
   const [active, setActive] = useState(null);
-  const [showAll, setShowAll] = useState(false);
   const [view, setView] = useState(initialView);
   const thumbnails = useRef(null);
   const touch = useRef(null);
@@ -19,7 +18,7 @@ export function ProductGallery({images, selectedImage, sku, title, supplemental 
   const {dialogRef, triggerRef, closeButtonRef, openDialog, closeDialog} = useModalDialog();
   const dialogTitle = useId();
   const groups = productGallery(images, selectedImage, sku, supplemental);
-  const gallery = showAll ? groups.all : groups.selected;
+  const gallery = groups.selected;
   const index = Math.max(0, gallery.findIndex((image) => image.url === active));
   const current = gallery[index];
   const count = gallery.length;
@@ -76,13 +75,6 @@ export function ProductGallery({images, selectedImage, sku, title, supplemental 
     select(galleryStep(index, direction, count, wrap));
   }
 
-  function changeScope(all) {
-    hideMagnifier();
-    setShowAll(all);
-    setActive(null);
-    setView(initialView);
-  }
-
   function startTouch(event) {
     swiped.current = false;
     if (event.pointerType === 'touch' && event.isPrimary) {
@@ -123,10 +115,6 @@ export function ProductGallery({images, selectedImage, sku, title, supplemental 
 
   return (
     <section className="pdp-gallery" aria-label={t('Product photos')}>
-      {groups.all.length > groups.selected.length && <div className="pdp-gallery-scope">
-        <button type="button" aria-pressed={!showAll} onClick={() => changeScope(false)}>{t('Selected option')} ({groups.selected.length})</button>
-        <button type="button" aria-pressed={showAll} onClick={() => changeScope(true)}>{t('All photos')} ({groups.all.length})</button>
-      </div>}
       {count > 1 && <div className="pdp-thumbnails" ref={thumbnails}>
         {gallery.map((image, i) => <button type="button" key={image.url} aria-label={`${t('Product photo')} ${i + 1}`} aria-pressed={index === i}
           onPointerEnter={(event) => {if (event.pointerType === 'mouse' && matchMedia('(min-width: 900px) and (hover: hover)').matches) select(i);}}
