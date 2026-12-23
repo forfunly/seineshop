@@ -141,7 +141,7 @@ export default function Product() {
   const fetchers = useFetchers();
   const busy = navigation.state !== 'idle' || fetchers.some((fetcher) => fetcher.state !== 'idle');
   useEffect(() => {setInquiryRequest(null); setPurchaseMode('Wholesale'); setQuantity('1');}, [product.id]);
-  const requestInquiry = (type, trigger) => setInquiryRequest({type, trigger, productId: product.id});
+  const requestInquiry = (type, trigger, quoteQuantity) => setInquiryRequest({type, trigger, quantity: quoteQuantity, productId: product.id});
   const hasBuyingGuide = product.handle === 'b-20a-3-in-1-foldable-wireless-charging-station';
 
   // Optimistically selects a variant with given available variant information
@@ -195,7 +195,7 @@ export default function Product() {
             <ProductPrice price={purchaseMode === 'Wholesale' ? unitPrice : selectedVariant?.price} compareAtPrice={selectedVariant?.compareAtPrice} />
             <button type="button" className="pdp-quote-entry" disabled={busy} onClick={(event) => requestInquiry(purchaseMode, event.currentTarget)}>{t('Request a quote')} <span aria-hidden="true">↗</span></button>
           </div>
-          {purchaseMode === 'Wholesale' && <WholesaleTiers quantity={quantity} setQuantity={setQuantity} variant={selectedVariant} />}
+          {purchaseMode === 'Wholesale' && <WholesaleTiers quantity={quantity} setQuantity={setQuantity} variant={selectedVariant} descriptionHtml={descriptionHtml} onRequest={requestInquiry} />}
           {purchaseMode === 'Customization' && <p className="pdp-mode-note">{t('Reference unit price. Customized products are quoted separately.')}</p>}
           <p className={`pdp-availability ${selectedVariant?.availableForSale ? 'is-available' : ''}`}>
             <span aria-hidden="true">●</span> {t(selectedVariant?.availableForSale ? 'Available to order' : 'Sold out')}
@@ -207,7 +207,7 @@ export default function Product() {
                 <Link className="product-options-item" key={name} to={localize(path)} preventScrollReset aria-current={selected ? 'page' : undefined} style={{border:selected ? '1px solid currentColor' : undefined}}>{name}</Link>
               )}</div>
             </div>}
-            <ProductForm variantPaths={variantPaths} product={product} optionImages={Object.fromEntries(product.options.flatMap((option) => option.optionValues.map((value) => [`${option.name}:${value.name}`, value.firstSelectableVariant?.image])))} key={product.id} productOptions={productOptions} selectedVariant={selectedVariant} quantity={quantity} setQuantity={setQuantity} purchaseMode={purchaseMode} onRequest={requestInquiry} />
+            <ProductForm variantPaths={variantPaths} product={product} key={product.id} productOptions={productOptions} selectedVariant={selectedVariant} quantity={quantity} setQuantity={setQuantity} purchaseMode={purchaseMode} onRequest={requestInquiry} />
             <ProductWishlistButton handle={product.handle} />
           </div>
           {purchaseMode === 'Wholesale' && <><div className="pdp-payment-methods" role="group" aria-label={t('Payment options')}>
@@ -253,12 +253,12 @@ export default function Product() {
         <p>{selectedVariant?.title === 'Default Title' ? t(title) : t(catalogColorLabel(selectedVariant?.title))}</p>
         <div>{detailImages.map((image) => <Image key={image.url} data={image} alt={image.altText || title} loading="lazy" sizes="(min-width: 900px) 700px, 100vw" />)}</div>
       </section>
-      <Suspense key={product.id} fallback={<ProductReviewsLoading/>}>
+      <Suspense key={`reviews-${product.id}`} fallback={<ProductReviewsLoading/>}>
         <Await resolve={reviews} errorElement={<SiteSeo part="product"/>}>
           {(result) => <><ProductReviews key={`reviews-${product.id}`} product={product} initialData={result}/><SiteSeo part="product" reviews={result}/></>}
         </Await>
       </Suspense>
-      <BusinessInquiry key={product.id} product={product} variant={selectedVariant} quantity={quantity} request={inquiryRequest?.productId === product.id ? inquiryRequest : null} onRequest={requestInquiry}/>
+      <BusinessInquiry key={`inquiry-${product.id}`} product={product} variant={selectedVariant} quantity={quantity} request={inquiryRequest?.productId === product.id ? inquiryRequest : null} onRequest={requestInquiry}/>
       <ProductStickyBar title={title} variant={selectedVariant} quantity={quantity} purchaseMode={purchaseMode} onRequest={requestInquiry}/>
       <Analytics.ProductView
         data={{

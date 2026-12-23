@@ -82,3 +82,12 @@ test('variant file references join the selected gallery even when filenames do n
   assert.deepEqual(productGallery([cover, other], cover, '123A', [extra, extra]).selected, [cover, extra]);
   assert.deepEqual(productGallery([cover, other], other, '123B').selected, [other]);
 });
+
+test('native and supplemental references to the same photo share one gallery entry', () => {
+  const url = 'https://cdn.shopify.com/photo-black.jpg?v=1';
+  const native = {id: 'native-id', url};
+  const supplemental = {id: 'supplemental-id', url};
+  const result = productGallery([native], native, 'QA', [supplemental]);
+  assert.equal(result.all.length, 1);
+  assert.equal(result.selected.length, 1);
+});

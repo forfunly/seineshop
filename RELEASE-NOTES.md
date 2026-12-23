@@ -1,3 +1,10 @@
+## 2026-12-22 — Volume prices and compact product options (local candidate)
+
+- Show verified customer volume prices beside the unit price, with quantity ranges, explicit USD currency and English, German and Japanese labels. Read the existing public pricing section without exposing procurement records.
+- Bulk tiers open an inquiry for the selected SKU with the tier minimum prefilled. Cart quantities and Shopify checkout prices remain unchanged.
+- Color and model options use compact text buttons. Keep variant URLs, selected states and gallery updates. Deduplicate identical gallery URLs and use distinct review/inquiry keys.
+- Local verification is recorded in [product URL QA](docs/qa/2026-11-12-recent-sitemap.md#2026-12-22-阶梯价与规格按钮). This candidate has not been pushed or deployed.
+
 ## 2026-12-22 — Shared model URLs for the geometric wallet case (local candidate)
 
 - One fixed URL per color and shared model group, with `iphone-18-pro-17-pro` ordering. Model categories and color changes link to the same Shopify variant URL.

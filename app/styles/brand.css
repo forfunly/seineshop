@@ -742,3 +742,16 @@ body {background:#fff;color:var(--brand-ink)}
 @media(max-width:1200px){.iphone-pro-catalog .ipc-products--grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:900px){.iphone-pro-catalog .ipc-layout{grid-template-columns:minmax(172px,210px) minmax(0,1fr)}.iphone-pro-catalog .ipc-facets{padding-right:13px}.iphone-pro-catalog .ipc-products--grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:640px){.iphone-pro-catalog .ipc-products--grid{grid-template-columns:repeat(2,minmax(0,1fr))}.iphone-pro-catalog .ipc-facets{max-height:55dvh;overflow:auto;padding-inline:14px}.iphone-pro-catalog .ipc-sort a{padding-inline:8px}}
+
+/* Customer volume prices and compact product specifications. */
+.pdp-quote-tier-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--brand-border);border-radius:8px;overflow:hidden}
+.pdp-quote-tier{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0;padding:14px 10px;background:#f7f9f7;font-size:12px;overflow-wrap:anywhere}
+.pdp-quote-tier+.pdp-quote-tier{border-left:1px solid var(--brand-border)}
+.pdp-quote-tier>strong{font-size:22px;line-height:1.2;color:var(--brand-ink);white-space:nowrap}
+.pdp-quote-tier button{border:0;padding:0;background:transparent;color:var(--brand-ink);text-align:start;text-decoration:underline;font:inherit;cursor:pointer;min-height:44px}
+.pdp-quote-tier button:disabled{opacity:.5;cursor:wait}
+.pdp-quote-tier button:focus-visible{outline:2px solid var(--brand-focus);outline-offset:3px}
+.pdp-tier-status{display:flex;align-items:center;min-height:44px;color:var(--brand-ink)}
+.pdp-summary .product-options-grid{display:flex;flex-wrap:wrap;gap:8px}
+.pdp-summary .product-options-item{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;padding:10px 14px;min-height:44px;max-width:100%;line-height:1.35;overflow-wrap:anywhere;text-align:center}
+@media(max-width:380px){.pdp-quote-tier{padding:12px 7px;font-size:11px}.pdp-quote-tier>strong{font-size:19px}}

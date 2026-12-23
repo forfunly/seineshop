@@ -1,5 +1,5 @@
 import {catalogColorLabel} from '~/lib/catalog-labels';
-import {Image, Money} from '@shopify/hydrogen';
+import {Money} from '@shopify/hydrogen';
 import {validPurchaseQuantity} from '~/lib/wholesale';
 import {bulkPriceTotal, bulkQuantityLimits, stepBulkQuantity} from '~/lib/bulk-buy';
 import {useLocale} from '~/lib/i18n';
@@ -17,7 +17,6 @@ import {CheckoutForm} from './CheckoutForm';
  *   productOptions: MappedProductOptions[];
  *   product: ProductFragment;
  *   variantPaths?: Record<string, string> | null;
- *   optionImages?: Record<string, any>;
  *   selectedVariant: ProductFragment['selectedOrFirstAvailableVariant'];
  *   quantity: string;
  *   setQuantity: (quantity: string) => void;
@@ -25,7 +24,7 @@ import {CheckoutForm} from './CheckoutForm';
  *   onRequest?: (mode: string, trigger: HTMLButtonElement) => void;
  * }}
  */
-export function ProductForm({product, variantPaths, productOptions, selectedVariant, quantity, setQuantity, optionImages = {}, purchaseMode = 'Wholesale', onRequest}) {
+export function ProductForm({product, variantPaths, productOptions, selectedVariant, quantity, setQuantity, purchaseMode = 'Wholesale', onRequest}) {
   const {t, localize} = useLocale();
   const navigate = useNavigate();
   const {open} = useAside();
@@ -61,7 +60,6 @@ export function ProductForm({product, variantPaths, productOptions, selectedVari
                   available,
                   exists,
                   isDifferentProduct,
-                  swatch,
                 } = value;
                 const variantPath = variantPaths?.[value.variant?.id];
                 if (isDifferentProduct || (variantPath && exists && !selected && !busy)) {
@@ -82,7 +80,7 @@ export function ProductForm({product, variantPaths, productOptions, selectedVari
                         opacity: available ? 1 : 0.3,
                       }}
                     >
-                      <ProductOptionSwatch swatch={swatch} name={name} variantImage={optionImages[`${option.name}:${name}`]} />
+                      <span className="pdp-option-text">{t(catalogColorLabel(name))}</span>
                     </Link>
                   );
                 } else {
@@ -110,7 +108,7 @@ export function ProductForm({product, variantPaths, productOptions, selectedVari
                         }
                       }}
                     >
-                      <ProductOptionSwatch swatch={swatch} name={name} variantImage={optionImages[`${option.name}:${name}`]} />
+                      <span className="pdp-option-text">{t(catalogColorLabel(name))}</span>
                     </button>
                   );
                 }
@@ -155,33 +153,5 @@ export function ProductForm({product, variantPaths, productOptions, selectedVari
   );
 }
 
-/**
- * @param {{
- *   swatch?: Maybe<ProductOptionValueSwatch> | undefined;
- *   name: string;
- *   variantImage?: any;
- * }}
- */
-function ProductOptionSwatch({swatch, name, variantImage}) {
-  const {t} = useLocale();
-  if (variantImage) return <span className="pdp-option-photo"><Image data={variantImage} alt="" aria-hidden="true" sizes="64px" loading="lazy" /><span>{t(catalogColorLabel(name))}</span></span>;
-  const image = swatch?.image?.previewImage?.url;
-  const color = swatch?.color;
-  if (!image && !color) return <span className="pdp-option-text">{['Black', 'White'].includes(name) && <span className={`pdp-color-dot ${name.toLowerCase()}`} aria-hidden="true" />}{t(catalogColorLabel(name))}</span>;
-  return (
-    <div
-      aria-label={t(catalogColorLabel(name))}
-      className="product-option-label-swatch"
-      style={{
-        backgroundColor: color || 'transparent',
-      }}
-    >
-      {!!image && <img src={image} alt={t(name)} width="20" height="20" />}
-    </div>
-  );
-}
-
 /** @typedef {import('@shopify/hydrogen').MappedProductOptions} MappedProductOptions */
-/** @typedef {import('@shopify/hydrogen/storefront-api-types').Maybe} Maybe */
-/** @typedef {import('@shopify/hydrogen/storefront-api-types').ProductOptionValueSwatch} ProductOptionValueSwatch */
 /** @typedef {import('storefrontapi.generated').ProductFragment} ProductFragment */

@@ -1,4 +1,8 @@
 {
+  "Volume pricing": {"de": "Staffelpreise", "ja": "数量別価格"},
+  "piece": {"de": "Stück", "ja": "点"},
+  "Online unit price": {"de": "Online-Stückpreis", "ja": "オンライン単価"},
+  "Prices shown in USD for one SKU. Bulk tiers require a quote and are not applied automatically at checkout.": {"de": "Preise in USD pro SKU. Für Mengenstaffeln ist ein Angebot erforderlich. Sie werden im Checkout nicht automatisch angewendet.", "ja": "価格は1つのSKUあたりの米ドル表示です。大量注文はお見積もりが必要です。購入手続きで自動適用されません。"},
   "Qty": {"ja": "数量", "de": "Menge"},
   "Same Model in Different Color": {"ja": "同じモデルの色違い", "de": "Gleiches Modell in verschiedenen Farben"},
   "Same Model in Different Options": {"ja": "同じモデルのバリエーション", "de": "Gleiches Modell in verschiedenen Varianten"},

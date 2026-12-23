@@ -1,6 +1,6 @@
 /** Keep every image available, while matching imported SKU galleries by filename. */
 export function productGallery(images = [], selectedImage, sku = '', supplemental = []) {
-  const unique = (items) => [...new Map(items.filter((image) => image?.url).map((image) => [image.id || image.url.split('?')[0], image])).values()];
+  const unique = (items) => [...new Map(items.filter((image) => image?.url).map((image) => [image.url.split('?')[0], image])).values()];
   const all = unique([selectedImage, ...images, ...supplemental]);
   const escaped = sku.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const pattern = escaped ? new RegExp(`(?:^|/)(?:800x800_|seineshop-)?${escaped}-\\d+(?:[_.]|$)`, 'i') : null;
