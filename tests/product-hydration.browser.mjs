@@ -45,7 +45,18 @@ test('React 18 document hydration with extension hosts', async (t) => {
     args: ['--disable-extensions'],
   });
   t.after(() => browser.close());
-  for (const scenario of ['clean', 'overlays', 'append fallback', 'unknown']) {
+  for (const scenario of [
+    'clean',
+    'popup',
+    'sidebar',
+    'overlays',
+    'staggered',
+    'reverse',
+    'append fallback',
+    'after commit',
+    'nested',
+    'unknown',
+  ]) {
     await t.test(scenario, async (subtest) => {
       const page = await browser.newPage();
       subtest.after(() => page.close());
@@ -63,24 +74,72 @@ test('React 18 document hydration with extension hosts', async (t) => {
           document.body,
           document.querySelector('button'),
         ];
+        const root = document.documentElement;
+        const add = (kind, parent = root) => {
+          const popup = kind === 'popup';
+          const host = document.createElement(popup ? 'div' : 'plasmo-csui');
+          host.id = popup ? 'immersive-translate-popup' : 'aitdk-sidebar';
+          window.original.push(host, host.attachShadow({mode: 'closed'}));
+          parent.append(host);
+          return host;
+        };
         if (mode === 'clean') return;
         if (mode === 'unknown') {
-          document.documentElement.append(document.createElement('div'));
+          root.append(document.createElement('div'));
+          return;
+        }
+        if (mode === 'after commit') {
+          window.addLateHosts = () => [add('popup'), add('sidebar')];
+          return;
+        }
+        if (mode === 'nested') {
+          const container = document.createElement('div');
+          document.body.append(container);
+          const hosts = [add('popup', container), add('sidebar', container)];
+          window.nestedHostsUnmoved = () =>
+            hosts.every((host) => host.parentNode === container);
+          return;
+        }
+        if (mode === 'popup' || mode === 'sidebar') {
+          add(mode);
           return;
         }
         if (mode === 'append fallback') document.body.moveBefore = undefined;
-        for (const [tag, id] of [
-          ['div', 'immersive-translate-popup'],
-          ['plasmo-csui', 'aitdk-sidebar'],
-        ]) {
-          const host = document.createElement(tag);
-          host.id = id;
-          document.documentElement.append(host);
-          window.original.push(host, host.attachShadow({mode: 'closed'}));
+        const first = add(mode === 'reverse' ? 'sidebar' : 'popup');
+        if (mode === 'staggered' || mode === 'reverse') {
+          // The second host arrives after the initial scan, before React commits.
+          const observer = new MutationObserver(() => {
+            if (first.parentNode !== document.body) return;
+            observer.disconnect();
+            add(mode === 'reverse' ? 'popup' : 'sidebar');
+            window.insertedBeforeCommit = !window.ready;
+          });
+          observer.observe(root, {childList: true});
+        } else {
+          add('sidebar');
         }
       }, scenario);
       await page.evaluate(outputFiles[0].text);
       await page.waitForFunction(() => window.ready, null, {timeout: 5000});
+      if (scenario === 'after commit') {
+        const untouched = await page.evaluate(async () => {
+          const hosts = window.addLateHosts();
+          await new Promise(requestAnimationFrame);
+          return hosts.every(
+            (host) => host.parentNode === document.documentElement,
+          );
+        });
+        assert.equal(untouched, true);
+      }
+      if (scenario === 'nested') {
+        assert.ok(await page.evaluate(() => window.nestedHostsUnmoved()));
+      }
+      if (scenario === 'staggered' || scenario === 'reverse') {
+        assert.equal(
+          await page.evaluate(() => window.insertedBeforeCommit),
+          true,
+        );
+      }
       const kept = await page.evaluate(() =>
         window.original.every((node) => node.isConnected),
       );
