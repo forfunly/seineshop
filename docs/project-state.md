@@ -4,6 +4,8 @@
 
 ## 正式站
 
+- 2026-12-22 指环支架替代款 Product `9932528091395` 已通过官方 CLI 发布到既有 Hydrogen 渠道。主地址 `/products/ring-kickstand-protective-iphone-case` 实测 200，78 个原生变体、28 张合格媒体及逐 SKU 库存均已读回，三档客户价已显示且可加购。采购、原文与证书记录保持私有。12 个商品子 sitemap 各语言只收录该款主地址一次。新增规格地址、规格标题和旧引用地址 301 的代码已获本轮推送与部署批准，连同首页每色一个按钮修正正在发布，正式结果待核验。翻译接口缺少 `write_translations`，后台网页另需 Shopify 二次验证，已准备的日德译文未写入。详见[三款引用商品替代核查](qa/2026-11-12-recent-sitemap.md#同日三款引用商品替代核查)。
+- 2026-12-22 本轮批准后，C 款规格标题提交 `f8a58896411c44b9a59a427bb9dbf715777e2073` 已推送并部署 Oxygen Production `5511248`。线上 `entry.client-Cco6a8Cq.js`、`root-CHVGUVhE.js` 与构建一致。主地址保留通用标题，黑色 Pro Max 和红色 Pro 组合的初始 HTML、H1、浏览器及分享标题已核对，canonical 与 sitemap 仍指向同语言主地址。735 项测试通过。后台品名、价格、库存和结账配置未改。原有 hydration 错误与日德品名缺译仍存在。下方未上线的规格标题项由本条取代。
 - 2026-12-22 经用户批准，商品购买区与单一颜色图库的两个提交已推送到 `origin/main`，生产源码为 `d78bbd6caccd54786cc861d3ad70211f4ffa6f01`，Oxygen `5510982`。官方 CLI 完成 Production 构建、上传和可路由验证。正式首页多次读回 `entry.client-C3x5vRqG.js`、`root-CR1Iqup5.js`，与本次构建一致，部署后远程 main 未变化。购买区三档价格、48px 颜色框、32px 机型按钮、55px 阶梯卡及当前颜色图库已上线。英德日 canonical 和 390px 无横向溢出检查通过，正式 sitemap 的 12 个商品子图仅收录 C 款三语主地址，不收录规格路径。原有 React hydration 418/423 错误仍存在。详见[购买区发布验收](qa/2026-11-12-recent-sitemap.md#同日生产发布验收)。
 - 官网：https://www.seineshop.com。店铺：ps83if-c4.myshopify.com。托管：Oxygen。
 - 2026-12-22 已将 C 款最终组合网址修正版 `9a11ed4` 推送到 `main` 并部署至 Oxygen Production。正式首页引用的 `entry.client-D6zKjmlZ.js` 和 `root-DkSknpaU.js` 与部署构建一致。只保留最终组合地址，125 个未上线试拟别名未登记，也未设置 301。详见[原规格链接验收](qa/2026-11-12-recent-sitemap.md#2026-12-22-共壳组合网址调整)。
@@ -43,7 +45,7 @@
 
 ## 进行中，未上线
 
-- **C 款机型与颜色标题联动**（2026-12-22）：用户已确认方案，本地按已登记规格的原生机型组合和颜色生成 H1、浏览器及分享标题，结构化数据名称同步。商品主地址保留通用品名，后台标题、URL、canonical、hreflang、sitemap 不变。仅 C 款启用，尚未推送和部署。验证见[原验收入口](qa/2026-11-12-recent-sitemap.md#同日规格标题联动)。
+- **C 款机型与颜色标题联动**已发布到 Production `5511248`，见上方正式站与[原验收入口](qa/2026-11-12-recent-sitemap.md#同日规格标题联动)。
 
 - **商品阶梯价与规格按钮**已发布，见上方正式站与原验收入口。后两档仍通过询价确认，不自动应用结账折扣。
 

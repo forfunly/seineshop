@@ -29,7 +29,7 @@ const PREVIEW_QUERY = `#graphql
       leadTime: metafield(namespace: "custom", key: "lead_time") { value }
       images(first: 12) { nodes { id url altText width height } }
       selectedOrFirstAvailableVariant { ...CollectionPreviewVariant }
-      variants(first: 100) { nodes { ...CollectionPreviewVariant } pageInfo { hasNextPage } }
+      variants(first: 250) { nodes { ...CollectionPreviewVariant } pageInfo { hasNextPage } }
     }
   }
 `;
