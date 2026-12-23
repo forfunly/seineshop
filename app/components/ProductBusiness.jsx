@@ -53,13 +53,15 @@ const steps = ['Share your requirements', 'Receive a quotation', 'Review a sampl
 export function BusinessInquiry({product, variant, quantity, request, onRequest}) {
   const {t} = useLocale();
   const [type, setType] = useState('Wholesale');
+  const [preparedRequest, setPreparedRequest] = useState(null);
   const {dialogRef, triggerRef, closeButtonRef, openDialog, closeDialog} = useModalDialog({lightDismiss: true});
   useEffect(() => {
-    if (!request) return;
+    // Wait for the form's prefill update to commit before showing the dialog.
+    if (!request || preparedRequest !== request) return;
     if (['Wholesale', 'OEM', 'ODM'].includes(request.type)) setType(request.type);
     triggerRef.current = request.trigger;
     openDialog();
-  }, [request, openDialog, triggerRef]);
+  }, [request, preparedRequest, openDialog, triggerRef]);
   return <section className="pdp-business" id="business-inquiry" aria-labelledby="business-heading">
     <div className="pdp-business-intro"><p className="pdp-eyebrow">SEINE SHOP BUSINESS</p><h2 id="business-heading">{t('Built around your business.')}</h2><p>{t('Ask about volume pricing, branded packaging, logo customization or a new product concept.')}</p><SalesContact/></div>
     <div className="pdp-business-details">
@@ -76,7 +78,7 @@ export function BusinessInquiry({product, variant, quantity, request, onRequest}
         {(variant?.image || product.images?.nodes?.[0]) && <img src={(variant?.image || product.images.nodes[0]).url} alt="" width="72" height="72"/>}
         <div><p>{t(product.title)}</p><p className="pdp-inquiry-sku">SKU: {variant?.sku || '—'} · {t(variant?.title)}</p>{variant?.price && <p>{t('Current unit price')}: <strong><Money as="span" data={variant.price}/></strong></p>}</div>
       </div>
-      <ProductInquiryForm product={product} variant={variant} quantity={request?.quantity ?? quantity} type={request?.type || type} openRequest={request} onCancel={closeDialog}/></div>
+      <ProductInquiryForm product={product} variant={variant} quantity={request?.quantity ?? quantity} type={request?.type || type} openRequest={request} onPrepared={setPreparedRequest} onCancel={closeDialog}/></div>
     </dialog>
   </section>;
 }

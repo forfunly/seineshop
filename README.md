@@ -35,6 +35,10 @@ npm run dev
 
 Open http://localhost:3000. Keep indexing disabled locally. Real environment files and deployment credentials are intentionally excluded from Git.
 
+### 商品页首屏与询价离线回归
+
+用 Node.js 24、Chrome 和本机已有的 `playwright-core` 运行 `node --test tests/product-hydration.browser.mjs`。若浏览器工具独立安装，仅在该命令的 `NODE_PATH` 指向含 `playwright-core` 的 `node_modules` 目录。此项单独运行，无需店铺或登录。测试使用真实客户端入口和本地模拟页面，检查原节点、首次点击、未识别节点的错误报告及连续两次打开询价时的规格与数量。结果由 Node 测试运行器输出。
+
 ## Shared project rules
 
 物流任务先读 [内部物流报价入口](docs/logistics/README.md) 与当前报价全文。原 Excel 原样保留，全文由 `python3 scripts/extract-logistics-quote.py <source.xlsx> <new-output.md>` 生成（Python 需已有 `openpyxl`；输出拒绝覆盖）。输入只读，输出含单元格坐标／公式缓存／SHA-256，不读取凭据；不导入公开构建。报价更新、币种及后台运费核查规则以该入口为准。

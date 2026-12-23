@@ -5,6 +5,7 @@ import {NonceProvider} from '@shopify/hydrogen';
 import {installCheckoutDiagnostics, reportActiveCheckoutError} from '~/lib/checkout-diagnostics-client';
 import {loadLocaleMessages, setLocaleMessagesLoader} from '~/lib/i18n';
 import {localeFromPath} from '~/lib/locale';
+import {moveExtensionOverlays} from '~/lib/extension-overlays';
 
 // Each language dictionary is a separate cacheable chunk; English pages load none.
 const LOCALE_DICTIONARIES = {
@@ -28,6 +29,7 @@ if (!window.location.origin.includes('webcache.googleusercontent.com')) {
       // Extract nonce from existing script tags
       const existingNonce = document.querySelector('script[nonce]')?.nonce;
 
+      moveExtensionOverlays(document);
       hydrateRoot(
         document,
         <StrictMode>

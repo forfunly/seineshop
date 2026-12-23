@@ -1,3 +1,9 @@
+## 2026-12-23 — YICH-887 商品页首次接管和询价预填（本地候选）
+
+- React 接管文档前，将两种已复现的扩展浮层宿主移至正文末尾，保留原节点。其他差异继续报告。
+- 询价弹窗等当前规格和数量写入表单后再显示。价格、购买数量、提交和重试规则保持原样。
+- [复现条件和验证范围](docs/qa/2026-11-12-recent-sitemap.md#yich-887)包括无扩展对照和模拟注入。未部署。
+
 ## 2026-12-22 — Model and color titles (local candidate)
 
 - On registered geometric wallet case variant pages, generate H1, document and share titles from the complete native model group and color. Preserve wrist-strap wording and the original Shopify product title.
