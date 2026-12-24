@@ -30,7 +30,7 @@ import {ProductGallery} from '~/components/ProductGallery';
 import {ProductForm} from '~/components/ProductForm';
 import {ProductWishlistButton} from '~/components/ProductWishlistButton';
 import {ProductPurchaseModes} from '~/components/ProductPurchaseModes';
-import {redirectIfHandleIsLocalized} from '~/lib/redirect';
+import {redirectIfHandleIsLocalized, replacedProductRedirect} from '~/lib/redirect';
 
 /**
  * @type {Route.MetaFunction}
@@ -76,6 +76,8 @@ async function loadCriticalData({context, params, request}) {
   if (!handle) {
     throw new Error('Expected product handle to be defined');
   }
+  const replacement = replacedProductRedirect(request, handle);
+  if (replacement) throw new Response(null, {status: 301, headers: {Location: replacement}});
   const route = await resolveVariantPath(storefront, handle);
   const baseHandle = route?.handle ?? handle;
   const [{product}] = await Promise.all([
@@ -113,7 +115,7 @@ async function loadCriticalData({context, params, request}) {
     data: product,
   });
   const title = catalogDisplayTitle(product.title);
-  const variantTitleEnabled = Boolean(route) && baseHandle === 'geometric-wallet-stand-case-for-iphone';
+  const variantTitleEnabled = Boolean(route) && ['geometric-wallet-stand-case-for-iphone', 'ring-kickstand-protective-iphone-case'].includes(baseHandle);
   return {
     variantTitleEnabled,
     variantTitle: variantTitleEnabled ? productVariantDisplayTitle(title, product.selectedOrFirstAvailableVariant?.selectedOptions) : null,

@@ -688,3 +688,21 @@ test('quick view uses real tier prices and exact totals at the boundary, then re
     assert.equal(find(tree, (e) => e.props?.className === 'collection-card-preview-total').props.children.at(-1).props.children.props.data.amount, total);
   }
 });
+
+
+test('card colors collapse 160 variants while retaining the actual selected model', () => {
+  const rows = Array.from({length: 160}, (_, index) => ({
+    id: String(index), selectedOptions: [
+      {name: 'Color', value: ['Brown', 'Black', 'Blue', 'Red', 'Green'][index % 5]},
+      {name: 'Model', value: `Model ${Math.floor(index / 5)}`},
+    ],
+  }));
+  const selected = rows[81];
+  const colors = components.cardColorVariants(rows, selected);
+  assert.equal(colors.length, 5);
+  assert.ok(colors.every((row) => row.selectedOptions[1].value === 'Model 16'));
+  assert.equal(colors.find((row) => row.selectedOptions[0].value === 'Black').id, selected.id);
+  assert.equal(components.cardColorVariants(rows.filter((row) => row.id !== '82'), selected).length, 4);
+  assert.deepEqual(components.cardColorVariants([{id: 'one', selectedOptions: [{name: 'Size', value: 'L'}]}], {selectedOptions: [{name: 'Size', value: 'L'}]}), []);
+  assert.match(route, /variants\(first: 250\)/);
+});

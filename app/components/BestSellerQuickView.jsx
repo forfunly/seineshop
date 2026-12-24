@@ -71,6 +71,20 @@ function cardDetailsUrl(path, variant, searchTerm, trackingParameters) {
   return params.size ? `${path}?${params}` : path;
 }
 
+/** One color per card, retaining the selected model and all other options. */
+export function cardColorVariants(variants = [], selected) {
+  const colorOption = selected?.selectedOptions?.find(({name}) => /^(color|colour)$/i.test(name));
+  if (!colorOption) return [];
+  const fixed = selected.selectedOptions.filter(({name}) => name !== colorOption.name);
+  const colors = new Map();
+  for (const variant of variants) {
+    if (!fixed.every(({name, value}) => variant.selectedOptions?.some((option) => option.name === name && option.value === value))) continue;
+    const color = variant.selectedOptions?.find(({name}) => name === colorOption.name)?.value;
+    if (color && (!colors.has(color) || variant.id === selected.id)) colors.set(color, variant);
+  }
+  return [...colors.values()];
+}
+
 const CollectionCardsContext = createContext(null);
 // Browser-window scoped, IDs only: never share customer state between SSR requests.
 const cardHistory = new WeakMap();
@@ -233,14 +247,14 @@ export function CollectionProductCard({product, loading, badge, searchTerm}) {
               className="collection-product-card-swatches"
               aria-label={t('Options')}
             >
-              {result.variants.nodes.map((option) => (
+              {cardColorVariants(result.variants.nodes, variant).map((option) => (
                 <button
                   type="button"
                   key={option.id}
                   onClick={() => setChoice(option.id)}
                   aria-pressed={option.id === variant.id}
-                  aria-label={t(option.title)}
-                  title={t(option.title)}
+                  aria-label={t(option.selectedOptions.find(({name}) => /^(color|colour)$/i.test(name)).value)}
+                  title={t(option.selectedOptions.find(({name}) => /^(color|colour)$/i.test(name)).value)}
                 >
                   {option.image || product.featuredImage ? (
                     <Image
