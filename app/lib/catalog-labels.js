@@ -13,3 +13,12 @@ export function catalogDisplayTitle(title = '') {
     return translation ? separator + translation : suffix;
   });
 }
+
+// Use native options only. A shared model group remains one complete label.
+export function productVariantDisplayTitle(title, selectedOptions = []) {
+  const model = selectedOptions.find(({name}) => /^model$/i.test(name))?.value?.trim();
+  const color = selectedOptions.find(({name}) => /^colou?r$/i.test(name))?.value?.trim();
+  if (!model) return title;
+  const base = title.replace(/\biPhone\b\s*/i, '').trim();
+  return `${base} for ${model}${color ? ` – ${catalogColorLabel(color)}` : ''}`;
+}

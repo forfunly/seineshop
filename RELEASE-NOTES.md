@@ -1,10 +1,25 @@
-## 2026-12-22 — Volume prices and compact product options (local candidate)
+## 2026-12-22 — Ring case replacement URLs (local candidate)
+
+- The replacement ring kickstand case is published in Shopify with model-specific variants and reviewed color galleries.
+- Register one stable specification URL per actual variant and use its native model and color in the specification page title.
+- Restore the previously published ring case reference through a permanent redirect to the replacement parent page. Remove obsolete model and color selections.
+- Keep canonical, language alternates and sitemap entries on the published parent product. This routing change is local pending approval to push and deploy. German and Japanese product translations require Shopify verification and translation write access.
+- Shared home, collection and search card swatches show one button per color while retaining the selected model. Read up to 250 real variants so the 160-variant wallet case exposes all five colors without repeated model thumbnails.
+- Verification is recorded in [the existing product QA](docs/qa/2026-11-12-recent-sitemap.md#同日三款引用商品替代核查).
+
+## 2026-12-22 — Model and color titles (Production 5511248, f8a5889)
+
+- On registered geometric wallet case variant pages, generate H1, document and share titles from the complete native model group and color. Preserve wrist-strap wording and the original Shopify product title.
+- Keep the parent product title, URL mapping, canonical, language alternates and sitemap policy unchanged. Other products keep their existing editorial titles.
+- This title update was released to Production 5511248. Existing product translation and hydration gaps remain.
+
+## 2026-12-22 — Volume prices and compact product options (Production 5510982, d78bbd6)
 
 - Show verified customer volume prices beside the unit price, with quantity ranges, explicit USD currency and English, German and Japanese labels. Read the existing public pricing section without exposing procurement records.
 - Bulk tiers open an inquiry for the selected SKU with the tier minimum prefilled. Cart quantities and Shopify checkout prices remain unchanged.
 - Latest screenshot review replaces text-only colors with 48px thumbnail controls. Models use 32px text controls before colors, a compatible-brand selector and an expandable list. Volume prices use 55px cards with measured typography, spacing and selected borders.
 - Use one gallery for the selected color without scope switches. Detail images follow the same registered color mapping. Keep all backend media and download data. Deduplicate identical gallery URLs and use distinct review/inquiry keys.
-- Local verification is recorded in [product URL QA](docs/qa/2026-11-12-recent-sitemap.md#2026-12-22-阶梯价与规格按钮). This candidate has not been pushed or deployed.
+- Local verification is recorded in [product URL QA](docs/qa/2026-11-12-recent-sitemap.md#2026-12-22-阶梯价与规格按钮). Released to Oxygen Production 5510982 with source d78bbd6. See the production checks in the same QA record.
 
 ## 2026-12-22 — Shared model URLs for the geometric wallet case (local candidate)
 

@@ -40,14 +40,26 @@ function elements(tree) {
   if (Array.isArray(tree)) return tree.flatMap(elements);
   return [tree, ...elements(tree.props?.children)];
 }
-async function render(prefix, product) {
+async function render(prefix, product, routeData = {}) {
   const url = `https://www.seineshop.com${prefix}/products/${encodeURIComponent(product.handle)}?Color=${product.selectedOrFirstAvailableVariant.title}`;
-  const handler = createStaticHandler([{id: 'product', path: '*', element: React.createElement(Product), loader: () => ({product, reviews: {status: 'unconfigured'}})}]);
+  const handler = createStaticHandler([{id: 'product', path: '*', element: React.createElement(Product), loader: () => ({product, reviews: {status: 'unconfigured'}, ...routeData})}]);
   const context = await handler.query(new Request(url));
   assert.equal(context.statusCode, 200);
   const html = renderToStaticMarkup(React.createElement(StaticRouterProvider, {router: createStaticRouter(handler.dataRoutes, context), context, hydrate: false}));
   return {html, context};
 }
+
+test('product H1 changes with shared model and color only on enabled variant pages', async () => {
+  for (const [model, color] of [['iPhone 17 Pro Max / 18 Pro Max', 'Black'], ['iPhone 17 Pro / 18 Pro', 'Red']]) {
+    const product = fixture('geometric-wallet-stand-case-for-iphone', color);
+    product.title = 'Geometric PU Leather iPhone Wallet Case with Wrist Strap';
+    product.selectedOrFirstAvailableVariant.selectedOptions.push({name: 'Model', value: model});
+    const {html} = await render('', product, {variantTitleEnabled: true});
+    assert.ok(html.includes(`<h1>Geometric PU Leather Wallet Case with Wrist Strap for ${model} – ${color}</h1>`));
+    const parent = await render('', product);
+    assert.ok(parent.html.includes(`<h1>${product.title}</h1>`));
+  }
+});
 function downloadLinks(html) {
   return [...html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].filter((match) => match[1].includes('/downloads?'));
 }

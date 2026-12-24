@@ -90,7 +90,7 @@ export function SiteSeo({part = 'head', reviews = null} = {}) {
       ? commerceMetadata(data.collection, 'collection', locale.code)
       : null;
   const baseTitle =
-    (data.collection?.catalogSection ? data.collection.title : commerce?.title) || content?.seo?.title || content?.title || labels[pathname] || 'SeineShop';
+    data.variantTitle || (data.collection?.catalogSection ? data.collection.title : commerce?.title) || content?.seo?.title || content?.title || labels[pathname] || 'SeineShop';
   const pageNumber = new URLSearchParams(location.search).get('page');
   const title = error
     ? `${isRouteErrorResponse(error) ? error.status : 'Error'} | Seine Shop`
@@ -204,7 +204,7 @@ export function SiteSeo({part = 'head', reviews = null} = {}) {
       '@context': 'https://schema.org',
       '@type': 'Product',
       ...reviewSchema(part === 'product' ? reviews : data.reviews),
-      name: productSchemaName(p.title),
+      name: productSchemaName(data.variantTitle || p.title),
       description: plainText(p.description),
       ...(image ? {image: [image]} : {}),
       ...(v?.sku ? {sku: v.sku} : {}),

@@ -1,5 +1,5 @@
 import {modelLinks, resolveVariantPath, productPaths, legacyVariantRedirect} from '~/lib/variant-routes.server';
-import {catalogColorLabel, catalogDisplayTitle} from '~/lib/catalog-labels';
+import {catalogColorLabel, catalogDisplayTitle, productVariantDisplayTitle} from '~/lib/catalog-labels';
 import {readProductReviews} from '~/lib/business-tools.server';
 import {productRating} from '~/lib/business-tools';
 import {ProductRating, ProductReviews, ProductReviewsLoading} from '~/components/ProductReviews';
@@ -30,7 +30,7 @@ import {ProductGallery} from '~/components/ProductGallery';
 import {ProductForm} from '~/components/ProductForm';
 import {ProductWishlistButton} from '~/components/ProductWishlistButton';
 import {ProductPurchaseModes} from '~/components/ProductPurchaseModes';
-import {redirectIfHandleIsLocalized} from '~/lib/redirect';
+import {redirectIfHandleIsLocalized, replacedProductRedirect} from '~/lib/redirect';
 
 /**
  * @type {Route.MetaFunction}
@@ -38,7 +38,7 @@ import {redirectIfHandleIsLocalized} from '~/lib/redirect';
 export const meta = ({data}) => {
   return [
     {
-      title: `SeineShop | ${data?.product.title ?? ''}`,
+      title: `SeineShop | ${data?.variantTitle ?? data?.product.title ?? ''}`,
     },
     {
       rel: 'canonical',
@@ -76,6 +76,8 @@ async function loadCriticalData({context, params, request}) {
   if (!handle) {
     throw new Error('Expected product handle to be defined');
   }
+  const replacement = replacedProductRedirect(request, handle);
+  if (replacement) throw new Response(null, {status: 301, headers: {Location: replacement}});
   const route = await resolveVariantPath(storefront, handle);
   const baseHandle = route?.handle ?? handle;
   const [{product}] = await Promise.all([
@@ -112,10 +114,14 @@ async function loadCriticalData({context, params, request}) {
     handle: baseHandle,
     data: product,
   });
+  const title = catalogDisplayTitle(product.title);
+  const variantTitleEnabled = Boolean(route) && ['geometric-wallet-stand-case-for-iphone', 'ring-kickstand-protective-iphone-case'].includes(baseHandle);
   return {
+    variantTitleEnabled,
+    variantTitle: variantTitleEnabled ? productVariantDisplayTitle(title, product.selectedOrFirstAvailableVariant?.selectedOptions) : null,
     variantPaths,
     models: modelLinks(product, route),
-    product: {...product, title: catalogDisplayTitle(product.title)},
+    product: {...product, title},
   };
 }
 
@@ -133,7 +139,7 @@ function loadDeferredData() {
 export default function Product() {
   const {t, localize} = useLocale();
   /** @type {LoaderReturnData} */
-  const {product, reviews, variantPaths, models = []} = useLoaderData();
+  const {product, reviews, variantPaths, variantTitleEnabled, models = []} = useLoaderData();
   const [quantity, setQuantity] = useState(() => stepBulkQuantity(0, product.selectedOrFirstAvailableVariant?.quantityRule, 1));
   const [purchaseMode, setPurchaseMode] = useState('Wholesale');
   const [inquiryRequest, setInquiryRequest] = useState(null);
@@ -165,7 +171,8 @@ export default function Product() {
     ...product,
     selectedOrFirstAvailableVariant: selectedVariant,
   });
-  const {title, descriptionHtml} = product;
+  const {descriptionHtml} = product;
+  const title = variantTitleEnabled ? productVariantDisplayTitle(product.title, selectedVariant?.selectedOptions) : product.title;
   const downloadImagesUrl = `${localize('/downloads')}?${new URLSearchParams({handle: product.handle})}`;
   const details = prepareProductDetails(descriptionHtml);
   const supplemental = (selectedVariant?.supplementalGallery?.references?.nodes || [])

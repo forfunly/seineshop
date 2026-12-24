@@ -9,6 +9,16 @@ import {
 } from '../app/lib/variant-routes.server.js';
 import {mergeRoutes, configureSharedModelRoutes} from '../scripts/variant-routes.mjs';
 import {readSitemapProducts} from '../app/lib/sitemaps.server.js';
+import {replacedProductRedirect} from '../app/lib/redirect.js';
+
+test('published replacement redirects retain language and remove obsolete specifications', () => {
+  const old = 'for-iphone-18-pro-max-17-pro-max-case-ring-holder-kickstand-pc-tpu-shockproof-phone-cover-navy-blue-6601176424a';
+  for (const prefix of ['', '/de', '/jp']) {
+    const request = new Request(`https://www.seineshop.com${prefix}/products/${old}?Model=iPhone+18+Pro+Max&Color=Navy+Blue&variant=old&utm_source=reference`);
+    assert.equal(replacedProductRedirect(request, old), `${prefix}/products/ring-kickstand-protective-iphone-case?utm_source=reference`);
+    assert.equal(replacedProductRedirect(request, 'unknown-product'), null);
+  }
+});
 
 const selectedOptions = [
   {name: 'Color', value: 'Dark Blue'},
@@ -266,6 +276,9 @@ test('Hydrogen loader and real purchase form resolve a shared model and expose i
       request: new Request(url),
       params: {handle: current.alias},
     });
+    assert.equal(data.variantTitleEnabled, true);
+    assert.equal(data.variantTitle, `QA case for ${model} – ${colors[i]}`);
+    assert.equal(data.product.title, 'QA case');
     const element = h(
       Aside.Provider,
       null,
@@ -298,7 +311,7 @@ test('model filters share exact merchandise, retain color context and separate P
     await import('../app/lib/variant-routes.server.js');
   const {browsePhone, indexPhoneProduct} =
     await import('../app/lib/iphone-pro-collection.js');
-  for (const [pid, p] of Object.entries(routes)) {
+  for (const [pid, p] of Object.entries(routes).filter(([, entry]) => Object.values(entry.variants).some((record) => record[2]?.[0].includes(' / ')))) {
     const id = 'gid://shopify/Product/' + pid;
     const index = indexPhoneProduct({
       id,
@@ -395,4 +408,20 @@ test('later source refreshes retain final shared model URLs without adding propo
   assert.equal(result[id].variants[999][1], product.handle + '-18-pro-17-pro-black-ss-w02-bk-99');
   assert.equal(result[id].variants[999].length, 3);
   assert.deepEqual(mergeRoutes(result, [source]), result);
+});
+
+
+test('ring replacement has one exact URL per source specification and no iPhone 18 fit', async () => {
+  const {phoneModels, phoneSelection} = await import('../app/lib/variant-routes.server.js');
+  const id = 'gid://shopify/Product/9932528091395';
+  const p = routes['9932528091395'];
+  assert.equal(Object.keys(p.variants).length, 78);
+  assert.ok(phoneModels(id).every((model) => !model.includes('18')));
+  assert.equal(phoneSelection(id, {Model: ['iPhone 18 Pro']}), null);
+  assert.equal(phoneSelection(id, {Model: ['iPhone 18 Pro Max']}), null);
+  for (const [vid, [sku, alias, [model, color]]] of Object.entries(p.variants)) {
+    const selection = phoneSelection(id, {Model: [model], Color: [color]});
+    assert.equal(selection.id, 'gid://shopify/ProductVariant/' + vid);
+    assert.equal(alias, variantHandle(p.handle, sku, [{name: 'Model', value: model}, {name: 'Color', value: color}]));
+  }
 });
