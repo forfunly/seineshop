@@ -37,6 +37,7 @@ export function ProductInquiryForm({
   quantity,
   type,
   openRequest,
+  onPrepared,
   onCancel,
 }) {
   const {t, localize} = useLocale();
@@ -96,7 +97,8 @@ export function ProductInquiryForm({
       );
     }
     if (!attempt.current) void loadSetup();
-  }, [openRequest, variant, quantity, type, setup, loadSetup]);
+    onPrepared(openRequest);
+  }, [openRequest, variant, quantity, type, loadSetup, onPrepared]);
 
   useEffect(() => {
     if (error && !loading) errorRef.current?.focus({preventScroll: true});

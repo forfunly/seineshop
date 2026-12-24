@@ -1,3 +1,9 @@
+## 2026-12-23 — YICH-887 商品页首次接管和询价预填（本地候选）
+
+- 处理首次接管前及接管期间先后插入的两种已知扩展浮层，仅移动 html 直属宿主，保留原节点和影子树。React 首次提交时停止监听。其他差异继续报告。
+- 询价弹窗等当前规格和数量写入表单后再显示。价格、购买数量、提交和重试规则保持原样。
+- [复现条件和验证范围](docs/qa/2026-11-12-recent-sitemap.md#yich-887)包括无扩展对照和模拟注入。未部署。
+
 ## 2026-12-22 — Ring case replacement URLs (local candidate)
 
 - The replacement ring kickstand case is published in Shopify with model-specific variants and reviewed color galleries.

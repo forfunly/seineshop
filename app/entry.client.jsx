@@ -1,10 +1,17 @@
 import {HydratedRouter} from 'react-router/dom';
-import {startTransition, StrictMode} from 'react';
+import {startTransition, StrictMode, useLayoutEffect} from 'react';
 import {hydrateRoot} from 'react-dom/client';
 import {NonceProvider} from '@shopify/hydrogen';
 import {installCheckoutDiagnostics, reportActiveCheckoutError} from '~/lib/checkout-diagnostics-client';
 import {loadLocaleMessages, setLocaleMessagesLoader} from '~/lib/i18n';
 import {localeFromPath} from '~/lib/locale';
+import {watchExtensionOverlays} from '~/lib/extension-overlays';
+
+// hydrateRoot returns before React has claimed the document.
+function InitialRouter({onCommit}) {
+  useLayoutEffect(onCommit, [onCommit]);
+  return <HydratedRouter />;
+}
 
 // Each language dictionary is a separate cacheable chunk; English pages load none.
 const LOCALE_DICTIONARIES = {
@@ -28,18 +35,24 @@ if (!window.location.origin.includes('webcache.googleusercontent.com')) {
       // Extract nonce from existing script tags
       const existingNonce = document.querySelector('script[nonce]')?.nonce;
 
-      hydrateRoot(
-        document,
-        <StrictMode>
-          <NonceProvider value={existingNonce}>
-            <HydratedRouter />
-          </NonceProvider>
-        </StrictMode>,
-        {onRecoverableError: (error, info) => {
-          console.error(error, info.componentStack);
-          reportActiveCheckoutError('render_error', error);
-        }},
-      );
+      const stopWatching = watchExtensionOverlays(document);
+      try {
+        hydrateRoot(
+          document,
+          <StrictMode>
+            <NonceProvider value={existingNonce}>
+              <InitialRouter onCommit={stopWatching} />
+            </NonceProvider>
+          </StrictMode>,
+          {onRecoverableError: (error, info) => {
+            console.error(error, info.componentStack);
+            reportActiveCheckoutError('render_error', error);
+          }},
+        );
+      } catch (error) {
+        stopWatching();
+        throw error;
+      }
     });
   });
 }
