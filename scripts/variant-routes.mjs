@@ -34,6 +34,7 @@ export function mergeRoutes(existing, products) {
     const row = (result[id] ??= {handle: p.handle, variants: {}});
     if (row.handle !== p.handle)
       throw Error('Handle migration requires review');
+    if (p.variantTitles === true) row.variantTitles = true;
     for (const v of p.variants.nodes) {
       const vid = number(v.id, 'ProductVariant');
       if (seen.has(vid) || !v.selectedOptions?.length)

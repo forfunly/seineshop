@@ -115,7 +115,7 @@ async function loadCriticalData({context, params, request}) {
     data: product,
   });
   const title = catalogDisplayTitle(product.title);
-  const variantTitleEnabled = Boolean(route) && ['geometric-wallet-stand-case-for-iphone', 'ring-kickstand-protective-iphone-case'].includes(baseHandle);
+  const variantTitleEnabled = Boolean(route) && (route.variantTitles === true || ['geometric-wallet-stand-case-for-iphone', 'ring-kickstand-protective-iphone-case'].includes(baseHandle));
   return {
     variantTitleEnabled,
     variantTitle: variantTitleEnabled ? productVariantDisplayTitle(title, product.selectedOrFirstAvailableVariant?.selectedOptions) : null,

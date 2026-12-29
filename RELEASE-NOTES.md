@@ -1,9 +1,16 @@
-## 2026-12-22 — Ring case replacement URLs (local candidate)
+## 2026-12-22 — Sourcing listing checks and new wallet cases (products published, routing local)
+
+- Add a read-only listing validator covering source identity, regular price tiers, SKU stock, reviewed images, private evidence and publication readback.
+- Use the approved fixed conversion of CNY 7 per USD. Apply the 2.5 multiplier once and round each USD tier upward to the nearest cent.
+- Official CLI authorization succeeded after the earlier callback timeouts. Three approved wallet cases are now ACTIVE and published to the existing Hydrogen channel, with 22 variants and 103 reviewed media files. Prices, stock and private sourcing records were read back.
+- Add opt-in specification titles and stable model/color paths for these three products. This routing change remains local pending this release approval. The remaining 19 candidates still require individual checks.
+
+## 2026-12-22 — Ring case replacement URLs and card colors (Production 5512386, f9b921d)
 
 - The replacement ring kickstand case is published in Shopify with model-specific variants and reviewed color galleries.
 - Register one stable specification URL per actual variant and use its native model and color in the specification page title.
 - Restore the previously published ring case reference through a permanent redirect to the replacement parent page. Remove obsolete model and color selections.
-- Keep canonical, language alternates and sitemap entries on the published parent product. This routing change is local pending approval to push and deploy. German and Japanese product translations require Shopify verification and translation write access.
+- Keep canonical, language alternates and sitemap entries on the published parent product. This routing and shared card update was deployed to Production 5512386 from f9b921d. German and Japanese product translations require Shopify verification and translation write access.
 - Shared home, collection and search card swatches show one button per color while retaining the selected model. Read up to 250 real variants so the 160-variant wallet case exposes all five colors without repeated model thumbnails.
 - Verification is recorded in [the existing product QA](docs/qa/2026-11-12-recent-sitemap.md#同日三款引用商品替代核查).
 

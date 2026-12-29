@@ -400,3 +400,9 @@ C 款每个颜色与共壳机型组使用一个固定地址，组合机型按固
 ## Chatora 在线客服
 
 Seineshop 使用独立的 Chatora 工作区。公开聊天组件从 Hydrogen 全局布局加载，只对生产官网域名启用；本地和 Oxygen 预览不会向正式客服工作区发送访客流量。此接入不替换现有询盘表单，也不主动把客户账号、电话或购物车资料传给聊天组件。发布后验收见 [Chatora 联调记录](docs/qa/chatora-storefront.md)。
+
+### 1688 listing acceptance
+
+Internal-only validation lives in `scripts/check-sourcing-listing.mjs`. It reuses the existing single ×2.5 calculation, applies the approved fixed rate of CNY 7 per USD, and rounds USD up to cents using integer arithmetic. It never writes to Shopify. Run `node scripts/check-sourcing-listing.mjs < /path/to/private-listing.json` before writing and add `--published` after online verification. Private input contains sourcing evidence and must stay in ignored, restricted storage. See `docs/rules/catalog.md` for required manual image, compatibility and privacy checks. Run `node --test tests/check-sourcing-listing.test.mjs` for regression coverage.
+
+`scripts/write-sourcing-listing.mjs --input=PRIVATE_MANIFEST` validates a prepared listing without accessing Shopify by default. With explicit approval for the candidate, `--write` uses the official Shopify CLI to upload reviewed images, create a draft and read back SKU options, prices, stock, images and private records. `--publish` additionally activates it on the manifest's verified existing publication. It does not replace existing products. Restricted journals and API results use `.cache/tooling/listing-{handle}-*`, remain Git-ignored and are retained for recovery. Set `SHOPIFY_CLI_BIN` for a non-default local CLI path. Never place credentials in a manifest. Custom route deployment and online verification remain separate steps.

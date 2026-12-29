@@ -4,7 +4,7 @@
 
 ## 正式站
 
-- 2026-12-22 指环支架替代款 Product `9932528091395` 已通过官方 CLI 发布到既有 Hydrogen 渠道。主地址 `/products/ring-kickstand-protective-iphone-case` 实测 200，78 个原生变体、28 张合格媒体及逐 SKU 库存均已读回，三档客户价已显示且可加购。采购、原文与证书记录保持私有。12 个商品子 sitemap 各语言只收录该款主地址一次。新增规格地址、规格标题和旧引用地址 301 的代码已获本轮推送与部署批准，连同首页每色一个按钮修正正在发布，正式结果待核验。翻译接口缺少 `write_translations`，后台网页另需 Shopify 二次验证，已准备的日德译文未写入。详见[三款引用商品替代核查](qa/2026-11-12-recent-sitemap.md#同日三款引用商品替代核查)。
+- 2026-12-22 指环支架替代款 Product `9932528091395` 已通过官方 CLI 发布到既有 Hydrogen 渠道。主地址 `/products/ring-kickstand-protective-iphone-case` 实测 200，78 个原生变体、28 张合格媒体及逐 SKU 库存均已读回，三档客户价已显示且可加购。采购、原文与证书记录保持私有。12 个商品子 sitemap 各语言只收录该款主地址一次。新增 78 个规格地址、规格标题和旧引用地址 301 已随提交 `f9b921d` 推送并部署 Oxygen Production `5512386`。正式首页资源 `entry.client-CZ6JhX_j.js`、`root-BltE5GkH.js` 与构建一致。首页 C 款原 100 个规格缩略按钮已改为 5 个颜色按钮，切到 Blue 后仍为同机型 SKU `SS-W02-BL-01`，桌面及 390px 无横向溢出。蓝色指环规格页标题、canonical 和两张蓝色图已线上核对。翻译接口缺少 `write_translations`，后台网页另需 Shopify 二次验证，已准备的日德译文未写入。详见[三款引用商品替代核查](qa/2026-11-12-recent-sitemap.md#同日三款引用商品替代核查)。
 - 2026-12-22 本轮批准后，C 款规格标题提交 `f8a58896411c44b9a59a427bb9dbf715777e2073` 已推送并部署 Oxygen Production `5511248`。线上 `entry.client-Cco6a8Cq.js`、`root-CHVGUVhE.js` 与构建一致。主地址保留通用标题，黑色 Pro Max 和红色 Pro 组合的初始 HTML、H1、浏览器及分享标题已核对，canonical 与 sitemap 仍指向同语言主地址。735 项测试通过。后台品名、价格、库存和结账配置未改。原有 hydration 错误与日德品名缺译仍存在。下方未上线的规格标题项由本条取代。
 - 2026-12-22 经用户批准，商品购买区与单一颜色图库的两个提交已推送到 `origin/main`，生产源码为 `d78bbd6caccd54786cc861d3ad70211f4ffa6f01`，Oxygen `5510982`。官方 CLI 完成 Production 构建、上传和可路由验证。正式首页多次读回 `entry.client-C3x5vRqG.js`、`root-CR1Iqup5.js`，与本次构建一致，部署后远程 main 未变化。购买区三档价格、48px 颜色框、32px 机型按钮、55px 阶梯卡及当前颜色图库已上线。英德日 canonical 和 390px 无横向溢出检查通过，正式 sitemap 的 12 个商品子图仅收录 C 款三语主地址，不收录规格路径。原有 React hydration 418/423 错误仍存在。详见[购买区发布验收](qa/2026-11-12-recent-sitemap.md#同日生产发布验收)。
 - 官网：https://www.seineshop.com。店铺：ps83if-c4.myshopify.com。托管：Oxygen。
@@ -44,6 +44,8 @@
 - IndexNow 已接入，12 月 18 日按用户要求停用。商品数据通道（Google Merchant Center 等）暂不开通，规则见 [商品规范](rules/catalog.md)。
 
 ## 进行中，未上线
+
+- **本轮 22 款候选上架**。官方 CLI 本次授权已成功，真实只读核对店铺为 ps83if-c4.myshopify.com，商品、库存、文件、发布和翻译权限可用。几何九卡钱包壳 `9950565957891`、线条压纹钱包壳 `9950577066243`、猫树压花钱包壳 `9950592008451` 已 ACTIVE 并发布到既有 Hydrogen 渠道，合计 22 个真实 SKU、103 张已审核媒体。逐 SKU 价格、库存、图库及私有来源字段已读回，日德译文已写入。新增规格网址和标题联动仍为本地候选，未推送或部署，其余 19 款待逐款验收。详见[本轮候选验收](qa/2026-11-12-recent-sitemap.md#同日-1688-候选上架验收)。固定 1 USD = 7 CNY，常规采购价乘 2.5 一次、除以 7、按美分向上取整。授权未改 `.env`、未轮换其他密钥。
 
 - **C 款机型与颜色标题联动**已发布到 Production `5511248`，见上方正式站与[原验收入口](qa/2026-11-12-recent-sitemap.md#同日规格标题联动)。
 

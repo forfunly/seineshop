@@ -55,6 +55,15 @@ test('single path segment keeps shared model and SKU; stable across renamed opti
   p.variants.nodes[0].sku = 'SS-new';
   assert.throws(() => mergeRoutes(registry, [p]), /SKU changed/);
 });
+
+test('new approved products can opt into native specification titles', () => {
+  const p = fixture();
+  p.variantTitles = true;
+  const registry = mergeRoutes({}, [p]);
+  assert.equal(registry[1].variantTitles, true);
+  assert.equal(mergeRoutes(registry, [{...p, variantTitles: false}])[1].variantTitles, true);
+  assert.equal(mergeRoutes({}, [fixture()])[1].variantTitles, undefined);
+});
 test('rejects unverified SKUs, partial pages, duplicate IDs, SKUs and handle collisions', () => {
   const p = fixture();
   assert.throws(() => variantHandle(p.handle, '123456A', selectedOptions));

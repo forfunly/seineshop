@@ -2542,5 +2542,143 @@
         ]
       ]
     }
+  },
+  "9950565957891": {
+    "handle": "geometric-nine-card-wallet-case",
+    "variants": {
+      "51031463690499": [
+        "SS-J16-01",
+        "geometric-nine-card-wallet-case-google-pixel-10a-red-ss-j16-01"
+      ],
+      "51031463723267": [
+        "SS-J16-02",
+        "geometric-nine-card-wallet-case-google-pixel-10a-navy-blue-ss-j16-02"
+      ],
+      "51031463756035": [
+        "SS-J16-03",
+        "geometric-nine-card-wallet-case-google-pixel-10a-dark-green-ss-j16-03"
+      ],
+      "51031463788803": [
+        "SS-J16-04",
+        "geometric-nine-card-wallet-case-google-pixel-10a-brown-ss-j16-04"
+      ],
+      "51031463821571": [
+        "SS-J16-05",
+        "geometric-nine-card-wallet-case-google-pixel-10a-black-ss-j16-05"
+      ],
+      "51031463854339": [
+        "SS-J16-06",
+        "geometric-nine-card-wallet-case-google-pixel-10a-violet-ss-j16-06"
+      ]
+    },
+    "variantTitles": true
+  },
+  "9950577066243": {
+    "handle": "linear-embossed-folio-wallet-case",
+    "variants": {
+      "51031568187651": [
+        "SS-J17-01",
+        "linear-embossed-folio-wallet-case-google-pixel-10a-dark-green-ss-j17-01"
+      ],
+      "51031568220419": [
+        "SS-J17-02",
+        "linear-embossed-folio-wallet-case-google-pixel-10a-red-ss-j17-02"
+      ],
+      "51031568253187": [
+        "SS-J17-03",
+        "linear-embossed-folio-wallet-case-google-pixel-10a-navy-blue-ss-j17-03"
+      ],
+      "51031568285955": [
+        "SS-J17-04",
+        "linear-embossed-folio-wallet-case-google-pixel-10a-light-blue-ss-j17-04"
+      ],
+      "51031568318723": [
+        "SS-J17-05",
+        "linear-embossed-folio-wallet-case-google-pixel-10a-lavender-ss-j17-05"
+      ],
+      "51031568351491": [
+        "SS-J17-06",
+        "linear-embossed-folio-wallet-case-google-pixel-10a-black-ss-j17-06"
+      ],
+      "51031568384259": [
+        "SS-J17-07",
+        "linear-embossed-folio-wallet-case-google-pixel-10a-pink-ss-j17-07"
+      ],
+      "51031568417027": [
+        "SS-J17-08",
+        "linear-embossed-folio-wallet-case-google-pixel-10a-mint-green-ss-j17-08"
+      ]
+    },
+    "variantTitles": true
+  },
+  "9950592008451": {
+    "handle": "cat-tree-embossed-folio-wallet-case",
+    "variants": {
+      "51031659905283": [
+        "SS-J11-01",
+        "cat-tree-embossed-folio-wallet-case-iphone-17-mint-green-ss-j11-01",
+        [
+          "iPhone 17",
+          "Mint Green"
+        ]
+      ],
+      "51031659938051": [
+        "SS-J11-02",
+        "cat-tree-embossed-folio-wallet-case-iphone-17-rose-gold-ss-j11-02",
+        [
+          "iPhone 17",
+          "Rose Gold"
+        ]
+      ],
+      "51031659970819": [
+        "SS-J11-03",
+        "cat-tree-embossed-folio-wallet-case-iphone-17-pink-ss-j11-03",
+        [
+          "iPhone 17",
+          "Pink"
+        ]
+      ],
+      "51031660003587": [
+        "SS-J11-04",
+        "cat-tree-embossed-folio-wallet-case-iphone-17-blue-ss-j11-04",
+        [
+          "iPhone 17",
+          "Blue"
+        ]
+      ],
+      "51031660036355": [
+        "SS-J11-05",
+        "cat-tree-embossed-folio-wallet-case-iphone-17-gold-ss-j11-05",
+        [
+          "iPhone 17",
+          "Gold"
+        ]
+      ],
+      "51031660069123": [
+        "SS-J11-06",
+        "cat-tree-embossed-folio-wallet-case-iphone-17-rose-red-ss-j11-06",
+        [
+          "iPhone 17",
+          "Rose Red"
+        ]
+      ],
+      "51031660101891": [
+        "SS-J11-07",
+        "cat-tree-embossed-folio-wallet-case-iphone-17-red-ss-j11-07",
+        [
+          "iPhone 17",
+          "Red"
+        ]
+      ],
+      "51031660134659": [
+        "SS-J11-08",
+        "cat-tree-embossed-folio-wallet-case-iphone-17-lavender-ss-j11-08",
+        [
+          "iPhone 17",
+          "Lavender"
+        ]
+      ]
+    },
+    "variantTitles": true
   }
 }

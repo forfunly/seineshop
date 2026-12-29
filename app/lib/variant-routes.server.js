@@ -4,7 +4,7 @@ import registry from '../data/variant-routes.json' with {type: 'json'};
 
 const byPath = new Map();
 const products = new Map();
-for (const [id, {handle, variants, sharedModel = false}] of Object.entries(registry)) {
+for (const [id, {handle, variants, sharedModel = false, variantTitles = false}] of Object.entries(registry)) {
   const productId = 'gid://shopify/Product/' + id;
   const paths = new Map();
   products.set(productId, paths);
@@ -21,6 +21,7 @@ for (const [id, {handle, variants, sharedModel = false}] of Object.entries(regis
       aliases,
       color: dimensions?.[1],
       sharedModel,
+      variantTitles,
     };
     for (const [model, path] of Object.entries(aliases)) {
       if (path !== alias) byPath.set(path, {...entry, alias: path, model});
