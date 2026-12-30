@@ -2,6 +2,7 @@ import {readFileSync, writeFileSync, chmodSync, existsSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
 import process from 'node:process';
 import {checkSourcingListing} from './check-sourcing-listing.mjs';
+import {missingVariantBatches, reviewedImageFilename} from './sourcing-variant-batches.mjs';
 
 // Internal CLI only. Inputs and operation results stay in the ignored private cache.
 const file = process.argv.find((arg) => arg.startsWith('--input='))?.slice(8);
@@ -52,7 +53,7 @@ if (!process.argv.includes('--write')) {
   }
   if (!journal.files) {
     const created = execute('files', 'mutation($files:[FileCreateInput!]!){fileCreate(files:$files){files{id fileStatus} userErrors{field message code}}}', {
-      files: p.images.map((image, i) => ({originalSource: image.sourceUrl, contentType: 'IMAGE', filename: `${p.handle}-${i + 1}.jpg`, alt: image.alt})),
+      files: p.images.map((image, i) => ({originalSource: image.sourceUrl, contentType: 'IMAGE', filename: reviewedImageFilename(p.handle, i, image.sourceUrl), alt: image.alt})),
     }, true).fileCreate.files;
     if (created.length !== p.images.length || created.some((f) => !f.id)) throw Error('Incomplete file creation');
     journal.files = created;
@@ -71,7 +72,7 @@ if (!process.argv.includes('--write')) {
     const input = structuredClone(p.shopify);
     input.status = 'DRAFT';
     input.files = ids.map((id) => ({id}));
-    input.variants = p.variants.map((v) => ({
+    input.variants = p.variants.slice(0, 100).map((v) => ({
       optionValues: Object.entries(v.options).map(([optionName, name]) => ({optionName, name})),
       sku: v.sku, price: v.price, inventoryPolicy: 'DENY',
       inventoryItem: {tracked: true, requiresShipping: true},
@@ -87,13 +88,46 @@ if (!process.argv.includes('--write')) {
     if (!journal.productId) throw Error('Product creation returned no ID');
     checkpoint();
   }
-  const read = () => execute('readback', 'query($id:ID!){product(id:$id){id title handle status descriptionHtml publishedAt variants(first:100){pageInfo{hasNextPage} nodes{id sku price inventoryQuantity selectedOptions{name value} image{id url} metafields(first:3){nodes{namespace key type value}}}} media(first:100){nodes{id status}} metafields(first:100){nodes{namespace key type value compareDigest}}}}', {id: journal.productId}).product;
+  const read = () => {
+    let product, after = null;
+    const cursors = new Set();
+    do {
+      const page = execute('readback', 'query($id:ID!,$after:String){product(id:$id){id title handle status descriptionHtml publishedAt variants(first:100,after:$after){pageInfo{hasNextPage endCursor} nodes{id sku price inventoryQuantity selectedOptions{name value} image{id url} metafields(first:3){nodes{namespace key type value}}}} media(first:100){nodes{id status}} metafields(first:100){nodes{namespace key type value compareDigest}}}}', {id: journal.productId, after}).product;
+      if (!page || page.handle !== p.handle) throw Error('Product identity mismatch');
+      if (!product) product = page;
+      else product.variants.nodes.push(...page.variants.nodes);
+      after = page.variants.pageInfo.hasNextPage ? page.variants.pageInfo.endCursor : null;
+      if (page.variants.pageInfo.hasNextPage && !after) throw Error('Missing variant cursor');
+      if (after && cursors.has(after)) throw Error('Repeated variant cursor');
+      if (after) cursors.add(after);
+    } while (after);
+    product.variants.pageInfo = {hasNextPage: false};
+    return product;
+  };
   let product = read();
+  const batches = missingVariantBatches(p.variants, product.variants.nodes);
+  for (const [batchIndex, batch] of batches.entries()) {
+    const variants = batch.map((v) => ({
+      optionValues: Object.entries(v.options).map(([optionName, name]) => ({optionName, name})),
+      price: v.price, inventoryPolicy: 'DENY',
+      inventoryItem: {sku: v.sku, tracked: true, requiresShipping: true},
+      inventoryQuantities: [{locationId: p.locationId, availableQuantity: v.stock}],
+      mediaId: ids[v.imageIndices[0]],
+      metafields: [
+        {namespace: 'custom', key: 'supplemental_gallery', type: 'list.file_reference', value: JSON.stringify(v.imageIndices.map((i) => ids[i]))},
+        {namespace: 'custom', key: 'technical_specifications', type: 'json', value: JSON.stringify({attributes: v.publicSpecifications, compatible_devices: v.options.Model ? [v.options.Model] : []})},
+      ],
+    }));
+    execute('append-' + batchIndex, 'mutation($id:ID!,$variants:[ProductVariantsBulkInput!]!){productVariantsBulkCreate(productId:$id,variants:$variants){productVariants{id sku} userErrors{field message code}}}', {id: journal.productId, variants}, true);
+  }
+  if (batches.length) product = read();
   if (product.handle !== p.handle || product.variants.pageInfo.hasNextPage || product.variants.nodes.length !== p.variants.length) throw Error('Product readback mismatch');
   for (const v of p.variants) {
     const actual = product.variants.nodes.find((n) => n.sku === v.sku);
     if (!actual || Number(actual.price) !== Number(v.price) || actual.inventoryQuantity !== v.stock || actual.image?.url !== journal.files[v.imageIndices[0]].image.url) throw Error('Variant readback mismatch');
     if (JSON.stringify(Object.fromEntries(actual.selectedOptions.map((o) => [o.name, o.value]))) !== JSON.stringify(v.options)) throw Error('Option readback mismatch');
+    const gallery = actual.metafields.nodes.find((m) => m.namespace === 'custom' && m.key === 'supplemental_gallery');
+    if (gallery?.type !== 'list.file_reference' || JSON.stringify(JSON.parse(gallery.value)) !== JSON.stringify(v.imageIndices.map((i) => ids[i]))) throw Error('Gallery readback mismatch');
   }
   if (product.media.nodes.length !== ids.length || product.media.nodes.some((m) => m.status !== 'READY')) throw Error('Product media readback mismatch');
   for (const expected of p.shopify.metafields) {
@@ -142,5 +176,6 @@ if (!process.argv.includes('--write')) {
     checkpoint();
   }
   product = read();
+  save(base + '-complete-readback.json', product);
   process.stdout.write(JSON.stringify({id: product.id, handle: product.handle, status: product.status, variants: product.variants.nodes.length, media: product.media.nodes.length, published: journal.published === true}) + '\n');
 }

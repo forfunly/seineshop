@@ -15,9 +15,14 @@ test('variant titles preserve the complete shared model, color and original feat
 
 test('variant titles do not guess compatibility from a color or default variant', () => {
   assert.equal(productVariantDisplayTitle(title), title);
-  assert.equal(productVariantDisplayTitle(title, [{name: 'Color', value: 'Black'}]), title);
+  assert.equal(productVariantDisplayTitle(title, [{name: 'Color', value: 'Black'}]), title + ' – Black');
   assert.equal(productVariantDisplayTitle(title, [{name: 'Model', value: '  '}]), title);
   assert.equal(productVariantDisplayTitle(title, [{name: 'Model', value: 'iPhone 17'}]), 'Geometric PU Leather Wallet Case with Wrist Strap for iPhone 17');
+});
+
+test('strap titles identify native style and color without claiming a phone model', () => {
+  assert.equal(productVariantDisplayTitle('Nylon Phone Strap', [{name: 'Color', value: 'Blue'}]), 'Nylon Phone Strap – Blue');
+  assert.equal(productVariantDisplayTitle('Modular Phone Strap', [{name: 'Style', value: 'Wrist'}, {name: 'Color', value: 'Burgundy'}]), 'Modular Phone Strap – Wrist – Burgundy');
 });
 
 test('native colour aliases are normalized without introducing another specification', () => {

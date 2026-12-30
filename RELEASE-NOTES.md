@@ -1,3 +1,12 @@
+## 2026-12-22 — Reviewed candidate batch (products published, specification routing pending approval)
+
+- Publish 15 additional approved candidates after complete source-SKU and image review. Together with the first three products, Shopify now serves 18 products with 2,919 variants and 461 reviewed images. Hold four candidates with missing export evidence and record each excluded source specification privately.
+- Keep Chinese text, watermarks, unverified character artwork and certificate images out of public product media. Preserve raw sourcing evidence and certificate findings in restricted storage.
+- Create large products in a single draft, append only missing SKUs in bounded batches and read every variant page before publication. Verify native selections, price, stock, primary images, color galleries and private records. Preserve original image file extensions.
+- Register stable URLs for the entire batch and include native style and color in strap specification titles. Correct the published wallet translations that incorrectly restricted the phone family.
+- Production parent pages and all 54 localized sitemap entries are verified. The additional 2,897 specification routes remain local until this push and production deployment are separately approved. Existing hydration warnings remain unresolved.
+- Verify 751 tests, lint, codegen, build, collection filters, source-exposure audit and 89 local specification pages. See the existing product QA for product IDs, publication state and restricted evidence locations.
+
 ## 2026-12-22 — Complete source model coverage (Shopify data updated, routing pending approval)
 
 - Correct the earlier single-model import. The three published wallet cases now contain 114, 136 and 376 source-matched variants across 19, 17 and 47 model groups. Preserve all 22 existing variant identities, prices, stock and media mappings.

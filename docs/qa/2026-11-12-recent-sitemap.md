@@ -2,6 +2,42 @@
 
 ## 同日 1688 候选上架验收
 
+### 当前结果（2026-12-22，本轮继续处理）
+
+- 本批 22 款候选中已有 18 款 ACTIVE 并发布到既有 Hydrogen 渠道，共 2,919 个真实 SKU、461 张经目视审核的合格媒体。其余 4 款未发现明确出口支持依据，保留标题声明和原属性，不冒充已确认或发布。尚未完成的候选详情图也不冒充已审核。下方较早的三款计数为历史过程。
+- 新增 15 款共 2,293 个 SKU、358 张合格媒体，逐个分页读回 SKU、选项、价格、来源库存快照、主图及单色图库。来源 166 个未导入规格逐项注明中文图片、角色权利或不明确机型等原因；连同前三款 42 个排除规格，共 208 项。本轮完整范围是 3,127 个来源 SKU，导入 2,919 个，未复制共壳库存。
+- 中文及水印图片全部排除。尼龙挂绳的 78 个来源规格中，18 个有精确匹配的合格原图；其余 60 个因只有中文标注图或颜色未定义而暂缓。没有裁去中文冒充原始合格图，没有把另一颜色图片配给缺图规格。认证、工厂及库存照片未作为公开商品图。
+- 所有常规价格使用已批准的固定汇率和单次倍率，逐 SKU 单件价等于首档价。不同套装的规格价没有编成数量阶梯。混批和跨规格共享阶梯仍按证据原数保留，未知值未改成确认。未联系商家、下单或修改全店结账。
+- 修正已发布钱包款日德正文错误限定 Google Pixel 的文字，使用与实际原生选型一致的描述，并读回逐键相符。挂绳的固定规格标题按 Style、Color 追加，不虚构 Model。公开内容校验扩展到 SEO、译文、图片 alt 与逐 SKU 公开参数。
+- 原始功能、公司、链接、采购原价、MOQ、阶梯、库存、税运与交期保持私有。复查 26 个来源及认证相关定义均为 Storefront NONE，未改字段定义。新增商品真实首次渠道发布时间均有读回证据。猫咪拉链款的 REACH/SGS 图片宣传已记为未核实，未取得可核验证书。挂绳证书图含已过期体系证书及其他公司的其他产品 CE 材料，受限保存原件和 SHA-256，不用于公开资质标签。
+- 固定规格路由现已覆盖本批全部 2,919 个已发布 SKU，保留最初 22 条已上线地址。其余 2,897 条固定规格地址仍是本地代码，尚待本次 push 和 Production 部署授权。未给未上线试拟地址建立 301。canonical/hreflang 仍使用同语言 SPU 主地址，sitemap 仅收录主地址。
+- 正式站 18 个英文主页面均为 200 且 canonical 自指，无检出来源信息泄漏。正式总图和全部 12 个商品子图已解析，共 2,496 个条目，本批三语 54 个主地址各出现一次，规格条目为 0。动态地图生成源随商品发布已更新，无需人工伪造 lastmod。未提交 GSC 或声称已索引。
+- 新鲜全量 751/751 测试通过，lint 0 错误及 3 条既有警告，codegen、build、集合筛选和构建来源审计通过。89 个本机规格页面覆盖 18 款、英文切色及日德样本，均为 200，H1 对应完整原生选项，SKU 和同语言 canonical 正确，无检出来源泄漏。浏览器实际切换挂绳 Adjustable 150 cm 到 Wrist 后 URL、H1、选中项和图库同步，规格按钮没有商品图片，390px 无横向溢出。既有 nonce/hydration 错误仍可复现，未列为本轮已修复。
+- 受限证据复用 Git 忽略、权限 0600 的 `.cache/tooling/`。本轮汇总为 `japan-batch-final-summary.json`，逐 SKU ID 为 `japan-final-*-complete.json`，完整写入断点为 `listing-*-journal.json`，写入前及译文备份为 `japan-final-*-before-result.json`，逐图原文及排除证据为 `images-*-index.json` 与 manifest，暂缓项为 `japan-batch-held.json`，网页与地图验收为 `japan-batch-pages.json`、`japan-batch-production.json`。前三款完整逐 SKU 记录继续使用 `extension-*-final.json`。采购资料不提交 Git、不进入构建。
+
+| 商品主页面 | Product ID | SKU 数 | 合格图片数 |
+| --- | --- | ---: | ---: |
+| [geometric-nine-card-wallet-case](https://www.seineshop.com/products/geometric-nine-card-wallet-case) | `9950565957891` | 114 | 38 |
+| [linear-embossed-folio-wallet-case](https://www.seineshop.com/products/linear-embossed-folio-wallet-case) | `9950577066243` | 136 | 31 |
+| [cat-tree-embossed-folio-wallet-case](https://www.seineshop.com/products/cat-tree-embossed-folio-wallet-case) | `9950592008451` | 376 | 34 |
+| [multiknot-crossbody-phone-strap](https://www.seineshop.com/products/multiknot-crossbody-phone-strap) | `9954897821955` | 4 | 10 |
+| [wide-woven-crossbody-phone-strap](https://www.seineshop.com/products/wide-woven-crossbody-phone-strap) | `9954899558659` | 4 | 6 |
+| [printed-ribbon-beaded-phone-wrist-strap](https://www.seineshop.com/products/printed-ribbon-beaded-phone-wrist-strap) | `9954900771075` | 13 | 28 |
+| [three-card-plain-wallet-phone-case](https://www.seineshop.com/products/three-card-plain-wallet-phone-case) | `9954953953539` | 306 | 49 |
+| [pebbled-wallet-stand-phone-case](https://www.seineshop.com/products/pebbled-wallet-stand-phone-case) | `9954954510595` | 42 | 20 |
+| [soft-touch-plain-wallet-phone-case](https://www.seineshop.com/products/soft-touch-plain-wallet-phone-case) | `9954987475203` | 360 | 41 |
+| [floral-tassel-wallet-phone-case](https://www.seineshop.com/products/floral-tassel-wallet-phone-case) | `9955023028483` | 180 | 31 |
+| [cat-zip-wallet-crossbody-phone-case](https://www.seineshop.com/products/cat-zip-wallet-crossbody-phone-case) | `9955024666883` | 260 | 29 |
+| [burgundy-modular-phone-strap](https://www.seineshop.com/products/burgundy-modular-phone-strap) | `9955003957507` | 4 | 14 |
+| [iridescent-floral-wallet-phone-case](https://www.seineshop.com/products/iridescent-floral-wallet-phone-case) | `9955030925571` | 360 | 16 |
+| [paw-print-wallet-phone-case](https://www.seineshop.com/products/paw-print-wallet-phone-case) | `9955033645315` | 310 | 14 |
+| [embroidered-denim-wallet-phone-case](https://www.seineshop.com/products/embroidered-denim-wallet-phone-case) | `9955036037379` | 80 | 26 |
+| [small-floral-crossbody-wallet-phone-case](https://www.seineshop.com/products/small-floral-crossbody-wallet-phone-case) | `9955039281411` | 280 | 38 |
+| [zip-wallet-crossbody-phone-case](https://www.seineshop.com/products/zip-wallet-crossbody-phone-case) | `9955041509635` | 72 | 14 |
+| [adjustable-nylon-crossbody-phone-strap](https://www.seineshop.com/products/adjustable-nylon-crossbody-phone-strap) | `9955073786115` | 18 | 22 |
+
+以下保留同一任务历史，当前状态以本节当前结果为准。
+
 - 用户已批准本轮 22 款候选上架，并明确本轮及以后按固定 1 USD = 7 CNY。规则并入商品规范，新增只读 `scripts/check-sourcing-listing.mjs`，复用既有精确小数乘法，逐档只乘一次 2.5、除以 7、按美分向上取整。规格价格区间不转换成数量阶梯。
 - 两组验收测试合计 26/26 通过，`git diff --check` 通过。lint 为 0 错误及 3 条既有 console 警告。程序通过不代表候选已逐款通过或上线。
 - 连接历史与当前状态分开。此前两次官方 CLI 授权回调超时；用户再次确认 Authentication succeeded 后，本次 CLI 成功退出并真实读回目标店铺、USD 和所需读写权限。未改 `.env`、未使用其他应用凭据。三款已 ACTIVE 并发布到既有 Hydrogen 渠道，后续只读再核对均为已发布。未更改全店结账配置。

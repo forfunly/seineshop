@@ -30,7 +30,15 @@ export function checkSourcingListing(p, phase = 'prepared') {
   need(p.allSourceFunctionsArchived === true, 'sourceFunctions');
   need(p.handle && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.handle), 'handle');
   need(p.publicCopyReviewed === true && p.claimsEvidenceReviewed === true, 'publicCopyReview');
-  const publicCopy = JSON.stringify(p.public ?? {});
+  const publicCopy = JSON.stringify({
+    public: p.public,
+    title: p.shopify?.title,
+    descriptionHtml: p.shopify?.descriptionHtml,
+    seo: p.shopify?.seo,
+    translations: p.translations,
+    imageAlts: p.images?.map((image) => image.alt),
+    specifications: p.variants?.map((variant) => variant.publicSpecifications),
+  });
   need(!forbidden.test(publicCopy) && !publicCopy.includes(p.source?.company || '\u0000'), 'sourceLeak');
   need(p.images?.length > 0, 'noImages');
   for (const [i, image] of (p.images ?? []).entries()) {

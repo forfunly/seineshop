@@ -18,6 +18,15 @@ test('critical sourcing errors fail closed',()=>{
   const cases=[p=>p.fx.cnyPerUsd='6.7',p=>p.source.exportStatus='no',p=>p.images[0].hasChinese=true,p=>p.images[0].hasWatermark=true,p=>p.images[0].ipApproved=false,p=>p.variants[0].compatibilityVerified=false,p=>p.privateFieldsStorefrontNone=false,p=>p.variants[0].price='4.00',p=>p.variants[0].tiers[0].kind='promotion',p=>p.variants[0].tiers[0].usd='3.71',p=>p.variants.push(structuredClone(p.variants[0])),p=>p.public.title='1688.com supplier'];
   for(const change of cases){const p=listing();change(p);assert.equal(checkSourcingListing(p).passed,false);}
 });
+test('source privacy checks include SEO, translations, image alts and public SKU specifications',()=>{
+  const cases=[
+    p=>p.shopify={seo:{description:'https://detail.1688.com/offer/123.html'}},
+    p=>p.translations={ja:{body_html:'Private Example Supplier'}},
+    p=>p.images[0].alt='https://cbu01.alicdn.com/image.jpg',
+    p=>p.variants[0].publicSpecifications={company:'Private Example Supplier'},
+  ];
+  for(const change of cases){const p=listing();change(p);assert.ok(checkSourcingListing(p).issues.includes('sourceLeak'));}
+});
 test('only completed online readback satisfies publication gate',()=>{
   const p=listing();p.sourceSkuCoverage={sourceSkuIds:['123456'],excluded:[]};for(const flag of ['adminReadbackVerified','mediaReady','variantLinksVerified','canonicalVerified','sitemapVerified','publicLeakCheckPassed','localesVerified','firstPublishedAtVerified'])p[flag]=true;
   assert.equal(checkSourcingListing(p,'published').passed,true);

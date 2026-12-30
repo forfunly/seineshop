@@ -18,7 +18,11 @@ export function catalogDisplayTitle(title = '') {
 export function productVariantDisplayTitle(title, selectedOptions = []) {
   const model = selectedOptions.find(({name}) => /^model$/i.test(name))?.value?.trim();
   const color = selectedOptions.find(({name}) => /^colou?r$/i.test(name))?.value?.trim();
-  if (!model) return title;
+  if (!model) {
+    const style = selectedOptions.find(({name}) => /^style$/i.test(name))?.value?.trim();
+    const details = [style, color ? catalogColorLabel(color) : null].filter(Boolean);
+    return details.length ? `${title} – ${details.join(' – ')}` : title;
+  }
   const base = title.replace(/\biPhone\b\s*/i, '').trim();
   return `${base} for ${model}${color ? ` – ${catalogColorLabel(color)}` : ''}`;
 }
