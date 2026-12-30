@@ -2548,68 +2548,2014 @@
     "variants": {
       "51031463690499": [
         "SS-J16-01",
-        "geometric-nine-card-wallet-case-google-pixel-10a-red-ss-j16-01"
+        "geometric-nine-card-wallet-case-google-pixel-10a-red-ss-j16-01",
+        [
+          "Google Pixel 10a",
+          "Red"
+        ]
       ],
       "51031463723267": [
         "SS-J16-02",
-        "geometric-nine-card-wallet-case-google-pixel-10a-navy-blue-ss-j16-02"
+        "geometric-nine-card-wallet-case-google-pixel-10a-navy-blue-ss-j16-02",
+        [
+          "Google Pixel 10a",
+          "Navy Blue"
+        ]
       ],
       "51031463756035": [
         "SS-J16-03",
-        "geometric-nine-card-wallet-case-google-pixel-10a-dark-green-ss-j16-03"
+        "geometric-nine-card-wallet-case-google-pixel-10a-dark-green-ss-j16-03",
+        [
+          "Google Pixel 10a",
+          "Dark Green"
+        ]
       ],
       "51031463788803": [
         "SS-J16-04",
-        "geometric-nine-card-wallet-case-google-pixel-10a-brown-ss-j16-04"
+        "geometric-nine-card-wallet-case-google-pixel-10a-brown-ss-j16-04",
+        [
+          "Google Pixel 10a",
+          "Brown"
+        ]
       ],
       "51031463821571": [
         "SS-J16-05",
-        "geometric-nine-card-wallet-case-google-pixel-10a-black-ss-j16-05"
+        "geometric-nine-card-wallet-case-google-pixel-10a-black-ss-j16-05",
+        [
+          "Google Pixel 10a",
+          "Black"
+        ]
       ],
       "51031463854339": [
         "SS-J16-06",
-        "geometric-nine-card-wallet-case-google-pixel-10a-violet-ss-j16-06"
+        "geometric-nine-card-wallet-case-google-pixel-10a-violet-ss-j16-06",
+        [
+          "Google Pixel 10a",
+          "Violet"
+        ]
+      ],
+      "51064828887299": [
+        "SS-J16-07",
+        "geometric-nine-card-wallet-case-google-pixel-7a-red-ss-j16-07",
+        [
+          "Google Pixel 7a",
+          "Red"
+        ]
+      ],
+      "51064828920067": [
+        "SS-J16-08",
+        "geometric-nine-card-wallet-case-google-pixel-10-pro-xl-pixel-9-pro-xl-red-ss-j16-08",
+        [
+          "Google Pixel 10 Pro XL / Pixel 9 Pro XL",
+          "Red"
+        ]
+      ],
+      "51064828952835": [
+        "SS-J16-09",
+        "geometric-nine-card-wallet-case-google-pixel-7a-dark-green-ss-j16-09",
+        [
+          "Google Pixel 7a",
+          "Dark Green"
+        ]
+      ],
+      "51064828985603": [
+        "SS-J16-10",
+        "geometric-nine-card-wallet-case-google-pixel-5a-black-ss-j16-10",
+        [
+          "Google Pixel 5a",
+          "Black"
+        ]
+      ],
+      "51064829018371": [
+        "SS-J16-11",
+        "geometric-nine-card-wallet-case-google-pixel-7-pro-brown-ss-j16-11",
+        [
+          "Google Pixel 7 Pro",
+          "Brown"
+        ]
+      ],
+      "51064829051139": [
+        "SS-J16-12",
+        "geometric-nine-card-wallet-case-google-pixel-9-pro-xl-black-ss-j16-12",
+        [
+          "Google Pixel 9 Pro XL",
+          "Black"
+        ]
+      ],
+      "51064829083907": [
+        "SS-J16-13",
+        "geometric-nine-card-wallet-case-google-pixel-9a-brown-ss-j16-13",
+        [
+          "Google Pixel 9a",
+          "Brown"
+        ]
+      ],
+      "51064829116675": [
+        "SS-J16-14",
+        "geometric-nine-card-wallet-case-google-pixel-9a-navy-blue-ss-j16-14",
+        [
+          "Google Pixel 9a",
+          "Navy Blue"
+        ]
+      ],
+      "51064829149443": [
+        "SS-J16-15",
+        "geometric-nine-card-wallet-case-google-pixel-11-pro-xl-brown-ss-j16-15",
+        [
+          "Google Pixel 11 Pro XL",
+          "Brown"
+        ]
+      ],
+      "51064829182211": [
+        "SS-J16-16",
+        "geometric-nine-card-wallet-case-google-pixel-9-pro-xl-violet-ss-j16-16",
+        [
+          "Google Pixel 9 Pro XL",
+          "Violet"
+        ]
+      ],
+      "51064829214979": [
+        "SS-J16-17",
+        "geometric-nine-card-wallet-case-google-pixel-9-pro-xl-red-ss-j16-17",
+        [
+          "Google Pixel 9 Pro XL",
+          "Red"
+        ]
+      ],
+      "51064829247747": [
+        "SS-J16-18",
+        "geometric-nine-card-wallet-case-google-pixel-8a-red-ss-j16-18",
+        [
+          "Google Pixel 8a",
+          "Red"
+        ]
+      ],
+      "51064829280515": [
+        "SS-J16-19",
+        "geometric-nine-card-wallet-case-google-pixel-8-violet-ss-j16-19",
+        [
+          "Google Pixel 8",
+          "Violet"
+        ]
+      ],
+      "51064829313283": [
+        "SS-J16-20",
+        "geometric-nine-card-wallet-case-google-pixel-5-violet-ss-j16-20",
+        [
+          "Google Pixel 5",
+          "Violet"
+        ]
+      ],
+      "51064829346051": [
+        "SS-J16-21",
+        "geometric-nine-card-wallet-case-google-pixel-6-violet-ss-j16-21",
+        [
+          "Google Pixel 6",
+          "Violet"
+        ]
+      ],
+      "51064829378819": [
+        "SS-J16-22",
+        "geometric-nine-card-wallet-case-google-pixel-11-pro-pixel-11-red-ss-j16-22",
+        [
+          "Google Pixel 11 Pro / Pixel 11",
+          "Red"
+        ]
+      ],
+      "51064829411587": [
+        "SS-J16-23",
+        "geometric-nine-card-wallet-case-google-pixel-5a-violet-ss-j16-23",
+        [
+          "Google Pixel 5a",
+          "Violet"
+        ]
+      ],
+      "51064829444355": [
+        "SS-J16-24",
+        "geometric-nine-card-wallet-case-google-pixel-8a-brown-ss-j16-24",
+        [
+          "Google Pixel 8a",
+          "Brown"
+        ]
+      ],
+      "51064829477123": [
+        "SS-J16-25",
+        "geometric-nine-card-wallet-case-google-pixel-11-pro-pixel-11-brown-ss-j16-25",
+        [
+          "Google Pixel 11 Pro / Pixel 11",
+          "Brown"
+        ]
+      ],
+      "51064829509891": [
+        "SS-J16-26",
+        "geometric-nine-card-wallet-case-google-pixel-7-pro-violet-ss-j16-26",
+        [
+          "Google Pixel 7 Pro",
+          "Violet"
+        ]
+      ],
+      "51064829542659": [
+        "SS-J16-27",
+        "geometric-nine-card-wallet-case-google-pixel-11a-dark-green-ss-j16-27",
+        [
+          "Google Pixel 11a",
+          "Dark Green"
+        ]
+      ],
+      "51064829575427": [
+        "SS-J16-28",
+        "geometric-nine-card-wallet-case-google-pixel-9a-dark-green-ss-j16-28",
+        [
+          "Google Pixel 9a",
+          "Dark Green"
+        ]
+      ],
+      "51064829608195": [
+        "SS-J16-29",
+        "geometric-nine-card-wallet-case-google-pixel-9a-red-ss-j16-29",
+        [
+          "Google Pixel 9a",
+          "Red"
+        ]
+      ],
+      "51064829640963": [
+        "SS-J16-30",
+        "geometric-nine-card-wallet-case-google-pixel-9-pro-xl-dark-green-ss-j16-30",
+        [
+          "Google Pixel 9 Pro XL",
+          "Dark Green"
+        ]
+      ],
+      "51064829673731": [
+        "SS-J16-31",
+        "geometric-nine-card-wallet-case-google-pixel-8-red-ss-j16-31",
+        [
+          "Google Pixel 8",
+          "Red"
+        ]
+      ],
+      "51064829706499": [
+        "SS-J16-32",
+        "geometric-nine-card-wallet-case-google-pixel-6-red-ss-j16-32",
+        [
+          "Google Pixel 6",
+          "Red"
+        ]
+      ],
+      "51064829739267": [
+        "SS-J16-33",
+        "geometric-nine-card-wallet-case-google-pixel-9-pro-xl-brown-ss-j16-33",
+        [
+          "Google Pixel 9 Pro XL",
+          "Brown"
+        ]
+      ],
+      "51064829772035": [
+        "SS-J16-34",
+        "geometric-nine-card-wallet-case-google-pixel-5-red-ss-j16-34",
+        [
+          "Google Pixel 5",
+          "Red"
+        ]
+      ],
+      "51064829804803": [
+        "SS-J16-35",
+        "geometric-nine-card-wallet-case-google-pixel-7-pro-dark-green-ss-j16-35",
+        [
+          "Google Pixel 7 Pro",
+          "Dark Green"
+        ]
+      ],
+      "51064829837571": [
+        "SS-J16-36",
+        "geometric-nine-card-wallet-case-google-pixel-5-navy-blue-ss-j16-36",
+        [
+          "Google Pixel 5",
+          "Navy Blue"
+        ]
+      ],
+      "51064829870339": [
+        "SS-J16-37",
+        "geometric-nine-card-wallet-case-google-pixel-11-pro-pixel-11-navy-blue-ss-j16-37",
+        [
+          "Google Pixel 11 Pro / Pixel 11",
+          "Navy Blue"
+        ]
+      ],
+      "51064829903107": [
+        "SS-J16-38",
+        "geometric-nine-card-wallet-case-google-pixel-7-violet-ss-j16-38",
+        [
+          "Google Pixel 7",
+          "Violet"
+        ]
+      ],
+      "51064829935875": [
+        "SS-J16-39",
+        "geometric-nine-card-wallet-case-google-pixel-6a-black-ss-j16-39",
+        [
+          "Google Pixel 6a",
+          "Black"
+        ]
+      ],
+      "51064829968643": [
+        "SS-J16-40",
+        "geometric-nine-card-wallet-case-google-pixel-7a-brown-ss-j16-40",
+        [
+          "Google Pixel 7a",
+          "Brown"
+        ]
+      ],
+      "51064830001411": [
+        "SS-J16-41",
+        "geometric-nine-card-wallet-case-google-pixel-9-pixel-9-pro-red-ss-j16-41",
+        [
+          "Google Pixel 9 / Pixel 9 Pro",
+          "Red"
+        ]
+      ],
+      "51064830034179": [
+        "SS-J16-42",
+        "geometric-nine-card-wallet-case-google-pixel-8-pro-black-ss-j16-42",
+        [
+          "Google Pixel 8 Pro",
+          "Black"
+        ]
+      ],
+      "51064830066947": [
+        "SS-J16-43",
+        "geometric-nine-card-wallet-case-google-pixel-11-pro-xl-dark-green-ss-j16-43",
+        [
+          "Google Pixel 11 Pro XL",
+          "Dark Green"
+        ]
+      ],
+      "51064830099715": [
+        "SS-J16-44",
+        "geometric-nine-card-wallet-case-google-pixel-7-pro-navy-blue-ss-j16-44",
+        [
+          "Google Pixel 7 Pro",
+          "Navy Blue"
+        ]
+      ],
+      "51064830132483": [
+        "SS-J16-45",
+        "geometric-nine-card-wallet-case-google-pixel-8-navy-blue-ss-j16-45",
+        [
+          "Google Pixel 8",
+          "Navy Blue"
+        ]
+      ],
+      "51064830165251": [
+        "SS-J16-46",
+        "geometric-nine-card-wallet-case-google-pixel-6-navy-blue-ss-j16-46",
+        [
+          "Google Pixel 6",
+          "Navy Blue"
+        ]
+      ],
+      "51064830198019": [
+        "SS-J16-47",
+        "geometric-nine-card-wallet-case-google-pixel-11a-red-ss-j16-47",
+        [
+          "Google Pixel 11a",
+          "Red"
+        ]
+      ],
+      "51064830230787": [
+        "SS-J16-48",
+        "geometric-nine-card-wallet-case-google-pixel-10-pro-xl-pixel-9-pro-xl-dark-green-ss-j16-48",
+        [
+          "Google Pixel 10 Pro XL / Pixel 9 Pro XL",
+          "Dark Green"
+        ]
+      ],
+      "51064830263555": [
+        "SS-J16-49",
+        "geometric-nine-card-wallet-case-google-pixel-8a-dark-green-ss-j16-49",
+        [
+          "Google Pixel 8a",
+          "Dark Green"
+        ]
+      ],
+      "51064830296323": [
+        "SS-J16-50",
+        "geometric-nine-card-wallet-case-google-pixel-9-pro-xl-navy-blue-ss-j16-50",
+        [
+          "Google Pixel 9 Pro XL",
+          "Navy Blue"
+        ]
+      ],
+      "51064830329091": [
+        "SS-J16-51",
+        "geometric-nine-card-wallet-case-google-pixel-6-pro-black-ss-j16-51",
+        [
+          "Google Pixel 6 Pro",
+          "Black"
+        ]
+      ],
+      "51064830361859": [
+        "SS-J16-52",
+        "geometric-nine-card-wallet-case-google-pixel-6-pro-red-ss-j16-52",
+        [
+          "Google Pixel 6 Pro",
+          "Red"
+        ]
+      ],
+      "51064830394627": [
+        "SS-J16-53",
+        "geometric-nine-card-wallet-case-google-pixel-10-pro-xl-pixel-9-pro-xl-navy-blue-ss-j16-53",
+        [
+          "Google Pixel 10 Pro XL / Pixel 9 Pro XL",
+          "Navy Blue"
+        ]
+      ],
+      "51064830427395": [
+        "SS-J16-54",
+        "geometric-nine-card-wallet-case-google-pixel-11a-navy-blue-ss-j16-54",
+        [
+          "Google Pixel 11a",
+          "Navy Blue"
+        ]
+      ],
+      "51064830460163": [
+        "SS-J16-55",
+        "geometric-nine-card-wallet-case-google-pixel-6a-red-ss-j16-55",
+        [
+          "Google Pixel 6a",
+          "Red"
+        ]
+      ],
+      "51064830492931": [
+        "SS-J16-56",
+        "geometric-nine-card-wallet-case-google-pixel-11-pro-pixel-11-dark-green-ss-j16-56",
+        [
+          "Google Pixel 11 Pro / Pixel 11",
+          "Dark Green"
+        ]
+      ],
+      "51064830525699": [
+        "SS-J16-57",
+        "geometric-nine-card-wallet-case-google-pixel-9-pixel-9-pro-brown-ss-j16-57",
+        [
+          "Google Pixel 9 / Pixel 9 Pro",
+          "Brown"
+        ]
+      ],
+      "51064830558467": [
+        "SS-J16-58",
+        "geometric-nine-card-wallet-case-google-pixel-8-pro-red-ss-j16-58",
+        [
+          "Google Pixel 8 Pro",
+          "Red"
+        ]
+      ],
+      "51064830591235": [
+        "SS-J16-59",
+        "geometric-nine-card-wallet-case-google-pixel-7-dark-green-ss-j16-59",
+        [
+          "Google Pixel 7",
+          "Dark Green"
+        ]
+      ],
+      "51064830624003": [
+        "SS-J16-60",
+        "geometric-nine-card-wallet-case-google-pixel-8a-violet-ss-j16-60",
+        [
+          "Google Pixel 8a",
+          "Violet"
+        ]
+      ],
+      "51064830656771": [
+        "SS-J16-61",
+        "geometric-nine-card-wallet-case-google-pixel-8-pro-brown-ss-j16-61",
+        [
+          "Google Pixel 8 Pro",
+          "Brown"
+        ]
+      ],
+      "51064830689539": [
+        "SS-J16-62",
+        "geometric-nine-card-wallet-case-google-pixel-11a-brown-ss-j16-62",
+        [
+          "Google Pixel 11a",
+          "Brown"
+        ]
+      ],
+      "51064830722307": [
+        "SS-J16-63",
+        "geometric-nine-card-wallet-case-google-pixel-6a-brown-ss-j16-63",
+        [
+          "Google Pixel 6a",
+          "Brown"
+        ]
+      ],
+      "51064830755075": [
+        "SS-J16-64",
+        "geometric-nine-card-wallet-case-google-pixel-7-navy-blue-ss-j16-64",
+        [
+          "Google Pixel 7",
+          "Navy Blue"
+        ]
+      ],
+      "51064830787843": [
+        "SS-J16-65",
+        "geometric-nine-card-wallet-case-google-pixel-9a-black-ss-j16-65",
+        [
+          "Google Pixel 9a",
+          "Black"
+        ]
+      ],
+      "51064830820611": [
+        "SS-J16-66",
+        "geometric-nine-card-wallet-case-google-pixel-8-pro-violet-ss-j16-66",
+        [
+          "Google Pixel 8 Pro",
+          "Violet"
+        ]
+      ],
+      "51064830853379": [
+        "SS-J16-67",
+        "geometric-nine-card-wallet-case-google-pixel-6a-violet-ss-j16-67",
+        [
+          "Google Pixel 6a",
+          "Violet"
+        ]
+      ],
+      "51064830886147": [
+        "SS-J16-68",
+        "geometric-nine-card-wallet-case-google-pixel-11a-black-ss-j16-68",
+        [
+          "Google Pixel 11a",
+          "Black"
+        ]
+      ],
+      "51064830918915": [
+        "SS-J16-69",
+        "geometric-nine-card-wallet-case-google-pixel-10-pro-xl-pixel-9-pro-xl-black-ss-j16-69",
+        [
+          "Google Pixel 10 Pro XL / Pixel 9 Pro XL",
+          "Black"
+        ]
+      ],
+      "51064830951683": [
+        "SS-J16-70",
+        "geometric-nine-card-wallet-case-google-pixel-10-pro-xl-pixel-9-pro-xl-brown-ss-j16-70",
+        [
+          "Google Pixel 10 Pro XL / Pixel 9 Pro XL",
+          "Brown"
+        ]
+      ],
+      "51064830984451": [
+        "SS-J16-71",
+        "geometric-nine-card-wallet-case-google-pixel-5a-brown-ss-j16-71",
+        [
+          "Google Pixel 5a",
+          "Brown"
+        ]
+      ],
+      "51064831017219": [
+        "SS-J16-72",
+        "geometric-nine-card-wallet-case-google-pixel-5a-navy-blue-ss-j16-72",
+        [
+          "Google Pixel 5a",
+          "Navy Blue"
+        ]
+      ],
+      "51064831049987": [
+        "SS-J16-73",
+        "geometric-nine-card-wallet-case-google-pixel-6-pro-brown-ss-j16-73",
+        [
+          "Google Pixel 6 Pro",
+          "Brown"
+        ]
+      ],
+      "51064831082755": [
+        "SS-J16-74",
+        "geometric-nine-card-wallet-case-google-pixel-9-pixel-9-pro-black-ss-j16-74",
+        [
+          "Google Pixel 9 / Pixel 9 Pro",
+          "Black"
+        ]
+      ],
+      "51064831115523": [
+        "SS-J16-75",
+        "geometric-nine-card-wallet-case-google-pixel-11-pro-xl-navy-blue-ss-j16-75",
+        [
+          "Google Pixel 11 Pro XL",
+          "Navy Blue"
+        ]
+      ],
+      "51064831148291": [
+        "SS-J16-76",
+        "geometric-nine-card-wallet-case-google-pixel-9a-violet-ss-j16-76",
+        [
+          "Google Pixel 9a",
+          "Violet"
+        ]
+      ],
+      "51064831181059": [
+        "SS-J16-77",
+        "geometric-nine-card-wallet-case-google-pixel-6-pro-violet-ss-j16-77",
+        [
+          "Google Pixel 6 Pro",
+          "Violet"
+        ]
+      ],
+      "51064831213827": [
+        "SS-J16-78",
+        "geometric-nine-card-wallet-case-google-pixel-8a-black-ss-j16-78",
+        [
+          "Google Pixel 8a",
+          "Black"
+        ]
+      ],
+      "51064831246595": [
+        "SS-J16-79",
+        "geometric-nine-card-wallet-case-google-pixel-8-pro-dark-green-ss-j16-79",
+        [
+          "Google Pixel 8 Pro",
+          "Dark Green"
+        ]
+      ],
+      "51064831279363": [
+        "SS-J16-80",
+        "geometric-nine-card-wallet-case-google-pixel-9-pixel-9-pro-dark-green-ss-j16-80",
+        [
+          "Google Pixel 9 / Pixel 9 Pro",
+          "Dark Green"
+        ]
+      ],
+      "51064831312131": [
+        "SS-J16-81",
+        "geometric-nine-card-wallet-case-google-pixel-9-pixel-9-pro-violet-ss-j16-81",
+        [
+          "Google Pixel 9 / Pixel 9 Pro",
+          "Violet"
+        ]
+      ],
+      "51064831344899": [
+        "SS-J16-82",
+        "geometric-nine-card-wallet-case-google-pixel-6-pro-navy-blue-ss-j16-82",
+        [
+          "Google Pixel 6 Pro",
+          "Navy Blue"
+        ]
+      ],
+      "51064831377667": [
+        "SS-J16-83",
+        "geometric-nine-card-wallet-case-google-pixel-7-red-ss-j16-83",
+        [
+          "Google Pixel 7",
+          "Red"
+        ]
+      ],
+      "51064831410435": [
+        "SS-J16-84",
+        "geometric-nine-card-wallet-case-google-pixel-11-pro-xl-black-ss-j16-84",
+        [
+          "Google Pixel 11 Pro XL",
+          "Black"
+        ]
+      ],
+      "51064831443203": [
+        "SS-J16-85",
+        "geometric-nine-card-wallet-case-google-pixel-6a-dark-green-ss-j16-85",
+        [
+          "Google Pixel 6a",
+          "Dark Green"
+        ]
+      ],
+      "51064831475971": [
+        "SS-J16-86",
+        "geometric-nine-card-wallet-case-google-pixel-8-black-ss-j16-86",
+        [
+          "Google Pixel 8",
+          "Black"
+        ]
+      ],
+      "51064831508739": [
+        "SS-J16-87",
+        "geometric-nine-card-wallet-case-google-pixel-6-black-ss-j16-87",
+        [
+          "Google Pixel 6",
+          "Black"
+        ]
+      ],
+      "51064831541507": [
+        "SS-J16-88",
+        "geometric-nine-card-wallet-case-google-pixel-5-black-ss-j16-88",
+        [
+          "Google Pixel 5",
+          "Black"
+        ]
+      ],
+      "51064831574275": [
+        "SS-J16-89",
+        "geometric-nine-card-wallet-case-google-pixel-6a-navy-blue-ss-j16-89",
+        [
+          "Google Pixel 6a",
+          "Navy Blue"
+        ]
+      ],
+      "51064831607043": [
+        "SS-J16-90",
+        "geometric-nine-card-wallet-case-google-pixel-5a-dark-green-ss-j16-90",
+        [
+          "Google Pixel 5a",
+          "Dark Green"
+        ]
+      ],
+      "51064831639811": [
+        "SS-J16-91",
+        "geometric-nine-card-wallet-case-google-pixel-5a-red-ss-j16-91",
+        [
+          "Google Pixel 5a",
+          "Red"
+        ]
+      ],
+      "51064831672579": [
+        "SS-J16-92",
+        "geometric-nine-card-wallet-case-google-pixel-11-pro-xl-violet-ss-j16-92",
+        [
+          "Google Pixel 11 Pro XL",
+          "Violet"
+        ]
+      ],
+      "51064831705347": [
+        "SS-J16-93",
+        "geometric-nine-card-wallet-case-google-pixel-7-brown-ss-j16-93",
+        [
+          "Google Pixel 7",
+          "Brown"
+        ]
+      ],
+      "51064831738115": [
+        "SS-J16-94",
+        "geometric-nine-card-wallet-case-google-pixel-11-pro-xl-red-ss-j16-94",
+        [
+          "Google Pixel 11 Pro XL",
+          "Red"
+        ]
+      ],
+      "51064831770883": [
+        "SS-J16-95",
+        "geometric-nine-card-wallet-case-google-pixel-11a-violet-ss-j16-95",
+        [
+          "Google Pixel 11a",
+          "Violet"
+        ]
+      ],
+      "51064831803651": [
+        "SS-J16-96",
+        "geometric-nine-card-wallet-case-google-pixel-7a-black-ss-j16-96",
+        [
+          "Google Pixel 7a",
+          "Black"
+        ]
+      ],
+      "51064831836419": [
+        "SS-J16-97",
+        "geometric-nine-card-wallet-case-google-pixel-6-pro-dark-green-ss-j16-97",
+        [
+          "Google Pixel 6 Pro",
+          "Dark Green"
+        ]
+      ],
+      "51064831869187": [
+        "SS-J16-98",
+        "geometric-nine-card-wallet-case-google-pixel-8-pro-navy-blue-ss-j16-98",
+        [
+          "Google Pixel 8 Pro",
+          "Navy Blue"
+        ]
+      ],
+      "51064831901955": [
+        "SS-J16-99",
+        "geometric-nine-card-wallet-case-google-pixel-9-pixel-9-pro-navy-blue-ss-j16-99",
+        [
+          "Google Pixel 9 / Pixel 9 Pro",
+          "Navy Blue"
+        ]
+      ],
+      "51064831934723": [
+        "SS-J16-100",
+        "geometric-nine-card-wallet-case-google-pixel-11-pro-pixel-11-black-ss-j16-100",
+        [
+          "Google Pixel 11 Pro / Pixel 11",
+          "Black"
+        ]
+      ],
+      "51064831967491": [
+        "SS-J16-101",
+        "geometric-nine-card-wallet-case-google-pixel-7a-navy-blue-ss-j16-101",
+        [
+          "Google Pixel 7a",
+          "Navy Blue"
+        ]
+      ],
+      "51064832000259": [
+        "SS-J16-102",
+        "geometric-nine-card-wallet-case-google-pixel-7a-violet-ss-j16-102",
+        [
+          "Google Pixel 7a",
+          "Violet"
+        ]
+      ],
+      "51064832033027": [
+        "SS-J16-103",
+        "geometric-nine-card-wallet-case-google-pixel-11-pro-pixel-11-violet-ss-j16-103",
+        [
+          "Google Pixel 11 Pro / Pixel 11",
+          "Violet"
+        ]
+      ],
+      "51064832065795": [
+        "SS-J16-104",
+        "geometric-nine-card-wallet-case-google-pixel-8-dark-green-ss-j16-104",
+        [
+          "Google Pixel 8",
+          "Dark Green"
+        ]
+      ],
+      "51064832098563": [
+        "SS-J16-105",
+        "geometric-nine-card-wallet-case-google-pixel-7-pro-black-ss-j16-105",
+        [
+          "Google Pixel 7 Pro",
+          "Black"
+        ]
+      ],
+      "51064832131331": [
+        "SS-J16-106",
+        "geometric-nine-card-wallet-case-google-pixel-5-dark-green-ss-j16-106",
+        [
+          "Google Pixel 5",
+          "Dark Green"
+        ]
+      ],
+      "51064832164099": [
+        "SS-J16-107",
+        "geometric-nine-card-wallet-case-google-pixel-7-pro-red-ss-j16-107",
+        [
+          "Google Pixel 7 Pro",
+          "Red"
+        ]
+      ],
+      "51064832196867": [
+        "SS-J16-108",
+        "geometric-nine-card-wallet-case-google-pixel-6-dark-green-ss-j16-108",
+        [
+          "Google Pixel 6",
+          "Dark Green"
+        ]
+      ],
+      "51064832229635": [
+        "SS-J16-109",
+        "geometric-nine-card-wallet-case-google-pixel-7-black-ss-j16-109",
+        [
+          "Google Pixel 7",
+          "Black"
+        ]
+      ],
+      "51064832262403": [
+        "SS-J16-110",
+        "geometric-nine-card-wallet-case-google-pixel-6-brown-ss-j16-110",
+        [
+          "Google Pixel 6",
+          "Brown"
+        ]
+      ],
+      "51064832295171": [
+        "SS-J16-111",
+        "geometric-nine-card-wallet-case-google-pixel-10-pro-xl-pixel-9-pro-xl-violet-ss-j16-111",
+        [
+          "Google Pixel 10 Pro XL / Pixel 9 Pro XL",
+          "Violet"
+        ]
+      ],
+      "51064832327939": [
+        "SS-J16-112",
+        "geometric-nine-card-wallet-case-google-pixel-5-brown-ss-j16-112",
+        [
+          "Google Pixel 5",
+          "Brown"
+        ]
+      ],
+      "51064832360707": [
+        "SS-J16-113",
+        "geometric-nine-card-wallet-case-google-pixel-8-brown-ss-j16-113",
+        [
+          "Google Pixel 8",
+          "Brown"
+        ]
+      ],
+      "51064832393475": [
+        "SS-J16-114",
+        "geometric-nine-card-wallet-case-google-pixel-8a-navy-blue-ss-j16-114",
+        [
+          "Google Pixel 8a",
+          "Navy Blue"
+        ]
       ]
     },
-    "variantTitles": true
+    "variantTitles": true,
+    "singleVariantUrl": true
   },
   "9950577066243": {
     "handle": "linear-embossed-folio-wallet-case",
     "variants": {
       "51031568187651": [
         "SS-J17-01",
-        "linear-embossed-folio-wallet-case-google-pixel-10a-dark-green-ss-j17-01"
+        "linear-embossed-folio-wallet-case-google-pixel-10a-dark-green-ss-j17-01",
+        [
+          "Google Pixel 10a",
+          "Dark Green"
+        ]
       ],
       "51031568220419": [
         "SS-J17-02",
-        "linear-embossed-folio-wallet-case-google-pixel-10a-red-ss-j17-02"
+        "linear-embossed-folio-wallet-case-google-pixel-10a-red-ss-j17-02",
+        [
+          "Google Pixel 10a",
+          "Red"
+        ]
       ],
       "51031568253187": [
         "SS-J17-03",
-        "linear-embossed-folio-wallet-case-google-pixel-10a-navy-blue-ss-j17-03"
+        "linear-embossed-folio-wallet-case-google-pixel-10a-navy-blue-ss-j17-03",
+        [
+          "Google Pixel 10a",
+          "Navy Blue"
+        ]
       ],
       "51031568285955": [
         "SS-J17-04",
-        "linear-embossed-folio-wallet-case-google-pixel-10a-light-blue-ss-j17-04"
+        "linear-embossed-folio-wallet-case-google-pixel-10a-light-blue-ss-j17-04",
+        [
+          "Google Pixel 10a",
+          "Light Blue"
+        ]
       ],
       "51031568318723": [
         "SS-J17-05",
-        "linear-embossed-folio-wallet-case-google-pixel-10a-lavender-ss-j17-05"
+        "linear-embossed-folio-wallet-case-google-pixel-10a-lavender-ss-j17-05",
+        [
+          "Google Pixel 10a",
+          "Lavender"
+        ]
       ],
       "51031568351491": [
         "SS-J17-06",
-        "linear-embossed-folio-wallet-case-google-pixel-10a-black-ss-j17-06"
+        "linear-embossed-folio-wallet-case-google-pixel-10a-black-ss-j17-06",
+        [
+          "Google Pixel 10a",
+          "Black"
+        ]
       ],
       "51031568384259": [
         "SS-J17-07",
-        "linear-embossed-folio-wallet-case-google-pixel-10a-pink-ss-j17-07"
+        "linear-embossed-folio-wallet-case-google-pixel-10a-pink-ss-j17-07",
+        [
+          "Google Pixel 10a",
+          "Pink"
+        ]
       ],
       "51031568417027": [
         "SS-J17-08",
-        "linear-embossed-folio-wallet-case-google-pixel-10a-mint-green-ss-j17-08"
+        "linear-embossed-folio-wallet-case-google-pixel-10a-mint-green-ss-j17-08",
+        [
+          "Google Pixel 10a",
+          "Mint Green"
+        ]
+      ],
+      "51064909332739": [
+        "SS-J17-09",
+        "linear-embossed-folio-wallet-case-google-pixel-7a-black-ss-j17-09",
+        [
+          "Google Pixel 7a",
+          "Black"
+        ]
+      ],
+      "51064909365507": [
+        "SS-J17-10",
+        "linear-embossed-folio-wallet-case-google-pixel-5-dark-green-ss-j17-10",
+        [
+          "Google Pixel 5",
+          "Dark Green"
+        ]
+      ],
+      "51064909398275": [
+        "SS-J17-11",
+        "linear-embossed-folio-wallet-case-google-pixel-5a-dark-green-ss-j17-11",
+        [
+          "Google Pixel 5a",
+          "Dark Green"
+        ]
+      ],
+      "51064909431043": [
+        "SS-J17-12",
+        "linear-embossed-folio-wallet-case-google-pixel-9a-lavender-ss-j17-12",
+        [
+          "Google Pixel 9a",
+          "Lavender"
+        ]
+      ],
+      "51064909463811": [
+        "SS-J17-13",
+        "linear-embossed-folio-wallet-case-google-pixel-6-lavender-ss-j17-13",
+        [
+          "Google Pixel 6",
+          "Lavender"
+        ]
+      ],
+      "51064909496579": [
+        "SS-J17-14",
+        "linear-embossed-folio-wallet-case-google-pixel-9-pixel-9-pro-pixel-10-pixel-10-pro-black-ss-j17-14",
+        [
+          "Google Pixel 9 / Pixel 9 Pro / Pixel 10 / Pixel 10 Pro",
+          "Black"
+        ]
+      ],
+      "51064909529347": [
+        "SS-J17-15",
+        "linear-embossed-folio-wallet-case-google-pixel-7-lavender-ss-j17-15",
+        [
+          "Google Pixel 7",
+          "Lavender"
+        ]
+      ],
+      "51064909562115": [
+        "SS-J17-16",
+        "linear-embossed-folio-wallet-case-google-pixel-8a-navy-blue-ss-j17-16",
+        [
+          "Google Pixel 8a",
+          "Navy Blue"
+        ]
+      ],
+      "51064909594883": [
+        "SS-J17-17",
+        "linear-embossed-folio-wallet-case-google-pixel-8-lavender-ss-j17-17",
+        [
+          "Google Pixel 8",
+          "Lavender"
+        ]
+      ],
+      "51064909627651": [
+        "SS-J17-18",
+        "linear-embossed-folio-wallet-case-google-pixel-5-pink-ss-j17-18",
+        [
+          "Google Pixel 5",
+          "Pink"
+        ]
+      ],
+      "51064909660419": [
+        "SS-J17-19",
+        "linear-embossed-folio-wallet-case-google-pixel-9a-light-blue-ss-j17-19",
+        [
+          "Google Pixel 9a",
+          "Light Blue"
+        ]
+      ],
+      "51064909693187": [
+        "SS-J17-20",
+        "linear-embossed-folio-wallet-case-google-pixel-6-dark-green-ss-j17-20",
+        [
+          "Google Pixel 6",
+          "Dark Green"
+        ]
+      ],
+      "51064909725955": [
+        "SS-J17-21",
+        "linear-embossed-folio-wallet-case-google-pixel-6-pink-ss-j17-21",
+        [
+          "Google Pixel 6",
+          "Pink"
+        ]
+      ],
+      "51064909758723": [
+        "SS-J17-22",
+        "linear-embossed-folio-wallet-case-google-pixel-7-dark-green-ss-j17-22",
+        [
+          "Google Pixel 7",
+          "Dark Green"
+        ]
+      ],
+      "51064909791491": [
+        "SS-J17-23",
+        "linear-embossed-folio-wallet-case-google-pixel-8-dark-green-ss-j17-23",
+        [
+          "Google Pixel 8",
+          "Dark Green"
+        ]
+      ],
+      "51064909824259": [
+        "SS-J17-24",
+        "linear-embossed-folio-wallet-case-google-pixel-5-lavender-ss-j17-24",
+        [
+          "Google Pixel 5",
+          "Lavender"
+        ]
+      ],
+      "51064909857027": [
+        "SS-J17-25",
+        "linear-embossed-folio-wallet-case-google-pixel-7-pro-black-ss-j17-25",
+        [
+          "Google Pixel 7 Pro",
+          "Black"
+        ]
+      ],
+      "51064909889795": [
+        "SS-J17-26",
+        "linear-embossed-folio-wallet-case-google-pixel-7-pink-ss-j17-26",
+        [
+          "Google Pixel 7",
+          "Pink"
+        ]
+      ],
+      "51064909922563": [
+        "SS-J17-27",
+        "linear-embossed-folio-wallet-case-google-pixel-8-pink-ss-j17-27",
+        [
+          "Google Pixel 8",
+          "Pink"
+        ]
+      ],
+      "51064909955331": [
+        "SS-J17-28",
+        "linear-embossed-folio-wallet-case-google-pixel-7-pro-navy-blue-ss-j17-28",
+        [
+          "Google Pixel 7 Pro",
+          "Navy Blue"
+        ]
+      ],
+      "51064909988099": [
+        "SS-J17-29",
+        "linear-embossed-folio-wallet-case-google-pixel-11-pixel-11-pro-navy-blue-ss-j17-29",
+        [
+          "Google Pixel 11 / Pixel 11 Pro",
+          "Navy Blue"
+        ]
+      ],
+      "51064910020867": [
+        "SS-J17-30",
+        "linear-embossed-folio-wallet-case-google-pixel-7-pro-dark-green-ss-j17-30",
+        [
+          "Google Pixel 7 Pro",
+          "Dark Green"
+        ]
+      ],
+      "51064910053635": [
+        "SS-J17-31",
+        "linear-embossed-folio-wallet-case-google-pixel-8a-black-ss-j17-31",
+        [
+          "Google Pixel 8a",
+          "Black"
+        ]
+      ],
+      "51064910086403": [
+        "SS-J17-32",
+        "linear-embossed-folio-wallet-case-google-pixel-11-pro-xl-dark-green-ss-j17-32",
+        [
+          "Google Pixel 11 Pro XL",
+          "Dark Green"
+        ]
+      ],
+      "51064910119171": [
+        "SS-J17-33",
+        "linear-embossed-folio-wallet-case-google-pixel-5-navy-blue-ss-j17-33",
+        [
+          "Google Pixel 5",
+          "Navy Blue"
+        ]
+      ],
+      "51064910151939": [
+        "SS-J17-34",
+        "linear-embossed-folio-wallet-case-google-pixel-6-navy-blue-ss-j17-34",
+        [
+          "Google Pixel 6",
+          "Navy Blue"
+        ]
+      ],
+      "51064910184707": [
+        "SS-J17-35",
+        "linear-embossed-folio-wallet-case-google-pixel-7-navy-blue-ss-j17-35",
+        [
+          "Google Pixel 7",
+          "Navy Blue"
+        ]
+      ],
+      "51064910217475": [
+        "SS-J17-36",
+        "linear-embossed-folio-wallet-case-google-pixel-11-pro-xl-pink-ss-j17-36",
+        [
+          "Google Pixel 11 Pro XL",
+          "Pink"
+        ]
+      ],
+      "51064910250243": [
+        "SS-J17-37",
+        "linear-embossed-folio-wallet-case-google-pixel-9-pixel-9-pro-pixel-10-pixel-10-pro-lavender-ss-j17-37",
+        [
+          "Google Pixel 9 / Pixel 9 Pro / Pixel 10 / Pixel 10 Pro",
+          "Lavender"
+        ]
+      ],
+      "51064910283011": [
+        "SS-J17-38",
+        "linear-embossed-folio-wallet-case-google-pixel-9-pro-xl-pixel-10-pro-xl-mint-green-ss-j17-38",
+        [
+          "Google Pixel 9 Pro XL / Pixel 10 Pro XL",
+          "Mint Green"
+        ]
+      ],
+      "51064910315779": [
+        "SS-J17-39",
+        "linear-embossed-folio-wallet-case-google-pixel-6a-dark-green-ss-j17-39",
+        [
+          "Google Pixel 6a",
+          "Dark Green"
+        ]
+      ],
+      "51064910348547": [
+        "SS-J17-40",
+        "linear-embossed-folio-wallet-case-google-pixel-8a-lavender-ss-j17-40",
+        [
+          "Google Pixel 8a",
+          "Lavender"
+        ]
+      ],
+      "51064910381315": [
+        "SS-J17-41",
+        "linear-embossed-folio-wallet-case-google-pixel-9a-navy-blue-ss-j17-41",
+        [
+          "Google Pixel 9a",
+          "Navy Blue"
+        ]
+      ],
+      "51064910414083": [
+        "SS-J17-42",
+        "linear-embossed-folio-wallet-case-google-pixel-9-pro-xl-pixel-10-pro-xl-lavender-ss-j17-42",
+        [
+          "Google Pixel 9 Pro XL / Pixel 10 Pro XL",
+          "Lavender"
+        ]
+      ],
+      "51064910446851": [
+        "SS-J17-43",
+        "linear-embossed-folio-wallet-case-google-pixel-8-navy-blue-ss-j17-43",
+        [
+          "Google Pixel 8",
+          "Navy Blue"
+        ]
+      ],
+      "51064910479619": [
+        "SS-J17-44",
+        "linear-embossed-folio-wallet-case-google-pixel-9a-red-ss-j17-44",
+        [
+          "Google Pixel 9a",
+          "Red"
+        ]
+      ],
+      "51064910512387": [
+        "SS-J17-45",
+        "linear-embossed-folio-wallet-case-google-pixel-11-pro-xl-red-ss-j17-45",
+        [
+          "Google Pixel 11 Pro XL",
+          "Red"
+        ]
+      ],
+      "51064910545155": [
+        "SS-J17-46",
+        "linear-embossed-folio-wallet-case-google-pixel-11-pro-xl-mint-green-ss-j17-46",
+        [
+          "Google Pixel 11 Pro XL",
+          "Mint Green"
+        ]
+      ],
+      "51064910577923": [
+        "SS-J17-47",
+        "linear-embossed-folio-wallet-case-google-pixel-5a-mint-green-ss-j17-47",
+        [
+          "Google Pixel 5a",
+          "Mint Green"
+        ]
+      ],
+      "51064910610691": [
+        "SS-J17-48",
+        "linear-embossed-folio-wallet-case-google-pixel-9a-black-ss-j17-48",
+        [
+          "Google Pixel 9a",
+          "Black"
+        ]
+      ],
+      "51064910643459": [
+        "SS-J17-49",
+        "linear-embossed-folio-wallet-case-google-pixel-8-pro-light-blue-ss-j17-49",
+        [
+          "Google Pixel 8 Pro",
+          "Light Blue"
+        ]
+      ],
+      "51064910676227": [
+        "SS-J17-50",
+        "linear-embossed-folio-wallet-case-google-pixel-8-pro-lavender-ss-j17-50",
+        [
+          "Google Pixel 8 Pro",
+          "Lavender"
+        ]
+      ],
+      "51064910708995": [
+        "SS-J17-51",
+        "linear-embossed-folio-wallet-case-google-pixel-9-pro-xl-pixel-10-pro-xl-red-ss-j17-51",
+        [
+          "Google Pixel 9 Pro XL / Pixel 10 Pro XL",
+          "Red"
+        ]
+      ],
+      "51064910741763": [
+        "SS-J17-52",
+        "linear-embossed-folio-wallet-case-google-pixel-5-red-ss-j17-52",
+        [
+          "Google Pixel 5",
+          "Red"
+        ]
+      ],
+      "51064910774531": [
+        "SS-J17-53",
+        "linear-embossed-folio-wallet-case-google-pixel-8-red-ss-j17-53",
+        [
+          "Google Pixel 8",
+          "Red"
+        ]
+      ],
+      "51064910807299": [
+        "SS-J17-54",
+        "linear-embossed-folio-wallet-case-google-pixel-7-red-ss-j17-54",
+        [
+          "Google Pixel 7",
+          "Red"
+        ]
+      ],
+      "51064910840067": [
+        "SS-J17-55",
+        "linear-embossed-folio-wallet-case-google-pixel-6-red-ss-j17-55",
+        [
+          "Google Pixel 6",
+          "Red"
+        ]
+      ],
+      "51064910872835": [
+        "SS-J17-56",
+        "linear-embossed-folio-wallet-case-google-pixel-8-pro-pink-ss-j17-56",
+        [
+          "Google Pixel 8 Pro",
+          "Pink"
+        ]
+      ],
+      "51064910905603": [
+        "SS-J17-57",
+        "linear-embossed-folio-wallet-case-google-pixel-7a-dark-green-ss-j17-57",
+        [
+          "Google Pixel 7a",
+          "Dark Green"
+        ]
+      ],
+      "51064910938371": [
+        "SS-J17-58",
+        "linear-embossed-folio-wallet-case-google-pixel-6a-navy-blue-ss-j17-58",
+        [
+          "Google Pixel 6a",
+          "Navy Blue"
+        ]
+      ],
+      "51064910971139": [
+        "SS-J17-59",
+        "linear-embossed-folio-wallet-case-google-pixel-6-pro-lavender-ss-j17-59",
+        [
+          "Google Pixel 6 Pro",
+          "Lavender"
+        ]
+      ],
+      "51064911003907": [
+        "SS-J17-60",
+        "linear-embossed-folio-wallet-case-google-pixel-9-pixel-9-pro-pixel-10-pixel-10-pro-mint-green-ss-j17-60",
+        [
+          "Google Pixel 9 / Pixel 9 Pro / Pixel 10 / Pixel 10 Pro",
+          "Mint Green"
+        ]
+      ],
+      "51064911036675": [
+        "SS-J17-61",
+        "linear-embossed-folio-wallet-case-google-pixel-11-pixel-11-pro-red-ss-j17-61",
+        [
+          "Google Pixel 11 / Pixel 11 Pro",
+          "Red"
+        ]
+      ],
+      "51064911069443": [
+        "SS-J17-62",
+        "linear-embossed-folio-wallet-case-google-pixel-9-pro-xl-pixel-10-pro-xl-black-ss-j17-62",
+        [
+          "Google Pixel 9 Pro XL / Pixel 10 Pro XL",
+          "Black"
+        ]
+      ],
+      "51064911102211": [
+        "SS-J17-63",
+        "linear-embossed-folio-wallet-case-google-pixel-7a-light-blue-ss-j17-63",
+        [
+          "Google Pixel 7a",
+          "Light Blue"
+        ]
+      ],
+      "51064911134979": [
+        "SS-J17-64",
+        "linear-embossed-folio-wallet-case-google-pixel-6-mint-green-ss-j17-64",
+        [
+          "Google Pixel 6",
+          "Mint Green"
+        ]
+      ],
+      "51064911167747": [
+        "SS-J17-65",
+        "linear-embossed-folio-wallet-case-google-pixel-7-mint-green-ss-j17-65",
+        [
+          "Google Pixel 7",
+          "Mint Green"
+        ]
+      ],
+      "51064911200515": [
+        "SS-J17-66",
+        "linear-embossed-folio-wallet-case-google-pixel-8-mint-green-ss-j17-66",
+        [
+          "Google Pixel 8",
+          "Mint Green"
+        ]
+      ],
+      "51064911233283": [
+        "SS-J17-67",
+        "linear-embossed-folio-wallet-case-google-pixel-9-pixel-9-pro-pixel-10-pixel-10-pro-red-ss-j17-67",
+        [
+          "Google Pixel 9 / Pixel 9 Pro / Pixel 10 / Pixel 10 Pro",
+          "Red"
+        ]
+      ],
+      "51064911266051": [
+        "SS-J17-68",
+        "linear-embossed-folio-wallet-case-google-pixel-8a-dark-green-ss-j17-68",
+        [
+          "Google Pixel 8a",
+          "Dark Green"
+        ]
+      ],
+      "51064911298819": [
+        "SS-J17-69",
+        "linear-embossed-folio-wallet-case-google-pixel-5-mint-green-ss-j17-69",
+        [
+          "Google Pixel 5",
+          "Mint Green"
+        ]
+      ],
+      "51064911331587": [
+        "SS-J17-70",
+        "linear-embossed-folio-wallet-case-google-pixel-6-pro-pink-ss-j17-70",
+        [
+          "Google Pixel 6 Pro",
+          "Pink"
+        ]
+      ],
+      "51064911364355": [
+        "SS-J17-71",
+        "linear-embossed-folio-wallet-case-google-pixel-9a-pink-ss-j17-71",
+        [
+          "Google Pixel 9a",
+          "Pink"
+        ]
+      ],
+      "51064911397123": [
+        "SS-J17-72",
+        "linear-embossed-folio-wallet-case-google-pixel-7a-navy-blue-ss-j17-72",
+        [
+          "Google Pixel 7a",
+          "Navy Blue"
+        ]
+      ],
+      "51064911429891": [
+        "SS-J17-73",
+        "linear-embossed-folio-wallet-case-google-pixel-9-pixel-9-pro-pixel-10-pixel-10-pro-dark-green-ss-j17-73",
+        [
+          "Google Pixel 9 / Pixel 9 Pro / Pixel 10 / Pixel 10 Pro",
+          "Dark Green"
+        ]
+      ],
+      "51064911462659": [
+        "SS-J17-74",
+        "linear-embossed-folio-wallet-case-google-pixel-6-pro-light-blue-ss-j17-74",
+        [
+          "Google Pixel 6 Pro",
+          "Light Blue"
+        ]
+      ],
+      "51064911495427": [
+        "SS-J17-75",
+        "linear-embossed-folio-wallet-case-google-pixel-8a-light-blue-ss-j17-75",
+        [
+          "Google Pixel 8a",
+          "Light Blue"
+        ]
+      ],
+      "51064911528195": [
+        "SS-J17-76",
+        "linear-embossed-folio-wallet-case-google-pixel-7-pro-mint-green-ss-j17-76",
+        [
+          "Google Pixel 7 Pro",
+          "Mint Green"
+        ]
+      ],
+      "51064911560963": [
+        "SS-J17-77",
+        "linear-embossed-folio-wallet-case-google-pixel-11-pixel-11-pro-light-blue-ss-j17-77",
+        [
+          "Google Pixel 11 / Pixel 11 Pro",
+          "Light Blue"
+        ]
+      ],
+      "51064911593731": [
+        "SS-J17-78",
+        "linear-embossed-folio-wallet-case-google-pixel-7-pro-red-ss-j17-78",
+        [
+          "Google Pixel 7 Pro",
+          "Red"
+        ]
+      ],
+      "51064911626499": [
+        "SS-J17-79",
+        "linear-embossed-folio-wallet-case-google-pixel-7a-mint-green-ss-j17-79",
+        [
+          "Google Pixel 7a",
+          "Mint Green"
+        ]
+      ],
+      "51064911659267": [
+        "SS-J17-80",
+        "linear-embossed-folio-wallet-case-google-pixel-9-pixel-9-pro-pixel-10-pixel-10-pro-navy-blue-ss-j17-80",
+        [
+          "Google Pixel 9 / Pixel 9 Pro / Pixel 10 / Pixel 10 Pro",
+          "Navy Blue"
+        ]
+      ],
+      "51064911692035": [
+        "SS-J17-81",
+        "linear-embossed-folio-wallet-case-google-pixel-6-pro-mint-green-ss-j17-81",
+        [
+          "Google Pixel 6 Pro",
+          "Mint Green"
+        ]
+      ],
+      "51064911724803": [
+        "SS-J17-82",
+        "linear-embossed-folio-wallet-case-google-pixel-9a-dark-green-ss-j17-82",
+        [
+          "Google Pixel 9a",
+          "Dark Green"
+        ]
+      ],
+      "51064911757571": [
+        "SS-J17-83",
+        "linear-embossed-folio-wallet-case-google-pixel-6-pro-black-ss-j17-83",
+        [
+          "Google Pixel 6 Pro",
+          "Black"
+        ]
+      ],
+      "51064911790339": [
+        "SS-J17-84",
+        "linear-embossed-folio-wallet-case-google-pixel-8-pro-navy-blue-ss-j17-84",
+        [
+          "Google Pixel 8 Pro",
+          "Navy Blue"
+        ]
+      ],
+      "51064911823107": [
+        "SS-J17-85",
+        "linear-embossed-folio-wallet-case-google-pixel-8a-pink-ss-j17-85",
+        [
+          "Google Pixel 8a",
+          "Pink"
+        ]
+      ],
+      "51064911855875": [
+        "SS-J17-86",
+        "linear-embossed-folio-wallet-case-google-pixel-5a-light-blue-ss-j17-86",
+        [
+          "Google Pixel 5a",
+          "Light Blue"
+        ]
+      ],
+      "51064911888643": [
+        "SS-J17-87",
+        "linear-embossed-folio-wallet-case-google-pixel-5a-lavender-ss-j17-87",
+        [
+          "Google Pixel 5a",
+          "Lavender"
+        ]
+      ],
+      "51064911921411": [
+        "SS-J17-88",
+        "linear-embossed-folio-wallet-case-google-pixel-9-pixel-9-pro-pixel-10-pixel-10-pro-pink-ss-j17-88",
+        [
+          "Google Pixel 9 / Pixel 9 Pro / Pixel 10 / Pixel 10 Pro",
+          "Pink"
+        ]
+      ],
+      "51064911954179": [
+        "SS-J17-89",
+        "linear-embossed-folio-wallet-case-google-pixel-6-black-ss-j17-89",
+        [
+          "Google Pixel 6",
+          "Black"
+        ]
+      ],
+      "51064911986947": [
+        "SS-J17-90",
+        "linear-embossed-folio-wallet-case-google-pixel-5-black-ss-j17-90",
+        [
+          "Google Pixel 5",
+          "Black"
+        ]
+      ],
+      "51064912019715": [
+        "SS-J17-91",
+        "linear-embossed-folio-wallet-case-google-pixel-8-black-ss-j17-91",
+        [
+          "Google Pixel 8",
+          "Black"
+        ]
+      ],
+      "51064912052483": [
+        "SS-J17-92",
+        "linear-embossed-folio-wallet-case-google-pixel-7-black-ss-j17-92",
+        [
+          "Google Pixel 7",
+          "Black"
+        ]
+      ],
+      "51064912085251": [
+        "SS-J17-93",
+        "linear-embossed-folio-wallet-case-google-pixel-6a-red-ss-j17-93",
+        [
+          "Google Pixel 6a",
+          "Red"
+        ]
+      ],
+      "51064912118019": [
+        "SS-J17-94",
+        "linear-embossed-folio-wallet-case-google-pixel-11-pixel-11-pro-dark-green-ss-j17-94",
+        [
+          "Google Pixel 11 / Pixel 11 Pro",
+          "Dark Green"
+        ]
+      ],
+      "51064912150787": [
+        "SS-J17-95",
+        "linear-embossed-folio-wallet-case-google-pixel-11-pro-xl-light-blue-ss-j17-95",
+        [
+          "Google Pixel 11 Pro XL",
+          "Light Blue"
+        ]
+      ],
+      "51064912183555": [
+        "SS-J17-96",
+        "linear-embossed-folio-wallet-case-google-pixel-9-pixel-9-pro-pixel-10-pixel-10-pro-light-blue-ss-j17-96",
+        [
+          "Google Pixel 9 / Pixel 9 Pro / Pixel 10 / Pixel 10 Pro",
+          "Light Blue"
+        ]
+      ],
+      "51064912216323": [
+        "SS-J17-97",
+        "linear-embossed-folio-wallet-case-google-pixel-6a-mint-green-ss-j17-97",
+        [
+          "Google Pixel 6a",
+          "Mint Green"
+        ]
+      ],
+      "51064912249091": [
+        "SS-J17-98",
+        "linear-embossed-folio-wallet-case-google-pixel-9-pro-xl-pixel-10-pro-xl-navy-blue-ss-j17-98",
+        [
+          "Google Pixel 9 Pro XL / Pixel 10 Pro XL",
+          "Navy Blue"
+        ]
+      ],
+      "51064912281859": [
+        "SS-J17-99",
+        "linear-embossed-folio-wallet-case-google-pixel-8-pro-black-ss-j17-99",
+        [
+          "Google Pixel 8 Pro",
+          "Black"
+        ]
+      ],
+      "51064912314627": [
+        "SS-J17-100",
+        "linear-embossed-folio-wallet-case-google-pixel-6-pro-dark-green-ss-j17-100",
+        [
+          "Google Pixel 6 Pro",
+          "Dark Green"
+        ]
+      ],
+      "51064912347395": [
+        "SS-J17-101",
+        "linear-embossed-folio-wallet-case-google-pixel-6-pro-navy-blue-ss-j17-101",
+        [
+          "Google Pixel 6 Pro",
+          "Navy Blue"
+        ]
+      ],
+      "51064912380163": [
+        "SS-J17-102",
+        "linear-embossed-folio-wallet-case-google-pixel-9-pro-xl-pixel-10-pro-xl-dark-green-ss-j17-102",
+        [
+          "Google Pixel 9 Pro XL / Pixel 10 Pro XL",
+          "Dark Green"
+        ]
+      ],
+      "51064912412931": [
+        "SS-J17-103",
+        "linear-embossed-folio-wallet-case-google-pixel-11-pro-xl-lavender-ss-j17-103",
+        [
+          "Google Pixel 11 Pro XL",
+          "Lavender"
+        ]
+      ],
+      "51064912445699": [
+        "SS-J17-104",
+        "linear-embossed-folio-wallet-case-google-pixel-7a-pink-ss-j17-104",
+        [
+          "Google Pixel 7a",
+          "Pink"
+        ]
+      ],
+      "51064912478467": [
+        "SS-J17-105",
+        "linear-embossed-folio-wallet-case-google-pixel-5a-navy-blue-ss-j17-105",
+        [
+          "Google Pixel 5a",
+          "Navy Blue"
+        ]
+      ],
+      "51064912511235": [
+        "SS-J17-106",
+        "linear-embossed-folio-wallet-case-google-pixel-6a-light-blue-ss-j17-106",
+        [
+          "Google Pixel 6a",
+          "Light Blue"
+        ]
+      ],
+      "51064912544003": [
+        "SS-J17-107",
+        "linear-embossed-folio-wallet-case-google-pixel-11-pixel-11-pro-lavender-ss-j17-107",
+        [
+          "Google Pixel 11 / Pixel 11 Pro",
+          "Lavender"
+        ]
+      ],
+      "51064912576771": [
+        "SS-J17-108",
+        "linear-embossed-folio-wallet-case-google-pixel-5a-red-ss-j17-108",
+        [
+          "Google Pixel 5a",
+          "Red"
+        ]
+      ],
+      "51064912609539": [
+        "SS-J17-109",
+        "linear-embossed-folio-wallet-case-google-pixel-5a-black-ss-j17-109",
+        [
+          "Google Pixel 5a",
+          "Black"
+        ]
+      ],
+      "51064912642307": [
+        "SS-J17-110",
+        "linear-embossed-folio-wallet-case-google-pixel-7-pro-lavender-ss-j17-110",
+        [
+          "Google Pixel 7 Pro",
+          "Lavender"
+        ]
+      ],
+      "51064912675075": [
+        "SS-J17-111",
+        "linear-embossed-folio-wallet-case-google-pixel-7-pro-light-blue-ss-j17-111",
+        [
+          "Google Pixel 7 Pro",
+          "Light Blue"
+        ]
+      ],
+      "51064912707843": [
+        "SS-J17-112",
+        "linear-embossed-folio-wallet-case-google-pixel-9-pro-xl-pixel-10-pro-xl-pink-ss-j17-112",
+        [
+          "Google Pixel 9 Pro XL / Pixel 10 Pro XL",
+          "Pink"
+        ]
+      ],
+      "51064912740611": [
+        "SS-J17-113",
+        "linear-embossed-folio-wallet-case-google-pixel-9a-mint-green-ss-j17-113",
+        [
+          "Google Pixel 9a",
+          "Mint Green"
+        ]
+      ],
+      "51064912773379": [
+        "SS-J17-114",
+        "linear-embossed-folio-wallet-case-google-pixel-6-pro-red-ss-j17-114",
+        [
+          "Google Pixel 6 Pro",
+          "Red"
+        ]
+      ],
+      "51064912806147": [
+        "SS-J17-115",
+        "linear-embossed-folio-wallet-case-google-pixel-6a-pink-ss-j17-115",
+        [
+          "Google Pixel 6a",
+          "Pink"
+        ]
+      ],
+      "51064912838915": [
+        "SS-J17-116",
+        "linear-embossed-folio-wallet-case-google-pixel-8-pro-dark-green-ss-j17-116",
+        [
+          "Google Pixel 8 Pro",
+          "Dark Green"
+        ]
+      ],
+      "51064912871683": [
+        "SS-J17-117",
+        "linear-embossed-folio-wallet-case-google-pixel-11-pixel-11-pro-mint-green-ss-j17-117",
+        [
+          "Google Pixel 11 / Pixel 11 Pro",
+          "Mint Green"
+        ]
+      ],
+      "51064912904451": [
+        "SS-J17-118",
+        "linear-embossed-folio-wallet-case-google-pixel-8a-red-ss-j17-118",
+        [
+          "Google Pixel 8a",
+          "Red"
+        ]
+      ],
+      "51064912937219": [
+        "SS-J17-119",
+        "linear-embossed-folio-wallet-case-google-pixel-9-pro-xl-pixel-10-pro-xl-light-blue-ss-j17-119",
+        [
+          "Google Pixel 9 Pro XL / Pixel 10 Pro XL",
+          "Light Blue"
+        ]
+      ],
+      "51064912969987": [
+        "SS-J17-120",
+        "linear-embossed-folio-wallet-case-google-pixel-8-light-blue-ss-j17-120",
+        [
+          "Google Pixel 8",
+          "Light Blue"
+        ]
+      ],
+      "51064913002755": [
+        "SS-J17-121",
+        "linear-embossed-folio-wallet-case-google-pixel-7a-lavender-ss-j17-121",
+        [
+          "Google Pixel 7a",
+          "Lavender"
+        ]
+      ],
+      "51064913035523": [
+        "SS-J17-122",
+        "linear-embossed-folio-wallet-case-google-pixel-11-pixel-11-pro-black-ss-j17-122",
+        [
+          "Google Pixel 11 / Pixel 11 Pro",
+          "Black"
+        ]
+      ],
+      "51064913068291": [
+        "SS-J17-123",
+        "linear-embossed-folio-wallet-case-google-pixel-5-light-blue-ss-j17-123",
+        [
+          "Google Pixel 5",
+          "Light Blue"
+        ]
+      ],
+      "51064913101059": [
+        "SS-J17-124",
+        "linear-embossed-folio-wallet-case-google-pixel-7-light-blue-ss-j17-124",
+        [
+          "Google Pixel 7",
+          "Light Blue"
+        ]
+      ],
+      "51064913133827": [
+        "SS-J17-125",
+        "linear-embossed-folio-wallet-case-google-pixel-6-light-blue-ss-j17-125",
+        [
+          "Google Pixel 6",
+          "Light Blue"
+        ]
+      ],
+      "51064913166595": [
+        "SS-J17-126",
+        "linear-embossed-folio-wallet-case-google-pixel-7-pro-pink-ss-j17-126",
+        [
+          "Google Pixel 7 Pro",
+          "Pink"
+        ]
+      ],
+      "51064913199363": [
+        "SS-J17-127",
+        "linear-embossed-folio-wallet-case-google-pixel-6a-black-ss-j17-127",
+        [
+          "Google Pixel 6a",
+          "Black"
+        ]
+      ],
+      "51064913232131": [
+        "SS-J17-128",
+        "linear-embossed-folio-wallet-case-google-pixel-8-pro-red-ss-j17-128",
+        [
+          "Google Pixel 8 Pro",
+          "Red"
+        ]
+      ],
+      "51064913264899": [
+        "SS-J17-129",
+        "linear-embossed-folio-wallet-case-google-pixel-8-pro-mint-green-ss-j17-129",
+        [
+          "Google Pixel 8 Pro",
+          "Mint Green"
+        ]
+      ],
+      "51064913297667": [
+        "SS-J17-130",
+        "linear-embossed-folio-wallet-case-google-pixel-8a-mint-green-ss-j17-130",
+        [
+          "Google Pixel 8a",
+          "Mint Green"
+        ]
+      ],
+      "51064913330435": [
+        "SS-J17-131",
+        "linear-embossed-folio-wallet-case-google-pixel-5a-pink-ss-j17-131",
+        [
+          "Google Pixel 5a",
+          "Pink"
+        ]
+      ],
+      "51064913363203": [
+        "SS-J17-132",
+        "linear-embossed-folio-wallet-case-google-pixel-11-pro-xl-black-ss-j17-132",
+        [
+          "Google Pixel 11 Pro XL",
+          "Black"
+        ]
+      ],
+      "51064913395971": [
+        "SS-J17-133",
+        "linear-embossed-folio-wallet-case-google-pixel-11-pro-xl-navy-blue-ss-j17-133",
+        [
+          "Google Pixel 11 Pro XL",
+          "Navy Blue"
+        ]
+      ],
+      "51064913428739": [
+        "SS-J17-134",
+        "linear-embossed-folio-wallet-case-google-pixel-11-pixel-11-pro-pink-ss-j17-134",
+        [
+          "Google Pixel 11 / Pixel 11 Pro",
+          "Pink"
+        ]
+      ],
+      "51064913461507": [
+        "SS-J17-135",
+        "linear-embossed-folio-wallet-case-google-pixel-6a-lavender-ss-j17-135",
+        [
+          "Google Pixel 6a",
+          "Lavender"
+        ]
+      ],
+      "51064913494275": [
+        "SS-J17-136",
+        "linear-embossed-folio-wallet-case-google-pixel-7a-red-ss-j17-136",
+        [
+          "Google Pixel 7a",
+          "Red"
+        ]
       ]
     },
-    "variantTitles": true
+    "variantTitles": true,
+    "singleVariantUrl": true
   },
   "9950592008451": {
     "handle": "cat-tree-embossed-folio-wallet-case",
@@ -2677,8 +4623,2953 @@
           "iPhone 17",
           "Lavender"
         ]
+      ],
+      "51064924438787": [
+        "SS-J11-09",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s24-galaxy-s25-lavender-ss-j11-09",
+        [
+          "Samsung Galaxy S24 / Galaxy S25",
+          "Lavender"
+        ]
+      ],
+      "51064924471555": [
+        "SS-J11-10",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s24-galaxy-s25-rose-red-ss-j11-10",
+        [
+          "Samsung Galaxy S24 / Galaxy S25",
+          "Rose Red"
+        ]
+      ],
+      "51064924504323": [
+        "SS-J11-11",
+        "cat-tree-embossed-folio-wallet-case-iphone-air-red-ss-j11-11",
+        [
+          "iPhone Air",
+          "Red"
+        ]
+      ],
+      "51064924537091": [
+        "SS-J11-12",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a56-5g-galaxy-a36-5g-mint-green-ss-j11-12",
+        [
+          "Samsung Galaxy A56 5G / Galaxy A36 5G",
+          "Mint Green"
+        ]
+      ],
+      "51064924569859": [
+        "SS-J11-13",
+        "cat-tree-embossed-folio-wallet-case-iphone-17-pro-max-rose-gold-ss-j11-13",
+        [
+          "iPhone 17 Pro Max",
+          "Rose Gold"
+        ]
+      ],
+      "51064924602627": [
+        "SS-J11-14",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a12-5g-mint-green-ss-j11-14",
+        [
+          "Samsung Galaxy A12 5G",
+          "Mint Green"
+        ]
+      ],
+      "51064924635395": [
+        "SS-J11-15",
+        "cat-tree-embossed-folio-wallet-case-iphone-11-pink-ss-j11-15",
+        [
+          "iPhone 11",
+          "Pink"
+        ]
+      ],
+      "51064924668163": [
+        "SS-J11-16",
+        "cat-tree-embossed-folio-wallet-case-iphone-17-pro-max-gold-ss-j11-16",
+        [
+          "iPhone 17 Pro Max",
+          "Gold"
+        ]
+      ],
+      "51064924700931": [
+        "SS-J11-17",
+        "cat-tree-embossed-folio-wallet-case-iphone-14-pro-max-gold-ss-j11-17",
+        [
+          "iPhone 14 Pro Max",
+          "Gold"
+        ]
+      ],
+      "51064924733699": [
+        "SS-J11-18",
+        "cat-tree-embossed-folio-wallet-case-iphone-15-pink-ss-j11-18",
+        [
+          "iPhone 15",
+          "Pink"
+        ]
+      ],
+      "51064924766467": [
+        "SS-J11-19",
+        "cat-tree-embossed-folio-wallet-case-iphone-11-blue-ss-j11-19",
+        [
+          "iPhone 11",
+          "Blue"
+        ]
+      ],
+      "51064924799235": [
+        "SS-J11-20",
+        "cat-tree-embossed-folio-wallet-case-iphone-16-pro-max-pink-ss-j11-20",
+        [
+          "iPhone 16 Pro Max",
+          "Pink"
+        ]
+      ],
+      "51064924832003": [
+        "SS-J11-21",
+        "cat-tree-embossed-folio-wallet-case-iphone-16-mint-green-ss-j11-21",
+        [
+          "iPhone 16",
+          "Mint Green"
+        ]
+      ],
+      "51064924864771": [
+        "SS-J11-22",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s25-ultra-lavender-ss-j11-22",
+        [
+          "Samsung Galaxy S25 Ultra",
+          "Lavender"
+        ]
+      ],
+      "51064924897539": [
+        "SS-J11-23",
+        "cat-tree-embossed-folio-wallet-case-iphone-15-pro-max-rose-red-ss-j11-23",
+        [
+          "iPhone 15 Pro Max",
+          "Rose Red"
+        ]
+      ],
+      "51064924930307": [
+        "SS-J11-24",
+        "cat-tree-embossed-folio-wallet-case-iphone-16-plus-lavender-ss-j11-24",
+        [
+          "iPhone 16 Plus",
+          "Lavender"
+        ]
+      ],
+      "51064924963075": [
+        "SS-J11-25",
+        "cat-tree-embossed-folio-wallet-case-iphone-12-iphone-12-pro-rose-gold-ss-j11-25",
+        [
+          "iPhone 12 / iPhone 12 Pro",
+          "Rose Gold"
+        ]
+      ],
+      "51064924995843": [
+        "SS-J11-26",
+        "cat-tree-embossed-folio-wallet-case-iphone-14-plus-mint-green-ss-j11-26",
+        [
+          "iPhone 14 Plus",
+          "Mint Green"
+        ]
+      ],
+      "51064925028611": [
+        "SS-J11-27",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s23-pink-ss-j11-27",
+        [
+          "Samsung Galaxy S23",
+          "Pink"
+        ]
+      ],
+      "51064925061379": [
+        "SS-J11-28",
+        "cat-tree-embossed-folio-wallet-case-iphone-air-blue-ss-j11-28",
+        [
+          "iPhone Air",
+          "Blue"
+        ]
+      ],
+      "51064925094147": [
+        "SS-J11-29",
+        "cat-tree-embossed-folio-wallet-case-iphone-13-pro-max-lavender-ss-j11-29",
+        [
+          "iPhone 13 Pro Max",
+          "Lavender"
+        ]
+      ],
+      "51064925126915": [
+        "SS-J11-30",
+        "cat-tree-embossed-folio-wallet-case-iphone-16-pro-rose-gold-ss-j11-30",
+        [
+          "iPhone 16 Pro",
+          "Rose Gold"
+        ]
+      ],
+      "51064925159683": [
+        "SS-J11-31",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s24-plus-galaxy-s25-plus-mint-green-ss-j11-31",
+        [
+          "Samsung Galaxy S24 Plus / Galaxy S25 Plus",
+          "Mint Green"
+        ]
+      ],
+      "51064925192451": [
+        "SS-J11-32",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a26-5g-galaxy-a16-5g-large-opening-blue-ss-j11-32",
+        [
+          "Samsung Galaxy A26 5G / Galaxy A16 5G (large opening)",
+          "Blue"
+        ]
+      ],
+      "51064925225219": [
+        "SS-J11-33",
+        "cat-tree-embossed-folio-wallet-case-iphone-13-iphone-14-rose-red-ss-j11-33",
+        [
+          "iPhone 13 / iPhone 14",
+          "Rose Red"
+        ]
+      ],
+      "51064925257987": [
+        "SS-J11-34",
+        "cat-tree-embossed-folio-wallet-case-iphone-14-pro-max-mint-green-ss-j11-34",
+        [
+          "iPhone 14 Pro Max",
+          "Mint Green"
+        ]
+      ],
+      "51064925290755": [
+        "SS-J11-35",
+        "cat-tree-embossed-folio-wallet-case-iphone-air-lavender-ss-j11-35",
+        [
+          "iPhone Air",
+          "Lavender"
+        ]
+      ],
+      "51064925323523": [
+        "SS-J11-36",
+        "cat-tree-embossed-folio-wallet-case-iphone-11-pro-rose-red-ss-j11-36",
+        [
+          "iPhone 11 Pro",
+          "Rose Red"
+        ]
+      ],
+      "51064925356291": [
+        "SS-J11-37",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s23-mint-green-ss-j11-37",
+        [
+          "Samsung Galaxy S23",
+          "Mint Green"
+        ]
+      ],
+      "51064925389059": [
+        "SS-J11-38",
+        "cat-tree-embossed-folio-wallet-case-iphone-14-pro-gold-ss-j11-38",
+        [
+          "iPhone 14 Pro",
+          "Gold"
+        ]
+      ],
+      "51064925421827": [
+        "SS-J11-39",
+        "cat-tree-embossed-folio-wallet-case-iphone-xs-max-lavender-ss-j11-39",
+        [
+          "iPhone XS Max",
+          "Lavender"
+        ]
+      ],
+      "51064925454595": [
+        "SS-J11-40",
+        "cat-tree-embossed-folio-wallet-case-iphone-x-iphone-xs-lavender-ss-j11-40",
+        [
+          "iPhone X / iPhone XS",
+          "Lavender"
+        ]
+      ],
+      "51064925487363": [
+        "SS-J11-41",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s24-ultra-gold-ss-j11-41",
+        [
+          "Samsung Galaxy S24 Ultra",
+          "Gold"
+        ]
+      ],
+      "51064925520131": [
+        "SS-J11-42",
+        "cat-tree-embossed-folio-wallet-case-iphone-13-pro-max-rose-gold-ss-j11-42",
+        [
+          "iPhone 13 Pro Max",
+          "Rose Gold"
+        ]
+      ],
+      "51064925552899": [
+        "SS-J11-43",
+        "cat-tree-embossed-folio-wallet-case-iphone-17-pro-max-mint-green-ss-j11-43",
+        [
+          "iPhone 17 Pro Max",
+          "Mint Green"
+        ]
+      ],
+      "51064925585667": [
+        "SS-J11-44",
+        "cat-tree-embossed-folio-wallet-case-iphone-17-pro-gold-ss-j11-44",
+        [
+          "iPhone 17 Pro",
+          "Gold"
+        ]
+      ],
+      "51064925618435": [
+        "SS-J11-45",
+        "cat-tree-embossed-folio-wallet-case-iphone-15-plus-mint-green-ss-j11-45",
+        [
+          "iPhone 15 Plus",
+          "Mint Green"
+        ]
+      ],
+      "51064925651203": [
+        "SS-J11-46",
+        "cat-tree-embossed-folio-wallet-case-iphone-xr-red-ss-j11-46",
+        [
+          "iPhone XR",
+          "Red"
+        ]
+      ],
+      "51064925683971": [
+        "SS-J11-47",
+        "cat-tree-embossed-folio-wallet-case-iphone-11-mint-green-ss-j11-47",
+        [
+          "iPhone 11",
+          "Mint Green"
+        ]
+      ],
+      "51064925716739": [
+        "SS-J11-48",
+        "cat-tree-embossed-folio-wallet-case-iphone-14-pro-max-pink-ss-j11-48",
+        [
+          "iPhone 14 Pro Max",
+          "Pink"
+        ]
+      ],
+      "51064925749507": [
+        "SS-J11-49",
+        "cat-tree-embossed-folio-wallet-case-iphone-11-pro-max-rose-red-ss-j11-49",
+        [
+          "iPhone 11 Pro Max",
+          "Rose Red"
+        ]
+      ],
+      "51064925782275": [
+        "SS-J11-50",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s23-ultra-mint-green-ss-j11-50",
+        [
+          "Samsung Galaxy S23 Ultra",
+          "Mint Green"
+        ]
+      ],
+      "51064925815043": [
+        "SS-J11-51",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s23-ultra-rose-gold-ss-j11-51",
+        [
+          "Samsung Galaxy S23 Ultra",
+          "Rose Gold"
+        ]
+      ],
+      "51064925847811": [
+        "SS-J11-52",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s23-plus-rose-gold-ss-j11-52",
+        [
+          "Samsung Galaxy S23 Plus",
+          "Rose Gold"
+        ]
+      ],
+      "51064925880579": [
+        "SS-J11-53",
+        "cat-tree-embossed-folio-wallet-case-iphone-15-mint-green-ss-j11-53",
+        [
+          "iPhone 15",
+          "Mint Green"
+        ]
+      ],
+      "51064925913347": [
+        "SS-J11-54",
+        "cat-tree-embossed-folio-wallet-case-iphone-15-pro-mint-green-ss-j11-54",
+        [
+          "iPhone 15 Pro",
+          "Mint Green"
+        ]
+      ],
+      "51064925946115": [
+        "SS-J11-55",
+        "cat-tree-embossed-folio-wallet-case-iphone-xs-max-pink-ss-j11-55",
+        [
+          "iPhone XS Max",
+          "Pink"
+        ]
+      ],
+      "51064925978883": [
+        "SS-J11-56",
+        "cat-tree-embossed-folio-wallet-case-iphone-13-pro-max-blue-ss-j11-56",
+        [
+          "iPhone 13 Pro Max",
+          "Blue"
+        ]
+      ],
+      "51064926011651": [
+        "SS-J11-57",
+        "cat-tree-embossed-folio-wallet-case-iphone-15-pro-lavender-ss-j11-57",
+        [
+          "iPhone 15 Pro",
+          "Lavender"
+        ]
+      ],
+      "51064926044419": [
+        "SS-J11-58",
+        "cat-tree-embossed-folio-wallet-case-iphone-15-plus-pink-ss-j11-58",
+        [
+          "iPhone 15 Plus",
+          "Pink"
+        ]
+      ],
+      "51064926077187": [
+        "SS-J11-59",
+        "cat-tree-embossed-folio-wallet-case-iphone-12-mini-pink-ss-j11-59",
+        [
+          "iPhone 12 mini",
+          "Pink"
+        ]
+      ],
+      "51064926109955": [
+        "SS-J11-60",
+        "cat-tree-embossed-folio-wallet-case-iphone-14-pro-red-ss-j11-60",
+        [
+          "iPhone 14 Pro",
+          "Red"
+        ]
+      ],
+      "51064926142723": [
+        "SS-J11-61",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s24-ultra-mint-green-ss-j11-61",
+        [
+          "Samsung Galaxy S24 Ultra",
+          "Mint Green"
+        ]
+      ],
+      "51064926175491": [
+        "SS-J11-62",
+        "cat-tree-embossed-folio-wallet-case-iphone-17-pro-max-blue-ss-j11-62",
+        [
+          "iPhone 17 Pro Max",
+          "Blue"
+        ]
+      ],
+      "51064926208259": [
+        "SS-J11-63",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s23-plus-rose-red-ss-j11-63",
+        [
+          "Samsung Galaxy S23 Plus",
+          "Rose Red"
+        ]
+      ],
+      "51064926241027": [
+        "SS-J11-64",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a12-5g-gold-ss-j11-64",
+        [
+          "Samsung Galaxy A12 5G",
+          "Gold"
+        ]
+      ],
+      "51064926273795": [
+        "SS-J11-65",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s24-plus-galaxy-s25-plus-lavender-ss-j11-65",
+        [
+          "Samsung Galaxy S24 Plus / Galaxy S25 Plus",
+          "Lavender"
+        ]
+      ],
+      "51064926306563": [
+        "SS-J11-66",
+        "cat-tree-embossed-folio-wallet-case-iphone-15-rose-gold-ss-j11-66",
+        [
+          "iPhone 15",
+          "Rose Gold"
+        ]
+      ],
+      "51064926339331": [
+        "SS-J11-67",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s23-plus-lavender-ss-j11-67",
+        [
+          "Samsung Galaxy S23 Plus",
+          "Lavender"
+        ]
+      ],
+      "51064926372099": [
+        "SS-J11-68",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s23-rose-red-ss-j11-68",
+        [
+          "Samsung Galaxy S23",
+          "Rose Red"
+        ]
+      ],
+      "51064926404867": [
+        "SS-J11-69",
+        "cat-tree-embossed-folio-wallet-case-iphone-16-pro-mint-green-ss-j11-69",
+        [
+          "iPhone 16 Pro",
+          "Mint Green"
+        ]
+      ],
+      "51064926437635": [
+        "SS-J11-70",
+        "cat-tree-embossed-folio-wallet-case-iphone-12-pro-max-pink-ss-j11-70",
+        [
+          "iPhone 12 Pro Max",
+          "Pink"
+        ]
+      ],
+      "51064926470403": [
+        "SS-J11-71",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a26-5g-galaxy-a16-5g-large-opening-red-ss-j11-71",
+        [
+          "Samsung Galaxy A26 5G / Galaxy A16 5G (large opening)",
+          "Red"
+        ]
+      ],
+      "51064926503171": [
+        "SS-J11-72",
+        "cat-tree-embossed-folio-wallet-case-iphone-16-pro-max-gold-ss-j11-72",
+        [
+          "iPhone 16 Pro Max",
+          "Gold"
+        ]
+      ],
+      "51064926535939": [
+        "SS-J11-73",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a26-5g-galaxy-a16-5g-large-opening-lavender-ss-j11-73",
+        [
+          "Samsung Galaxy A26 5G / Galaxy A16 5G (large opening)",
+          "Lavender"
+        ]
+      ],
+      "51064926568707": [
+        "SS-J11-74",
+        "cat-tree-embossed-folio-wallet-case-iphone-12-iphone-12-pro-pink-ss-j11-74",
+        [
+          "iPhone 12 / iPhone 12 Pro",
+          "Pink"
+        ]
+      ],
+      "51064926601475": [
+        "SS-J11-75",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s25-edge-5g-rose-gold-ss-j11-75",
+        [
+          "Samsung Galaxy S25 Edge 5G",
+          "Rose Gold"
+        ]
+      ],
+      "51064926634243": [
+        "SS-J11-76",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s25-edge-5g-mint-green-ss-j11-76",
+        [
+          "Samsung Galaxy S25 Edge 5G",
+          "Mint Green"
+        ]
+      ],
+      "51064926667011": [
+        "SS-J11-77",
+        "cat-tree-embossed-folio-wallet-case-iphone-14-pro-rose-gold-ss-j11-77",
+        [
+          "iPhone 14 Pro",
+          "Rose Gold"
+        ]
+      ],
+      "51064926699779": [
+        "SS-J11-78",
+        "cat-tree-embossed-folio-wallet-case-iphone-11-rose-gold-ss-j11-78",
+        [
+          "iPhone 11",
+          "Rose Gold"
+        ]
+      ],
+      "51064926732547": [
+        "SS-J11-79",
+        "cat-tree-embossed-folio-wallet-case-iphone-12-pro-max-rose-gold-ss-j11-79",
+        [
+          "iPhone 12 Pro Max",
+          "Rose Gold"
+        ]
+      ],
+      "51064926765315": [
+        "SS-J11-80",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s25-edge-5g-pink-ss-j11-80",
+        [
+          "Samsung Galaxy S25 Edge 5G",
+          "Pink"
+        ]
+      ],
+      "51064926798083": [
+        "SS-J11-81",
+        "cat-tree-embossed-folio-wallet-case-iphone-14-plus-rose-gold-ss-j11-81",
+        [
+          "iPhone 14 Plus",
+          "Rose Gold"
+        ]
+      ],
+      "51064926830851": [
+        "SS-J11-82",
+        "cat-tree-embossed-folio-wallet-case-iphone-16-plus-rose-gold-ss-j11-82",
+        [
+          "iPhone 16 Plus",
+          "Rose Gold"
+        ]
+      ],
+      "51064926863619": [
+        "SS-J11-83",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a55-5g-rose-red-ss-j11-83",
+        [
+          "Samsung Galaxy A55 5G",
+          "Rose Red"
+        ]
+      ],
+      "51064926896387": [
+        "SS-J11-84",
+        "cat-tree-embossed-folio-wallet-case-iphone-x-iphone-xs-rose-red-ss-j11-84",
+        [
+          "iPhone X / iPhone XS",
+          "Rose Red"
+        ]
+      ],
+      "51064926929155": [
+        "SS-J11-85",
+        "cat-tree-embossed-folio-wallet-case-iphone-17-pro-pink-ss-j11-85",
+        [
+          "iPhone 17 Pro",
+          "Pink"
+        ]
+      ],
+      "51064926961923": [
+        "SS-J11-86",
+        "cat-tree-embossed-folio-wallet-case-iphone-16-rose-gold-ss-j11-86",
+        [
+          "iPhone 16",
+          "Rose Gold"
+        ]
+      ],
+      "51064926994691": [
+        "SS-J11-87",
+        "cat-tree-embossed-folio-wallet-case-iphone-16e-red-ss-j11-87",
+        [
+          "iPhone 16e",
+          "Red"
+        ]
+      ],
+      "51064927027459": [
+        "SS-J11-88",
+        "cat-tree-embossed-folio-wallet-case-iphone-13-iphone-14-pink-ss-j11-88",
+        [
+          "iPhone 13 / iPhone 14",
+          "Pink"
+        ]
+      ],
+      "51064927060227": [
+        "SS-J11-89",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a26-5g-galaxy-a16-5g-large-opening-rose-red-ss-j11-89",
+        [
+          "Samsung Galaxy A26 5G / Galaxy A16 5G (large opening)",
+          "Rose Red"
+        ]
+      ],
+      "51064927092995": [
+        "SS-J11-90",
+        "cat-tree-embossed-folio-wallet-case-iphone-15-pro-rose-red-ss-j11-90",
+        [
+          "iPhone 15 Pro",
+          "Rose Red"
+        ]
+      ],
+      "51064927125763": [
+        "SS-J11-91",
+        "cat-tree-embossed-folio-wallet-case-iphone-xs-max-blue-ss-j11-91",
+        [
+          "iPhone XS Max",
+          "Blue"
+        ]
+      ],
+      "51064927158531": [
+        "SS-J11-92",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s23-plus-blue-ss-j11-92",
+        [
+          "Samsung Galaxy S23 Plus",
+          "Blue"
+        ]
+      ],
+      "51064927191299": [
+        "SS-J11-93",
+        "cat-tree-embossed-folio-wallet-case-iphone-12-pro-max-blue-ss-j11-93",
+        [
+          "iPhone 12 Pro Max",
+          "Blue"
+        ]
+      ],
+      "51064927224067": [
+        "SS-J11-94",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a56-5g-galaxy-a36-5g-lavender-ss-j11-94",
+        [
+          "Samsung Galaxy A56 5G / Galaxy A36 5G",
+          "Lavender"
+        ]
+      ],
+      "51064927256835": [
+        "SS-J11-95",
+        "cat-tree-embossed-folio-wallet-case-iphone-6-iphone-7-iphone-8-iphone-se-2020-iphone-se-2022-lavender-ss-j11-95",
+        [
+          "iPhone 6 / iPhone 7 / iPhone 8 / iPhone SE (2020) / iPhone SE (2022)",
+          "Lavender"
+        ]
+      ],
+      "51064927289603": [
+        "SS-J11-96",
+        "cat-tree-embossed-folio-wallet-case-iphone-17-pro-rose-gold-ss-j11-96",
+        [
+          "iPhone 17 Pro",
+          "Rose Gold"
+        ]
+      ],
+      "51064927322371": [
+        "SS-J11-97",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s25-edge-5g-lavender-ss-j11-97",
+        [
+          "Samsung Galaxy S25 Edge 5G",
+          "Lavender"
+        ]
+      ],
+      "51064927355139": [
+        "SS-J11-98",
+        "cat-tree-embossed-folio-wallet-case-iphone-xs-max-mint-green-ss-j11-98",
+        [
+          "iPhone XS Max",
+          "Mint Green"
+        ]
+      ],
+      "51064927387907": [
+        "SS-J11-99",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s25-ultra-red-ss-j11-99",
+        [
+          "Samsung Galaxy S25 Ultra",
+          "Red"
+        ]
+      ],
+      "51064927420675": [
+        "SS-J11-100",
+        "cat-tree-embossed-folio-wallet-case-iphone-16e-gold-ss-j11-100",
+        [
+          "iPhone 16e",
+          "Gold"
+        ]
+      ],
+      "51064927453443": [
+        "SS-J11-101",
+        "cat-tree-embossed-folio-wallet-case-iphone-16-pink-ss-j11-101",
+        [
+          "iPhone 16",
+          "Pink"
+        ]
+      ],
+      "51064927486211": [
+        "SS-J11-102",
+        "cat-tree-embossed-folio-wallet-case-iphone-xs-max-red-ss-j11-102",
+        [
+          "iPhone XS Max",
+          "Red"
+        ]
+      ],
+      "51064927518979": [
+        "SS-J11-103",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a12-5g-pink-ss-j11-103",
+        [
+          "Samsung Galaxy A12 5G",
+          "Pink"
+        ]
+      ],
+      "51064927551747": [
+        "SS-J11-104",
+        "cat-tree-embossed-folio-wallet-case-iphone-xs-max-rose-red-ss-j11-104",
+        [
+          "iPhone XS Max",
+          "Rose Red"
+        ]
+      ],
+      "51064927584515": [
+        "SS-J11-105",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s24-plus-galaxy-s25-plus-rose-gold-ss-j11-105",
+        [
+          "Samsung Galaxy S24 Plus / Galaxy S25 Plus",
+          "Rose Gold"
+        ]
+      ],
+      "51064927617283": [
+        "SS-J11-106",
+        "cat-tree-embossed-folio-wallet-case-iphone-14-pro-max-blue-ss-j11-106",
+        [
+          "iPhone 14 Pro Max",
+          "Blue"
+        ]
+      ],
+      "51064927650051": [
+        "SS-J11-107",
+        "cat-tree-embossed-folio-wallet-case-iphone-xr-lavender-ss-j11-107",
+        [
+          "iPhone XR",
+          "Lavender"
+        ]
+      ],
+      "51064927682819": [
+        "SS-J11-108",
+        "cat-tree-embossed-folio-wallet-case-iphone-17-pro-lavender-ss-j11-108",
+        [
+          "iPhone 17 Pro",
+          "Lavender"
+        ]
+      ],
+      "51064927715587": [
+        "SS-J11-109",
+        "cat-tree-embossed-folio-wallet-case-iphone-13-mini-lavender-ss-j11-109",
+        [
+          "iPhone 13 mini",
+          "Lavender"
+        ]
+      ],
+      "51064927748355": [
+        "SS-J11-110",
+        "cat-tree-embossed-folio-wallet-case-iphone-16e-pink-ss-j11-110",
+        [
+          "iPhone 16e",
+          "Pink"
+        ]
+      ],
+      "51064927781123": [
+        "SS-J11-111",
+        "cat-tree-embossed-folio-wallet-case-iphone-14-plus-pink-ss-j11-111",
+        [
+          "iPhone 14 Plus",
+          "Pink"
+        ]
+      ],
+      "51064927813891": [
+        "SS-J11-112",
+        "cat-tree-embossed-folio-wallet-case-iphone-16e-blue-ss-j11-112",
+        [
+          "iPhone 16e",
+          "Blue"
+        ]
+      ],
+      "51064927846659": [
+        "SS-J11-113",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s23-plus-pink-ss-j11-113",
+        [
+          "Samsung Galaxy S23 Plus",
+          "Pink"
+        ]
+      ],
+      "51064927879427": [
+        "SS-J11-114",
+        "cat-tree-embossed-folio-wallet-case-iphone-xr-rose-red-ss-j11-114",
+        [
+          "iPhone XR",
+          "Rose Red"
+        ]
+      ],
+      "51064927912195": [
+        "SS-J11-115",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s24-ultra-blue-ss-j11-115",
+        [
+          "Samsung Galaxy S24 Ultra",
+          "Blue"
+        ]
+      ],
+      "51064927944963": [
+        "SS-J11-116",
+        "cat-tree-embossed-folio-wallet-case-iphone-15-pro-max-lavender-ss-j11-116",
+        [
+          "iPhone 15 Pro Max",
+          "Lavender"
+        ]
+      ],
+      "51064927977731": [
+        "SS-J11-117",
+        "cat-tree-embossed-folio-wallet-case-iphone-12-mini-mint-green-ss-j11-117",
+        [
+          "iPhone 12 mini",
+          "Mint Green"
+        ]
+      ],
+      "51064928010499": [
+        "SS-J11-118",
+        "cat-tree-embossed-folio-wallet-case-iphone-16-plus-gold-ss-j11-118",
+        [
+          "iPhone 16 Plus",
+          "Gold"
+        ]
+      ],
+      "51064928043267": [
+        "SS-J11-119",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s25-ultra-rose-red-ss-j11-119",
+        [
+          "Samsung Galaxy S25 Ultra",
+          "Rose Red"
+        ]
+      ],
+      "51064928076035": [
+        "SS-J11-120",
+        "cat-tree-embossed-folio-wallet-case-iphone-air-gold-ss-j11-120",
+        [
+          "iPhone Air",
+          "Gold"
+        ]
+      ],
+      "51064928108803": [
+        "SS-J11-121",
+        "cat-tree-embossed-folio-wallet-case-iphone-x-iphone-xs-rose-gold-ss-j11-121",
+        [
+          "iPhone X / iPhone XS",
+          "Rose Gold"
+        ]
+      ],
+      "51064928141571": [
+        "SS-J11-122",
+        "cat-tree-embossed-folio-wallet-case-iphone-16-pro-max-mint-green-ss-j11-122",
+        [
+          "iPhone 16 Pro Max",
+          "Mint Green"
+        ]
+      ],
+      "51064928174339": [
+        "SS-J11-123",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a06-rose-red-ss-j11-123",
+        [
+          "Samsung Galaxy A06",
+          "Rose Red"
+        ]
+      ],
+      "51064928207107": [
+        "SS-J11-124",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s24-galaxy-s25-red-ss-j11-124",
+        [
+          "Samsung Galaxy S24 / Galaxy S25",
+          "Red"
+        ]
+      ],
+      "51064928239875": [
+        "SS-J11-125",
+        "cat-tree-embossed-folio-wallet-case-iphone-13-mini-rose-gold-ss-j11-125",
+        [
+          "iPhone 13 mini",
+          "Rose Gold"
+        ]
+      ],
+      "51064928272643": [
+        "SS-J11-126",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a15-red-ss-j11-126",
+        [
+          "Samsung Galaxy A15",
+          "Red"
+        ]
+      ],
+      "51064928305411": [
+        "SS-J11-127",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a17-red-ss-j11-127",
+        [
+          "Samsung Galaxy A17",
+          "Red"
+        ]
+      ],
+      "51064928338179": [
+        "SS-J11-128",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a16-red-ss-j11-128",
+        [
+          "Samsung Galaxy A16",
+          "Red"
+        ]
+      ],
+      "51064928370947": [
+        "SS-J11-129",
+        "cat-tree-embossed-folio-wallet-case-iphone-13-pro-lavender-ss-j11-129",
+        [
+          "iPhone 13 Pro",
+          "Lavender"
+        ]
+      ],
+      "51064928403715": [
+        "SS-J11-130",
+        "cat-tree-embossed-folio-wallet-case-iphone-16-pro-rose-red-ss-j11-130",
+        [
+          "iPhone 16 Pro",
+          "Rose Red"
+        ]
+      ],
+      "51064928436483": [
+        "SS-J11-131",
+        "cat-tree-embossed-folio-wallet-case-iphone-13-pro-max-rose-red-ss-j11-131",
+        [
+          "iPhone 13 Pro Max",
+          "Rose Red"
+        ]
+      ],
+      "51064928469251": [
+        "SS-J11-132",
+        "cat-tree-embossed-folio-wallet-case-iphone-15-pro-blue-ss-j11-132",
+        [
+          "iPhone 15 Pro",
+          "Blue"
+        ]
+      ],
+      "51064928502019": [
+        "SS-J11-133",
+        "cat-tree-embossed-folio-wallet-case-iphone-6-plus-iphone-7-plus-iphone-8-plus-red-ss-j11-133",
+        [
+          "iPhone 6 Plus / iPhone 7 Plus / iPhone 8 Plus",
+          "Red"
+        ]
+      ],
+      "51064928534787": [
+        "SS-J11-134",
+        "cat-tree-embossed-folio-wallet-case-iphone-16e-mint-green-ss-j11-134",
+        [
+          "iPhone 16e",
+          "Mint Green"
+        ]
+      ],
+      "51064928567555": [
+        "SS-J11-135",
+        "cat-tree-embossed-folio-wallet-case-iphone-15-plus-gold-ss-j11-135",
+        [
+          "iPhone 15 Plus",
+          "Gold"
+        ]
+      ],
+      "51064928600323": [
+        "SS-J11-136",
+        "cat-tree-embossed-folio-wallet-case-iphone-17-pro-max-pink-ss-j11-136",
+        [
+          "iPhone 17 Pro Max",
+          "Pink"
+        ]
+      ],
+      "51064928633091": [
+        "SS-J11-137",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a17-rose-red-ss-j11-137",
+        [
+          "Samsung Galaxy A17",
+          "Rose Red"
+        ]
+      ],
+      "51064928665859": [
+        "SS-J11-138",
+        "cat-tree-embossed-folio-wallet-case-iphone-11-pro-pink-ss-j11-138",
+        [
+          "iPhone 11 Pro",
+          "Pink"
+        ]
+      ],
+      "51064928698627": [
+        "SS-J11-139",
+        "cat-tree-embossed-folio-wallet-case-iphone-15-pro-red-ss-j11-139",
+        [
+          "iPhone 15 Pro",
+          "Red"
+        ]
+      ],
+      "51064928731395": [
+        "SS-J11-140",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a15-rose-red-ss-j11-140",
+        [
+          "Samsung Galaxy A15",
+          "Rose Red"
+        ]
+      ],
+      "51064928764163": [
+        "SS-J11-141",
+        "cat-tree-embossed-folio-wallet-case-iphone-16-blue-ss-j11-141",
+        [
+          "iPhone 16",
+          "Blue"
+        ]
+      ],
+      "51064928796931": [
+        "SS-J11-142",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a16-rose-red-ss-j11-142",
+        [
+          "Samsung Galaxy A16",
+          "Rose Red"
+        ]
+      ],
+      "51064928829699": [
+        "SS-J11-143",
+        "cat-tree-embossed-folio-wallet-case-iphone-11-pro-max-rose-gold-ss-j11-143",
+        [
+          "iPhone 11 Pro Max",
+          "Rose Gold"
+        ]
+      ],
+      "51064928862467": [
+        "SS-J11-144",
+        "cat-tree-embossed-folio-wallet-case-iphone-15-plus-lavender-ss-j11-144",
+        [
+          "iPhone 15 Plus",
+          "Lavender"
+        ]
+      ],
+      "51064928895235": [
+        "SS-J11-145",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s25-ultra-blue-ss-j11-145",
+        [
+          "Samsung Galaxy S25 Ultra",
+          "Blue"
+        ]
+      ],
+      "51064928928003": [
+        "SS-J11-146",
+        "cat-tree-embossed-folio-wallet-case-iphone-11-pro-blue-ss-j11-146",
+        [
+          "iPhone 11 Pro",
+          "Blue"
+        ]
+      ],
+      "51064928960771": [
+        "SS-J11-147",
+        "cat-tree-embossed-folio-wallet-case-iphone-15-pro-max-red-ss-j11-147",
+        [
+          "iPhone 15 Pro Max",
+          "Red"
+        ]
+      ],
+      "51064928993539": [
+        "SS-J11-148",
+        "cat-tree-embossed-folio-wallet-case-iphone-13-iphone-14-rose-gold-ss-j11-148",
+        [
+          "iPhone 13 / iPhone 14",
+          "Rose Gold"
+        ]
+      ],
+      "51064929026307": [
+        "SS-J11-149",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s24-plus-galaxy-s25-plus-rose-red-ss-j11-149",
+        [
+          "Samsung Galaxy S24 Plus / Galaxy S25 Plus",
+          "Rose Red"
+        ]
+      ],
+      "51064929059075": [
+        "SS-J11-150",
+        "cat-tree-embossed-folio-wallet-case-iphone-16-plus-pink-ss-j11-150",
+        [
+          "iPhone 16 Plus",
+          "Pink"
+        ]
+      ],
+      "51064929091843": [
+        "SS-J11-151",
+        "cat-tree-embossed-folio-wallet-case-iphone-14-pro-rose-red-ss-j11-151",
+        [
+          "iPhone 14 Pro",
+          "Rose Red"
+        ]
+      ],
+      "51064929124611": [
+        "SS-J11-152",
+        "cat-tree-embossed-folio-wallet-case-iphone-6-iphone-7-iphone-8-iphone-se-2020-iphone-se-2022-red-ss-j11-152",
+        [
+          "iPhone 6 / iPhone 7 / iPhone 8 / iPhone SE (2020) / iPhone SE (2022)",
+          "Red"
+        ]
+      ],
+      "51064929157379": [
+        "SS-J11-153",
+        "cat-tree-embossed-folio-wallet-case-iphone-14-plus-red-ss-j11-153",
+        [
+          "iPhone 14 Plus",
+          "Red"
+        ]
+      ],
+      "51064929190147": [
+        "SS-J11-154",
+        "cat-tree-embossed-folio-wallet-case-iphone-13-pro-gold-ss-j11-154",
+        [
+          "iPhone 13 Pro",
+          "Gold"
+        ]
+      ],
+      "51064929222915": [
+        "SS-J11-155",
+        "cat-tree-embossed-folio-wallet-case-iphone-13-mini-pink-ss-j11-155",
+        [
+          "iPhone 13 mini",
+          "Pink"
+        ]
+      ],
+      "51064929255683": [
+        "SS-J11-156",
+        "cat-tree-embossed-folio-wallet-case-iphone-14-pro-lavender-ss-j11-156",
+        [
+          "iPhone 14 Pro",
+          "Lavender"
+        ]
+      ],
+      "51064929288451": [
+        "SS-J11-157",
+        "cat-tree-embossed-folio-wallet-case-iphone-16-gold-ss-j11-157",
+        [
+          "iPhone 16",
+          "Gold"
+        ]
+      ],
+      "51064929321219": [
+        "SS-J11-158",
+        "cat-tree-embossed-folio-wallet-case-iphone-air-pink-ss-j11-158",
+        [
+          "iPhone Air",
+          "Pink"
+        ]
+      ],
+      "51064929353987": [
+        "SS-J11-159",
+        "cat-tree-embossed-folio-wallet-case-iphone-13-pro-max-mint-green-ss-j11-159",
+        [
+          "iPhone 13 Pro Max",
+          "Mint Green"
+        ]
+      ],
+      "51064929386755": [
+        "SS-J11-160",
+        "cat-tree-embossed-folio-wallet-case-iphone-11-pro-red-ss-j11-160",
+        [
+          "iPhone 11 Pro",
+          "Red"
+        ]
+      ],
+      "51064929419523": [
+        "SS-J11-161",
+        "cat-tree-embossed-folio-wallet-case-iphone-xr-mint-green-ss-j11-161",
+        [
+          "iPhone XR",
+          "Mint Green"
+        ]
+      ],
+      "51064929452291": [
+        "SS-J11-162",
+        "cat-tree-embossed-folio-wallet-case-iphone-14-plus-gold-ss-j11-162",
+        [
+          "iPhone 14 Plus",
+          "Gold"
+        ]
+      ],
+      "51064929485059": [
+        "SS-J11-163",
+        "cat-tree-embossed-folio-wallet-case-iphone-16e-rose-red-ss-j11-163",
+        [
+          "iPhone 16e",
+          "Rose Red"
+        ]
+      ],
+      "51064929517827": [
+        "SS-J11-164",
+        "cat-tree-embossed-folio-wallet-case-iphone-12-pro-max-mint-green-ss-j11-164",
+        [
+          "iPhone 12 Pro Max",
+          "Mint Green"
+        ]
+      ],
+      "51064929550595": [
+        "SS-J11-165",
+        "cat-tree-embossed-folio-wallet-case-iphone-13-pro-rose-gold-ss-j11-165",
+        [
+          "iPhone 13 Pro",
+          "Rose Gold"
+        ]
+      ],
+      "51064929583363": [
+        "SS-J11-166",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a26-5g-galaxy-a16-5g-large-opening-rose-gold-ss-j11-166",
+        [
+          "Samsung Galaxy A26 5G / Galaxy A16 5G (large opening)",
+          "Rose Gold"
+        ]
+      ],
+      "51064929616131": [
+        "SS-J11-167",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a56-5g-galaxy-a36-5g-rose-gold-ss-j11-167",
+        [
+          "Samsung Galaxy A56 5G / Galaxy A36 5G",
+          "Rose Gold"
+        ]
+      ],
+      "51064929648899": [
+        "SS-J11-168",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s24-galaxy-s25-mint-green-ss-j11-168",
+        [
+          "Samsung Galaxy S24 / Galaxy S25",
+          "Mint Green"
+        ]
+      ],
+      "51064929681667": [
+        "SS-J11-169",
+        "cat-tree-embossed-folio-wallet-case-iphone-17-pro-red-ss-j11-169",
+        [
+          "iPhone 17 Pro",
+          "Red"
+        ]
+      ],
+      "51064929714435": [
+        "SS-J11-170",
+        "cat-tree-embossed-folio-wallet-case-iphone-12-mini-rose-gold-ss-j11-170",
+        [
+          "iPhone 12 mini",
+          "Rose Gold"
+        ]
+      ],
+      "51064929747203": [
+        "SS-J11-171",
+        "cat-tree-embossed-folio-wallet-case-iphone-15-blue-ss-j11-171",
+        [
+          "iPhone 15",
+          "Blue"
+        ]
+      ],
+      "51064929779971": [
+        "SS-J11-172",
+        "cat-tree-embossed-folio-wallet-case-iphone-16-plus-rose-red-ss-j11-172",
+        [
+          "iPhone 16 Plus",
+          "Rose Red"
+        ]
+      ],
+      "51064929812739": [
+        "SS-J11-173",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a55-5g-red-ss-j11-173",
+        [
+          "Samsung Galaxy A55 5G",
+          "Red"
+        ]
+      ],
+      "51064929845507": [
+        "SS-J11-174",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s25-edge-5g-red-ss-j11-174",
+        [
+          "Samsung Galaxy S25 Edge 5G",
+          "Red"
+        ]
+      ],
+      "51064929878275": [
+        "SS-J11-175",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a12-5g-rose-gold-ss-j11-175",
+        [
+          "Samsung Galaxy A12 5G",
+          "Rose Gold"
+        ]
+      ],
+      "51064929911043": [
+        "SS-J11-176",
+        "cat-tree-embossed-folio-wallet-case-iphone-14-pro-max-rose-gold-ss-j11-176",
+        [
+          "iPhone 14 Pro Max",
+          "Rose Gold"
+        ]
+      ],
+      "51064929943811": [
+        "SS-J11-177",
+        "cat-tree-embossed-folio-wallet-case-iphone-6-plus-iphone-7-plus-iphone-8-plus-rose-gold-ss-j11-177",
+        [
+          "iPhone 6 Plus / iPhone 7 Plus / iPhone 8 Plus",
+          "Rose Gold"
+        ]
+      ],
+      "51064929976579": [
+        "SS-J11-178",
+        "cat-tree-embossed-folio-wallet-case-iphone-15-plus-rose-red-ss-j11-178",
+        [
+          "iPhone 15 Plus",
+          "Rose Red"
+        ]
+      ],
+      "51064930009347": [
+        "SS-J11-179",
+        "cat-tree-embossed-folio-wallet-case-iphone-12-pro-max-lavender-ss-j11-179",
+        [
+          "iPhone 12 Pro Max",
+          "Lavender"
+        ]
+      ],
+      "51064930042115": [
+        "SS-J11-180",
+        "cat-tree-embossed-folio-wallet-case-iphone-15-gold-ss-j11-180",
+        [
+          "iPhone 15",
+          "Gold"
+        ]
+      ],
+      "51064930074883": [
+        "SS-J11-181",
+        "cat-tree-embossed-folio-wallet-case-iphone-15-pro-pink-ss-j11-181",
+        [
+          "iPhone 15 Pro",
+          "Pink"
+        ]
+      ],
+      "51064930107651": [
+        "SS-J11-182",
+        "cat-tree-embossed-folio-wallet-case-iphone-6-iphone-7-iphone-8-iphone-se-2020-iphone-se-2022-rose-gold-ss-j11-182",
+        [
+          "iPhone 6 / iPhone 7 / iPhone 8 / iPhone SE (2020) / iPhone SE (2022)",
+          "Rose Gold"
+        ]
+      ],
+      "51064930140419": [
+        "SS-J11-183",
+        "cat-tree-embossed-folio-wallet-case-iphone-11-pro-mint-green-ss-j11-183",
+        [
+          "iPhone 11 Pro",
+          "Mint Green"
+        ]
+      ],
+      "51064930173187": [
+        "SS-J11-184",
+        "cat-tree-embossed-folio-wallet-case-iphone-13-mini-rose-red-ss-j11-184",
+        [
+          "iPhone 13 mini",
+          "Rose Red"
+        ]
+      ],
+      "51064930205955": [
+        "SS-J11-185",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s24-galaxy-s25-pink-ss-j11-185",
+        [
+          "Samsung Galaxy S24 / Galaxy S25",
+          "Pink"
+        ]
+      ],
+      "51064930238723": [
+        "SS-J11-186",
+        "cat-tree-embossed-folio-wallet-case-iphone-11-gold-ss-j11-186",
+        [
+          "iPhone 11",
+          "Gold"
+        ]
+      ],
+      "51064930271491": [
+        "SS-J11-187",
+        "cat-tree-embossed-folio-wallet-case-iphone-17-pro-mint-green-ss-j11-187",
+        [
+          "iPhone 17 Pro",
+          "Mint Green"
+        ]
+      ],
+      "51064930304259": [
+        "SS-J11-188",
+        "cat-tree-embossed-folio-wallet-case-iphone-13-pro-max-pink-ss-j11-188",
+        [
+          "iPhone 13 Pro Max",
+          "Pink"
+        ]
+      ],
+      "51064930337027": [
+        "SS-J11-189",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a15-lavender-ss-j11-189",
+        [
+          "Samsung Galaxy A15",
+          "Lavender"
+        ]
+      ],
+      "51064930369795": [
+        "SS-J11-190",
+        "cat-tree-embossed-folio-wallet-case-iphone-13-mini-mint-green-ss-j11-190",
+        [
+          "iPhone 13 mini",
+          "Mint Green"
+        ]
+      ],
+      "51064930402563": [
+        "SS-J11-191",
+        "cat-tree-embossed-folio-wallet-case-iphone-13-iphone-14-lavender-ss-j11-191",
+        [
+          "iPhone 13 / iPhone 14",
+          "Lavender"
+        ]
+      ],
+      "51064930435331": [
+        "SS-J11-192",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a17-blue-ss-j11-192",
+        [
+          "Samsung Galaxy A17",
+          "Blue"
+        ]
+      ],
+      "51064930468099": [
+        "SS-J11-193",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a16-blue-ss-j11-193",
+        [
+          "Samsung Galaxy A16",
+          "Blue"
+        ]
+      ],
+      "51064930500867": [
+        "SS-J11-194",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a15-blue-ss-j11-194",
+        [
+          "Samsung Galaxy A15",
+          "Blue"
+        ]
+      ],
+      "51064930533635": [
+        "SS-J11-195",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a16-lavender-ss-j11-195",
+        [
+          "Samsung Galaxy A16",
+          "Lavender"
+        ]
+      ],
+      "51064930566403": [
+        "SS-J11-196",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a17-lavender-ss-j11-196",
+        [
+          "Samsung Galaxy A17",
+          "Lavender"
+        ]
+      ],
+      "51064930599171": [
+        "SS-J11-197",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a12-5g-rose-red-ss-j11-197",
+        [
+          "Samsung Galaxy A12 5G",
+          "Rose Red"
+        ]
+      ],
+      "51064930631939": [
+        "SS-J11-198",
+        "cat-tree-embossed-folio-wallet-case-iphone-13-iphone-14-gold-ss-j11-198",
+        [
+          "iPhone 13 / iPhone 14",
+          "Gold"
+        ]
+      ],
+      "51064930664707": [
+        "SS-J11-199",
+        "cat-tree-embossed-folio-wallet-case-iphone-x-iphone-xs-mint-green-ss-j11-199",
+        [
+          "iPhone X / iPhone XS",
+          "Mint Green"
+        ]
+      ],
+      "51064930697475": [
+        "SS-J11-200",
+        "cat-tree-embossed-folio-wallet-case-iphone-12-iphone-12-pro-red-ss-j11-200",
+        [
+          "iPhone 12 / iPhone 12 Pro",
+          "Red"
+        ]
+      ],
+      "51064930730243": [
+        "SS-J11-201",
+        "cat-tree-embossed-folio-wallet-case-iphone-16-pro-red-ss-j11-201",
+        [
+          "iPhone 16 Pro",
+          "Red"
+        ]
+      ],
+      "51064930763011": [
+        "SS-J11-202",
+        "cat-tree-embossed-folio-wallet-case-iphone-16-rose-red-ss-j11-202",
+        [
+          "iPhone 16",
+          "Rose Red"
+        ]
+      ],
+      "51064930795779": [
+        "SS-J11-203",
+        "cat-tree-embossed-folio-wallet-case-iphone-12-mini-lavender-ss-j11-203",
+        [
+          "iPhone 12 mini",
+          "Lavender"
+        ]
+      ],
+      "51064930828547": [
+        "SS-J11-204",
+        "cat-tree-embossed-folio-wallet-case-iphone-17-pro-rose-red-ss-j11-204",
+        [
+          "iPhone 17 Pro",
+          "Rose Red"
+        ]
+      ],
+      "51064930861315": [
+        "SS-J11-205",
+        "cat-tree-embossed-folio-wallet-case-iphone-16-pro-blue-ss-j11-205",
+        [
+          "iPhone 16 Pro",
+          "Blue"
+        ]
+      ],
+      "51064930894083": [
+        "SS-J11-206",
+        "cat-tree-embossed-folio-wallet-case-iphone-air-rose-gold-ss-j11-206",
+        [
+          "iPhone Air",
+          "Rose Gold"
+        ]
+      ],
+      "51064930926851": [
+        "SS-J11-207",
+        "cat-tree-embossed-folio-wallet-case-iphone-13-pro-mint-green-ss-j11-207",
+        [
+          "iPhone 13 Pro",
+          "Mint Green"
+        ]
+      ],
+      "51064930959619": [
+        "SS-J11-208",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a55-5g-mint-green-ss-j11-208",
+        [
+          "Samsung Galaxy A55 5G",
+          "Mint Green"
+        ]
+      ],
+      "51064933384451": [
+        "SS-J11-209",
+        "cat-tree-embossed-folio-wallet-case-iphone-17-pro-max-lavender-ss-j11-209",
+        [
+          "iPhone 17 Pro Max",
+          "Lavender"
+        ]
+      ],
+      "51064933417219": [
+        "SS-J11-210",
+        "cat-tree-embossed-folio-wallet-case-iphone-16e-lavender-ss-j11-210",
+        [
+          "iPhone 16e",
+          "Lavender"
+        ]
+      ],
+      "51064933449987": [
+        "SS-J11-211",
+        "cat-tree-embossed-folio-wallet-case-iphone-16-pro-max-red-ss-j11-211",
+        [
+          "iPhone 16 Pro Max",
+          "Red"
+        ]
+      ],
+      "51064933482755": [
+        "SS-J11-212",
+        "cat-tree-embossed-folio-wallet-case-iphone-14-pro-blue-ss-j11-212",
+        [
+          "iPhone 14 Pro",
+          "Blue"
+        ]
+      ],
+      "51064933515523": [
+        "SS-J11-213",
+        "cat-tree-embossed-folio-wallet-case-iphone-16-pro-lavender-ss-j11-213",
+        [
+          "iPhone 16 Pro",
+          "Lavender"
+        ]
+      ],
+      "51064933548291": [
+        "SS-J11-214",
+        "cat-tree-embossed-folio-wallet-case-iphone-xr-pink-ss-j11-214",
+        [
+          "iPhone XR",
+          "Pink"
+        ]
+      ],
+      "51064933581059": [
+        "SS-J11-215",
+        "cat-tree-embossed-folio-wallet-case-iphone-11-pro-max-mint-green-ss-j11-215",
+        [
+          "iPhone 11 Pro Max",
+          "Mint Green"
+        ]
+      ],
+      "51064933613827": [
+        "SS-J11-216",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a06-lavender-ss-j11-216",
+        [
+          "Samsung Galaxy A06",
+          "Lavender"
+        ]
+      ],
+      "51064933646595": [
+        "SS-J11-217",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a12-5g-lavender-ss-j11-217",
+        [
+          "Samsung Galaxy A12 5G",
+          "Lavender"
+        ]
+      ],
+      "51064933679363": [
+        "SS-J11-218",
+        "cat-tree-embossed-folio-wallet-case-iphone-xr-blue-ss-j11-218",
+        [
+          "iPhone XR",
+          "Blue"
+        ]
+      ],
+      "51064933712131": [
+        "SS-J11-219",
+        "cat-tree-embossed-folio-wallet-case-iphone-13-mini-gold-ss-j11-219",
+        [
+          "iPhone 13 mini",
+          "Gold"
+        ]
+      ],
+      "51064933744899": [
+        "SS-J11-220",
+        "cat-tree-embossed-folio-wallet-case-iphone-x-iphone-xs-pink-ss-j11-220",
+        [
+          "iPhone X / iPhone XS",
+          "Pink"
+        ]
+      ],
+      "51064933777667": [
+        "SS-J11-221",
+        "cat-tree-embossed-folio-wallet-case-iphone-14-plus-rose-red-ss-j11-221",
+        [
+          "iPhone 14 Plus",
+          "Rose Red"
+        ]
+      ],
+      "51064933810435": [
+        "SS-J11-222",
+        "cat-tree-embossed-folio-wallet-case-iphone-11-pro-max-blue-ss-j11-222",
+        [
+          "iPhone 11 Pro Max",
+          "Blue"
+        ]
+      ],
+      "51064933843203": [
+        "SS-J11-223",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a26-5g-galaxy-a16-5g-large-opening-gold-ss-j11-223",
+        [
+          "Samsung Galaxy A26 5G / Galaxy A16 5G (large opening)",
+          "Gold"
+        ]
+      ],
+      "51064933875971": [
+        "SS-J11-224",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s24-plus-galaxy-s25-plus-pink-ss-j11-224",
+        [
+          "Samsung Galaxy S24 Plus / Galaxy S25 Plus",
+          "Pink"
+        ]
+      ],
+      "51064933908739": [
+        "SS-J11-225",
+        "cat-tree-embossed-folio-wallet-case-iphone-xr-rose-gold-ss-j11-225",
+        [
+          "iPhone XR",
+          "Rose Gold"
+        ]
+      ],
+      "51064933941507": [
+        "SS-J11-226",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s23-ultra-blue-ss-j11-226",
+        [
+          "Samsung Galaxy S23 Ultra",
+          "Blue"
+        ]
+      ],
+      "51064933974275": [
+        "SS-J11-227",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s24-galaxy-s25-gold-ss-j11-227",
+        [
+          "Samsung Galaxy S24 / Galaxy S25",
+          "Gold"
+        ]
+      ],
+      "51064934007043": [
+        "SS-J11-228",
+        "cat-tree-embossed-folio-wallet-case-iphone-13-pro-rose-red-ss-j11-228",
+        [
+          "iPhone 13 Pro",
+          "Rose Red"
+        ]
+      ],
+      "51064934039811": [
+        "SS-J11-229",
+        "cat-tree-embossed-folio-wallet-case-iphone-12-iphone-12-pro-mint-green-ss-j11-229",
+        [
+          "iPhone 12 / iPhone 12 Pro",
+          "Mint Green"
+        ]
+      ],
+      "51064934072579": [
+        "SS-J11-230",
+        "cat-tree-embossed-folio-wallet-case-iphone-16-red-ss-j11-230",
+        [
+          "iPhone 16",
+          "Red"
+        ]
+      ],
+      "51064934105347": [
+        "SS-J11-231",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s23-ultra-rose-red-ss-j11-231",
+        [
+          "Samsung Galaxy S23 Ultra",
+          "Rose Red"
+        ]
+      ],
+      "51064934138115": [
+        "SS-J11-232",
+        "cat-tree-embossed-folio-wallet-case-iphone-12-mini-rose-red-ss-j11-232",
+        [
+          "iPhone 12 mini",
+          "Rose Red"
+        ]
+      ],
+      "51064934170883": [
+        "SS-J11-233",
+        "cat-tree-embossed-folio-wallet-case-iphone-15-plus-rose-gold-ss-j11-233",
+        [
+          "iPhone 15 Plus",
+          "Rose Gold"
+        ]
+      ],
+      "51064934203651": [
+        "SS-J11-234",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a06-red-ss-j11-234",
+        [
+          "Samsung Galaxy A06",
+          "Red"
+        ]
+      ],
+      "51064934236419": [
+        "SS-J11-235",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a12-5g-red-ss-j11-235",
+        [
+          "Samsung Galaxy A12 5G",
+          "Red"
+        ]
+      ],
+      "51064934269187": [
+        "SS-J11-236",
+        "cat-tree-embossed-folio-wallet-case-iphone-14-pro-pink-ss-j11-236",
+        [
+          "iPhone 14 Pro",
+          "Pink"
+        ]
+      ],
+      "51064934301955": [
+        "SS-J11-237",
+        "cat-tree-embossed-folio-wallet-case-iphone-12-pro-max-red-ss-j11-237",
+        [
+          "iPhone 12 Pro Max",
+          "Red"
+        ]
+      ],
+      "51064934334723": [
+        "SS-J11-238",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s23-lavender-ss-j11-238",
+        [
+          "Samsung Galaxy S23",
+          "Lavender"
+        ]
+      ],
+      "51064934367491": [
+        "SS-J11-239",
+        "cat-tree-embossed-folio-wallet-case-iphone-6-plus-iphone-7-plus-iphone-8-plus-lavender-ss-j11-239",
+        [
+          "iPhone 6 Plus / iPhone 7 Plus / iPhone 8 Plus",
+          "Lavender"
+        ]
+      ],
+      "51064934400259": [
+        "SS-J11-240",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a55-5g-rose-gold-ss-j11-240",
+        [
+          "Samsung Galaxy A55 5G",
+          "Rose Gold"
+        ]
+      ],
+      "51064934433027": [
+        "SS-J11-241",
+        "cat-tree-embossed-folio-wallet-case-iphone-15-pro-max-gold-ss-j11-241",
+        [
+          "iPhone 15 Pro Max",
+          "Gold"
+        ]
+      ],
+      "51064934465795": [
+        "SS-J11-242",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s24-plus-galaxy-s25-plus-blue-ss-j11-242",
+        [
+          "Samsung Galaxy S24 Plus / Galaxy S25 Plus",
+          "Blue"
+        ]
+      ],
+      "51064934498563": [
+        "SS-J11-243",
+        "cat-tree-embossed-folio-wallet-case-iphone-12-mini-red-ss-j11-243",
+        [
+          "iPhone 12 mini",
+          "Red"
+        ]
+      ],
+      "51064934531331": [
+        "SS-J11-244",
+        "cat-tree-embossed-folio-wallet-case-iphone-15-rose-red-ss-j11-244",
+        [
+          "iPhone 15",
+          "Rose Red"
+        ]
+      ],
+      "51064934564099": [
+        "SS-J11-245",
+        "cat-tree-embossed-folio-wallet-case-iphone-13-pro-max-red-ss-j11-245",
+        [
+          "iPhone 13 Pro Max",
+          "Red"
+        ]
+      ],
+      "51064934596867": [
+        "SS-J11-246",
+        "cat-tree-embossed-folio-wallet-case-iphone-16-pro-max-lavender-ss-j11-246",
+        [
+          "iPhone 16 Pro Max",
+          "Lavender"
+        ]
+      ],
+      "51064934629635": [
+        "SS-J11-247",
+        "cat-tree-embossed-folio-wallet-case-iphone-6-plus-iphone-7-plus-iphone-8-plus-rose-red-ss-j11-247",
+        [
+          "iPhone 6 Plus / iPhone 7 Plus / iPhone 8 Plus",
+          "Rose Red"
+        ]
+      ],
+      "51064934662403": [
+        "SS-J11-248",
+        "cat-tree-embossed-folio-wallet-case-iphone-16-lavender-ss-j11-248",
+        [
+          "iPhone 16",
+          "Lavender"
+        ]
+      ],
+      "51064934695171": [
+        "SS-J11-249",
+        "cat-tree-embossed-folio-wallet-case-iphone-air-mint-green-ss-j11-249",
+        [
+          "iPhone Air",
+          "Mint Green"
+        ]
+      ],
+      "51064934727939": [
+        "SS-J11-250",
+        "cat-tree-embossed-folio-wallet-case-iphone-11-rose-red-ss-j11-250",
+        [
+          "iPhone 11",
+          "Rose Red"
+        ]
+      ],
+      "51064934760707": [
+        "SS-J11-251",
+        "cat-tree-embossed-folio-wallet-case-iphone-xs-max-rose-gold-ss-j11-251",
+        [
+          "iPhone XS Max",
+          "Rose Gold"
+        ]
+      ],
+      "51064934793475": [
+        "SS-J11-252",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s25-edge-5g-rose-red-ss-j11-252",
+        [
+          "Samsung Galaxy S25 Edge 5G",
+          "Rose Red"
+        ]
+      ],
+      "51064934826243": [
+        "SS-J11-253",
+        "cat-tree-embossed-folio-wallet-case-iphone-13-iphone-14-blue-ss-j11-253",
+        [
+          "iPhone 13 / iPhone 14",
+          "Blue"
+        ]
+      ],
+      "51064934859011": [
+        "SS-J11-254",
+        "cat-tree-embossed-folio-wallet-case-iphone-15-pro-max-mint-green-ss-j11-254",
+        [
+          "iPhone 15 Pro Max",
+          "Mint Green"
+        ]
+      ],
+      "51064934891779": [
+        "SS-J11-255",
+        "cat-tree-embossed-folio-wallet-case-iphone-x-iphone-xs-red-ss-j11-255",
+        [
+          "iPhone X / iPhone XS",
+          "Red"
+        ]
+      ],
+      "51064934924547": [
+        "SS-J11-256",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s25-ultra-mint-green-ss-j11-256",
+        [
+          "Samsung Galaxy S25 Ultra",
+          "Mint Green"
+        ]
+      ],
+      "51064934957315": [
+        "SS-J11-257",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a56-5g-galaxy-a36-5g-rose-red-ss-j11-257",
+        [
+          "Samsung Galaxy A56 5G / Galaxy A36 5G",
+          "Rose Red"
+        ]
+      ],
+      "51064934990083": [
+        "SS-J11-258",
+        "cat-tree-embossed-folio-wallet-case-iphone-16-pro-max-blue-ss-j11-258",
+        [
+          "iPhone 16 Pro Max",
+          "Blue"
+        ]
+      ],
+      "51064935022851": [
+        "SS-J11-259",
+        "cat-tree-embossed-folio-wallet-case-iphone-13-iphone-14-red-ss-j11-259",
+        [
+          "iPhone 13 / iPhone 14",
+          "Red"
+        ]
+      ],
+      "51064935055619": [
+        "SS-J11-260",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a15-gold-ss-j11-260",
+        [
+          "Samsung Galaxy A15",
+          "Gold"
+        ]
+      ],
+      "51064935088387": [
+        "SS-J11-261",
+        "cat-tree-embossed-folio-wallet-case-iphone-15-pro-max-pink-ss-j11-261",
+        [
+          "iPhone 15 Pro Max",
+          "Pink"
+        ]
+      ],
+      "51064935121155": [
+        "SS-J11-262",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a16-gold-ss-j11-262",
+        [
+          "Samsung Galaxy A16",
+          "Gold"
+        ]
+      ],
+      "51064935153923": [
+        "SS-J11-263",
+        "cat-tree-embossed-folio-wallet-case-iphone-xs-max-gold-ss-j11-263",
+        [
+          "iPhone XS Max",
+          "Gold"
+        ]
+      ],
+      "51064935186691": [
+        "SS-J11-264",
+        "cat-tree-embossed-folio-wallet-case-iphone-6-iphone-7-iphone-8-iphone-se-2020-iphone-se-2022-pink-ss-j11-264",
+        [
+          "iPhone 6 / iPhone 7 / iPhone 8 / iPhone SE (2020) / iPhone SE (2022)",
+          "Pink"
+        ]
+      ],
+      "51064935219459": [
+        "SS-J11-265",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s23-red-ss-j11-265",
+        [
+          "Samsung Galaxy S23",
+          "Red"
+        ]
+      ],
+      "51064935252227": [
+        "SS-J11-266",
+        "cat-tree-embossed-folio-wallet-case-iphone-6-iphone-7-iphone-8-iphone-se-2020-iphone-se-2022-gold-ss-j11-266",
+        [
+          "iPhone 6 / iPhone 7 / iPhone 8 / iPhone SE (2020) / iPhone SE (2022)",
+          "Gold"
+        ]
+      ],
+      "51064935284995": [
+        "SS-J11-267",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s24-ultra-rose-red-ss-j11-267",
+        [
+          "Samsung Galaxy S24 Ultra",
+          "Rose Red"
+        ]
+      ],
+      "51064935317763": [
+        "SS-J11-268",
+        "cat-tree-embossed-folio-wallet-case-iphone-17-pro-max-red-ss-j11-268",
+        [
+          "iPhone 17 Pro Max",
+          "Red"
+        ]
+      ],
+      "51064935350531": [
+        "SS-J11-269",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s23-plus-gold-ss-j11-269",
+        [
+          "Samsung Galaxy S23 Plus",
+          "Gold"
+        ]
+      ],
+      "51064935383299": [
+        "SS-J11-270",
+        "cat-tree-embossed-folio-wallet-case-iphone-17-pro-blue-ss-j11-270",
+        [
+          "iPhone 17 Pro",
+          "Blue"
+        ]
+      ],
+      "51064935416067": [
+        "SS-J11-271",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a17-gold-ss-j11-271",
+        [
+          "Samsung Galaxy A17",
+          "Gold"
+        ]
+      ],
+      "51064935448835": [
+        "SS-J11-272",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a55-5g-blue-ss-j11-272",
+        [
+          "Samsung Galaxy A55 5G",
+          "Blue"
+        ]
+      ],
+      "51064935481603": [
+        "SS-J11-273",
+        "cat-tree-embossed-folio-wallet-case-iphone-16-pro-max-rose-red-ss-j11-273",
+        [
+          "iPhone 16 Pro Max",
+          "Rose Red"
+        ]
+      ],
+      "51064935514371": [
+        "SS-J11-274",
+        "cat-tree-embossed-folio-wallet-case-iphone-12-mini-blue-ss-j11-274",
+        [
+          "iPhone 12 mini",
+          "Blue"
+        ]
+      ],
+      "51064935547139": [
+        "SS-J11-275",
+        "cat-tree-embossed-folio-wallet-case-iphone-12-iphone-12-pro-rose-red-ss-j11-275",
+        [
+          "iPhone 12 / iPhone 12 Pro",
+          "Rose Red"
+        ]
+      ],
+      "51064935579907": [
+        "SS-J11-276",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s24-ultra-rose-gold-ss-j11-276",
+        [
+          "Samsung Galaxy S24 Ultra",
+          "Rose Gold"
+        ]
+      ],
+      "51064935612675": [
+        "SS-J11-277",
+        "cat-tree-embossed-folio-wallet-case-iphone-x-iphone-xs-blue-ss-j11-277",
+        [
+          "iPhone X / iPhone XS",
+          "Blue"
+        ]
+      ],
+      "51064935645443": [
+        "SS-J11-278",
+        "cat-tree-embossed-folio-wallet-case-iphone-14-pro-max-red-ss-j11-278",
+        [
+          "iPhone 14 Pro Max",
+          "Red"
+        ]
+      ],
+      "51064935678211": [
+        "SS-J11-279",
+        "cat-tree-embossed-folio-wallet-case-iphone-11-pro-max-gold-ss-j11-279",
+        [
+          "iPhone 11 Pro Max",
+          "Gold"
+        ]
+      ],
+      "51064935710979": [
+        "SS-J11-280",
+        "cat-tree-embossed-folio-wallet-case-iphone-12-pro-max-gold-ss-j11-280",
+        [
+          "iPhone 12 Pro Max",
+          "Gold"
+        ]
+      ],
+      "51064935743747": [
+        "SS-J11-281",
+        "cat-tree-embossed-folio-wallet-case-iphone-6-plus-iphone-7-plus-iphone-8-plus-blue-ss-j11-281",
+        [
+          "iPhone 6 Plus / iPhone 7 Plus / iPhone 8 Plus",
+          "Blue"
+        ]
+      ],
+      "51064935776515": [
+        "SS-J11-282",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s25-edge-5g-gold-ss-j11-282",
+        [
+          "Samsung Galaxy S25 Edge 5G",
+          "Gold"
+        ]
+      ],
+      "51064935809283": [
+        "SS-J11-283",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s24-ultra-red-ss-j11-283",
+        [
+          "Samsung Galaxy S24 Ultra",
+          "Red"
+        ]
+      ],
+      "51064935842051": [
+        "SS-J11-284",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s25-ultra-gold-ss-j11-284",
+        [
+          "Samsung Galaxy S25 Ultra",
+          "Gold"
+        ]
+      ],
+      "51064935874819": [
+        "SS-J11-285",
+        "cat-tree-embossed-folio-wallet-case-iphone-6-iphone-7-iphone-8-iphone-se-2020-iphone-se-2022-blue-ss-j11-285",
+        [
+          "iPhone 6 / iPhone 7 / iPhone 8 / iPhone SE (2020) / iPhone SE (2022)",
+          "Blue"
+        ]
+      ],
+      "51064935907587": [
+        "SS-J11-286",
+        "cat-tree-embossed-folio-wallet-case-iphone-16-pro-gold-ss-j11-286",
+        [
+          "iPhone 16 Pro",
+          "Gold"
+        ]
+      ],
+      "51064935940355": [
+        "SS-J11-287",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s24-galaxy-s25-rose-gold-ss-j11-287",
+        [
+          "Samsung Galaxy S24 / Galaxy S25",
+          "Rose Gold"
+        ]
+      ],
+      "51064935973123": [
+        "SS-J11-288",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s24-galaxy-s25-blue-ss-j11-288",
+        [
+          "Samsung Galaxy S24 / Galaxy S25",
+          "Blue"
+        ]
+      ],
+      "51064936005891": [
+        "SS-J11-289",
+        "cat-tree-embossed-folio-wallet-case-iphone-12-iphone-12-pro-lavender-ss-j11-289",
+        [
+          "iPhone 12 / iPhone 12 Pro",
+          "Lavender"
+        ]
+      ],
+      "51064936038659": [
+        "SS-J11-290",
+        "cat-tree-embossed-folio-wallet-case-iphone-12-mini-gold-ss-j11-290",
+        [
+          "iPhone 12 mini",
+          "Gold"
+        ]
+      ],
+      "51064936071427": [
+        "SS-J11-291",
+        "cat-tree-embossed-folio-wallet-case-iphone-16-plus-mint-green-ss-j11-291",
+        [
+          "iPhone 16 Plus",
+          "Mint Green"
+        ]
+      ],
+      "51064936104195": [
+        "SS-J11-292",
+        "cat-tree-embossed-folio-wallet-case-iphone-6-plus-iphone-7-plus-iphone-8-plus-gold-ss-j11-292",
+        [
+          "iPhone 6 Plus / iPhone 7 Plus / iPhone 8 Plus",
+          "Gold"
+        ]
+      ],
+      "51064936136963": [
+        "SS-J11-293",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a06-gold-ss-j11-293",
+        [
+          "Samsung Galaxy A06",
+          "Gold"
+        ]
+      ],
+      "51064936169731": [
+        "SS-J11-294",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a56-5g-galaxy-a36-5g-gold-ss-j11-294",
+        [
+          "Samsung Galaxy A56 5G / Galaxy A36 5G",
+          "Gold"
+        ]
+      ],
+      "51064936202499": [
+        "SS-J11-295",
+        "cat-tree-embossed-folio-wallet-case-iphone-x-iphone-xs-gold-ss-j11-295",
+        [
+          "iPhone X / iPhone XS",
+          "Gold"
+        ]
+      ],
+      "51064936235267": [
+        "SS-J11-296",
+        "cat-tree-embossed-folio-wallet-case-iphone-11-lavender-ss-j11-296",
+        [
+          "iPhone 11",
+          "Lavender"
+        ]
+      ],
+      "51064936268035": [
+        "SS-J11-297",
+        "cat-tree-embossed-folio-wallet-case-iphone-6-iphone-7-iphone-8-iphone-se-2020-iphone-se-2022-rose-red-ss-j11-297",
+        [
+          "iPhone 6 / iPhone 7 / iPhone 8 / iPhone SE (2020) / iPhone SE (2022)",
+          "Rose Red"
+        ]
+      ],
+      "51064936300803": [
+        "SS-J11-298",
+        "cat-tree-embossed-folio-wallet-case-iphone-11-pro-max-lavender-ss-j11-298",
+        [
+          "iPhone 11 Pro Max",
+          "Lavender"
+        ]
+      ],
+      "51064936333571": [
+        "SS-J11-299",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a12-5g-blue-ss-j11-299",
+        [
+          "Samsung Galaxy A12 5G",
+          "Blue"
+        ]
+      ],
+      "51064936366339": [
+        "SS-J11-300",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s23-plus-red-ss-j11-300",
+        [
+          "Samsung Galaxy S23 Plus",
+          "Red"
+        ]
+      ],
+      "51064936399107": [
+        "SS-J11-301",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a55-5g-pink-ss-j11-301",
+        [
+          "Samsung Galaxy A55 5G",
+          "Pink"
+        ]
+      ],
+      "51064936431875": [
+        "SS-J11-302",
+        "cat-tree-embossed-folio-wallet-case-iphone-15-plus-blue-ss-j11-302",
+        [
+          "iPhone 15 Plus",
+          "Blue"
+        ]
+      ],
+      "51064936464643": [
+        "SS-J11-303",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s24-plus-galaxy-s25-plus-red-ss-j11-303",
+        [
+          "Samsung Galaxy S24 Plus / Galaxy S25 Plus",
+          "Red"
+        ]
+      ],
+      "51064936497411": [
+        "SS-J11-304",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s23-plus-mint-green-ss-j11-304",
+        [
+          "Samsung Galaxy S23 Plus",
+          "Mint Green"
+        ]
+      ],
+      "51064936530179": [
+        "SS-J11-305",
+        "cat-tree-embossed-folio-wallet-case-iphone-15-pro-max-rose-gold-ss-j11-305",
+        [
+          "iPhone 15 Pro Max",
+          "Rose Gold"
+        ]
+      ],
+      "51064936562947": [
+        "SS-J11-306",
+        "cat-tree-embossed-folio-wallet-case-iphone-15-lavender-ss-j11-306",
+        [
+          "iPhone 15",
+          "Lavender"
+        ]
+      ],
+      "51064936595715": [
+        "SS-J11-307",
+        "cat-tree-embossed-folio-wallet-case-iphone-15-plus-red-ss-j11-307",
+        [
+          "iPhone 15 Plus",
+          "Red"
+        ]
+      ],
+      "51064936628483": [
+        "SS-J11-308",
+        "cat-tree-embossed-folio-wallet-case-iphone-15-pro-gold-ss-j11-308",
+        [
+          "iPhone 15 Pro",
+          "Gold"
+        ]
+      ],
+      "51064936661251": [
+        "SS-J11-309",
+        "cat-tree-embossed-folio-wallet-case-iphone-6-plus-iphone-7-plus-iphone-8-plus-mint-green-ss-j11-309",
+        [
+          "iPhone 6 Plus / iPhone 7 Plus / iPhone 8 Plus",
+          "Mint Green"
+        ]
+      ],
+      "51064936694019": [
+        "SS-J11-310",
+        "cat-tree-embossed-folio-wallet-case-iphone-14-pro-mint-green-ss-j11-310",
+        [
+          "iPhone 14 Pro",
+          "Mint Green"
+        ]
+      ],
+      "51064936726787": [
+        "SS-J11-311",
+        "cat-tree-embossed-folio-wallet-case-iphone-12-iphone-12-pro-blue-ss-j11-311",
+        [
+          "iPhone 12 / iPhone 12 Pro",
+          "Blue"
+        ]
+      ],
+      "51064936759555": [
+        "SS-J11-312",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s23-ultra-pink-ss-j11-312",
+        [
+          "Samsung Galaxy S23 Ultra",
+          "Pink"
+        ]
+      ],
+      "51064936792323": [
+        "SS-J11-313",
+        "cat-tree-embossed-folio-wallet-case-iphone-11-pro-lavender-ss-j11-313",
+        [
+          "iPhone 11 Pro",
+          "Lavender"
+        ]
+      ],
+      "51064936825091": [
+        "SS-J11-314",
+        "cat-tree-embossed-folio-wallet-case-iphone-air-rose-red-ss-j11-314",
+        [
+          "iPhone Air",
+          "Rose Red"
+        ]
+      ],
+      "51064936857859": [
+        "SS-J11-315",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a17-pink-ss-j11-315",
+        [
+          "Samsung Galaxy A17",
+          "Pink"
+        ]
+      ],
+      "51064936890627": [
+        "SS-J11-316",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a15-rose-gold-ss-j11-316",
+        [
+          "Samsung Galaxy A15",
+          "Rose Gold"
+        ]
+      ],
+      "51064936923395": [
+        "SS-J11-317",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a16-rose-gold-ss-j11-317",
+        [
+          "Samsung Galaxy A16",
+          "Rose Gold"
+        ]
+      ],
+      "51064936956163": [
+        "SS-J11-318",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a17-rose-gold-ss-j11-318",
+        [
+          "Samsung Galaxy A17",
+          "Rose Gold"
+        ]
+      ],
+      "51064936988931": [
+        "SS-J11-319",
+        "cat-tree-embossed-folio-wallet-case-iphone-15-pro-rose-gold-ss-j11-319",
+        [
+          "iPhone 15 Pro",
+          "Rose Gold"
+        ]
+      ],
+      "51064937021699": [
+        "SS-J11-320",
+        "cat-tree-embossed-folio-wallet-case-iphone-14-plus-lavender-ss-j11-320",
+        [
+          "iPhone 14 Plus",
+          "Lavender"
+        ]
+      ],
+      "51064937054467": [
+        "SS-J11-321",
+        "cat-tree-embossed-folio-wallet-case-iphone-xr-gold-ss-j11-321",
+        [
+          "iPhone XR",
+          "Gold"
+        ]
+      ],
+      "51064937087235": [
+        "SS-J11-322",
+        "cat-tree-embossed-folio-wallet-case-iphone-16-pro-pink-ss-j11-322",
+        [
+          "iPhone 16 Pro",
+          "Pink"
+        ]
+      ],
+      "51064937120003": [
+        "SS-J11-323",
+        "cat-tree-embossed-folio-wallet-case-iphone-11-pro-gold-ss-j11-323",
+        [
+          "iPhone 11 Pro",
+          "Gold"
+        ]
+      ],
+      "51064937152771": [
+        "SS-J11-324",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s23-ultra-gold-ss-j11-324",
+        [
+          "Samsung Galaxy S23 Ultra",
+          "Gold"
+        ]
+      ],
+      "51064937185539": [
+        "SS-J11-325",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s23-gold-ss-j11-325",
+        [
+          "Samsung Galaxy S23",
+          "Gold"
+        ]
+      ],
+      "51064937218307": [
+        "SS-J11-326",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a15-pink-ss-j11-326",
+        [
+          "Samsung Galaxy A15",
+          "Pink"
+        ]
+      ],
+      "51064937251075": [
+        "SS-J11-327",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a16-pink-ss-j11-327",
+        [
+          "Samsung Galaxy A16",
+          "Pink"
+        ]
+      ],
+      "51064937283843": [
+        "SS-J11-328",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s24-ultra-pink-ss-j11-328",
+        [
+          "Samsung Galaxy S24 Ultra",
+          "Pink"
+        ]
+      ],
+      "51064937316611": [
+        "SS-J11-329",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a55-5g-gold-ss-j11-329",
+        [
+          "Samsung Galaxy A55 5G",
+          "Gold"
+        ]
+      ],
+      "51064937349379": [
+        "SS-J11-330",
+        "cat-tree-embossed-folio-wallet-case-iphone-13-mini-red-ss-j11-330",
+        [
+          "iPhone 13 mini",
+          "Red"
+        ]
+      ],
+      "51064937382147": [
+        "SS-J11-331",
+        "cat-tree-embossed-folio-wallet-case-iphone-13-pro-max-gold-ss-j11-331",
+        [
+          "iPhone 13 Pro Max",
+          "Gold"
+        ]
+      ],
+      "51064937414915": [
+        "SS-J11-332",
+        "cat-tree-embossed-folio-wallet-case-iphone-15-pro-max-blue-ss-j11-332",
+        [
+          "iPhone 15 Pro Max",
+          "Blue"
+        ]
+      ],
+      "51064937447683": [
+        "SS-J11-333",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s23-ultra-red-ss-j11-333",
+        [
+          "Samsung Galaxy S23 Ultra",
+          "Red"
+        ]
+      ],
+      "51064937480451": [
+        "SS-J11-334",
+        "cat-tree-embossed-folio-wallet-case-iphone-11-pro-max-red-ss-j11-334",
+        [
+          "iPhone 11 Pro Max",
+          "Red"
+        ]
+      ],
+      "51064937513219": [
+        "SS-J11-335",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a06-mint-green-ss-j11-335",
+        [
+          "Samsung Galaxy A06",
+          "Mint Green"
+        ]
+      ],
+      "51064937545987": [
+        "SS-J11-336",
+        "cat-tree-embossed-folio-wallet-case-iphone-13-pro-blue-ss-j11-336",
+        [
+          "iPhone 13 Pro",
+          "Blue"
+        ]
+      ],
+      "51064937578755": [
+        "SS-J11-337",
+        "cat-tree-embossed-folio-wallet-case-iphone-14-pro-max-lavender-ss-j11-337",
+        [
+          "iPhone 14 Pro Max",
+          "Lavender"
+        ]
+      ],
+      "51064937611523": [
+        "SS-J11-338",
+        "cat-tree-embossed-folio-wallet-case-iphone-14-pro-max-rose-red-ss-j11-338",
+        [
+          "iPhone 14 Pro Max",
+          "Rose Red"
+        ]
+      ],
+      "51064937644291": [
+        "SS-J11-339",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s23-ultra-lavender-ss-j11-339",
+        [
+          "Samsung Galaxy S23 Ultra",
+          "Lavender"
+        ]
+      ],
+      "51064937677059": [
+        "SS-J11-340",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a26-5g-galaxy-a16-5g-large-opening-mint-green-ss-j11-340",
+        [
+          "Samsung Galaxy A26 5G / Galaxy A16 5G (large opening)",
+          "Mint Green"
+        ]
+      ],
+      "51064937709827": [
+        "SS-J11-341",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a56-5g-galaxy-a36-5g-pink-ss-j11-341",
+        [
+          "Samsung Galaxy A56 5G / Galaxy A36 5G",
+          "Pink"
+        ]
+      ],
+      "51064937742595": [
+        "SS-J11-342",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s23-blue-ss-j11-342",
+        [
+          "Samsung Galaxy S23",
+          "Blue"
+        ]
+      ],
+      "51064937775363": [
+        "SS-J11-343",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a06-pink-ss-j11-343",
+        [
+          "Samsung Galaxy A06",
+          "Pink"
+        ]
+      ],
+      "51064937808131": [
+        "SS-J11-344",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a55-5g-lavender-ss-j11-344",
+        [
+          "Samsung Galaxy A55 5G",
+          "Lavender"
+        ]
+      ],
+      "51064937840899": [
+        "SS-J11-345",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s24-plus-galaxy-s25-plus-gold-ss-j11-345",
+        [
+          "Samsung Galaxy S24 Plus / Galaxy S25 Plus",
+          "Gold"
+        ]
+      ],
+      "51064937873667": [
+        "SS-J11-346",
+        "cat-tree-embossed-folio-wallet-case-iphone-11-pro-max-pink-ss-j11-346",
+        [
+          "iPhone 11 Pro Max",
+          "Pink"
+        ]
+      ],
+      "51064937906435": [
+        "SS-J11-347",
+        "cat-tree-embossed-folio-wallet-case-iphone-16-plus-red-ss-j11-347",
+        [
+          "iPhone 16 Plus",
+          "Red"
+        ]
+      ],
+      "51064937939203": [
+        "SS-J11-348",
+        "cat-tree-embossed-folio-wallet-case-iphone-16e-rose-gold-ss-j11-348",
+        [
+          "iPhone 16e",
+          "Rose Gold"
+        ]
+      ],
+      "51064937971971": [
+        "SS-J11-349",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a06-rose-gold-ss-j11-349",
+        [
+          "Samsung Galaxy A06",
+          "Rose Gold"
+        ]
+      ],
+      "51064938004739": [
+        "SS-J11-350",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a56-5g-galaxy-a36-5g-red-ss-j11-350",
+        [
+          "Samsung Galaxy A56 5G / Galaxy A36 5G",
+          "Red"
+        ]
+      ],
+      "51064938037507": [
+        "SS-J11-351",
+        "cat-tree-embossed-folio-wallet-case-iphone-13-pro-red-ss-j11-351",
+        [
+          "iPhone 13 Pro",
+          "Red"
+        ]
+      ],
+      "51064938070275": [
+        "SS-J11-352",
+        "cat-tree-embossed-folio-wallet-case-iphone-13-pro-pink-ss-j11-352",
+        [
+          "iPhone 13 Pro",
+          "Pink"
+        ]
+      ],
+      "51064938103043": [
+        "SS-J11-353",
+        "cat-tree-embossed-folio-wallet-case-iphone-13-iphone-14-mint-green-ss-j11-353",
+        [
+          "iPhone 13 / iPhone 14",
+          "Mint Green"
+        ]
+      ],
+      "51064938135811": [
+        "SS-J11-354",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a06-blue-ss-j11-354",
+        [
+          "Samsung Galaxy A06",
+          "Blue"
+        ]
+      ],
+      "51064938168579": [
+        "SS-J11-355",
+        "cat-tree-embossed-folio-wallet-case-iphone-15-red-ss-j11-355",
+        [
+          "iPhone 15",
+          "Red"
+        ]
+      ],
+      "51064938201347": [
+        "SS-J11-356",
+        "cat-tree-embossed-folio-wallet-case-iphone-11-red-ss-j11-356",
+        [
+          "iPhone 11",
+          "Red"
+        ]
+      ],
+      "51064938234115": [
+        "SS-J11-357",
+        "cat-tree-embossed-folio-wallet-case-iphone-6-iphone-7-iphone-8-iphone-se-2020-iphone-se-2022-mint-green-ss-j11-357",
+        [
+          "iPhone 6 / iPhone 7 / iPhone 8 / iPhone SE (2020) / iPhone SE (2022)",
+          "Mint Green"
+        ]
+      ],
+      "51064938266883": [
+        "SS-J11-358",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a26-5g-galaxy-a16-5g-large-opening-pink-ss-j11-358",
+        [
+          "Samsung Galaxy A26 5G / Galaxy A16 5G (large opening)",
+          "Pink"
+        ]
+      ],
+      "51064938299651": [
+        "SS-J11-359",
+        "cat-tree-embossed-folio-wallet-case-iphone-17-pro-max-rose-red-ss-j11-359",
+        [
+          "iPhone 17 Pro Max",
+          "Rose Red"
+        ]
+      ],
+      "51064938332419": [
+        "SS-J11-360",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s23-rose-gold-ss-j11-360",
+        [
+          "Samsung Galaxy S23",
+          "Rose Gold"
+        ]
+      ],
+      "51064938365187": [
+        "SS-J11-361",
+        "cat-tree-embossed-folio-wallet-case-iphone-12-iphone-12-pro-gold-ss-j11-361",
+        [
+          "iPhone 12 / iPhone 12 Pro",
+          "Gold"
+        ]
+      ],
+      "51064938397955": [
+        "SS-J11-362",
+        "cat-tree-embossed-folio-wallet-case-iphone-14-plus-blue-ss-j11-362",
+        [
+          "iPhone 14 Plus",
+          "Blue"
+        ]
+      ],
+      "51064938430723": [
+        "SS-J11-363",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s25-ultra-pink-ss-j11-363",
+        [
+          "Samsung Galaxy S25 Ultra",
+          "Pink"
+        ]
+      ],
+      "51064938463491": [
+        "SS-J11-364",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s25-ultra-rose-gold-ss-j11-364",
+        [
+          "Samsung Galaxy S25 Ultra",
+          "Rose Gold"
+        ]
+      ],
+      "51064938496259": [
+        "SS-J11-365",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a17-mint-green-ss-j11-365",
+        [
+          "Samsung Galaxy A17",
+          "Mint Green"
+        ]
+      ],
+      "51064938529027": [
+        "SS-J11-366",
+        "cat-tree-embossed-folio-wallet-case-iphone-16-plus-blue-ss-j11-366",
+        [
+          "iPhone 16 Plus",
+          "Blue"
+        ]
+      ],
+      "51064938561795": [
+        "SS-J11-367",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a15-mint-green-ss-j11-367",
+        [
+          "Samsung Galaxy A15",
+          "Mint Green"
+        ]
+      ],
+      "51064938594563": [
+        "SS-J11-368",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a16-mint-green-ss-j11-368",
+        [
+          "Samsung Galaxy A16",
+          "Mint Green"
+        ]
+      ],
+      "51064938627331": [
+        "SS-J11-369",
+        "cat-tree-embossed-folio-wallet-case-iphone-11-pro-rose-gold-ss-j11-369",
+        [
+          "iPhone 11 Pro",
+          "Rose Gold"
+        ]
+      ],
+      "51064938660099": [
+        "SS-J11-370",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-a56-5g-galaxy-a36-5g-blue-ss-j11-370",
+        [
+          "Samsung Galaxy A56 5G / Galaxy A36 5G",
+          "Blue"
+        ]
+      ],
+      "51064938692867": [
+        "SS-J11-371",
+        "cat-tree-embossed-folio-wallet-case-iphone-12-pro-max-rose-red-ss-j11-371",
+        [
+          "iPhone 12 Pro Max",
+          "Rose Red"
+        ]
+      ],
+      "51064938725635": [
+        "SS-J11-372",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s25-edge-5g-blue-ss-j11-372",
+        [
+          "Samsung Galaxy S25 Edge 5G",
+          "Blue"
+        ]
+      ],
+      "51064938758403": [
+        "SS-J11-373",
+        "cat-tree-embossed-folio-wallet-case-iphone-13-mini-blue-ss-j11-373",
+        [
+          "iPhone 13 mini",
+          "Blue"
+        ]
+      ],
+      "51064938791171": [
+        "SS-J11-374",
+        "cat-tree-embossed-folio-wallet-case-iphone-6-plus-iphone-7-plus-iphone-8-plus-pink-ss-j11-374",
+        [
+          "iPhone 6 Plus / iPhone 7 Plus / iPhone 8 Plus",
+          "Pink"
+        ]
+      ],
+      "51064938823939": [
+        "SS-J11-375",
+        "cat-tree-embossed-folio-wallet-case-iphone-16-pro-max-rose-gold-ss-j11-375",
+        [
+          "iPhone 16 Pro Max",
+          "Rose Gold"
+        ]
+      ],
+      "51064938856707": [
+        "SS-J11-376",
+        "cat-tree-embossed-folio-wallet-case-samsung-galaxy-s24-ultra-lavender-ss-j11-376",
+        [
+          "Samsung Galaxy S24 Ultra",
+          "Lavender"
+        ]
       ]
     },
-    "variantTitles": true
+    "variantTitles": true,
+    "singleVariantUrl": true
   }
 }

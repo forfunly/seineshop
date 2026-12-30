@@ -37,6 +37,14 @@ export function checkSourcingListing(p, phase = 'prepared') {
     need(image.reviewed === true && image.hasChinese === false && image.hasWatermark === false && image.ipApproved === true && filled(image.sourceUrl), `image.${i}`);
   }
   need(p.variants?.length > 0, 'noVariants');
+  const coverage = p.sourceSkuCoverage;
+  need(Array.isArray(coverage?.sourceSkuIds) && coverage.sourceSkuIds.length > 0, 'sourceSkuCoverage');
+  if (coverage?.sourceSkuIds) {
+    const sourceIds = new Set(coverage.sourceSkuIds);
+    const accounted = [...(p.variants ?? []).map((v) => v.sourceSku), ...(coverage.excluded ?? []).map((v) => v.sourceSku)];
+    need(sourceIds.size === coverage.sourceSkuIds.length && accounted.length === sourceIds.size && new Set(accounted).size === accounted.length && accounted.every((id) => sourceIds.has(id)), 'incompleteSourceSkus');
+    need((coverage.excluded ?? []).every((v) => filled(v.reason)), 'sourceSkuExclusionReason');
+  }
   const combinations = new Set(), supplierSkus = new Set();
   for (const [i, v] of (p.variants ?? []).entries()) {
     const prefix = `variant.${i}.`;

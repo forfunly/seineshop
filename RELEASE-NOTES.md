@@ -1,9 +1,10 @@
-## 2026-12-22 — Sourcing listing checks and new wallet cases (products published, routing local)
+## 2026-12-22 — Complete source model coverage (Shopify data updated, routing pending approval)
 
-- Add a read-only listing validator covering source identity, regular price tiers, SKU stock, reviewed images, private evidence and publication readback.
-- Use the approved fixed conversion of CNY 7 per USD. Apply the 2.5 multiplier once and round each USD tier upward to the nearest cent.
-- Official CLI authorization succeeded after the earlier callback timeouts. Three approved wallet cases are now ACTIVE and published to the existing Hydrogen channel, with 22 variants and 103 reviewed media files. Prices, stock and private sourcing records were read back.
-- Add opt-in specification titles and stable model/color paths for these three products. This routing change remains local pending this release approval. The remaining 19 candidates still require individual checks.
+- Correct the earlier single-model import. The three published wallet cases now contain 114, 136 and 376 source-matched variants across 19, 17 and 47 model groups. Preserve all 22 existing variant identities, prices, stock and media mappings.
+- Account for all source SKUs. Hold 42 ambiguous or undefined source specifications with recorded reasons. Remaining candidates still require individual checks.
+- Add an append-only extension tool with product and translation backups, complete paginated readback and restricted evidence chunks. Require complete source-SKU coverage in the listing validator.
+- Register one fixed URL per complete native model group and color, preserving the published paths. Keep single-value compatible models visible. Canonical and sitemap remain on each language's parent product.
+- The previous 22 variant routes were deployed from 2c9178b to Production 5557161. This correction's new route code remains local until separately approved and deployed.
 
 ## 2026-12-22 — Ring case replacement URLs and card colors (Production 5512386, f9b921d)
 

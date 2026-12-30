@@ -34,9 +34,10 @@ export function variantHandle(handle, sku, options) {
 }
 
 // The third registry field freezes the original English model and color.
-export function modelAliases(handle, [sku, original, dimensions], sharedModel = false) {
+export function modelAliases(handle, [sku, original, dimensions], sharedModel = false, singleVariantUrl = false) {
   if (!dimensions) return {};
   const [group, color] = dimensions;
+  if (singleVariantUrl) return {[group]: original};
   const parts = group.split(/\s*\/\s*/);
   const aliases = {};
   for (const part of parts) {

@@ -46,8 +46,8 @@ export function ProductForm({product, variantPaths, productOptions, selectedVari
   return (
     <div className="product-form">
       {orderedOptions.map((option) => {
-        // If there is only a single value in the option values, don't display the option
-        if (option.optionValues.length === 1) return null;
+        // Always show the compatible model, including products with one model.
+        if (option.optionValues.length === 1 && option.name !== 'Model') return null;
         const isColor = /^(color|colour)$/i.test(option.name);
         const isModel = option.name === 'Model';
         const appleOnly = isModel && option.optionValues.every((value) => /^iPhone\b/.test(value.name));

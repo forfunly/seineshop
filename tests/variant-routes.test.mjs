@@ -310,6 +310,7 @@ test('Hydrogen loader and real purchase form resolve a shared model and expose i
       }),
     );
     assert.ok(html.includes('href="/de/products/' + other.alias + '"'));
+    assert.ok(html.includes('pdp-model-options') && html.includes(model), 'single compatible model remains visible');
     assert.ok(html.includes('name="merchandiseId" value="' + current.id + '"'));
     assert.ok(html.includes('cartFormInput') && html.includes(current.sku));
   }
@@ -320,7 +321,7 @@ test('model filters share exact merchandise, retain color context and separate P
     await import('../app/lib/variant-routes.server.js');
   const {browsePhone, indexPhoneProduct} =
     await import('../app/lib/iphone-pro-collection.js');
-  for (const [pid, p] of Object.entries(routes).filter(([, entry]) => Object.values(entry.variants).some((record) => record[2]?.[0].includes(' / ')))) {
+  for (const [pid, p] of Object.entries(routes).filter(([, entry]) => !entry.singleVariantUrl && Object.values(entry.variants).some((record) => record[2]?.[0].includes(' / ')))) {
     const id = 'gid://shopify/Product/' + pid;
     const index = indexPhoneProduct({
       id,
@@ -432,5 +433,22 @@ test('ring replacement has one exact URL per source specification and no iPhone 
     const selection = phoneSelection(id, {Model: [model], Color: [color]});
     assert.equal(selection.id, 'gid://shopify/ProductVariant/' + vid);
     assert.equal(alias, variantHandle(p.handle, sku, [{name: 'Model', value: model}, {name: 'Color', value: color}]));
+  }
+});
+
+
+test('complete source model groups retain exactly one fixed URL across phone brands', () => {
+  for (const model of ['Google Pixel 7 / Pixel 7 Pro', 'iPhone 17 Pro / 18 Pro', 'Samsung Galaxy S20 / S20 FE']) {
+    const p = fixture();
+    p.singleVariantUrl = true;
+    p.variants.nodes[0].selectedOptions.find(o => o.name === 'Model').value = model;
+    const registry = mergeRoutes({}, [p]);
+    const row = registry[1];
+    const record = row.variants[2];
+    assert.equal(row.singleVariantUrl, true);
+    assert.deepEqual(record[2], [model, 'Dark Blue']);
+    assert.deepEqual(modelAliases(p.handle, record, false, row.singleVariantUrl), {[model]: record[1]});
+    assert.equal(new Set(Object.values(modelAliases(p.handle, record, false, true))).size, 1);
+    assert.deepEqual(mergeRoutes(registry, [p]), registry);
   }
 });
